@@ -1,7 +1,14 @@
-import json,subprocess,numpy as np,soundfile as sf
+import json,subprocess,numpy as np,soundfile as sf,sherpa_onnx
+M="/home/claude/asr/sherpa-onnx-whisper-small/"
+rec=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=M+"small-encoder.int8.onnx",decoder=M+"small-decoder.int8.onnx",tokens=M+"small-tokens.txt",language="id",task="transcribe",num_threads=4)
 SR=44100
 raw=subprocess.run(["ffmpeg","-v","error","-i","vo/vo.mp3","-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True).stdout
 x=np.frombuffer(raw,np.float32).copy()
+def load(f):
+    r=subprocess.run(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True).stdout
+    return np.frombuffer(r,np.float32).copy()
+SRC={"main":x,"yin":load("vo/yin_new.wav")}
+TARGET_DB=-19.0  # RMS bagian bersuara, sama untuk semua tokoh
 # id, speaker, src start, src end, pre-gap, caption text
 L=[
 ("G1","godok",0.0,13.10,0.30,"Besok Ujian Akhir Semester. Dan satu-satunya hal yang gue buka selama 6 bulan terakhir cuma tutup botol saus di kantin. Malam ini, hidup dan mati kami bergantung pada satu misi: Sistem Kebut Semalam!"),
@@ -13,7 +20,7 @@ L=[
 ("Z1","zeke",89.15,100.45,0.35,"Lemah! Belajar itu pakai metode jembatan keledai. Dengerin baik-baik: Fotosintesis artinya proses foto-foto pas lagi sinting di bawah sinar matahari!"),
 ("F1","faw",108.80,113.15,0.35,"Wah, pinter banget Kak Zeke! Aku catet ya biar nggak lupa!"),
 ("Y2","yaya",66.60,71.60,0.35,"Kalau besok kertas ujian lo dicoret merah sama guru, gue ketawain paling depan, Zek."),
-("YIN","yin",113.22,118.05,1.20,"Mitokondria... retikulum endoplasma... nukleus..."),
+("YIN","yin:yin",0.0,7.54,1.20,"Mitokondria... retikulum endoplasma... nukleus..."),
 ("G3","godok",18.84,22.78,1.90,"Yin! Lo lagi baca rangkuman Biologi apa lagi manggil penghuni komplek sebelah?!"),
 ("M2","mon",32.50,38.95,1.80,"Ini intisari paling penting yang udah aku rangkum. Tinggal 3 jam lagi sebelum berangkat. Ayo hafalin bareng-bareng!"),
 ("Z2","zeke",100.90,108.78,4.60,"Gila, nggak sia-sia begadang semalaman. Semua rumus Matematika sama Biologi udah nempel permanen di kepala gue!"),
@@ -28,8 +35,14 @@ def env(seg):
     f=seg[:len(seg)//hop*hop].reshape(-1,hop); return 20*np.log10(np.sqrt((f**2).mean(1))+1e-9)
 out=[];t=0.0;lines=[]
 for lid,spk,a,b,gap,txt in L:
-    seg=x[int(a*SR):int(b*SR)]
+    src="main"
+    if ":" in spk: spk,src=spk.split(":")
+    seg=SRC[src][int(a*SR):int(b*SR)].copy()
     r=env(seg); v=r>-40
+    # samakan volume: RMS frame bersuara → TARGET_DB
+    fr=seg[:len(seg)//hop*hop].reshape(-1,hop)
+    rms=np.sqrt((fr[v[:len(fr)]]**2).mean())
+    seg*=10**(TARGET_DB/20)/max(rms,1e-6)
     # compress internal silences >0.3s to 0.3s
     keep=np.ones(len(v),bool); i=0
     while i<len(v):
@@ -43,12 +56,40 @@ for lid,spk,a,b,gap,txt in L:
     seg=seg[mask]; v=v[keep]
     t+=gap; out.append(np.zeros(int(gap*SR),np.float32))
     st=t; out.append(seg); t+=len(seg)/SR
-    vi=np.where(v)[0]; ws=txt.split()
-    Ls=np.array([len(w)+1.5 for w in ws]); c=np.concatenate([[0],np.cumsum(Ls)])/Ls.sum()
-    words=[]
-    for k,w in enumerate(ws):
-        f0=vi[min(len(vi)-1,int(c[k]*len(vi)))]; f1=vi[max(0,min(len(vi)-1,int(c[k+1]*len(vi))-1))]
-        words.append({"w":w,"s":round(st+f0*hop/SR,3),"e":round(st+(f1+1)*hop/SR,3)})
+    ws=txt.split()
+    # segmen bersuara (dipisah jeda >=0.12 dtk), jumlah kata per segmen dari ASR
+    segs=[];i=0;n=len(v)
+    while i<n:
+        if v[i]:
+            j=i
+            while j<n and (v[j] or (j+12<n and v[j:j+12].any())): j+=1
+            segs.append([i,j]); i=j
+        else: i+=1
+    merged=[]
+    for a2,b2 in segs:
+        if merged and (b2-a2<20 or a2-merged[-1][1]<12): merged[-1][1]=b2
+        else: merged.append([a2,b2])
+    if lid=="YIN":  # 4 istilah = 4 frasa terpanjang
+        top=sorted(sorted(merged,key=lambda m:m[0]-m[1])[:len(ws)])
+        merged=top
+    cnt=[]
+    for a2,b2 in merged:
+        st_=rec.create_stream(); st_.accept_waveform(SR,seg[max(0,a2*hop-2000):b2*hop+2000]); rec.decode_stream(st_)
+        cnt.append(max(1,len(st_.result.text.split())))
+    tot=sum(cnt); acc=0; alloc=[]; prev=0
+    for c in cnt:
+        acc+=c; k=round(acc*len(ws)/tot); alloc.append(k-prev); prev=k
+    vow=lambda w: max(1,sum(ch in "aiueoAIUEO" for ch in w))
+    words=[];wi=0
+    for (a2,b2),k in zip(merged,alloc):
+        if k<=0: continue
+        part=ws[wi:wi+k]; wi+=k
+        vi=np.where(v[a2:b2])[0]+a2
+        Ls=np.array([vow(w)+0.5 for w in part]); c=np.concatenate([[0],np.cumsum(Ls)])/Ls.sum()
+        for q,w in enumerate(part):
+            f0=vi[min(len(vi)-1,int(c[q]*len(vi)))]; f1=vi[max(0,min(len(vi)-1,int(c[q+1]*len(vi))-1))]
+            words.append({"w":w,"s":round(st+f0*hop/SR,3),"e":round(st+(f1+1)*hop/SR,3)})
+    print("   ",lid,cnt,alloc)
     lines.append({"id":lid,"spk":spk,"s":round(st,3),"e":round(t,3),"words":words})
     print(f"{lid:4} {spk:7} {st:7.2f}-{t:7.2f}")
 out.append(np.zeros(int(TAIL*SR),np.float32)); t+=TAIL

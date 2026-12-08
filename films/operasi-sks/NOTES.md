@@ -2,7 +2,8 @@
 
 - VO: ElevenLabs (satu suara), datang dikelompokkan per tokoh (Godok, Mon, Arjune, Cindy, Yaya, Zeke, Faw, Yin).
   Disusun ulang sesuai urutan naskah dengan `tools/build_vo.py` → `public/audio/vo.wav` (138,4 dtk termasuk jeda aksi + ekor 6 dtk).
-- Offset VO: 0 (jeda awal 0,3 dtk sudah ada di vo.wav). voLen 132,6, tail 5,6.
+- Offset VO: 0 (jeda awal 0,3 dtk sudah ada di vo.wav). voLen 134,2, tail 5,6.
+- Revisi 1 (9 Des): suara Yin diganti rekaman baru (lebih panjang, shot dipetakan lewat `remap`), volume tiap baris disamakan, caption diselaraskan per frasa (jumlah kata per frasa dari ASR), close-up dikurangi (helper `mc` = medium shot), papan tulis tampil utuh (Mon pindah ke samping papan).
 - Caption: teks naskah dibagi ke frame bersuara tiap baris (words.json), bukan hasil ASR mentah.
 - Musik + SFX orisinal hasil sintesis `tools/sfx.py` → `public/audio/sfx.wav` (sirene, detak jam, BGM komedi, dengkur,
   lampu kedip + angin, jam berdentang 3x, burung pagi, piringan tergores, gedebuk pingsan, terompet sedih).

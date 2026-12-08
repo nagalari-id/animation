@@ -218,6 +218,8 @@ export type FilmConfig = {
   /** Ekor setelah VO selesai. */
   tail?: number;
   caption?: Partial<CaptionStyle>;
+  /** Opsional: petakan waktu VO ke waktu shot (mis. bila satu baris VO diganti dengan yang lebih panjang). Caption tetap memakai waktu VO. */
+  remap?: (T: number) => number;
 };
 
 export type FilmProps = { withVo?: boolean; startAt?: number };
@@ -252,7 +254,7 @@ export const createFilm = (cfg: FilmConfig) => {
               gl={{ antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }}
               camera={{ fov: 40, near: 0.15, far: 4000, position: [0, 5, 20] }}
             >
-              <Scene shots={cfg.shots} T={T} end={end} frame={frame} />
+              <Scene shots={cfg.shots} T={cfg.remap ? cfg.remap(T) : T} end={cfg.remap ? cfg.remap(end) : end} frame={frame} />
             </ThreeCanvas>
             <div style={{ position: "absolute", inset: 0, width: 1080, height: 1920, transform: `scale(${width / 1080})`, transformOrigin: "0 0" }}>
               <Caption T={T} captions={cfg.captions} st={st} />

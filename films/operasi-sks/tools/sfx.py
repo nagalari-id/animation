@@ -1,10 +1,14 @@
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR=48000; DUR=138.4; N=int(SR*DUR)
+SR=48000; DUR=140.0; N=int(SR*DUR)
 out=np.zeros(N); mus=np.zeros(N)
 rng=np.random.default_rng(7)
+def R(t):  # waktu lama -> baru (baris Yin diperpanjang 4.24 -> 5.87 dtk)
+    if t<72.44: return t
+    if t<76.68: return 72.44+(t-72.44)*5.87/4.24
+    return t+1.63
 def put(buf,t,x,g=1.0):
-    i=int(t*SR); j=min(N,i+len(x)); 
+    i=int(R(t)*SR); j=min(N,i+len(x)); 
     if i<N: buf[i:j]+=x[:j-i]*g
 def env(n,a=0.005,r=0.1):
     e=np.ones(n); na=max(1,int(a*SR)); nr=max(1,int(r*SR))
@@ -52,10 +56,10 @@ song(84.3,90.8,132,1.0,0.13)
 song(90.8,95.3,168,2.0,0.17)
 song(95.3,132.4,120,1.0,0.13)
 # seram: dengung + "theremin"
-t=np.arange(int(11.2*SR))/SR
-dr=(tone(55,11.2,'saw')*0.5+tone(55*1.5+0.7,11.2,'sine')); dr=lp(dr,400)*env(len(dr),1.0,1.5)
+t=np.arange(int(12.8*SR))/SR
+dr=(tone(55,12.8,'saw')*0.5+tone(55*1.5+0.7,12.8,'sine')); dr=lp(dr,400)*env(len(dr),1.0,1.5)
 put(mus,71.3,dr,0.12)
-th=tone(660+40*np.sin(2*np.pi*5.5*t)+120*np.sin(2*np.pi*0.3*t),11.2)*env(len(t),1.5,1.5)
+th=tone(660+40*np.sin(2*np.pi*5.5*t)+120*np.sin(2*np.pi*0.3*t),12.8)*env(len(t),1.5,1.5)
 put(mus,71.3,th,0.035)
 # ── adegan 2
 # dengkur

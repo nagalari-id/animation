@@ -37,7 +37,7 @@ const P0 = (p: Partial<Pose>): Pose => ({ ...REST, ...p });
 // ── ruang tamu ──────────────────────────────────────────────────────────────
 type Spot = { p: V3; yaw: number; sit: boolean; cushion?: string };
 export const HOME: Record<Name, Spot> = {
-  mon: { p: [0, 0, -9.2], yaw: 0, sit: false },
+  mon: { p: [-4.9, 0, -9.8], yaw: 0.35, sit: false },
   godok: { p: [-2.5, 0, -5.4], yaw: 0.12, sit: true, cushion: "#e2b84d" },
   zeke: { p: [2.5, 0, -5.4], yaw: -0.12, sit: true, cushion: "#3d78c9" },
   arjune: { p: [-6.2, 0, -2.4], yaw: 0.95, sit: true, cushion: "#555a66" },

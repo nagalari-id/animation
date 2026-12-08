@@ -162,12 +162,20 @@ const burstFor = (n: Name, T: number) => {
   );
 };
 
+/** Medium shot: badan atas + sekitar tokoh (lebih sedikit close-up). */
+const mc = (n: Name, o: { d?: number; ang?: number; fov?: [number, number]; tdy?: number; dy?: number } = {}): Cam =>
+  fc(n, { d: o.d ?? 11, ang: o.ang ?? 0, push: 0.9, tdy: o.tdy ?? -0.9, dy: o.dy ?? 0.9, fov: o.fov ?? [38, 35] });
+/** Papan tulis utuh (tanpa Godok/Zeke yang duduk di depannya). */
+const BOARD_FULL: Cam = { p: [[0, 6.4, 7.6], [0, 6.2, 6.6]], t: [[0, 5, -11.8], [0, 5, -11.8]], fov: [46, 45] };
+const BOARD_MON: Cam = { p: [[-1.0, 6.0, 8.0], [-1.0, 5.9, 7.2]], t: [[-1.2, 4.6, -11], [-1.2, 4.6, -11]], fov: [54, 53] };
+const NO_FRONT: Name[] = ["mon", "arjune", "cindy", "yaya", "faw", "yin", "tobel"];
+
 // ── daftar shot ─────────────────────────────────────────────────────────────
 const WIDE: Cam = { p: [[8, 10.8, 11.5], [6.5, 10, 10]], t: [[-1, 2.6, -4.5], [-1, 2.8, -4.5]], fov: [62, 58] };
 const montage = (n: Name): Omit<ShotDef, "at"> => ({
   set: "room",
   look: "nightIn",
-  cam: fc(n, { d: 5.5, push: 1.2, fov: [36, 30], dy: 0.1 }),
+  cam: fc(n, { d: 7.5, push: 1.2, fov: [38, 32], dy: 0.1, tdy: -0.4 }),
   shake: 2.4,
   render: ({ T }) => (
     <>
@@ -188,12 +196,12 @@ export const SHOTS: ShotDef[] = [
     shake: 1.4,
     render: ({ T }) => <Room T={T} noCast />,
   },
-  { at: 1.85, set: "room", look: "nightIn", cam: fc("godok", { d: 7, push: 1.2 }), punch: [{ at: 4.6, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
+  { at: 1.85, set: "room", look: "nightIn", cam: mc("godok", { d: 10, tdy: -0.6 }), punch: [{ at: 4.6, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
   {
     at: 5.6,
     set: "room",
     look: "nightIn",
-    cam: fc("godok", { d: 8.5, ang: 0.35, dy: -0.4, push: 0.6, fov: [38, 36], tdy: -0.9 }),
+    cam: fc("godok", { d: 10.5, ang: 0.35, dy: -0.2, push: 0.6, fov: [38, 36], tdy: -0.9 }),
     punch: [{ at: 6.6, amt: 0.14 }],
     render: ({ T }) => <Room T={T} />,
   },
@@ -206,14 +214,14 @@ export const SHOTS: ShotDef[] = [
     punch: [{ at: 11.1, amt: 0.12 }],
     render: ({ T }) => <Room T={T} />,
   },
-  { at: 11.9, set: "room", look: "nightIn", cam: { p: [[1.0, 8.2, -1.0], [0.6, 7.6, -3.0]], t: [[0, 5.4, -12], [0, 5.4, -12]], fov: [44, 40] }, punch: [{ at: 12.5, amt: 0.16 }], shake: 1.6, render: ({ T }) => <Room T={T} /> },
+  { at: 11.9, set: "room", look: "nightIn", cam: BOARD_FULL, punch: [{ at: 12.5, amt: 0.1 }], shake: 1.2, render: ({ T }) => <Room T={T} only={NO_FRONT} /> },
   // ── SCENE 2 ──
   { at: 13.45, set: "room", look: "nightIn", cam: WIDE, shake: 0.8, render: ({ T }) => <Room T={T} /> },
-  { at: 15.3, set: "room", look: "nightIn", cam: fc("mon", { d: 9, push: 1.0, tdy: -0.6, fov: [36, 33] }), render: ({ T }) => <Room T={T} /> },
-  { at: 17.6, set: "room", look: "nightIn", cam: { p: [[-3.2, 5.6, -1.2], [-2.4, 5.4, -1.8]], t: [[0, 3.6, -9.5], [0, 3.8, -9.5]], fov: [44, 42] }, render: ({ T }) => <Room T={T} /> },
-  { at: 20.6, set: "room", look: "nightIn", cam: fc("arjune", { d: 6.5, push: 1.0, fov: [32, 28] }), punch: [{ at: 21.1, amt: 0.15 }], render: ({ T }) => <Room T={T} /> },
-  { at: 22.9, set: "room", look: "nightIn", cam: fc("arjune", { d: 9, ang: 0.4, push: 0.6, tdy: -0.8, fov: [38, 36] }), render: ({ T }) => <Room T={T} /> },
-  { at: 26.0, set: "room", look: "nightIn", cam: fc("faw", { d: 8, ang: -0.3, push: 0.5, fov: [36, 34] }), render: ({ T }) => <Room T={T} /> },
+  { at: 15.3, set: "room", look: "nightIn", cam: BOARD_MON, shake: 0.6, render: ({ T }) => <Room T={T} only={NO_FRONT} /> },
+  { at: 18.2, set: "room", look: "nightIn", cam: { p: [[0.5, 6.8, 9.5], [0.3, 6.4, 8.5]], t: [[0, 3.4, -5], [0, 3.4, -5]], fov: [52, 50] }, render: ({ T }) => <Room T={T} /> },
+  { at: 20.6, set: "room", look: "nightIn", cam: fc("arjune", { d: 7.5, push: 1.0, fov: [34, 30] }), punch: [{ at: 21.1, amt: 0.15 }], render: ({ T }) => <Room T={T} /> },
+  { at: 22.9, set: "room", look: "nightIn", cam: mc("arjune", { ang: 0.4 }), render: ({ T }) => <Room T={T} /> },
+  { at: 26.0, set: "room", look: "nightIn", cam: { p: [[1.5, 5.6, 6.5], [1.8, 5.4, 5.8]], t: [[6.4, 3.0, -0.3], [6.4, 3.0, -0.3]], fov: [46, 44] }, render: ({ T }) => <Room T={T} /> },
   {
     at: 27.7,
     set: "room",
@@ -227,7 +235,7 @@ export const SHOTS: ShotDef[] = [
       </>
     ),
   },
-  { at: 30.2, set: "room", look: "nightIn", cam: fc("cindy", { d: 7, push: 1.0, tdy: -0.3, fov: [32, 28] }), punch: [{ at: 30.4, amt: 0.16 }], shake: 1.4, render: ({ T }) => <Room T={T} /> },
+  { at: 30.2, set: "room", look: "nightIn", cam: mc("cindy", { d: 10, tdy: -0.5 }), punch: [{ at: 30.4, amt: 0.16 }], shake: 1.4, render: ({ T }) => <Room T={T} /> },
   {
     at: 32.3,
     set: "nb",
@@ -243,12 +251,12 @@ export const SHOTS: ShotDef[] = [
       </>
     ),
   },
-  { at: 35.1, set: "room", look: "nightIn", cam: fc("cindy", { d: 8, ang: 0.5, push: 0.6, tdy: -0.7, fov: [36, 34] }), render: ({ T }) => <Room T={T} /> },
+  { at: 35.1, set: "room", look: "nightIn", cam: mc("cindy", { d: 10, ang: 0.5 }), render: ({ T }) => <Room T={T} /> },
   { at: 37.9, set: "room", look: "nightIn", cam: fc("tobel", { d: 9, ang: -0.5, push: 0.8, tdy: -0.6, fov: [38, 34] }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
-  { at: 39.6, set: "room", look: "nightIn", cam: fc("yaya", { d: 6.5, ang: -0.35, push: 0.9, fov: [32, 29] }), punch: [{ at: 40.8, amt: 0.1 }], render: ({ T }) => <Room T={T} /> },
+  { at: 39.6, set: "room", look: "nightIn", cam: mc("yaya", { d: 10, ang: -0.35, tdy: -0.5 }), punch: [{ at: 40.8, amt: 0.1 }], render: ({ T }) => <Room T={T} /> },
   { at: 42.0, set: "room", look: "nightIn", cam: { p: [[11, 7.5, -1.2], [10.3, 7.2, -1.0]], t: [[-2.5, 2.8, -2.5], [-2.5, 2.8, -2.5]], fov: [56, 52] }, punch: [{ at: 43.5, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
   // ── SCENE 3 ──
-  { at: 44.3, set: "room", look: "nightIn", cam: fc("godok", { d: 7.5, push: 1.1, tdy: 0.6, fov: [36, 32] }), punch: [{ at: 45.8, amt: 0.16 }], shake: 1.6, render: ({ T }) => <Room T={T} /> },
+  { at: 44.3, set: "room", look: "nightIn", cam: mc("godok", { d: 10, tdy: 0.2, fov: [40, 36] }), punch: [{ at: 45.8, amt: 0.16 }], shake: 1.6, render: ({ T }) => <Room T={T} /> },
   {
     at: 47.8,
     set: "room",
@@ -263,13 +271,13 @@ export const SHOTS: ShotDef[] = [
     ),
   },
   { at: 50.9, set: "room", look: "nightIn", cam: fc("zeke", { d: 4.5, dy: -1.2, push: 0.6, fov: [44, 40] }), punch: [{ at: 51.0, amt: 0.18 }], shake: 1.5, render: ({ T }) => <Room T={T} /> },
-  { at: 53.9, set: "room", look: "nightIn", cam: fc("zeke", { d: 9, ang: -0.35, push: 0.8, tdy: -0.5, fov: [38, 35] }), render: ({ T }) => <Room T={T} /> },
-  { at: 56.0, set: "room", look: "nightIn", cam: { p: [[0.8, 7.4, -4.5], [0.4, 7.0, -6.0]], t: [[0, 5.2, -12], [0, 5.2, -12]], fov: [42, 40] }, punch: [{ at: 57.6, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
+  { at: 53.9, set: "room", look: "nightIn", cam: mc("zeke", { ang: -0.35 }), render: ({ T }) => <Room T={T} /> },
+  { at: 56.0, set: "room", look: "nightIn", cam: BOARD_FULL, punch: [{ at: 57.6, amt: 0.06 }], render: ({ T }) => <Room T={T} only={NO_FRONT} /> },
   {
     at: 59.5,
     set: "room",
     look: "nightIn",
-    cam: fc("zeke", { d: 7, push: 0.8, tdy: 0.4, fov: [36, 33] }),
+    cam: mc("zeke", { d: 10, tdy: -0.3 }),
     punch: [{ at: 60.9, amt: 0.12 }],
     render: ({ T }) => (
       <>
@@ -278,7 +286,7 @@ export const SHOTS: ShotDef[] = [
       </>
     ),
   },
-  { at: 61.8, set: "room", look: "nightIn", cam: fc("faw", { d: 6, push: 0.9, fov: [32, 29] }), punch: [{ at: 63.4, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
+  { at: 61.8, set: "room", look: "nightIn", cam: mc("faw", { d: 10, tdy: -0.6 }), punch: [{ at: 63.4, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
   {
     at: 64.4,
     set: "nb2",
@@ -293,9 +301,9 @@ export const SHOTS: ShotDef[] = [
       </>
     ),
   },
-  { at: 66.2, set: "room", look: "nightIn", cam: fc("yaya", { d: 6, push: 0.4, fov: [32, 30] }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
+  { at: 66.2, set: "room", look: "nightIn", cam: mc("yaya", { d: 10, tdy: -0.6 }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
   { at: 68.9, set: "room", look: "nightIn", cam: { p: [[9.5, 5.2, 1.5], [9.0, 5.0, 1.0]], t: [[4.0, 3.3, -4.0], [4.0, 3.3, -4.0]], fov: [44, 42] }, punch: [{ at: 70.9, amt: 0.14 }], render: ({ T }) => <Room T={T} /> },
-  { at: 71.3, set: "room", look: "nightIn", cam: fc("yin", { d: 8, ang: 0.4, push: 0.6, tdy: -0.6, fov: [38, 36] }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
+  { at: 71.3, set: "room", look: "nightIn", cam: mc("yin", { d: 10, ang: 0.4 }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
   { at: 72.4, set: "room", look: "nightIn", cam: fc("yin", { d: 6.5, ang: 0.4, push: 1.6, fov: [32, 28] }), shake: 0.3, exposure: 0.85, render: ({ T }) => <Room T={T} /> },
   { at: 74.4, set: "room", look: "nightIn", cam: fc("yin", { d: 4.5, dy: -1.4, push: 0.6, ang: -0.3, fov: [44, 40] }), shake: 0.6, exposure: 0.8, render: ({ T }) => <Room T={T} /> },
   {
@@ -311,7 +319,7 @@ export const SHOTS: ShotDef[] = [
     ),
   },
   { at: 77.7, set: "room", look: "nightIn", cam: { p: [[0, 4.6, 2.8], [0, 4.4, 2.0]], t: [[0, 3.4, -5.4], [0, 3.4, -5.4]], fov: [40, 38] }, shake: 2.0, render: ({ T }) => <Room T={T} /> },
-  { at: 80.4, set: "room", look: "nightIn", cam: { p: [[1.5, 4.2, 0.0], [1.0, 4.0, -0.8]], t: [[-1.05, 3.7, -5.4], [-1.05, 3.7, -5.4]], fov: [36, 32] }, punch: [{ at: 82.0, amt: 0.16 }], shake: 1.8, render: ({ T }) => <Room T={T} /> },
+  { at: 80.4, set: "room", look: "nightIn", cam: { p: [[1.5, 4.2, 0.0], [1.0, 4.0, -0.8]], t: [[-1.05, 3.7, -5.4], [-1.05, 3.7, -5.4]], fov: [44, 40] }, punch: [{ at: 82.0, amt: 0.12 }], shake: 1.8, render: ({ T }) => <Room T={T} /> },
   // ── SCENE 4: jam 3 pagi ──
   {
     at: 82.5,
@@ -326,9 +334,9 @@ export const SHOTS: ShotDef[] = [
       </>
     ),
   },
-  { at: 84.3, set: "room", look: "nightIn", cam: fc("mon", { d: 9, push: 1.0, tdy: -0.8, fov: [38, 34] }), render: ({ T }) => <Room T={T} /> },
+  { at: 84.3, set: "room", look: "nightIn", cam: mc("mon", { d: 11, dy: 4.5, tdy: -0.6 }), render: ({ T }) => <Room T={T} /> },
   { at: 86.9, set: "room", look: "nightIn", cam: { p: [[0.5, 6.2, 5.8], [0.3, 5.8, 4.8]], t: [[0, 3.2, -4.5], [0, 3.2, -4.5]], fov: [54, 50] }, render: ({ T }) => <Room T={T} /> },
-  { at: 89.3, set: "room", look: "nightIn", cam: fc("mon", { d: 6.5, push: 1.0, fov: [34, 30] }), punch: [{ at: 90.0, amt: 0.14 }], render: ({ T }) => <Room T={T} /> },
+  { at: 89.3, set: "room", look: "nightIn", cam: mc("mon", { d: 10, dy: 4.2, tdy: -0.4 }), punch: [{ at: 90.0, amt: 0.14 }], render: ({ T }) => <Room T={T} /> },
   // montase hafalan kilat
   { at: 90.8, ...montage("godok") },
   { at: 91.35, ...montage("zeke") },
@@ -347,17 +355,17 @@ export const SHOTS: ShotDef[] = [
     render: ({ T }) => <Hall T={T} />,
   },
   { at: 98.0, set: "hall", look: "golden", cam: cc("zeke", 98, 101, { d: 9, tdy: -0.8, push: 1 }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
-  { at: 101.0, set: "hall", look: "golden", cam: cc("zeke", 101, 103.3, { d: 6.5, push: 0.8, fov: [32, 30] }), punch: [{ at: 101.4, amt: 0.14 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
-  { at: 103.3, set: "hall", look: "golden", cam: cc("godok", 103.3, 106.6, { d: 6.5, ang: -0.2, push: 0.6, fov: [32, 30] }), punch: [{ at: 104.6, amt: 0.12 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 101.0, set: "hall", look: "golden", cam: cc("zeke", 101, 103.3, { d: 9.5, push: 0.8, fov: [36, 33], tdy: -0.6 }), punch: [{ at: 101.4, amt: 0.14 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 103.3, set: "hall", look: "golden", cam: cc("godok", 103.3, 106.6, { d: 9.5, ang: -0.2, push: 0.6, fov: [36, 33], tdy: -0.6 }), punch: [{ at: 104.6, amt: 0.12 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 106.6, set: "hall", look: "golden", cam: { p: [[-0.2, 7.2, -4.5], [-0.2, 7.0, -3.8]], t: [[-0.6, 3.8, 12], [-0.6, 3.8, 8]], fov: [40, 38] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
-  { at: 109.8, set: "hall", look: "golden", cam: cc("yaya", 109.8, 112.8, { d: 4.6, push: 0.5, fov: [36, 33] }), punch: [{ at: 111.5, amt: 0.12 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
-  { at: 112.8, set: "hall", look: "golden", cam: cc("arjune", 112.8, 115.2, { d: 6.5, ang: 0.3, push: 0.6, fov: [33, 30] }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 109.8, set: "hall", look: "golden", cam: cc("yaya", 109.8, 112.8, { d: 4.6, push: 0.5, fov: [48, 45], tdy: -0.6 }), punch: [{ at: 111.5, amt: 0.12 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 112.8, set: "hall", look: "golden", cam: cc("arjune", 112.8, 115.2, { d: 9, ang: 0.3, push: 0.6, fov: [38, 35], tdy: -0.5 }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 115.2, set: "hall", look: "golden", cam: { p: [[2.8, 6.8, 11.5], [2.4, 6.6, 10.8]], t: [[-1, 3.6, -1], [-1, 3.6, -1]], fov: [42, 40] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 118.2, set: "hall", look: "golden", cam: { p: [[-7.6, 4.8, 2.0], [-7.2, 4.7, 1.9]], t: [[-1.0, 3.9, 1.8], [-1.0, 3.9, 1.8]], fov: [52, 50] }, shake: 0.4, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 120.3, set: "hall", look: "golden", cam: { p: [[-1.45, 4.25, 0.2], [-1.5, 4.0, 0.5]], t: [[-1.75, 3.6, 2.2], [-1.75, 3.6, 2.2]], fov: [54, 52] }, shake: 0.5, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
-  { at: 123.6, set: "hall", look: "golden", cam: cc("godok", 123.6, 126.6, { d: 7.5, ang: 0.6, push: 0.8, fov: [32, 29], tdy: -0.3 }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
-  { at: 126.6, set: "hall", look: "golden", cam: { p: [[-3.4, 6.0, -2.0], [-3.3, 5.9, -1.6]], t: [[-0.4, 3.9, 3.3], [-0.4, 3.9, 3.3]], fov: [40, 38] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
-  { at: 129.1, set: "hall", look: "golden", cam: { p: [[-0.6, 8.5, -1.5], [-0.6, 8.0, -0.6]], t: [[-0.6, 3.9, 3.3], [-0.6, 3.9, 3.3]], fov: [36, 32] }, punch: [{ at: 131.4, amt: 0.14 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 123.6, set: "hall", look: "golden", cam: cc("godok", 123.6, 126.6, { d: 10, ang: 0.6, push: 0.8, fov: [36, 33], tdy: -0.6 }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 126.6, set: "hall", look: "golden", cam: { p: [[-7.4, 5.4, 1.2], [-7.0, 5.2, 1.6]], t: [[-0.8, 3.8, 1.8], [-0.8, 3.8, 1.8]], fov: [50, 48] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 129.1, set: "hall", look: "golden", cam: { p: [[0.6, 9.0, -1.0], [0.6, 8.6, -0.3]], t: [[-0.6, 3.6, 3.3], [-0.6, 3.6, 3.3]], fov: [44, 40] }, punch: [{ at: 131.4, amt: 0.14 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 132.4, set: "hall", look: "golden", cam: { p: [[3.5, 9.0, 11], [3.2, 8.6, 10]], t: [[0, 3.2, -2], [0, 3.2, -2]], fov: [46, 44] }, punch: [{ at: 132.45, amt: 0.2 }], shake: 0, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 133.5, set: "hall", look: "golden", cam: { p: [[0, 10.2, 9], [0, 10.4, 8]], t: [[0, 0.5, -3], [0, 0.5, -3]], fov: [55, 55] }, shake: 1.8, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 135.3, set: "hall", look: "golden", cam: { p: [[2.2, 4.6, 1.5], [3.0, 9.6, 8]], t: [[2.6, 3.9, -6.5], [1.5, 2.0, -4]], fov: [40, 50], ease: "io" }, shake: 0.5, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
