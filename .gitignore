@@ -1,0 +1,16 @@
+# Video & render (jangan masuk repo)
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+out/
+renders/
+stills/
+
+# Dependensi & cache
+node_modules/
+.cache/
+dist/
+*.zip
+.DS_Store
