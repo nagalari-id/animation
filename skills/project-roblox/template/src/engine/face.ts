@@ -12,7 +12,8 @@ export const headGeometry = () => box(HEAD.w, HEAD.h, HEAD.d, HEAD.bevel, 5);
 
 export type Expr =
   | "neutral" | "smile" | "grin" | "shock" | "determined" | "angry" | "cry" | "calm"
-  | "worried" | "smug" | "think" | "nervous" | "happy" | "sad" | "wink" | "pout";
+  | "worried" | "smug" | "think" | "nervous" | "happy" | "sad" | "wink" | "pout"
+  | "sleep" | "dazed" | "fired";
 
 /** Gaya mata: classic (oval hitam), anime (besar berkilau + bulu mata), star (anime + kilau bintang),
  *  droopy (setengah terpejam, sayu), sharp (sipit tajam). Gaya alis: thick, thin, none. */
@@ -26,7 +27,7 @@ const CW = Math.round(HEAD.w * PX);
 const CH = Math.round(HEAD.h * PX);
 const cache = new Map<string, Material[]>();
 
-const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra: FaceExtra, es: EyeStyle, bs: BrowStyle) => {
+const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra: FaceExtra, es: EyeStyle, bs: BrowStyle, bags = false) => {
   const cute = es === "anime" || es === "star" || es === "droopy";
   const ms = cute ? 0.62 : 1; // mulut lebih kecil untuk wajah imut
   g.fillStyle = skin;
@@ -370,6 +371,58 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
       g.lineTo(X(0.09), Y(-0.24));
       stroke(0.038);
       break;
+    case "sleep":
+      // tidur: mata terpejam turun, mulut "o" kecil
+      shut(-1, false);
+      shut(1, false);
+      brow(-1, 0, -0.01);
+      brow(1, 0, -0.01);
+      oval(0, -0.27, 0.035, 0.03, mouthIn);
+      break;
+    case "dazed":
+      // pingsan: mata silang X, mulut bergelombang
+      for (const s of [-1, 1] as const) {
+        const x = s * (cute ? 0.22 : ex);
+        g.beginPath();
+        g.moveTo(X(x - 0.06), Y(ey + 0.06));
+        g.lineTo(X(x + 0.06), Y(ey - 0.06));
+        g.moveTo(X(x - 0.06), Y(ey - 0.06));
+        g.lineTo(X(x + 0.06), Y(ey + 0.06));
+        stroke(0.032);
+      }
+      g.beginPath();
+      g.moveTo(X(-0.12), Y(-0.27));
+      for (let i = 1; i <= 6; i++) g.lineTo(X(-0.12 + i * 0.04), Y(-0.27 + (i % 2 ? 0.025 : -0.015)));
+      stroke(0.03);
+      break;
+    case "fired": {
+      // semangat membara: mata api oranye
+      for (const s of [-1, 1] as const) {
+        const x = s * (cute ? 0.22 : ex);
+        g.fillStyle = "#ff5a1a";
+        g.beginPath();
+        g.moveTo(X(x - 0.08), Y(ey - 0.07));
+        g.quadraticCurveTo(X(x - 0.09), Y(ey + 0.08), X(x - 0.02), Y(ey + 0.15));
+        g.quadraticCurveTo(X(x), Y(ey + 0.06), X(x + 0.04), Y(ey + 0.13));
+        g.quadraticCurveTo(X(x + 0.1), Y(ey + 0.04), X(x + 0.08), Y(ey - 0.07));
+        g.closePath();
+        g.fill();
+        oval(x, ey - 0.01, 0.045, 0.05, "#ffe14a");
+        oval(x, ey - 0.02, 0.02, 0.025, "#ffffff");
+      }
+      brow(-1, -0.08, 0.04, 0);
+      brow(1, -0.08, 0.04, 0);
+      openMouth(0.15, 0.07);
+      break;
+    }
+  }
+
+  if (bags) {
+    for (const s of [-1, 1]) {
+      const x = s * (cute ? 0.23 : ex);
+      oval(x, ey - (cute ? 0.17 : 0.13), 0.1, 0.04, "rgba(70,35,90,0.5)");
+      oval(x, ey - (cute ? 0.2 : 0.16), 0.08, 0.025, "rgba(70,35,90,0.35)");
+    }
   }
 
   if (extra === "blush") {
@@ -404,14 +457,14 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
 };
 
 /** Material kepala (array 6 sisi): kulit polos + sisi depan berwajah. */
-export const faceMaterial = (skin: string, expr: Expr, extra: FaceExtra = "none", es: EyeStyle = "classic", bs: BrowStyle = "thick"): Material[] => {
-  const key = `${skin}|${expr}|${extra}|${es}|${bs}`;
+export const faceMaterial = (skin: string, expr: Expr, extra: FaceExtra = "none", es: EyeStyle = "classic", bs: BrowStyle = "thick", bags = false): Material[] => {
+  const key = `${skin}|${expr}|${extra}|${es}|${bs}|${bags}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const c = document.createElement("canvas");
   c.width = CW;
   c.height = CH;
-  paintFace(c.getContext("2d")!, skin, expr, extra, es, bs);
+  paintFace(c.getContext("2d")!, skin, expr, extra, es, bs, bags);
   const tex = new CanvasTexture(c);
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = 8;

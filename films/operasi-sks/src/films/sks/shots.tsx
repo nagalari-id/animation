@@ -1,0 +1,364 @@
+// Operasi SKS — daftar shot (detik VO hasil susun ulang, lihat words.json).
+import React from "react";
+import type { ShotDef } from "../../engine/Film.tsx";
+import { box } from "../../engine/geo.ts";
+import { glow, plastic } from "../../engine/mats.ts";
+import { clamp, easeOut, pop, type V3 } from "../../engine/util.ts";
+import { CorridorCast, HOME, RoomCast, cheadY, cpos, head, zOff, type Name } from "./cast.tsx";
+import { Card, Corridor, LivingRoom, Motes, SpeedBurst, textMat } from "./props.tsx";
+
+// ── set per waktu ───────────────────────────────────────────────────────────
+const lampAt = (T: number) => {
+  if (T < 11.9) return 0.55;
+  if (T >= 76.6 && T < 80.2) {
+    const f = Math.sin(T * 47) + Math.sin(T * 23.7) * 0.7 + Math.sin(T * 91);
+    return f > 0.4 ? 1.1 : f > -0.6 ? 0.35 : 0.05;
+  }
+  if (T >= 82.5 && T < 90.8) return 0.75;
+  return 1;
+};
+const boardAt = (T: number) => (T < 14.4 ? "sks" : T >= 53.9 && T < 82.5 ? "foto" : "kisi") as "sks" | "kisi" | "foto";
+const Room: React.FC<{ T: number; only?: Name[]; noCast?: boolean }> = ({ T, only, noCast }) => (
+  <>
+    <LivingRoom T={T} board={boardAt(T)} lamp={lampAt(T)} cool={T >= 82.5 && T < 93.9 ? 1 : 0} siren={T < 11.9 ? 0.5 + 0.5 * Math.sin(T * 9) : 0} dawn={T >= 93.9 && T < 95.4 ? clamp((T - 93.9) / 0.6) : 0} />
+    {noCast ? null : <RoomCast T={T} only={only} />}
+  </>
+);
+const Hall: React.FC<{ T: number; only?: Name[] }> = ({ T, only }) => (
+  <>
+    <Corridor />
+    <CorridorCast T={T} only={only} />
+  </>
+);
+
+// ── kamera ──────────────────────────────────────────────────────────────────
+type Cam = ShotDef["cam"];
+const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+/** Kamera menghadap wajah tokoh di ruang tamu. ang = putar di sekitar tokoh, dy = naik/turun. */
+const fc = (n: Name, o: { d?: number; ang?: number; dy?: number; push?: number; fov?: [number, number]; tdy?: number; tx?: number } = {}): Cam => {
+  const { d = 8, ang = 0, dy = 0.3, push = 0.8, fov = [34, 31], tdy = 0, tx = 0 } = o;
+  const a = HOME[n].yaw + ang;
+  const t = add(head(n), [Math.cos(a) * tx, tdy, -Math.sin(a) * tx]);
+  const dir: V3 = [Math.sin(a), 0, Math.cos(a)];
+  return { p: [add(t, [dir[0] * d, dy, dir[2] * d]), add(t, [dir[0] * (d - push), dy, dir[2] * (d - push)])], t: [t, t], fov };
+};
+/** Kamera wajah di koridor (ikut rombongan berjalan). Tokoh menghadap +Z (Yaya −Z). */
+const cc = (n: Name, a0: number, a1: number, o: { d?: number; ang?: number; dy?: number; push?: number; fov?: [number, number]; tdy?: number } = {}): Cam => {
+  const { d = 8, ang = 0, dy = 0.2, push = 0.6, fov = [34, 31], tdy = 0 } = o;
+  const base = n === "yaya" ? Math.PI : 0;
+  const a = base + ang;
+  const dir: V3 = [Math.sin(a), 0, Math.cos(a)];
+  const at = (T: number, dd: number): [V3, V3] => {
+    const p = cpos(n, T);
+    const t: V3 = [p[0], cheadY(n) + tdy, p[2]];
+    return [add(t, [dir[0] * dd, dy, dir[2] * dd]), t];
+  };
+  const [p0, t0] = at(a0, d);
+  const [p1, t1] = at(a1, d - push);
+  return { p: [p0, p1], t: [t0, t1], fov, ease: "lin" };
+};
+const shift = (c: Cam, dz: [number, number]): Cam => ({ ...c, p: [add(c.p[0], [0, 0, dz[0]]), add(c.p[1], [0, 0, dz[1]])], t: [add(c.t[0], [0, 0, dz[0]]), add(c.t[1], [0, 0, dz[1]])] });
+
+// ── sisipan (insert) ────────────────────────────────────────────────────────
+const choiceCard = (l: string, hot: boolean) =>
+  textMat(`choice-${l}-${hot}`, 256, 256, hot ? "#ffd21f" : "#ffffff", [{ t: l, size: 170, color: hot ? "#e23a2f" : "#1d4f8c", y: 138 }], { basic: true, border: hot ? "#e23a2f" : "#1d4f8c" });
+const Choices: React.FC<{ T: number }> = ({ T }) => {
+  const hot = T >= 28.35;
+  const pct = textMat("pct25", 512, 256, "none", [{ t: "25%", size: 200, color: "#ffd21f", y: 130 }], { basic: true, transparent: true });
+  return (
+    <group position={[-1.2, 5.6, -1]} rotation={[0, 0.35, 0]}>
+      {["A", "B", "C", "D"].map((l, i) => {
+        const isC = l === "C";
+        const s = 1 + (isC && hot ? 0.45 * pop((T - 28.35) / 0.2) + 0.25 : 0);
+        const fade = !isC && hot ? 0.6 : 1;
+        return <Card key={l} m={choiceCard(l, isC && hot)} w={1.3} h={1.3} pos={[(i - 1.5) * 1.6, Math.sin(T * 3 + i) * 0.1 + (isC && hot ? 0.3 : 0), isC && hot ? 0.5 : 0]} s={s * fade} />;
+      })}
+      {T >= 29.5 ? <Card m={pct} w={3.4} h={1.7} pos={[0.6, 2.6, 0.3]} s={easeOut(clamp((T - 29.5) / 0.18))} /> : null}
+    </group>
+  );
+};
+
+const bunnyMat = () => {
+  const key = "bunny";
+  return textMat(key, 256, 256, "none", [{ t: "( •ᴥ• )", size: 50, color: "#e23a7a", y: 150 }, { t: "∩ ∩", size: 70, color: "#e23a7a", y: 70 }], { basic: true, transparent: true });
+};
+const Notebook: React.FC<{ T: number }> = ({ T }) => {
+  const cols = ["#ff5aa0", "#ffd21f", "#5ad06a", "#4ab0ff", "#ff8a2a", "#b06aff"];
+  const title = textMat("nb-title", 512, 128, "none", [{ t: "BAB 1: SEL", size: 80, color: "#2a2a2a", y: 66 }], { basic: true, transparent: true });
+  return (
+    <group position={[0, 1.4, 0]}>
+      <mesh geometry={box(4.2, 0.12, 5.4, 0.04)} material={plastic("#fbfaf4", 0.85)} />
+      {Array.from({ length: 10 }, (_, i) => (
+        <mesh key={i} geometry={box(3.8, 0.01, 0.03, 0.002)} material={plastic("#9fc3e8", 0.9)} position={[0, 0.07, -1.8 + i * 0.42]} />
+      ))}
+      <Card m={title} w={2.6} h={0.65} pos={[-0.2, 0.09, -2.05]} rot={[-Math.PI / 2, 0, 0]} />
+      {cols.map((c, i) => {
+        const k = clamp((T - 32.4 - i * 0.35) / 0.3);
+        return k > 0 ? <mesh key={c} geometry={box(3.2 * k, 0.012, 0.28, 0.01)} material={plastic(c, 0.4)} position={[-1.6 + 1.6 * k, 0.085, -1.2 + i * 0.42]} /> : null;
+      })}
+      {T >= 34.7 ? <Card m={bunnyMat()} w={1.6} h={1.6} pos={[1.3, 0.1, -2.05]} rot={[-Math.PI / 2, 0, 0.2]} s={1 + 0.4 * pop((T - 34.7) / 0.15) * (1 - clamp((T - 34.9) / 0.3))} /> : null}
+    </group>
+  );
+};
+
+const LongWord: React.FC<{ T: number }> = ({ T }) => {
+  const syl = ["DE", "OK", "SI", "RI", "BO", "NU", "KLE", "AT", "+", "RE", "TI", "KU", "LUM"];
+  const x0 = 4 - (T - 47.8) * 5;
+  return (
+    <group position={[0, 3.0, 1.8]}>
+      {syl.map((s, i) => (
+        <group key={i} position={[x0 + i * 2.3, 0.75, 0]}>
+          <mesh geometry={box(2.1, 1.5, 1.4, 0.15)} material={plastic(i === 0 ? "#e23a2f" : "#1d4f8c", 0.4)} castShadow />
+          <Card m={textMat(`syl-${s}`, 256, 192, "#ffffff", [{ t: s, size: 110, color: "#1a1a1a", y: 100 }], { basic: true })} w={1.7} h={1.1} pos={[0, 0.1, 0.72]} />
+          {[-0.6, 0.6].map((w) => <mesh key={w} geometry={box(0.5, 0.5, 0.2, 0.1)} material={plastic("#222", 0.6)} position={[w, -0.75, 0.65]} />)}
+        </group>
+      ))}
+    </group>
+  );
+};
+
+const FawNote: React.FC<{ T: number }> = ({ T }) => {
+  const lines = ["Fotosintesis =", "foto-foto pas", "lagi sinting", "di bawah matahari ☼"];
+  return (
+    <group position={[0, 1.4, 0]}>
+      <mesh geometry={box(4.2, 0.12, 5.0, 0.04)} material={plastic("#fff4d6", 0.85)} />
+      {lines.map((l, i) => {
+        const k = clamp((T - 64.4 - i * 0.4) / 0.35);
+        return k > 0 ? <Card key={l} m={textMat(`faw-${i}`, 640, 120, "none", [{ t: l, size: 72, color: i === 3 ? "#e2801f" : "#d0306a", y: 62, x: 10, align: "left" }], { basic: true, transparent: true })} w={3.8} h={0.71} pos={[0, 0.08, -1.6 + i * 1.0]} rot={[-Math.PI / 2, 0, 0]} s={k} /> : null;
+      })}
+      <Card m={textMat("faw-star", 128, 128, "none", [{ t: "★", size: 110, color: "#ffd21f", y: 66 }], { basic: true, transparent: true })} w={0.8} h={0.8} pos={[1.6, 0.09, -2.1]} rot={[-Math.PI / 2, 0, 0.3]} />
+    </group>
+  );
+};
+
+const BigClock: React.FC<{ T: number }> = ({ T }) => {
+  const m = textMat("clock-03", 512, 512, "#fbfaf4", [
+    { t: "12", size: 80, y: 70 },
+    { t: "3", size: 80, y: 256, x: 440 },
+    { t: "6", size: 80, y: 445 },
+    { t: "9", size: 80, y: 256, x: 72 },
+  ]);
+  const ring = [82.6, 83.15, 83.7].some((c) => T >= c && T < c + 0.25);
+  return (
+    <group position={[8.5, 8.6, -12.6]} rotation={[0, 0, ring ? Math.sin(T * 60) * 0.04 : 0]}>
+      <mesh geometry={box(3.2, 3.2, 0.3, 1.4)} material={plastic("#2a2a2e", 0.4)} />
+      <Card m={m} w={2.8} h={2.8} pos={[0, 0, 0.17]} />
+      <mesh geometry={box(0.18, 0.95, 0.05, 0.02)} material={plastic("#141414")} position={[0.44, 0, 0.22]} rotation={[0, 0, -Math.PI / 2]} />
+      <mesh geometry={box(0.12, 1.25, 0.05, 0.02)} material={plastic("#141414")} position={[0, 0.6, 0.24]} />
+      <mesh geometry={box(0.2, 0.2, 0.08, 0.06)} material={plastic("#e23a2f")} position={[0, 0, 0.27]} />
+      {ring ? <mesh geometry={box(3.8, 3.8, 0.05, 1.7)} material={glow("#ffd21f", 0.6)} position={[0, 0, 0.05]} /> : null}
+    </group>
+  );
+};
+
+/** Latar garis cepat menghadap kamera di belakang kepala tokoh (montase). */
+const burstFor = (n: Name, T: number) => {
+  const h = head(n);
+  const a = HOME[n].yaw;
+  return (
+    <group position={[h[0] - Math.sin(a) * 2.5, h[1], h[2] - Math.cos(a) * 2.5]} rotation={[0, a, 0]}>
+      <SpeedBurst t={T} />
+    </group>
+  );
+};
+
+// ── daftar shot ─────────────────────────────────────────────────────────────
+const WIDE: Cam = { p: [[8, 10.8, 11.5], [6.5, 10, 10]], t: [[-1, 2.6, -4.5], [-1, 2.8, -4.5]], fov: [62, 58] };
+const montage = (n: Name): Omit<ShotDef, "at"> => ({
+  set: "room",
+  look: "nightIn",
+  cam: fc(n, { d: 5.5, push: 1.2, fov: [36, 30], dy: 0.1 }),
+  shake: 2.4,
+  render: ({ T }) => (
+    <>
+      <Room T={T} />
+      {burstFor(n, T)}
+    </>
+  ),
+});
+
+export const SHOTS: ShotDef[] = [
+  // ── SCENE 1: hook ──
+  {
+    at: -0.3,
+    set: "room",
+    look: "nightIn",
+    cam: { p: [[0.4, 9.5, 5.5], [0.2, 7.0, 3.2]], t: [[0, 1.6, -1], [0, 1.7, -1]], fov: [42, 36] },
+    punch: [{ at: 0.4, amt: 0.15 }],
+    shake: 1.4,
+    render: ({ T }) => <Room T={T} noCast />,
+  },
+  { at: 1.85, set: "room", look: "nightIn", cam: fc("godok", { d: 7, push: 1.2 }), punch: [{ at: 4.6, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
+  {
+    at: 5.6,
+    set: "room",
+    look: "nightIn",
+    cam: fc("godok", { d: 8.5, ang: 0.35, dy: -0.4, push: 0.6, fov: [38, 36], tdy: -0.9 }),
+    punch: [{ at: 6.6, amt: 0.14 }],
+    render: ({ T }) => <Room T={T} />,
+  },
+  { at: 8.0, set: "room", look: "nightIn", cam: fc("godok", { d: 4.5, dy: -1.2, push: 0.6, fov: [44, 40], ang: -0.2 }), punch: [{ at: 9.6, amt: 0.15 }], shake: 1.3, render: ({ T }) => <Room T={T} /> },
+  {
+    at: 10.1,
+    set: "room",
+    look: "nightIn",
+    cam: { p: [[6.4, 8.4, -7.2], [7.2, 8.5, -8.6]], t: [[8.5, 8.5, -13], [8.5, 8.6, -13]], fov: [38, 34] },
+    punch: [{ at: 11.1, amt: 0.12 }],
+    render: ({ T }) => <Room T={T} />,
+  },
+  { at: 11.9, set: "room", look: "nightIn", cam: { p: [[1.0, 8.2, -1.0], [0.6, 7.6, -3.0]], t: [[0, 5.4, -12], [0, 5.4, -12]], fov: [44, 40] }, punch: [{ at: 12.5, amt: 0.16 }], shake: 1.6, render: ({ T }) => <Room T={T} /> },
+  // ── SCENE 2 ──
+  { at: 13.45, set: "room", look: "nightIn", cam: WIDE, shake: 0.8, render: ({ T }) => <Room T={T} /> },
+  { at: 15.3, set: "room", look: "nightIn", cam: fc("mon", { d: 9, push: 1.0, tdy: -0.6, fov: [36, 33] }), render: ({ T }) => <Room T={T} /> },
+  { at: 17.6, set: "room", look: "nightIn", cam: { p: [[-3.2, 5.6, -1.2], [-2.4, 5.4, -1.8]], t: [[0, 3.6, -9.5], [0, 3.8, -9.5]], fov: [44, 42] }, render: ({ T }) => <Room T={T} /> },
+  { at: 20.6, set: "room", look: "nightIn", cam: fc("arjune", { d: 6.5, push: 1.0, fov: [32, 28] }), punch: [{ at: 21.1, amt: 0.15 }], render: ({ T }) => <Room T={T} /> },
+  { at: 22.9, set: "room", look: "nightIn", cam: fc("arjune", { d: 9, ang: 0.4, push: 0.6, tdy: -0.8, fov: [38, 36] }), render: ({ T }) => <Room T={T} /> },
+  { at: 26.0, set: "room", look: "nightIn", cam: fc("faw", { d: 8, ang: -0.3, push: 0.5, fov: [36, 34] }), render: ({ T }) => <Room T={T} /> },
+  {
+    at: 27.7,
+    set: "room",
+    look: "nightIn",
+    cam: { p: [[4.5, 6.8, 11], [3.8, 6.6, 10]], t: [[-0.8, 6.0, -1], [-0.8, 6.3, -1]], fov: [46, 44] },
+    punch: [{ at: 28.35, amt: 0.14 }, { at: 29.55, amt: 0.1 }],
+    render: ({ T }) => (
+      <>
+        <Room T={T} />
+        <Choices T={T} />
+      </>
+    ),
+  },
+  { at: 30.2, set: "room", look: "nightIn", cam: fc("cindy", { d: 7, push: 1.0, tdy: -0.3, fov: [32, 28] }), punch: [{ at: 30.4, amt: 0.16 }], shake: 1.4, render: ({ T }) => <Room T={T} /> },
+  {
+    at: 32.3,
+    set: "nb",
+    look: "nightIn",
+    cam: { p: [[0.3, 6.3, 7.6], [0.1, 5.1, 7.0]], t: [[0, 0.2, 5.7], [0, 0.2, 5.6]], fov: [44, 40] },
+    punch: [{ at: 34.7, amt: 0.12 }],
+    render: ({ T }) => (
+      <>
+        <LivingRoom T={T} board="kisi" />
+        <group position={[0, -1.2, 6]}>
+          <Notebook T={T} />
+        </group>
+      </>
+    ),
+  },
+  { at: 35.1, set: "room", look: "nightIn", cam: fc("cindy", { d: 8, ang: 0.5, push: 0.6, tdy: -0.7, fov: [36, 34] }), render: ({ T }) => <Room T={T} /> },
+  { at: 37.9, set: "room", look: "nightIn", cam: fc("tobel", { d: 9, ang: -0.5, push: 0.8, tdy: -0.6, fov: [38, 34] }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
+  { at: 39.6, set: "room", look: "nightIn", cam: fc("yaya", { d: 6.5, ang: -0.35, push: 0.9, fov: [32, 29] }), punch: [{ at: 40.8, amt: 0.1 }], render: ({ T }) => <Room T={T} /> },
+  { at: 42.0, set: "room", look: "nightIn", cam: { p: [[11, 7.5, -1.2], [10.3, 7.2, -1.0]], t: [[-2.5, 2.8, -2.5], [-2.5, 2.8, -2.5]], fov: [56, 52] }, punch: [{ at: 43.5, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
+  // ── SCENE 3 ──
+  { at: 44.3, set: "room", look: "nightIn", cam: fc("godok", { d: 7.5, push: 1.1, tdy: 0.6, fov: [36, 32] }), punch: [{ at: 45.8, amt: 0.16 }], shake: 1.6, render: ({ T }) => <Room T={T} /> },
+  {
+    at: 47.8,
+    set: "room",
+    look: "nightIn",
+    cam: { p: [[0, 4.6, 9.5], [0, 4.4, 8.8]], t: [[0, 3.6, 1.8], [0, 3.6, 1.8]], fov: [42, 40] },
+    shake: 1.2,
+    render: ({ T }) => (
+      <>
+        <Room T={T} only={["mon", "godok", "zeke"]} />
+        <LongWord T={T} />
+      </>
+    ),
+  },
+  { at: 50.9, set: "room", look: "nightIn", cam: fc("zeke", { d: 4.5, dy: -1.2, push: 0.6, fov: [44, 40] }), punch: [{ at: 51.0, amt: 0.18 }], shake: 1.5, render: ({ T }) => <Room T={T} /> },
+  { at: 53.9, set: "room", look: "nightIn", cam: fc("zeke", { d: 9, ang: -0.35, push: 0.8, tdy: -0.5, fov: [38, 35] }), render: ({ T }) => <Room T={T} /> },
+  { at: 56.0, set: "room", look: "nightIn", cam: { p: [[0.8, 7.4, -4.5], [0.4, 7.0, -6.0]], t: [[0, 5.2, -12], [0, 5.2, -12]], fov: [42, 40] }, punch: [{ at: 57.6, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
+  {
+    at: 59.5,
+    set: "room",
+    look: "nightIn",
+    cam: fc("zeke", { d: 7, push: 0.8, tdy: 0.4, fov: [36, 33] }),
+    punch: [{ at: 60.9, amt: 0.12 }],
+    render: ({ T }) => (
+      <>
+        <Room T={T} />
+        <Motes t={T} pos={[head("zeke")[0], head("zeke")[1] + 0.5, head("zeke")[2]]} color="#ffd54a" n={20} r={1.8} h={2.5} />
+      </>
+    ),
+  },
+  { at: 61.8, set: "room", look: "nightIn", cam: fc("faw", { d: 6, push: 0.9, fov: [32, 29] }), punch: [{ at: 63.4, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
+  {
+    at: 64.4,
+    set: "nb2",
+    look: "nightIn",
+    cam: { p: [[0.2, 7.2, 7.6], [0.1, 6.4, 7.2]], t: [[0, 0.2, 5.8], [0, 0.2, 5.7]], fov: [44, 40] },
+    render: ({ T }) => (
+      <>
+        <LivingRoom T={T} board="kisi" />
+        <group position={[0, -1.2, 6]}>
+          <FawNote T={T} />
+        </group>
+      </>
+    ),
+  },
+  { at: 66.2, set: "room", look: "nightIn", cam: fc("yaya", { d: 6, push: 0.4, fov: [32, 30] }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
+  { at: 68.9, set: "room", look: "nightIn", cam: { p: [[9.5, 5.2, 1.5], [9.0, 5.0, 1.0]], t: [[4.0, 3.3, -4.0], [4.0, 3.3, -4.0]], fov: [44, 42] }, punch: [{ at: 70.9, amt: 0.14 }], render: ({ T }) => <Room T={T} /> },
+  { at: 71.3, set: "room", look: "nightIn", cam: fc("yin", { d: 8, ang: 0.4, push: 0.6, tdy: -0.6, fov: [38, 36] }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
+  { at: 72.4, set: "room", look: "nightIn", cam: fc("yin", { d: 6.5, ang: 0.4, push: 1.6, fov: [32, 28] }), shake: 0.3, exposure: 0.85, render: ({ T }) => <Room T={T} /> },
+  { at: 74.4, set: "room", look: "nightIn", cam: fc("yin", { d: 4.5, dy: -1.4, push: 0.6, ang: -0.3, fov: [44, 40] }), shake: 0.6, exposure: 0.8, render: ({ T }) => <Room T={T} /> },
+  {
+    at: 76.6,
+    set: "room",
+    look: "nightIn",
+    cam: WIDE,
+    shake: 2.2,
+    render: ({ T }) => (
+      <>
+        <Room T={T} />
+      </>
+    ),
+  },
+  { at: 77.7, set: "room", look: "nightIn", cam: { p: [[0, 4.6, 2.8], [0, 4.4, 2.0]], t: [[0, 3.4, -5.4], [0, 3.4, -5.4]], fov: [40, 38] }, shake: 2.0, render: ({ T }) => <Room T={T} /> },
+  { at: 80.4, set: "room", look: "nightIn", cam: { p: [[1.5, 4.2, 0.0], [1.0, 4.0, -0.8]], t: [[-1.05, 3.7, -5.4], [-1.05, 3.7, -5.4]], fov: [36, 32] }, punch: [{ at: 82.0, amt: 0.16 }], shake: 1.8, render: ({ T }) => <Room T={T} /> },
+  // ── SCENE 4: jam 3 pagi ──
+  {
+    at: 82.5,
+    set: "room",
+    look: "nightIn",
+    cam: { p: [[7.0, 8.0, -5.0], [7.6, 8.3, -6.8]], t: [[8.5, 8.6, -13], [8.5, 8.6, -13]], fov: [38, 36] },
+    punch: [{ at: 82.6, amt: 0.08 }, { at: 83.7, amt: 0.1 }],
+    render: ({ T }) => (
+      <>
+        <Room T={T} />
+        <BigClock T={T} />
+      </>
+    ),
+  },
+  { at: 84.3, set: "room", look: "nightIn", cam: fc("mon", { d: 9, push: 1.0, tdy: -0.8, fov: [38, 34] }), render: ({ T }) => <Room T={T} /> },
+  { at: 86.9, set: "room", look: "nightIn", cam: { p: [[0.5, 6.2, 5.8], [0.3, 5.8, 4.8]], t: [[0, 3.2, -4.5], [0, 3.2, -4.5]], fov: [54, 50] }, render: ({ T }) => <Room T={T} /> },
+  { at: 89.3, set: "room", look: "nightIn", cam: fc("mon", { d: 6.5, push: 1.0, fov: [34, 30] }), punch: [{ at: 90.0, amt: 0.14 }], render: ({ T }) => <Room T={T} /> },
+  // montase hafalan kilat
+  { at: 90.8, ...montage("godok") },
+  { at: 91.35, ...montage("zeke") },
+  { at: 91.9, ...montage("arjune") },
+  { at: 92.45, ...montage("cindy") },
+  { at: 93.0, ...montage("faw") },
+  { at: 93.5, ...montage("yin") },
+  { at: 93.95, set: "room", look: "nightIn", cam: { p: [[8, 10.8, 11.5], [5, 9.5, 8]], t: [[-3, 4, -4.5], [-3, 4, -4.5]], fov: [62, 56] }, render: ({ T }) => <Room T={T} /> },
+  // ── SCENE 5: koridor pagi ──
+  {
+    at: 95.3,
+    set: "hall",
+    look: "golden",
+    cam: shift({ p: [[1.5, 6.5, 20], [1.0, 5.5, 15]], t: [[0, 3.6, -2], [0, 3.6, -2]], fov: [44, 40], ease: "lin" }, [zOff(95.3), zOff(98)]),
+    shadow: { min: [-40, -2, -60], max: [40, 30, 40] },
+    render: ({ T }) => <Hall T={T} />,
+  },
+  { at: 98.0, set: "hall", look: "golden", cam: cc("zeke", 98, 101, { d: 9, tdy: -0.8, push: 1 }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 101.0, set: "hall", look: "golden", cam: cc("zeke", 101, 103.3, { d: 6.5, push: 0.8, fov: [32, 30] }), punch: [{ at: 101.4, amt: 0.14 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 103.3, set: "hall", look: "golden", cam: cc("godok", 103.3, 106.6, { d: 6.5, ang: -0.2, push: 0.6, fov: [32, 30] }), punch: [{ at: 104.6, amt: 0.12 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 106.6, set: "hall", look: "golden", cam: { p: [[-0.2, 7.2, -4.5], [-0.2, 7.0, -3.8]], t: [[-0.6, 3.8, 12], [-0.6, 3.8, 8]], fov: [40, 38] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 109.8, set: "hall", look: "golden", cam: cc("yaya", 109.8, 112.8, { d: 4.6, push: 0.5, fov: [36, 33] }), punch: [{ at: 111.5, amt: 0.12 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 112.8, set: "hall", look: "golden", cam: cc("arjune", 112.8, 115.2, { d: 6.5, ang: 0.3, push: 0.6, fov: [33, 30] }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 115.2, set: "hall", look: "golden", cam: { p: [[2.8, 6.8, 11.5], [2.4, 6.6, 10.8]], t: [[-1, 3.6, -1], [-1, 3.6, -1]], fov: [42, 40] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 118.2, set: "hall", look: "golden", cam: { p: [[-7.6, 4.8, 2.0], [-7.2, 4.7, 1.9]], t: [[-1.0, 3.9, 1.8], [-1.0, 3.9, 1.8]], fov: [52, 50] }, shake: 0.4, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 120.3, set: "hall", look: "golden", cam: { p: [[-1.45, 4.25, 0.2], [-1.5, 4.0, 0.5]], t: [[-1.75, 3.6, 2.2], [-1.75, 3.6, 2.2]], fov: [54, 52] }, shake: 0.5, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 123.6, set: "hall", look: "golden", cam: cc("godok", 123.6, 126.6, { d: 7.5, ang: 0.6, push: 0.8, fov: [32, 29], tdy: -0.3 }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 126.6, set: "hall", look: "golden", cam: { p: [[-3.4, 6.0, -2.0], [-3.3, 5.9, -1.6]], t: [[-0.4, 3.9, 3.3], [-0.4, 3.9, 3.3]], fov: [40, 38] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 129.1, set: "hall", look: "golden", cam: { p: [[-0.6, 8.5, -1.5], [-0.6, 8.0, -0.6]], t: [[-0.6, 3.9, 3.3], [-0.6, 3.9, 3.3]], fov: [36, 32] }, punch: [{ at: 131.4, amt: 0.14 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 132.4, set: "hall", look: "golden", cam: { p: [[3.5, 9.0, 11], [3.2, 8.6, 10]], t: [[0, 3.2, -2], [0, 3.2, -2]], fov: [46, 44] }, punch: [{ at: 132.45, amt: 0.2 }], shake: 0, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 133.5, set: "hall", look: "golden", cam: { p: [[0, 10.2, 9], [0, 10.4, 8]], t: [[0, 0.5, -3], [0, 0.5, -3]], fov: [55, 55] }, shake: 1.8, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 135.3, set: "hall", look: "golden", cam: { p: [[2.2, 4.6, 1.5], [3.0, 9.6, 8]], t: [[2.6, 3.9, -6.5], [1.5, 2.0, -4]], fov: [40, 50], ease: "io" }, shake: 0.5, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+];

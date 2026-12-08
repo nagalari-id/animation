@@ -1,0 +1,11 @@
+# Catatan film: Operasi SKS — Belajar Bareng H-1 UAS
+
+- VO: ElevenLabs (satu suara), datang dikelompokkan per tokoh (Godok, Mon, Arjune, Cindy, Yaya, Zeke, Faw, Yin).
+  Disusun ulang sesuai urutan naskah dengan `tools/build_vo.py` → `public/audio/vo.wav` (138,4 dtk termasuk jeda aksi + ekor 6 dtk).
+- Offset VO: 0 (jeda awal 0,3 dtk sudah ada di vo.wav). voLen 132,6, tail 5,6.
+- Caption: teks naskah dibagi ke frame bersuara tiap baris (words.json), bukan hasil ASR mentah.
+- Musik + SFX orisinal hasil sintesis `tools/sfx.py` → `public/audio/sfx.wav` (sirene, detak jam, BGM komedi, dengkur,
+  lampu kedip + angin, jam berdentang 3x, burung pagi, piringan tergores, gedebuk pingsan, terompet sedih).
+- Set: ruang tamu markas malam (look `nightIn` baru), koridor sekolah pagi (look `golden`).
+- Tambahan engine: ekspresi `sleep`, `dazed`, `fired`; `bags` (kantung mata); `rh`/`lh` benda di tangan; look `nightIn`.
+- Render: `BROWSER_EXE=/opt/pw-browsers/chromium_headless_shell GL=swangle`, final 1080x1920@30.

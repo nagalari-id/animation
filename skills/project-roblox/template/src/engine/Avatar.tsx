@@ -327,7 +327,12 @@ export const Avatar: React.FC<{
   scale?: number;
   holding?: "flag" | "scroll" | "sword" | "none";
   flagT?: number;
-}> = ({ o, pose = REST, expr = "neutral", pos = [0, 0, 0], yaw = 0, scale = 1, holding = "none", flagT = 0 }) => {
+  /** Benda bebas di tangan kanan/kiri (koordinat lokal tangan: telapak di [0,-1.95,0]). */
+  rh?: React.ReactNode;
+  lh?: React.ReactNode;
+  /** Kantung mata gelap (begadang). */
+  bags?: boolean;
+}> = ({ o, pose = REST, expr = "neutral", pos = [0, 0, 0], yaw = 0, scale = 1, holding = "none", flagT = 0, rh, lh, bags = false }) => {
   const sleeve = o.sleeve ?? o.shirt;
   const sit = pose.sit ?? 0;
   const legSit = -sit * Math.PI / 2;
@@ -446,6 +451,8 @@ export const Avatar: React.FC<{
                 <group scale={B.armS}>
                   <Arm o={o} s={s} sleeve={sleeve} />
                 </group>
+                {s > 0 && rh ? <group position={[0, -1.95 * B.armS[1], 0]}>{rh}</group> : null}
+                {s < 0 && lh ? <group position={[0, -1.95 * B.armS[1], 0]}>{lh}</group> : null}
                 {s > 0 && holding === "flag" ? <Flag t={flagT} /> : null}
                 {s > 0 && holding === "sword" ? (
                   <group position={[0, -1.85, 0.2]} rotation={[Math.PI / 2, 0, 0]}>
@@ -462,7 +469,7 @@ export const Avatar: React.FC<{
           {/* kepala */}
           <group position={[0, B.th + HEAD.h / 2 + 0.06, 0]} rotation={[-pose.hp, pose.hy, 0]}>
             <mesh geometry={cyl(0.34, 0.38, 0.24, 20)} material={plastic(o.skin, 0.55)} position={[0, -HEAD.h / 2 - 0.04, 0]} />
-            <mesh geometry={headGeometry()} material={faceMaterial(o.skin, expr, o.face, o.eyes, o.brows)} {...S} />
+            <mesh geometry={headGeometry()} material={faceMaterial(o.skin, expr, o.face, o.eyes, o.brows, bags)} {...S} />
             {o.beard && o.beardStyle === "full" ? (
               <group>
                 {/* brewok: dagu + rahang + kumis, celah di mulut */}

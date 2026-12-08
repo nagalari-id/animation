@@ -1,0 +1,570 @@
+// Avatar balok gaya game klasik (proporsi R6): badan 2×2×1, lengan & kaki ±1×2×1, kepala kotak
+// bersudut tumpul dengan wajah stiker datar, rambut low-poly runcing, kaos/celana bertekstur lipatan,
+// lengan pendek/panjang, tangan balok + jempol, sabuk, sepatu sneaker bersol.
+// Pivot: kaki di pinggul (y=2), lengan di bahu (y≈4). Titik asal di telapak kaki.
+import React from "react";
+import { box, cyl, sphere, torus } from "./geo.ts";
+import { faceMaterial, headGeometry, HEAD, type BrowStyle, type Expr, type EyeStyle, type FaceExtra } from "./face.ts";
+import { hairGeometry, hairMaterial, type HairStyle } from "./hair.ts";
+import { cloth, clothShade, pantsMats, shirtMats, sleeveMats, type Pattern, type Print } from "./cloth.ts";
+import { glow, metal, plastic } from "./mats.ts";
+
+export type Hat = "none" | "turban" | "turbanBig" | "turbanKid" | "bork" | "helmet" | "fez" | "turbanUlama" | "catCap" | "boxHat";
+export type Outfit = {
+  skin: string;
+  shirt: string;
+  sleeve?: string; // arm colour (defaults to shirt)
+  pants: string;
+  shoes?: string;
+  robe?: string; // long kaftan skirt over the upper legs
+  sash?: string;
+  trim?: string; // vertical front stripe on the torso
+  hat: Hat;
+  hatColor?: string;
+  hatTop?: string;
+  beard?: string;
+  hair?: string;
+  /** Gaya rambut low-poly (default "short" bila `hair` diisi). */
+  hairStyle?: HairStyle;
+  cape?: string;
+  shield?: string;
+  /** "tee" = kaos lengan pendek, "long" = lengan panjang (default), "tank" = tanpa lengan. */
+  shirtStyle?: "tee" | "long" | "tank";
+  /** Sablon di dada kaos + warnanya. */
+  print?: Print;
+  printColor?: string;
+  /** "long" (default) | "shorts". `cuff` = garis terang di bawah lutut (celana jogger). */
+  pantsStyle?: "long" | "shorts";
+  cuff?: string;
+  /** Sabuk/karet pinggang gelap di antara baju dan celana. */
+  belt?: string;
+  /** Warna sol sepatu (default putih untuk sneaker). `shoeStyle` "sneaker" (default) | "boot". */
+  soles?: string;
+  shoeStyle?: "sneaker" | "boot" | "chunky" | "mary";
+  /** Aksen wajah: blush, freckles, bandage. */
+  face?: FaceExtra;
+  /** Gaya mata & alis (lihat face.ts). */
+  eyes?: EyeStyle;
+  brows?: BrowStyle;
+  /** "classic" (R6 kotak, default) | "slim" (badan & tungkai ramping, kepala tampak lebih besar). */
+  body?: "classic" | "slim";
+  /** Pola kain menyeluruh untuk baju / celana + warna polanya. */
+  shirtPattern?: Pattern;
+  shirtPatternColor?: string;
+  pantsPattern?: Pattern;
+  pantsPatternColor?: string;
+  /** Baju crop: perut terlihat (kulit) di bawah baju. */
+  crop?: boolean;
+  /** Luaran terbuka di depan: kardigan/jaket (berlengan panjang) atau rompi. */
+  jacket?: string;
+  jacketStyle?: "open" | "vest";
+  jacketButtons?: string;
+  /** Rok/gaun mengembang dari pinggang; `dressLen` panjang (default 1.1), `dressPattern` mis. "lace". */
+  dress?: string;
+  dressLen?: number;
+  dressPattern?: Pattern;
+  /** Ujung lengan mengembang (gaun gotik/putri). */
+  bellSleeves?: boolean;
+  /** Overall/celana kodok: panel dada + tali bahu (warna), `overallsPrint` gambar di dada. Pakai bersama pants sewarna. */
+  overalls?: string;
+  overallsPrint?: Print;
+  /** Kaus kaki pendek berenda di atas sepatu. */
+  socks?: string;
+  /** Kaus kaki selutut (bukan pendek). */
+  socksHigh?: boolean;
+  /** Dasi di depan baju. */
+  tie?: string;
+  /** Tali paha (garter) di kaki kiri. */
+  thighStrap?: string;
+  /** Penghangat kaki rajut di betis. */
+  warmers?: string;
+  /** Gelang tangan lebar. */
+  wristband?: string;
+  /** "block" (default) | "full" (brewok lebat + kumis, mulut tetap terlihat). */
+  beardStyle?: "block" | "full";
+  /** Aksesori: daisyClip, sunglassesHead, crossEarrings, bowNecklace, veil, scarf, bowClip. */
+  acc?: Acc[];
+  accColor?: string;
+};
+export type Acc = "daisyClip" | "sunglassesHead" | "crossEarrings" | "bowNecklace" | "veil" | "scarf" | "bowClip";
+
+/** Ukuran badan per tipe: posisi pinggul, kaki, bahu + skala blok badan/lengan/kaki. */
+type V3 = [number, number, number];
+const BODY = {
+  classic: { hip: 2, legX: 0.51, legS: [1, 1, 1] as V3, torsoS: [1, 1, 1] as V3, th: 2, armX: 1.5, armS: [1, 1, 1] as V3 },
+  slim: { hip: 1.7, legX: 0.37, legS: [0.72, 0.85, 0.78] as V3, torsoS: [0.76, 0.78, 0.76] as V3, th: 1.56, armX: 1.1, armS: [0.62, 0.84, 0.66] as V3 },
+};
+
+export type Pose = {
+  la: [number, number]; // left arm  [forward swing (+ = forward/up), outward]
+  ra: [number, number];
+  ll: number; // left leg forward swing
+  rl: number;
+  hy: number; // head yaw
+  hp: number; // head pitch (+ = look up)
+  lean: number; // torso lean forward
+  bob: number; // vertical offset
+  sit?: number; // 0..1 sitting
+};
+export const REST: Pose = { la: [0, 0.09], ra: [0, 0.09], ll: 0, rl: 0, hy: 0, hp: 0, lean: 0, bob: 0 };
+
+const S = { castShadow: true, receiveShadow: true } as const;
+const R = 0.09; // bevel
+
+const HatMesh: React.FC<{ o: Outfit }> = ({ o }) => {
+  const c = o.hatColor ?? "#f4f1ea";
+  const top = o.hatTop ?? "#c4262e";
+  switch (o.hat) {
+    case "turbanBig":
+      return (
+        <group position={[0, HEAD.h / 2 - 0.12, 0]} scale={0.86}>
+          <mesh geometry={sphere(0.92, 40, 20)} material={plastic(c, 0.7)} scale={[1, 0.82, 1]} position={[0, 0.48, 0]} {...S} />
+          <mesh geometry={torus(0.7, 0.2, 14, 40)} material={plastic(c, 0.7)} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.12, 0]} {...S} />
+          <mesh geometry={cyl(0.26, 0.32, 0.5, 24)} material={plastic(top, 0.55)} position={[0, 1.18, 0]} {...S} />
+          <mesh geometry={sphere(0.12, 16, 8)} material={metal("#e8c35a")} position={[0, 0.62, 0.86]} {...S} />
+          <mesh geometry={box(0.06, 0.42, 0.06, 0.02)} material={plastic("#ffffff", 0.4)} position={[0, 0.92, 0.84]} rotation={[0.25, 0, 0]} />
+        </group>
+      );
+    case "turban":
+      return (
+        <group position={[0, HEAD.h / 2 - 0.12, 0]}>
+          <mesh geometry={sphere(0.8, 36, 18)} material={plastic(c, 0.7)} scale={[1, 0.7, 1]} position={[0, 0.34, 0]} {...S} />
+          <mesh geometry={torus(0.62, 0.16, 12, 36)} material={plastic(c, 0.7)} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.1, 0]} {...S} />
+          <mesh geometry={cyl(0.22, 0.28, 0.36, 24)} material={plastic(top, 0.55)} position={[0, 0.86, 0]} {...S} />
+          <mesh geometry={sphere(0.09, 16, 8)} material={metal("#e8c35a")} position={[0, 0.46, 0.76]} {...S} />
+        </group>
+      );
+    case "turbanKid":
+      return (
+        <group position={[0, HEAD.h / 2 - 0.1, 0]}>
+          <mesh geometry={sphere(0.74, 32, 16)} material={plastic(c, 0.7)} scale={[1, 0.6, 1]} position={[0, 0.22, 0]} {...S} />
+          <mesh geometry={torus(0.62, 0.13, 12, 36)} material={plastic(c, 0.7)} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.06, 0]} {...S} />
+          <mesh geometry={cyl(0.2, 0.25, 0.26, 24)} material={plastic(top, 0.55)} position={[0, 0.62, 0]} {...S} />
+        </group>
+      );
+    case "turbanUlama":
+      return (
+        <group position={[0, HEAD.h / 2 - 0.12, 0]}>
+          <mesh geometry={cyl(0.72, 0.7, 0.42, 36)} material={plastic(c, 0.75)} position={[0, 0.2, 0]} {...S} />
+          <mesh geometry={torus(0.7, 0.13, 10, 36)} material={plastic(c, 0.75)} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.06, 0]} {...S} />
+          <mesh geometry={sphere(0.52, 28, 14, Math.PI * 2, Math.PI / 2)} material={plastic(top, 0.6)} position={[0, 0.4, 0]} {...S} />
+        </group>
+      );
+    case "bork":
+      // Janissary cap: white felt sleeve folding back + gold front plate
+      return (
+        <group position={[0, HEAD.h / 2 - 0.15, 0]}>
+          <mesh geometry={cyl(0.7, 0.72, 0.36, 32)} material={plastic(c, 0.7)} position={[0, 0.15, 0]} {...S} />
+          <mesh geometry={cyl(0.5, 0.66, 0.9, 32)} material={plastic(c, 0.7)} position={[0, 0.72, -0.05]} rotation={[-0.15, 0, 0]} {...S} />
+          <mesh geometry={box(0.9, 0.12, 1.9, 0.05)} material={plastic(c, 0.7)} position={[0, 1.05, -0.95]} rotation={[-1.2, 0, 0]} {...S} />
+          <mesh geometry={box(0.34, 0.5, 0.08, 0.03)} material={metal("#e2b84d")} position={[0, 0.45, 0.66]} {...S} />
+        </group>
+      );
+    case "helmet":
+      return (
+        <group position={[0, HEAD.h / 2 - 0.2, 0]}>
+          <mesh geometry={sphere(0.76, 32, 16, Math.PI * 2, Math.PI / 2)} material={metal("#a8adb3", 0.35)} position={[0, 0.06, 0]} {...S} />
+          <mesh geometry={cyl(0.8, 0.8, 0.12, 32)} material={metal("#8d9297", 0.4)} position={[0, 0.06, 0]} {...S} />
+          <mesh geometry={box(0.12, 0.5, 0.12, 0.03)} material={metal("#a8adb3", 0.35)} position={[0, 0.98, 0]} {...S} />
+          <mesh geometry={box(0.14, 0.42, 0.9, 0.06)} material={plastic(o.hatTop ?? "#b3242a", 0.7)} position={[0, 1.02, -0.1]} {...S} />
+        </group>
+      );
+    case "catCap":
+      // topi bundar lembut bertelinga kucing + lidah topi pendek; rambut tetap tampil di bawahnya
+      return (
+        <group position={[0, HEAD.h / 2 + 0.02, 0]}>
+          <mesh geometry={sphere(0.86, 10, 5, Math.PI * 2, Math.PI / 2)} material={plastic(c, 0.75)} scale={[1, 0.62, 1]} position={[0, 0.02, -0.04]} {...S} />
+          <mesh geometry={cyl(0.86, 0.88, 0.14, 10)} material={plastic(clothShade(c, 0.8), 0.75)} position={[0, 0.02, -0.04]} {...S} />
+          <mesh geometry={box(1.0, 0.07, 0.4, 0.03)} material={plastic(c, 0.75)} position={[0, 0.0, 0.82]} rotation={[0.12, 0, 0]} {...S} />
+          {[-1, 1].map((k) => (
+            <mesh key={k} geometry={cyl(0, 0.22, 0.36, 3)} material={plastic(c, 0.75)} position={[k * 0.5, 0.58, -0.02]} rotation={[0, 0, -k * 0.35]} {...S} />
+          ))}
+        </group>
+      );
+    case "boxHat": {
+      // topi kotak bercoretan kucing, pinggiran lebar, telinga terkulai di kedua sisi
+      const m = cloth(c, "plain", "doodle", "#f2f2f2");
+      return (
+        <group position={[0, HEAD.h / 2 + 0.05, 0]}>
+          <mesh geometry={box(1.45, 0.75, 1.3, 0.08)} material={m} position={[0, 0.4, 0]} rotation={[-0.08, 0, 0]} {...S} />
+          <mesh geometry={box(1.75, 0.1, 1.6, 0.04)} material={plastic(c, 0.75)} position={[0, 0.02, 0.05]} {...S} />
+          {[-1, 1].map((k) => (
+            <mesh key={k} geometry={box(0.75, 0.12, 0.5, 0.06)} material={plastic(c, 0.75)} position={[k * 0.98, -0.28, 0.05]} rotation={[0, 0, k * -1.0]} {...S} />
+          ))}
+        </group>
+      );
+    }
+    case "fez":
+      return <mesh geometry={cyl(0.42, 0.52, 0.55, 28)} material={plastic(top, 0.6)} position={[0, HEAD.h / 2 + 0.2, 0]} {...S} />;
+    default:
+      return o.hair ? <mesh geometry={hairGeometry(o.hairStyle ?? "short")} material={hairMaterial(o.hair)} {...S} /> : null;
+  }
+};
+
+/** Lengan: kaos (lengan pendek), lengan panjang, atau tanpa lengan; tangan balok dengan jempol. */
+const Arm: React.FC<{ o: Outfit; s: -1 | 1; sleeve: string }> = ({ o, s, sleeve }) => {
+  const style = o.jacket && o.jacketStyle !== "vest" ? "long" : o.shirtStyle ?? "long";
+  const sc = o.jacket && o.jacketStyle !== "vest" ? o.jacket : sleeve;
+  const pat = o.jacket && o.jacketStyle !== "vest" ? "knit" : o.shirtPattern;
+  const skin = plastic(o.skin, 0.55);
+  return (
+    <>
+      {style === "long" ? (
+        <mesh geometry={box(0.98, 1.6, 1, R)} material={sleeveMats(sc, pat, o.shirtPatternColor)} position={[0, -0.78, 0]} {...S} />
+      ) : (
+        <mesh geometry={box(0.92, 1.6, 0.94, R)} material={skin} position={[0, -0.84, 0]} {...S} />
+      )}
+      {style === "tee" ? <mesh geometry={box(1.04, 0.82, 1.06, 0.1)} material={sleeveMats(sc, pat, o.shirtPatternColor)} position={[0, -0.36, 0]} {...S} /> : null}
+      {o.bellSleeves ? <mesh geometry={cyl(0.58, 0.95, 0.9, 8)} material={cloth(sc, "plain", "none", "", undefined, o.dressPattern, "#5a5a66")} position={[0, -1.35, 0]} {...S} /> : null}
+      {o.wristband ? <mesh geometry={box(1.04, 0.32, 1.06, 0.06)} material={cloth(o.wristband, "plain", "none", "", undefined, "knit")} position={[0, -1.36, 0]} {...S} /> : null}
+      {/* tangan: blok sedikit lebih lebar dengan celah sambungan + jempol di sisi dalam depan */}
+      <mesh geometry={box(0.96, 0.52, 0.98, 0.14)} material={skin} position={[0, -1.78, 0.02]} {...S} />
+      <mesh geometry={box(0.26, 0.34, 0.3, 0.08)} material={skin} position={[-s * 0.36, -1.66, 0.44]} {...S} />
+    </>
+  );
+};
+
+/** Sepatu: sneaker (sol putih tebal), chunky (sol sangat tebal), mary (sepatu datar bertali), bot. */
+const Shoe: React.FC<{ o: Outfit }> = ({ o }) => {
+  const c = o.shoes!;
+  if (o.shoeStyle === "boot")
+    return (
+      <>
+        <mesh geometry={box(1.02, 0.7, 1.08, 0.1)} material={plastic(c, 0.6)} position={[0, -1.62, 0.02]} {...S} />
+        <mesh geometry={box(1.04, 0.14, 1.16, 0.05)} material={plastic(o.soles ?? clothShade(c, 0.5), 0.8)} position={[0, -1.93, 0.05]} {...S} />
+      </>
+    );
+  if (o.shoeStyle === "mary")
+    return (
+      <>
+        <mesh geometry={box(1.02, 0.3, 1.14, 0.12)} material={plastic(c, 0.35)} position={[0, -1.85, 0.07]} {...S} />
+        <mesh geometry={box(1.06, 0.08, 0.2, 0.03)} material={plastic(c, 0.35)} position={[0, -1.62, 0.1]} {...S} />
+      </>
+    );
+  const chunky = o.shoeStyle === "chunky";
+  return (
+    <>
+      <mesh geometry={box(1.04, 0.4, 1.16, 0.14)} material={plastic(c, 0.45)} position={[0, chunky ? -1.66 : -1.74, 0.07]} {...S} />
+      <mesh geometry={box(1.08, chunky ? 0.3 : 0.15, 1.24, 0.06)} material={plastic(o.soles ?? "#f4f4f2", 0.7)} position={[0, chunky ? -1.86 : -1.93, 0.09]} {...S} />
+      <mesh geometry={box(0.42, 0.05, 0.4, 0.02)} material={plastic(o.soles ?? "#f4f4f2", 0.7)} position={[0, chunky ? -1.46 : -1.55, 0.38]} rotation={[0.35, 0, 0]} {...S} />
+    </>
+  );
+};
+
+/** Pita kecil (kalung, jepit rambut). */
+const Bow: React.FC<{ c: string; pos: V3; s?: number }> = ({ c, pos, s = 1 }) => (
+  <group position={pos} scale={s}>
+    {[-1, 1].map((k) => (
+      <mesh key={k} geometry={cyl(0.02, 0.14, 0.2, 4)} material={plastic(c, 0.5)} position={[k * 0.1, 0, 0]} rotation={[0, 0, (k * Math.PI) / 2]} {...S} />
+    ))}
+    <mesh geometry={box(0.08, 0.08, 0.06, 0.02)} material={plastic(c, 0.5)} {...S} />
+    {[-1, 1].map((k) => (
+      <mesh key={`t${k}`} geometry={box(0.05, 0.16, 0.03, 0.01)} material={plastic(c, 0.5)} position={[k * 0.05, -0.1, 0]} rotation={[0, 0, k * 0.4]} />
+    ))}
+  </group>
+);
+
+/** Aksesori di kepala (dalam ruang kepala: pusat kepala = 0, wajah ke +z). */
+const HeadAcc: React.FC<{ o: Outfit }> = ({ o }) => {
+  const acc = o.acc ?? [];
+  const T = HEAD.h / 2, HW = HEAD.w / 2, HD = HEAD.d / 2;
+  return (
+    <>
+      {acc.includes("daisyClip") ? (
+        <group position={[HW + 0.02, T - 0.02, 0.3]} rotation={[0, Math.PI / 2.4, 0]}>
+          {Array.from({ length: 10 }, (_, i) => (
+            <mesh key={i} geometry={box(0.07, 0.24, 0.03, 0.02)} material={plastic("#fbfbf6", 0.5)} position={[Math.cos((i / 10) * Math.PI * 2) * 0.13, Math.sin((i / 10) * Math.PI * 2) * 0.13, 0]} rotation={[0, 0, (i / 10) * Math.PI * 2 - Math.PI / 2]} />
+          ))}
+          <mesh geometry={cyl(0.07, 0.07, 0.06, 12)} material={plastic("#f2c94c", 0.5)} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.02]} />
+        </group>
+      ) : null}
+      {acc.includes("bowClip") ? <Bow c={o.accColor ?? "#141414"} pos={[HW - 0.1, T + 0.12, 0.3]} s={1.4} /> : null}
+      {acc.includes("sunglassesHead") ? (
+        <group position={[0, T + 0.4, 0.22]} rotation={[-0.3, 0, 0]}>
+          {[-1, 1].map((k) => (
+            <mesh key={k} geometry={box(0.42, 0.2, 0.06, 0.04)} material={metal("#1a1c20", 0.25)} position={[k * 0.27, 0, 0]} {...S} />
+          ))}
+          <mesh geometry={box(1.15, 0.05, 0.05, 0.02)} material={metal("#c8ccd2", 0.3)} position={[0, 0.08, 0]} />
+          {[-1, 1].map((k) => (
+            <mesh key={`a${k}`} geometry={box(0.04, 0.04, 0.8, 0.01)} material={metal("#c8ccd2", 0.3)} position={[k * 0.57, 0.06, -0.4]} />
+          ))}
+        </group>
+      ) : null}
+      {acc.includes("crossEarrings")
+        ? [-1, 1].map((k) => (
+            <group key={k} position={[k * (HW + 0.04), -0.22, 0.05]}>
+              <mesh geometry={torus(0.05, 0.015, 6, 12)} material={metal("#d0d4da", 0.25)} position={[0, 0, 0]} rotation={[0, Math.PI / 2, 0]} />
+              <mesh geometry={box(0.035, 0.26, 0.035, 0.01)} material={metal(k < 0 ? "#1a1a1a" : "#d0d4da", 0.25)} position={[0, -0.18, 0]} />
+              <mesh geometry={box(0.035, 0.035, 0.14, 0.01)} material={metal(k < 0 ? "#1a1a1a" : "#d0d4da", 0.25)} position={[0, -0.11, 0]} />
+            </group>
+          ))
+        : null}
+      {acc.includes("veil") ? (
+        <group>
+          {/* tudung kain gelap: menutup puncak, sisi, dan belakang sampai punggung */}
+          <mesh geometry={box(HEAD.w + 0.5, 0.36, HEAD.d + 0.46, 0.14)} material={cloth(o.accColor ?? "#121216", "plain", "none", "", undefined, "lace", "#3a3a44")} position={[0, T + 0.24, -0.2]} {...S} />
+          {[-1, 1].map((k) => (
+            <mesh key={k} geometry={box(0.16, 2.4, HEAD.d + 0.3, 0.06)} material={cloth(o.accColor ?? "#121216", "plain", "none", "", undefined, "lace", "#3a3a44")} position={[k * (HW + 0.3), T - 1.1, -0.3]} rotation={[0, 0, k * -0.08]} {...S} />
+          ))}
+          <mesh geometry={box(HEAD.w + 0.75, 2.6, 0.16, 0.06)} material={cloth(o.accColor ?? "#121216", "plain", "none", "", undefined, "lace", "#3a3a44")} position={[0, T - 1.2, -HD - 0.3]} {...S} />
+          {/* hiasan renda runcing di atas dahi */}
+          {Array.from({ length: 9 }, (_, i) => (
+            <mesh key={`l${i}`} geometry={cyl(0, 0.06, 0.16, 4)} material={metal("#2a2a30", 0.4)} position={[-0.72 + i * 0.18, T + 0.47, HD - 0.02]} />
+          ))}
+          <mesh geometry={box(HEAD.w + 0.4, 0.07, 0.07, 0.02)} material={metal("#8a8f98", 0.3)} position={[0, T + 0.32, HD + 0.02]} />
+        </group>
+      ) : null}
+    </>
+  );
+};
+
+export const Avatar: React.FC<{
+  o: Outfit;
+  pose?: Pose;
+  expr?: Expr;
+  pos?: [number, number, number];
+  yaw?: number;
+  scale?: number;
+  holding?: "flag" | "scroll" | "sword" | "none";
+  flagT?: number;
+  /** Benda bebas di tangan kanan/kiri (koordinat lokal tangan: telapak di [0,-1.95,0]). */
+  rh?: React.ReactNode;
+  lh?: React.ReactNode;
+  /** Kantung mata gelap (begadang). */
+  bags?: boolean;
+}> = ({ o, pose = REST, expr = "neutral", pos = [0, 0, 0], yaw = 0, scale = 1, holding = "none", flagT = 0, rh, lh, bags = false }) => {
+  const sleeve = o.sleeve ?? o.shirt;
+  const sit = pose.sit ?? 0;
+  const legSit = -sit * Math.PI / 2;
+  const B = BODY[o.body ?? "classic"];
+  const acc = o.acc ?? [];
+  const jk = o.jacket;
+  const dLen = o.dressLen ?? 1.1;
+  return (
+    <group position={pos} rotation={[0, yaw, 0]} scale={scale}>
+      <group position={[0, pose.bob - sit * B.hip * 0.5, 0]}>
+        {/* kaki: celana bertekstur + sepatu */}
+        {([-1, 1] as const).map((s) => (
+          <group key={s} position={[s * B.legX, B.hip, 0]} rotation={[(s < 0 ? pose.ll : pose.rl) * -1 + legSit, 0, 0]}>
+            <group scale={B.legS}>
+              {o.pantsStyle === "shorts" ? (
+                <>
+                  <mesh geometry={box(0.96, 0.95, 1, R)} material={pantsMats(o.pants, undefined, o.pantsPattern, o.pantsPatternColor)} position={[0, -0.47, 0]} {...S} />
+                  <mesh geometry={box(0.9, 1.15, 0.92, R)} material={plastic(o.skin, 0.55)} position={[0, -1.4, 0]} {...S} />
+                </>
+              ) : (
+                <mesh geometry={box(0.96, 2, 1, R)} material={pantsMats(o.pants, o.cuff, o.pantsPattern, o.pantsPatternColor)} position={[0, -1, 0]} {...S} />
+              )}
+              {o.warmers ? <mesh geometry={box(1.06, 0.95, 1.08, 0.12)} material={cloth(o.warmers, "plain", "none", "", undefined, "knit")} position={[0, -1.35, 0]} {...S} /> : null}
+              {o.socks ? (
+                <>
+                  <mesh geometry={box(0.98, o.socksHigh ? 1.0 : 0.42, 1.0, 0.1)} material={cloth(o.socks, "plain", "none", "", undefined, "knit")} position={[0, o.socksHigh ? -1.45 : -1.55, 0]} {...S} />
+                  <mesh geometry={box(1.16, 0.14, 1.18, 0.05)} material={cloth(o.socks, "plain", "none", "", undefined, o.socksHigh ? "knit" : "lace", "#b8b8b8")} position={[0, o.socksHigh ? -0.98 : -1.36, 0]} {...S} />
+                </>
+              ) : null}
+              {o.thighStrap && s < 0 ? (
+                <>
+                  <mesh geometry={box(1.02, 0.13, 1.04, 0.04)} material={plastic(o.thighStrap, 0.5)} position={[0, -1.1, 0]} {...S} />
+                  <mesh geometry={box(0.18, 0.18, 0.06, 0.03)} material={metal("#d0d4da", 0.3)} position={[-0.25, -1.1, 0.53]} />
+                </>
+              ) : null}
+              {o.shoes ? <Shoe o={o} /> : null}
+            </group>
+          </group>
+        ))}
+        {/* badan atas berporos di pinggul untuk condong */}
+        <group position={[0, B.hip, 0]} rotation={[pose.lean, 0, 0]}>
+          <group scale={B.torsoS}>
+            {o.crop ? (
+              <>
+                <mesh geometry={box(2, 1.45, 1, R)} material={shirtMats(o.shirt, o.print, o.printColor, o.shirtPattern, o.shirtPatternColor)} position={[0, 1.275, 0]} {...S} />
+                <mesh geometry={box(1.94, 0.6, 0.94, R)} material={plastic(o.skin, 0.55)} position={[0, 0.3, 0]} {...S} />
+              </>
+            ) : (
+              <mesh geometry={box(2, 2, 1, R)} material={shirtMats(o.shirt, o.print, o.printColor, o.shirtPattern, o.shirtPatternColor)} position={[0, 1, 0]} {...S} />
+            )}
+            {jk ? (
+              <>
+                {/* luaran: cangkang belakang+sisi (sisi depan tersembunyi di dalam badan) + dua panel depan */}
+                <mesh geometry={box(2.08, 2.02, 1.0, R)} material={cloth(jk, "shirtSide", "none", "", undefined, o.jacketStyle === "vest" ? "none" : "knit")} position={[0, 1, -0.07]} {...S} />
+                {[-1, 1].map((k) => (
+                  <mesh key={k} geometry={box(0.66, 2.02, 0.1, 0.04)} material={cloth(jk, "plain", "none", "", undefined, o.jacketStyle === "vest" ? "none" : "knit")} position={[k * 0.71, 1, 0.52]} rotation={[0, k * -0.05, 0]} {...S} />
+                ))}
+                {o.jacketButtons ? [0.5, 0.95, 1.4].map((y) => <mesh key={y} geometry={cyl(0.06, 0.06, 0.04, 10)} material={plastic(o.jacketButtons!, 0.4)} position={[-0.45, y, 0.58]} rotation={[Math.PI / 2, 0, 0]} />) : null}
+              </>
+            ) : null}
+            {o.overalls ? (
+              <>
+                <mesh geometry={box(1.3, 1.05, 0.08, 0.04)} material={[...Array(4).fill(plastic(o.overalls, 0.7)), cloth(o.overalls, "shirtFront", o.overallsPrint ?? "none", "#f4f4f4"), plastic(o.overalls, 0.7)]} position={[0, 0.72, 0.53]} {...S} />
+                <mesh geometry={box(2.04, 0.5, 1.04, 0.06)} material={plastic(o.overalls, 0.7)} position={[0, 0.22, 0]} {...S} />
+                {[-1, 1].map((k) => (
+                  <group key={k}>
+                    <mesh geometry={box(0.2, 0.95, 0.06, 0.02)} material={plastic(o.overalls!, 0.7)} position={[k * 0.55, 1.62, 0.53]} {...S} />
+                    <mesh geometry={box(0.2, 0.06, 1.04, 0.02)} material={plastic(o.overalls!, 0.7)} position={[k * 0.55, 2.02, 0]} {...S} />
+                    <mesh geometry={box(0.2, 1.8, 0.06, 0.02)} material={plastic(o.overalls!, 0.7)} position={[k * 0.55, 1.1, -0.53]} {...S} />
+                    <mesh geometry={cyl(0.07, 0.07, 0.05, 10)} material={metal("#d0d4da", 0.3)} position={[k * 0.55, 1.22, 0.57]} rotation={[Math.PI / 2, 0, 0]} />
+                  </group>
+                ))}
+              </>
+            ) : null}
+            {o.tie ? (
+              <>
+                <mesh geometry={box(0.24, 0.2, 0.08, 0.04)} material={plastic(o.tie, 0.5)} position={[0, 1.86, 0.54]} {...S} />
+                <mesh geometry={box(0.2, 1.1, 0.05, 0.03)} material={plastic(o.tie, 0.5)} position={[0, 1.2, 0.53]} {...S} />
+                <mesh geometry={cyl(0, 0.14, 0.2, 4)} material={plastic(o.tie, 0.5)} position={[0, 0.58, 0.53]} rotation={[Math.PI, Math.PI / 4, 0]} {...S} />
+              </>
+            ) : null}
+            {o.belt ? <mesh geometry={box(2.02, 0.16, 1.03, 0.05)} material={plastic(o.belt, 0.75)} position={[0, 0.07, 0]} {...S} /> : null}
+            {o.dress ? (
+              <group position={[0, 0.15, 0]} rotation={[sit * -1.2, 0, 0]}>
+                <mesh geometry={cyl(1.2, 1.2 + dLen * 0.45, dLen, 16)} material={cloth(o.dress, "plain", "none", "", undefined, o.dressPattern, "#4a4a55")} position={[0, -dLen / 2, 0]} scale={[1, 1, 0.8]} rotation={[0, Math.PI / 8, 0]} {...S} />
+                <mesh geometry={cyl(1.24 + dLen * 0.45, 1.32 + dLen * 0.5, 0.22, 16)} material={cloth(clothShade(o.dress, 1.4), "plain", "none", "", undefined, "lace", "#000000")} position={[0, -dLen - 0.05, 0]} scale={[1, 1, 0.8]} rotation={[0, Math.PI / 8, 0]} {...S} />
+              </group>
+            ) : null}
+            {o.trim ? <mesh geometry={box(0.34, 2.0, 0.06, 0.02)} material={plastic(o.trim)} position={[0, 1, 0.51]} {...S} /> : null}
+            {o.sash ? <mesh geometry={box(2.06, 0.34, 1.06, 0.06)} material={plastic(o.sash)} position={[0, 0.25, 0]} {...S} /> : null}
+            {o.robe ? (
+              <>
+                <mesh geometry={box(2.1, 1.25, 1.12, 0.08)} material={shirtMats(o.robe)} position={[0, -0.5, 0]} rotation={[sit * -1.2, 0, 0]} {...S} />
+                {o.trim ? <mesh geometry={box(0.34, 1.2, 0.06, 0.02)} material={plastic(o.trim)} position={[0, -0.5, 0.58]} /> : null}
+              </>
+            ) : null}
+            {o.cape ? <mesh geometry={box(2.1, 2.6, 0.16, 0.06)} material={plastic(o.cape, 0.75)} position={[0, 0.75, -0.62]} rotation={[0.06, 0, 0]} {...S} /> : null}
+            {acc.includes("scarf") ? (
+              <>
+                <mesh geometry={box(1.5, 0.42, 1.12, 0.16)} material={cloth(o.accColor ?? "#1d1d20", "plain", "none", "", undefined, "knit")} position={[0, 1.92, 0.02]} {...S} />
+                <mesh geometry={box(0.42, 1.0, 0.14, 0.06)} material={cloth(o.accColor ?? "#1d1d20", "plain", "none", "", undefined, "knit")} position={[0.3, 1.35, 0.58]} rotation={[0.05, 0, 0.12]} {...S} />
+              </>
+            ) : null}
+            {acc.includes("bowNecklace") ? (
+              <>
+                <mesh geometry={torus(0.52, 0.018, 6, 28)} material={plastic(o.accColor ?? "#141414", 0.5)} position={[0, 2.0, 0.05]} rotation={[Math.PI / 2 - 0.25, 0, 0]} />
+                <Bow c={o.accColor ?? "#141414"} pos={[0, 1.85, 0.54]} s={0.9} />
+              </>
+            ) : null}
+          </group>
+          {/* lengan */}
+          {([-1, 1] as const).map((s) => {
+            const a = s < 0 ? pose.la : pose.ra;
+            return (
+              <group key={s} position={[s * B.armX, B.th * 0.975, 0]} rotation={[-a[0], 0, s * a[1]]}>
+                <group scale={B.armS}>
+                  <Arm o={o} s={s} sleeve={sleeve} />
+                </group>
+                {s > 0 && rh ? <group position={[0, -1.95 * B.armS[1], 0]}>{rh}</group> : null}
+                {s < 0 && lh ? <group position={[0, -1.95 * B.armS[1], 0]}>{lh}</group> : null}
+                {s > 0 && holding === "flag" ? <Flag t={flagT} /> : null}
+                {s > 0 && holding === "sword" ? (
+                  <group position={[0, -1.85, 0.2]} rotation={[Math.PI / 2, 0, 0]}>
+                    <mesh geometry={box(0.16, 2.6, 0.06, 0.02)} material={metal("#d6dbe0", 0.2)} position={[0, 1.4, 0]} {...S} />
+                    <mesh geometry={box(0.7, 0.14, 0.2, 0.04)} material={metal("#e2b84d")} position={[0, 0.1, 0]} {...S} />
+                  </group>
+                ) : null}
+                {s < 0 && holding === "scroll" ? (
+                  <mesh geometry={cyl(0.16, 0.16, 1.2, 16)} material={plastic("#f0e2bc")} position={[0, -1.9, 0.35]} rotation={[0, 0, Math.PI / 2]} {...S} />
+                ) : null}
+              </group>
+            );
+          })}
+          {/* kepala */}
+          <group position={[0, B.th + HEAD.h / 2 + 0.06, 0]} rotation={[-pose.hp, pose.hy, 0]}>
+            <mesh geometry={cyl(0.34, 0.38, 0.24, 20)} material={plastic(o.skin, 0.55)} position={[0, -HEAD.h / 2 - 0.04, 0]} />
+            <mesh geometry={headGeometry()} material={faceMaterial(o.skin, expr, o.face, o.eyes, o.brows, bags)} {...S} />
+            {o.beard && o.beardStyle === "full" ? (
+              <group>
+                {/* brewok: dagu + rahang + kumis, celah di mulut */}
+                <mesh geometry={box(1.3, 0.34, 0.36, 0.12)} material={hairMaterial(o.beard!)} position={[0, -0.55, 0.52]} {...S} />
+                {[-0.42, -0.14, 0.14, 0.42].map((x, i) => (
+                  <mesh key={`b${i}`} geometry={cyl(0, 0.2, 0.36, 4)} material={hairMaterial(o.beard!)} position={[x, -0.82, 0.48]} rotation={[Math.PI, (i * 0.7) % 1, 0]} {...S} />
+                ))}
+                {[-1, 1].map((k) => (
+                  <mesh key={k} geometry={box(0.2, 0.75, 0.9, 0.08)} material={hairMaterial(o.beard!)} position={[k * 0.67, -0.25, 0.1]} {...S} />
+                ))}
+                <mesh geometry={box(0.6, 0.12, 0.1, 0.05)} material={hairMaterial(o.beard!)} position={[0, -0.19, 0.63]} {...S} />
+                <mesh geometry={box(0.34, 0.12, 0.1, 0.04)} material={hairMaterial(o.beard!)} position={[0, -0.4, 0.63]} {...S} />
+              </group>
+            ) : o.beard ? (
+              <mesh geometry={box(1.1, 0.5, 0.34, 0.12)} material={plastic(o.beard, 0.8)} position={[0, -0.5, 0.56]} {...S} />
+            ) : null}
+            {o.hat === "none" ? <HatMesh o={o} /> : <group scale={[1.14, 1, 1.12]}><HatMesh o={o} /></group>}
+            {o.hat !== "none" && o.hair && o.hairStyle ? <mesh geometry={hairGeometry(o.hairStyle)} material={hairMaterial(o.hair)} {...S} /> : null}
+            <HeadAcc o={o} />
+          </group>
+        </group>
+      </group>
+    </group>
+  );
+};
+
+/** Ottoman-red flag on a pole held in the right hand; waves with t. */
+export const Flag: React.FC<{ t: number; color?: string; pole?: number }> = ({ t, color = "#c8102e", pole = 7 }) => (
+  <group position={[0, -1.85, 0.25]} rotation={[Math.PI / 2, 0, 0]}>
+    <mesh geometry={cyl(0.08, 0.08, pole, 10)} material={plastic("#6b4a2b")} position={[0, pole / 2 - 1.2, 0]} {...S} />
+    <mesh geometry={sphere(0.18, 12, 8)} material={metal("#e8c35a")} position={[0, pole - 1.1, 0]} />
+    <FlagCloth t={t} color={color} pos={[0, pole - 2.1, 0]} />
+  </group>
+);
+
+/** A flag made of a few hinged blocky strips (game-style waving). */
+export const FlagCloth: React.FC<{ t: number; color?: string; pos: [number, number, number]; w?: number; h?: number; emblem?: boolean }> = ({
+  t,
+  color = "#c8102e",
+  pos,
+  w = 3.2,
+  h = 2.0,
+  emblem = true,
+}) => {
+  const n = 5;
+  const sw = w / n;
+  let acc: React.ReactNode = null;
+  for (let i = n - 1; i >= 0; i--) {
+    const ang = Math.sin(t * 5 - i * 0.9) * 0.22;
+    acc = (
+      <group position={[i === 0 ? 0.08 : sw, 0, 0]} rotation={[0, ang, 0]}>
+        <mesh geometry={box(sw + 0.02, h, 0.07, 0.02)} material={plastic(color, 0.7)} position={[sw / 2, 0, 0]} castShadow />
+        {emblem && i === 2 ? (
+          <group position={[sw / 2, 0, 0]}>
+            <mesh geometry={torus(0.42, 0.11, 8, 28, Math.PI * 1.5)} material={plastic("#ffffff", 0.6)} rotation={[0, 0, Math.PI * 0.5]} position={[-0.05, 0, 0.05]} />
+            <mesh geometry={box(0.24, 0.24, 0.08, 0.02)} material={plastic("#ffffff", 0.6)} position={[0.35, 0, 0.05]} rotation={[0, 0, Math.PI / 4]} />
+          </group>
+        ) : null}
+        {acc}
+      </group>
+    );
+  }
+  return <group position={pos}>{acc}</group>;
+};
+
+export const glint = glow;
+
+// ── Cast ───────────────────────────────────────────────────────────────────
+export const CAST = {
+  fatih: { skin: "#d9a273", shirt: "#b3141f", sleeve: "#b3141f", pants: "#2a2f45", shoes: "#3a2616", robe: "#b3141f", sash: "#e2b84d", trim: "#e2b84d", hat: "turbanBig", hatColor: "#f6f3ec", hatTop: "#b3141f" },
+  fatihKid: { skin: "#dcaa7c", shirt: "#1f7a4d", pants: "#e9dfc6", shoes: "#5a3a1e", sash: "#e2b84d", hat: "turbanKid", hatColor: "#f6f3ec", hatTop: "#1f7a4d" },
+  fatihOld: { skin: "#cf9a6c", shirt: "#7a1520", pants: "#2a2f45", shoes: "#3a2616", robe: "#7a1520", sash: "#e2b84d", trim: "#e2b84d", hat: "turbanBig", hatColor: "#f6f3ec", hatTop: "#7a1520", beard: "#d9d6cf" },
+  baby: { skin: "#e3b38a", shirt: "#ffffff", pants: "#ffffff", hat: "none", hair: "#3a2414" },
+  murad: { skin: "#c99063", shirt: "#1d4f8c", pants: "#2a2f45", shoes: "#3a2616", robe: "#1d4f8c", sash: "#e2b84d", trim: "#e2b84d", hat: "turbanBig", hatColor: "#f6f3ec", hatTop: "#1d4f8c", beard: "#2b1a10" },
+  ulama: { skin: "#c48a5c", shirt: "#e9e2d0", pants: "#e9e2d0", shoes: "#5a3a1e", robe: "#e9e2d0", sash: "#2c6e49", hat: "turbanUlama", hatColor: "#ffffff", hatTop: "#2c6e49", beard: "#eeeeee" },
+  vizier: { skin: "#d39d6e", shirt: "#4d2a7a", pants: "#2a2f45", shoes: "#3a2616", robe: "#4d2a7a", sash: "#e2b84d", hat: "turban", hatColor: "#ffffff", hatTop: "#4d2a7a", beard: "#3a2414" },
+  janissary: { skin: "#d8a578", shirt: "#1f4fa3", pants: "#c8102e", shoes: "#e2b84d", sash: "#e2b84d", hat: "bork", hatColor: "#f4f1ea" },
+  janissary2: { skin: "#b9814f", shirt: "#c8102e", pants: "#1f4fa3", shoes: "#e2b84d", sash: "#e2b84d", hat: "bork", hatColor: "#f4f1ea" },
+  sailor: { skin: "#c9925f", shirt: "#ffffff", pants: "#1f4fa3", shoes: "#3a2616", sash: "#c8102e", hat: "fez", hatTop: "#c8102e" },
+  guard: { skin: "#e2b48c", shirt: "#7d1e6e", sleeve: "#7d1e6e", pants: "#4a4e57", shoes: "#3a2616", sash: "#e2b84d", hat: "helmet", hatTop: "#7d1e6e", cape: "#7d1e6e", hair: "#3a2414" },
+  // pemeran modern (gaya kaos + celana, mirip avatar game klasik)
+  // Godok: avatar referensi pertama Brian (rambut merah runcing, bekas luka di pipi, kaos putih, celana abu)
+  godok: { skin: "#f1d6c6", shirt: "#f2f2f0", shirtStyle: "tee", pants: "#b8bbc2", cuff: "#e8e8ea", belt: "#1b1b1e", shoes: "#141416", hat: "none", hair: "#c8161d", hairStyle: "spiky", face: "scar" },
+  hero: { skin: "#f1d6c6", shirt: "#f2f2f0", shirtStyle: "tee", pants: "#b8bbc2", cuff: "#e8e8ea", belt: "#1b1b1e", shoes: "#141416", hat: "none", hair: "#c8161d", hairStyle: "spiky", face: "bandage" },
+  kid: { skin: "#e8bb8f", shirt: "#2f7fd6", shirtStyle: "tee", print: "star", printColor: "#ffd21f", pants: "#2c3550", belt: "#1b1b1e", shoes: "#e23a2f", hat: "none", hair: "#2a1a10", hairStyle: "swoop" },
+  girl: { skin: "#f0caa6", shirt: "#ff7fb0", shirtStyle: "tee", print: "heart", printColor: "#ffffff", pants: "#3b4a8c", shoes: "#ffffff", soles: "#ff7fb0", hat: "none", hair: "#5a3420", hairStyle: "long", face: "blush" },
+  sporty: { skin: "#a8734c", shirt: "#1fa463", shirtStyle: "tank", print: "number", printColor: "#ffffff", pants: "#22252b", pantsStyle: "shorts", shoes: "#f7f7f7", soles: "#22252b", hat: "none", hair: "#111111", hairStyle: "buzz" },
+  worker: { skin: "#d39d6e", shirt: "#e3742a", shirtStyle: "long", print: "pocket", pants: "#3a5a8a", belt: "#4a2e18", shoes: "#5a3a1e", shoeStyle: "boot", hat: "none", hair: "#3a2414", hairStyle: "short", beard: "#3a2414" },
+  // pemeran dari karakter pilihan Brian (versi orisinal, terinspirasi gaya avatar mereka)
+  yaya: { body: "slim", skin: "#e9b48c", shirt: "#f7f3ec", shirtStyle: "tee", jacket: "#eee6d8", jacketButtons: "#a58e74", pants: "#4a3226", pantsStyle: "shorts", pantsPattern: "plaid", pantsPatternColor: "#2a1a12", warmers: "#ece8e2", shoes: "#3a2418", shoeStyle: "mary", hat: "none", hair: "#b9b2ad", hairStyle: "messyPony", eyes: "star", brows: "thin", face: "blush", acc: ["daisyClip"] },
+  zeke: { skin: "#dcdcd8", shirt: "#1f5f8c", shirtStyle: "tank", jacket: "#141416", jacketStyle: "vest", wristband: "#161618", pants: "#2a2a2e", pantsPattern: "denim", shoes: "#3e8a7a", hat: "none", hair: "#141214", hairStyle: "wavy", beard: "#141214", beardStyle: "full" },
+  arjune: { skin: "#e6c09a", shirt: "#2a2826", shirtStyle: "long", shirtPattern: "stripes", shirtPatternColor: "#6e655c", pants: "#1c1c1e", pantsPattern: "denim", cuff: "#4a4a4e", shoes: "#e8e8e8", soles: "#1c1c1e", hat: "none", hair: "#141216", hairStyle: "emo", eyes: "sharp", brows: "thin", acc: ["sunglassesHead", "crossEarrings", "scarf"], accColor: "#1c1c20" },
+  faw: { body: "slim", skin: "#f1dcd0", shirt: "#e8e0cc", shirtStyle: "tank", print: "pocket", pants: "#3e5470", pantsStyle: "shorts", pantsPattern: "denim", shoes: "#1c1c1e", shoeStyle: "chunky", soles: "#e8e8e8", hat: "none", hair: "#e3d6bf", hairStyle: "wavy", eyes: "anime", brows: "thin", face: "blush", acc: ["bowNecklace"] },
+  yin: { body: "slim", skin: "#f2ece8", shirt: "#141418", shirtStyle: "long", shirtPattern: "lace", shirtPatternColor: "#3a3a44", dress: "#141418", dressLen: 1.55, dressPattern: "lace", bellSleeves: true, pants: "#141418", shoes: "#0e0e10", shoeStyle: "mary", hat: "none", hair: "#e8e8ec", hairStyle: "bob", eyes: "droopy", brows: "thin", acc: ["veil", "bowNecklace"], accColor: "#101014" },
+  tobel: { body: "slim", skin: "#f2d2c0", shirt: "#fbfbfa", shirtStyle: "tank", crop: true, pants: "#f2f0ec", pantsPattern: "knit", shoes: "#f2f0ec", hat: "none", hair: "#121014", hairStyle: "curlyBob", eyes: "droopy", brows: "thin", face: "blush" },
+  mon: { body: "slim", skin: "#f3d9cc", shirt: "#f6f6f6", shirtStyle: "tee", shirtPattern: "stripes", shirtPatternColor: "#1a1a1c", overalls: "#1a1a1c", overallsPrint: "cat", pants: "#1a1a1c", pantsStyle: "shorts", thighStrap: "#111113", socks: "#ffffff", shoes: "#111113", shoeStyle: "mary", hat: "catCap", hatColor: "#2a2a2e", hair: "#f1eff0", hairStyle: "long", eyes: "anime", brows: "thin", face: "blush" },
+  cindy: { body: "slim", skin: "#f0caa6", shirt: "#f7f7f5", shirtStyle: "tee", tie: "#b3202a", dress: "#a81e26", dressLen: 0.62, dressPattern: "plaid", pants: "#f0caa6", pantsStyle: "shorts", socks: "#f8f8f6", socksHigh: true, shoes: "#5a3820", shoeStyle: "mary", hat: "boxHat", hatColor: "#1a1a1c", hair: "#9a7a5e", hairStyle: "pigtails", eyes: "anime", brows: "thin", face: "blush" },
+} satisfies Record<string, Outfit>;
