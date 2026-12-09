@@ -1,6 +1,6 @@
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR=48000; DUR=136.05; N=int(SR*DUR)
+SR=48000; DUR=138.43; N=int(SR*DUR)
 out=np.zeros(N); mus=np.zeros(N); amb=np.zeros(N)  # mus = musik sintetis lama (hanya untuk skala SFX), amb = dengung seram + terompet
 rng=np.random.default_rng(7)
 def R2(t):  # waktu shot -> VO v2 (baris Yin diperpanjang 4.24 -> 5.87 dtk)
@@ -137,24 +137,36 @@ sn*=env(len(sn),0.02,0.45)
 loud=sn[:int(1.6*SR)]; sn*=10**(-24/20)/np.sqrt((loud**2).mean())  # RMS tarikan ngorok ~ -24 dBFS (setara suara dialog)
 i=int(V5(38.42)*SR); mix[i:i+len(sn)]+=sn
 print('snore peak',np.abs(sn).max(),'mix peak',np.abs(mix).max())
-# ── musik latar dari Brian (stereo): mulai detik 13 (dari 0:07 lagu), turun saat dialog/ngorok, hilang saat adegan seram Yin,
-# berhenti mendadak di bunyi piringan tergores (reaksi kaget akhir)
-km=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","music/kokiri.m4a","-f","f32le","-ac","2","-ar",str(SR),"-"],capture_output=True).stdout,np.float32).astype(float).reshape(-1,2)
-START_V=13.0; SRC_OFF=7.0  # lagu masuk di detik 13 video, diputar dari detik 0:07 lagu (permintaan Brian)
-km=km[int(SRC_OFF*SR):]; a0=int(START_V*SR)
-kk=np.zeros((N,2)); n_=min(N-a0,len(km)); kk[a0:a0+n_]=km[:n_]
+# ── musik latar dari Brian (stereo)
+# lagu 1 (siang): masuk detik 13 video dari 0:07 lagu, turun saat dialog/ngorok, hilang saat adegan seram Yin,
+#   memudar bersama layar di transisi malam → pagi (VO 93,0–93,8)
+# lagu 2 (malam): adegan koridor pagi, masuk saat layar terang lagi (VO 94,0) dari 0:20 lagu, hilang saat Yaya datang
+def load2(f,off):
+    x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac","2","-ar",str(SR),"-"],capture_output=True).stdout,np.float32).astype(float).reshape(-1,2)
+    return x[int(off*SR):]
+def place(x,tv):
+    y=np.zeros((N,2)); a0=int(tv*SR); n_=min(N-a0,len(x)); y[a0:a0+n_]=x[:n_]; return y
+START_V=13.0; SRC_OFF=7.0
+NIGHT_V=94.0; NIGHT_OFF=20.0; NIGHT_DB=2.0  # lagu malam ±2 dB lebih pelan dari lagu siang → disamakan
 MUS_DB=-3.0; DUCK_DB=-6.0
 dm=np.ones(N)
 for l in lines:
     a=int(l['s']*SR); b=int(l['e']*SR); dm[a:b]=10**(DUCK_DB/20)
 a=int(V5(38.42)*SR); dm[a:a+int(3.0*SR)]=10**(DUCK_DB/20)  # ngorok Tobel
+dm=lp(dm,3,1)
 def ramp(t0,t1,v0,v1):  # kurva gain linear antara dua waktu VO
     x=np.ones(N); a,b=int(t0*SR),int(t1*SR); x[:a]=v0; x[a:b]=np.linspace(v0,v1,b-a); x[b:]=v1; return x
-c0,c1=R4(71.3),R4(84.3); cut=R4(132.38)
-sec=ramp(c0-0.5,c0,1,0)+ramp(c1,c1+1.2,0,1)  # 1 → 0 sebelum adegan seram, 0 → 1 sesudahnya
-sec=np.clip(sec,0,1)
-dm=lp(dm,3,1)*sec*ramp(START_V,START_V+0.3,0,1)*ramp(cut-0.04,cut,1,0)
-kk*=(10**(MUS_DB/20)*dm)[:,None]
+c0,c1=R4(71.3),R4(84.3); yaya=R4(106.6)
+sec=np.clip(ramp(c0-0.5,c0,1,0)+ramp(c1,c1+1.2,0,1),0,1)  # 1 → 0 sebelum adegan seram, 0 → 1 sesudahnya
+day=place(load2("music/kokiri.m4a",SRC_OFF),START_V)*(10**(MUS_DB/20)*dm*sec*ramp(START_V,START_V+0.3,0,1)*ramp(93.0,93.8,1,0))[:,None]
+night=place(load2("music/kokiri_night.mp3",NIGHT_OFF),NIGHT_V)*(10**((MUS_DB+NIGHT_DB)/20)*dm*ramp(NIGHT_V,NIGHT_V+1.2,0,1)*ramp(yaya,yaya+0.8,1,0))[:,None]
+kk=day+night
+print('yaya datang (VO)',round(yaya,2))
+# kicau burung saat koridor kosong muncul (waktu VO langsung)
+for k in np.arange(94.3,95.6,0.3):
+    if rng.random()<0.8:
+        d=0.09; f=np.linspace(3200+rng.random()*800,4200+rng.random()*900,int(d*SR)); x=tone(f,d)*env(int(d*SR),0.005,0.03)
+        i0=int((k+rng.random()*0.1)*SR); mix[i0:i0+len(x)]+=x*0.12*g
 # perata: bagian lagu yang keras (mis. montase tanpa dialog) dibatasi ±−36 dBFS RMS agar musik tetap di latar
 lv=lp((kk**2).mean(1),2.5,2); lv=10*np.log10(np.maximum(lv,1e-12))
 kk*=np.minimum(1,10**((-36.0-lv)/20))[:,None]

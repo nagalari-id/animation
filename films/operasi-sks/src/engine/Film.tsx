@@ -220,6 +220,8 @@ export type FilmConfig = {
   caption?: Partial<CaptionStyle>;
   /** Opsional: petakan waktu VO ke waktu shot (mis. bila satu baris VO diganti dengan yang lebih panjang). Caption tetap memakai waktu VO. */
   remap?: (T: number) => number;
+  /** Opsional: kegelapan layar 0..1 menurut waktu VO, untuk transisi pudar ke hitam antar adegan (caption tetap di atasnya). */
+  dip?: (T: number) => number;
 };
 
 export type FilmProps = { withVo?: boolean; startAt?: number };
@@ -256,6 +258,7 @@ export const createFilm = (cfg: FilmConfig) => {
             >
               <Scene shots={cfg.shots} T={cfg.remap ? cfg.remap(T) : T} end={cfg.remap ? cfg.remap(end) : end} frame={frame} />
             </ThreeCanvas>
+            {cfg.dip && cfg.dip(T) > 0 ? <AbsoluteFill style={{ backgroundColor: "#000", opacity: clamp(cfg.dip(T)) }} /> : null}
             <div style={{ position: "absolute", inset: 0, width: 1080, height: 1920, transform: `scale(${width / 1080})`, transformOrigin: "0 0" }}>
               <Caption T={T} captions={cfg.captions} st={st} />
             </div>

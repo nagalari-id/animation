@@ -23,7 +23,7 @@ L=[
 ("YIN","yin:yin",0.0,7.54,0.90,"Mitokondria... retikulum endoplasma... nukleus..."),
 ("G3","godok",18.84,22.78,1.30,"Yin! Lo lagi baca rangkuman Biologi apa lagi manggil penghuni komplek sebelah?!"),
 ("M2","mon",32.50,38.95,1.30,"Ini intisari paling penting yang udah aku rangkum. Tinggal 3 jam lagi sebelum berangkat. Ayo hafalin bareng-bareng!"),
-("Z2","zeke",100.90,108.78,3.60,"Gila, nggak sia-sia begadang semalaman. Semua rumus Matematika sama Biologi udah nempel permanen di kepala gue!"),
+("Z2","zeke",100.90,108.78,5.98,"Gila, nggak sia-sia begadang semalaman. Semua rumus Matematika sama Biologi udah nempel permanen di kepala gue!"),
 ("G4","godok",22.90,26.10,0.35,"Sama! Pengawas bakal kaget ngeliat nilai kita hari ini!"),
 ("Y3","yaya:yaya",0.45,5.05,0.70,"Kalian abis kesurupan massal apa gimana? Kok tampang udah kayak mayat hidup semua?"),
 ("A2","arjune",48.60,53.90,0.35,"Biasa, Ya. Abis maraton ngapalin Matematika sama Biologi buat UAS hari ini."),

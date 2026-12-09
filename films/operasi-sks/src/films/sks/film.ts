@@ -26,4 +26,4 @@ const paceRemap = (T: number) => {
   return b + (T - a);
 };
 const tobRemap = (T: number) => (T < 38.3 ? T : T < 41.34 ? 38.3 + ((T - 38.3) * 1.3) / 3.04 : T - 1.74);
-export const OperasiSKS = createFilm({ shots: SHOTS, captions: CAPTIONS, vo: "audio/vo.wav", offset: 0, voLen: 130.24, tail: 5.6, remap: (T) => yinRemap(pisRemap(tobRemap(paceRemap(T)))) });
+export const OperasiSKS = createFilm({ shots: SHOTS, captions: CAPTIONS, vo: "audio/vo.wav", offset: 0, voLen: 132.62, tail: 5.6, dip: (T) => (T < 93.0 || T > 94.9 ? 0 : T < 93.8 ? (T - 93.0) / 0.8 : T < 94.0 ? 1 : 1 - (T - 94.0) / 0.9), remap: (T) => yinRemap(pisRemap(tobRemap(paceRemap(T)))) });

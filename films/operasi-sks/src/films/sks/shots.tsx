@@ -402,6 +402,8 @@ export const SHOTS: ShotDef[] = [
   { at: 93.95, ...montage("pisang") },
   { at: 94.4, set: "room", look: "nightIn", cam: { p: [[8, 10.8, 11.5], [5, 9.5, 8]], t: [[-3, 4, -4.5], [-3, 4, -4.5]], fov: [62, 56] }, render: ({ T }) => <Room T={T} /> },
   // ── SCENE 5: koridor pagi ──
+  // shot pembuka koridor kosong saat layar terang lagi (waktu shot 95.25–95.30 direntang ±1,6 dtk VO lewat pace.json)
+  { at: 95.25, set: "hall", look: "golden", cam: { p: [[2.2, 7.6, 12], [1.8, 7.2, 8.5]], t: [[-0.8, 3.2, -30], [-0.8, 3.2, -30]], fov: [50, 48], ease: "lin" }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} only={[]} /> },
   {
     at: 95.3,
     set: "hall",

@@ -34,6 +34,11 @@
   Skala SFX tetap dihitung dari campuran lama agar volume efek tidak berubah. Ukuran: musik ±14 LU di bawah dialog, ±10 LU di jeda.
 - Revisi 8 (9 Des): lagu masuk di detik 13 video (setelah hook), diputar dari detik 0:07 lagu, MUS_DB −3 (turun 6 dB),
   plus perata (RMS 1 dtk dibatasi −36 dBFS). Hasil ukur: musik ±20 LU di bawah dialog, ±13 LU di montase tanpa dialog.
+- Revisi 9 (9 Des): transisi pelan malam → pagi (1:32). VO diberi jeda +2,38 dtk sebelum Z2 (gap 5,98 di build_vo.py).
+  Shot lebar ruang tamu direntang (VO 92,51–94,0, layar pudar ke hitam 93,0–93,8 lewat opsi baru `dip` di createFilm),
+  lalu shot koridor kosong (waktu shot 95,25–95,30 direntang ke VO 94,0–95,6, cast disembunyikan, terang lagi 94,0–94,9,
+  kicau burung) sebelum rombongan + Z2 di 95,65. Musik: lagu siang pudar bersama layar; lagu malam kiriman Brian
+  (`music/kokiri_night.mp3`, tidak di repo) mulai 94,0 dari 0:20 lagu, hilang (0,8 dtk) saat Yaya datang (shot 106,6).
 - Alat `tools/*.py` dijalankan dari folder kerja yang berisi `vo/` (vo.mp3, yin_new.wav) dan folder proyek; model ASR di `M=` (sherpa-onnx whisper-small).
 - Musik + SFX orisinal hasil sintesis `tools/sfx.py` → `public/audio/sfx.wav` (sirene, detak jam, BGM komedi, dengkur,
   lampu kedip + angin, jam berdentang 3x, burung pagi, piringan tergores, gedebuk pingsan, terompet sedih).
