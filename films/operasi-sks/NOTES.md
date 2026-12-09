@@ -32,6 +32,8 @@
   tools/sfx.py kini menulis sfx.wav stereo: SFX mono −3 dB per kanal (setara aformat ffmpeg) + lagu stereo. Lagu mulai detik 0,
   +3 dB, turun −6 dB saat dialog dan ngorok, hilang di adegan seram Yin (dengung tetap), berhenti di bunyi piringan tergores.
   Skala SFX tetap dihitung dari campuran lama agar volume efek tidak berubah. Ukuran: musik ±14 LU di bawah dialog, ±10 LU di jeda.
+- Revisi 8 (9 Des): lagu masuk di detik 13 video (setelah hook), diputar dari detik 0:07 lagu, MUS_DB −3 (turun 6 dB),
+  plus perata (RMS 1 dtk dibatasi −36 dBFS). Hasil ukur: musik ±20 LU di bawah dialog, ±13 LU di montase tanpa dialog.
 - Alat `tools/*.py` dijalankan dari folder kerja yang berisi `vo/` (vo.mp3, yin_new.wav) dan folder proyek; model ASR di `M=` (sherpa-onnx whisper-small).
 - Musik + SFX orisinal hasil sintesis `tools/sfx.py` → `public/audio/sfx.wav` (sirene, detak jam, BGM komedi, dengkur,
   lampu kedip + angin, jam berdentang 3x, burung pagi, piringan tergores, gedebuk pingsan, terompet sedih).

@@ -137,11 +137,13 @@ sn*=env(len(sn),0.02,0.45)
 loud=sn[:int(1.6*SR)]; sn*=10**(-24/20)/np.sqrt((loud**2).mean())  # RMS tarikan ngorok ~ -24 dBFS (setara suara dialog)
 i=int(V5(38.42)*SR); mix[i:i+len(sn)]+=sn
 print('snore peak',np.abs(sn).max(),'mix peak',np.abs(mix).max())
-# ── musik latar dari Brian (stereo): mulai dari detik 0, turun saat dialog/ngorok, hilang saat adegan seram Yin,
+# ── musik latar dari Brian (stereo): mulai detik 13 (dari 0:07 lagu), turun saat dialog/ngorok, hilang saat adegan seram Yin,
 # berhenti mendadak di bunyi piringan tergores (reaksi kaget akhir)
 km=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","music/kokiri.m4a","-f","f32le","-ac","2","-ar",str(SR),"-"],capture_output=True).stdout,np.float32).astype(float).reshape(-1,2)
-kk=np.zeros((N,2)); kk[:min(N,len(km))]=km[:N]
-MUS_DB=3.0; DUCK_DB=-6.0
+START_V=13.0; SRC_OFF=7.0  # lagu masuk di detik 13 video, diputar dari detik 0:07 lagu (permintaan Brian)
+km=km[int(SRC_OFF*SR):]; a0=int(START_V*SR)
+kk=np.zeros((N,2)); n_=min(N-a0,len(km)); kk[a0:a0+n_]=km[:n_]
+MUS_DB=-3.0; DUCK_DB=-6.0
 dm=np.ones(N)
 for l in lines:
     a=int(l['s']*SR); b=int(l['e']*SR); dm[a:b]=10**(DUCK_DB/20)
@@ -151,8 +153,11 @@ def ramp(t0,t1,v0,v1):  # kurva gain linear antara dua waktu VO
 c0,c1=R4(71.3),R4(84.3); cut=R4(132.38)
 sec=ramp(c0-0.5,c0,1,0)+ramp(c1,c1+1.2,0,1)  # 1 → 0 sebelum adegan seram, 0 → 1 sesudahnya
 sec=np.clip(sec,0,1)
-dm=lp(dm,3,1)*sec*ramp(0,0.3,0,1)*ramp(cut-0.04,cut,1,0)
+dm=lp(dm,3,1)*sec*ramp(START_V,START_V+0.3,0,1)*ramp(cut-0.04,cut,1,0)
 kk*=(10**(MUS_DB/20)*dm)[:,None]
+# perata: bagian lagu yang keras (mis. montase tanpa dialog) dibatasi ±−36 dBFS RMS agar musik tetap di latar
+lv=lp((kk**2).mean(1),2.5,2); lv=10*np.log10(np.maximum(lv,1e-12))
+kk*=np.minimum(1,10**((-36.0-lv)/20))[:,None]
 st=np.stack([mix*np.sqrt(0.5)]*2,1)+kk  # mono SFX → stereo pada −3 dB per kanal (sama seperti aformat ffmpeg)
 print('music peak',np.abs(kk).max(),'stereo peak',np.abs(st).max())
 sf.write('public/audio/sfx.wav',st.astype(np.float32),SR)
