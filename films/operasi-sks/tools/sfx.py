@@ -1,6 +1,6 @@
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR=48000; DUR=135.08; N=int(SR*DUR)
+SR=48000; DUR=136.05; N=int(SR*DUR)
 out=np.zeros(N); mus=np.zeros(N)
 rng=np.random.default_rng(7)
 def R2(t):  # waktu shot -> VO v2 (baris Yin diperpanjang 4.24 -> 5.87 dtk)

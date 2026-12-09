@@ -24,6 +24,10 @@
   Pacing: jeda antar baris dipangkas (total ±5 dtk, VO 135,08 dtk) dan dipetakan ke waktu shot lama lewat `pace.json`
   (pasangan [waktu VO v5, waktu VO v4]) → `paceRemap` di film.ts dan `V5()` di tools/sfx.py. Shot panjang dipecah
   (4,2 · 24,05 · 103,3/104,7 · 129,1/130,45/131,3), rata-rata shot 2,15 → 1,99 dtk. Lead-in Yin menyembunyikan Pisang (menghalangi).
+- Revisi 6 (9 Des): suara Yaya (Y3, Y4) diganti `vo/yaya_new.wav` (sumber `yaya`); Y4 kini "Hari ini itu, jadwalnya …".
+  File WAV ini header-nya salah: `ffmpeg -ss` sebelum `-i` mendarat di 2× waktu, jadi potong dari hasil decode utuh (build_vo sudah begitu).
+  Caption Y3/Y4 diset manual dari jendela ASR bertumbuh + puncak suku kata. `pace.json` kini [waktu VO v6, waktu VO v4]
+  (peta v6→v5 per frasa Yaya digabung dengan peta v5→v4), voLen 130,24, total 135,9 dtk.
 - Alat `tools/*.py` dijalankan dari folder kerja yang berisi `vo/` (vo.mp3, yin_new.wav) dan folder proyek; model ASR di `M=` (sherpa-onnx whisper-small).
 - Musik + SFX orisinal hasil sintesis `tools/sfx.py` → `public/audio/sfx.wav` (sirene, detak jam, BGM komedi, dengkur,
   lampu kedip + angin, jam berdentang 3x, burung pagi, piringan tergores, gedebuk pingsan, terompet sedih).

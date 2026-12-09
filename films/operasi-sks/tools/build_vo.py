@@ -7,7 +7,7 @@ x=np.frombuffer(raw,np.float32).copy()
 def load(f):
     r=subprocess.run(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True).stdout
     return np.frombuffer(r,np.float32).copy()
-SRC={"main":x,"yin":load("vo/yin_new.wav"),"pisang":load("vo/pisang.mp3"),"cindy":load("vo/cindy_new.wav")}
+SRC={"main":x,"yin":load("vo/yin_new.wav"),"pisang":load("vo/pisang.mp3"),"cindy":load("vo/cindy_new.wav"),"yaya":load("vo/yaya_new.wav")}
 TARGET_DB=-19.0  # RMS bagian bersuara, sama untuk semua tokoh
 # id, speaker, src start, src end, pre-gap, caption text
 L=[
@@ -25,9 +25,9 @@ L=[
 ("M2","mon",32.50,38.95,1.30,"Ini intisari paling penting yang udah aku rangkum. Tinggal 3 jam lagi sebelum berangkat. Ayo hafalin bareng-bareng!"),
 ("Z2","zeke",100.90,108.78,3.60,"Gila, nggak sia-sia begadang semalaman. Semua rumus Matematika sama Biologi udah nempel permanen di kepala gue!"),
 ("G4","godok",22.90,26.10,0.35,"Sama! Pengawas bakal kaget ngeliat nilai kita hari ini!"),
-("Y3","yaya",71.80,76.60,0.70,"Kalian abis kesurupan massal apa gimana? Kok tampang udah kayak mayat hidup semua?"),
+("Y3","yaya:yaya",0.45,5.05,0.70,"Kalian abis kesurupan massal apa gimana? Kok tampang udah kayak mayat hidup semua?"),
 ("A2","arjune",48.60,53.90,0.35,"Biasa, Ya. Abis maraton ngapalin Matematika sama Biologi buat UAS hari ini."),
-("Y4","yaya",76.70,89.00,1.50,"Hari ini jadwalnya UAS Penjaskes, praktik lari keliling lapangan sepuluh putaran, sama Seni Budaya nyanyi lagu daerah. Matematika sama Biologi baru diuji minggu depan."),
+("Y4","yaya:yaya",6.10,19.30,1.50,"Hari ini itu, jadwalnya UAS Penjaskes, praktik lari keliling lapangan sepuluh putaran, sama Seni Budaya nyanyi lagu daerah. Matematika sama Biologi baru diuji minggu depan."),
 ]
 TAIL=6.0
 hop=441
