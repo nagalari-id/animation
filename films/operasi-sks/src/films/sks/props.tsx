@@ -9,7 +9,7 @@ import { clamp, mulberry32, type V3 } from "../../engine/util.ts";
 // ── tekstur tulisan (papan tulis, layar HP, jam, kartu) ─────────────────────
 type Line = { t: string; size: number; color?: string; y?: number; x?: number; align?: CanvasTextAlign };
 const texCache = new Map<string, MeshStandardMaterial | MeshBasicMaterial>();
-export const textMat = (key: string, w: number, h: number, bg: string, lines: Line[], opts: { basic?: boolean; border?: string; transparent?: boolean } = {}) => {
+export const textMat = (key: string, w: number, h: number, bg: string, lines: Line[], opts: { basic?: boolean; border?: string; transparent?: boolean; draw?: (g: CanvasRenderingContext2D) => void } = {}) => {
   const hit = texCache.get(key);
   if (hit) return hit;
   const c = document.createElement("canvas");
@@ -25,6 +25,7 @@ export const textMat = (key: string, w: number, h: number, bg: string, lines: Li
     g.lineWidth = 14;
     g.strokeRect(7, 7, w - 14, h - 14);
   }
+  if (opts.draw) opts.draw(g);
   let y = 0;
   for (const l of lines) {
     g.font = `800 ${l.size}px RobCaption, sans-serif`;
@@ -115,18 +116,30 @@ export const PhoneInHand: React.FC<{ screen: MeshStandardMaterial | MeshBasicMat
 );
 
 export const scheduleScreen = () =>
-  textMat("phone-schedule", 520, 1040, "#f4f6fb", [
-    { t: "JADWAL UAS", size: 58, color: "#1d4f8c", y: 90 },
-    { t: "HARI INI", size: 46, color: "#e23a2f", y: 160 },
-    { t: "07.30  PENJASKES", size: 40, color: "#1a1a1a", y: 300 },
-    { t: "Lari keliling", size: 36, color: "#555", y: 360 },
-    { t: "lapangan 10x", size: 36, color: "#555", y: 410 },
-    { t: "10.00  SENI BUDAYA", size: 40, color: "#1a1a1a", y: 540 },
-    { t: "Nyanyi lagu", size: 36, color: "#555", y: 600 },
-    { t: "daerah", size: 36, color: "#555", y: 650 },
-    { t: "MINGGU DEPAN:", size: 38, color: "#e23a2f", y: 820 },
-    { t: "MTK & BIOLOGI", size: 44, color: "#1a1a1a", y: 890 },
-  ], { basic: true });
+  textMat("phone-schedule-v3", 520, 1040, "#c9d3e0", [
+    { t: "JADWAL UAS", size: 70, color: "#ffffff", y: 95 },
+    { t: "HARI INI", size: 54, color: "#ffd21f", y: 175 },
+    { t: "07.30", size: 46, color: "#c8161d", y: 290 },
+    { t: "PENJASKES", size: 64, color: "#111111", y: 350 },
+    { t: "Lari keliling", size: 42, color: "#2a2a2a", y: 415 },
+    { t: "lapangan 10x", size: 42, color: "#2a2a2a", y: 465 },
+    { t: "10.00", size: 46, color: "#c8161d", y: 580 },
+    { t: "SENI BUDAYA", size: 60, color: "#111111", y: 640 },
+    { t: "Nyanyi lagu daerah", size: 42, color: "#2a2a2a", y: 705 },
+    { t: "MINGGU DEPAN:", size: 46, color: "#c8161d", y: 840 },
+    { t: "MTK & BIOLOGI", size: 58, color: "#111111", y: 910 },
+  ], {
+    basic: true,
+    draw: (g) => {
+      g.fillStyle = "#0f3a73";
+      g.fillRect(0, 0, 520, 220);
+      g.fillStyle = "#e4e9f0";
+      g.fillRect(24, 240, 472, 260);
+      g.fillRect(24, 530, 472, 220);
+      g.fillStyle = "#ffe7a8";
+      g.fillRect(24, 785, 472, 175);
+    },
+  });
 
 // ── efek kecil ──────────────────────────────────────────────────────────────
 /** Huruf Z mengambang (tidur). */
@@ -247,22 +260,44 @@ export const Whiteboard: React.FC<{ pos: V3; variant: "sks" | "kisi" | "foto" }>
   </group>
 );
 
-const Clock: React.FC<{ pos: V3; hour: number; minute: number; s?: number }> = ({ pos, hour, minute, s = 1 }) => {
-  const face = textMat("clockface", 256, 256, "#fbfaf4", [
-    { t: "12", size: 40, y: 36 },
-    { t: "3", size: 40, y: 128, x: 222 },
-    { t: "6", size: 40, y: 222 },
-    { t: "9", size: 40, y: 128, x: 34 },
-  ]);
-  const ha = -((hour % 12) + minute / 60) / 12 * Math.PI * 2;
-  const ma = -(minute / 60) * Math.PI * 2;
+/** Muka jam bulat digambar di kanvas (angka tegak), dipasang sebagai panel datar. */
+export const clockFaceMat = () => {
+  const key = "clockface-v2";
+  return textMat(key, 512, 512, "none", [], { transparent: true, draw: (g) => {
+    g.fillStyle = "#2a2a2e"; g.beginPath(); g.arc(256, 256, 250, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#fbfaf4"; g.beginPath(); g.arc(256, 256, 222, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#1a1a1a"; g.textAlign = "center"; g.textBaseline = "middle";
+    for (let h = 1; h <= 12; h++) {
+      const a = (h / 12) * Math.PI * 2;
+      const big = h % 3 === 0;
+      g.font = `800 ${big ? 64 : 40}px RobCaption, sans-serif`;
+      g.fillText(String(h), 256 + Math.sin(a) * 175, 256 - Math.cos(a) * 175 + 3);
+    }
+    for (let i = 0; i < 60; i++) {
+      const a = (i / 60) * Math.PI * 2, r0 = i % 5 ? 210 : 200;
+      g.strokeStyle = "#555"; g.lineWidth = i % 5 ? 3 : 6;
+      g.beginPath(); g.moveTo(256 + Math.sin(a) * r0, 256 - Math.cos(a) * r0); g.lineTo(256 + Math.sin(a) * 218, 256 - Math.cos(a) * 218); g.stroke();
+    }
+  } });
+};
+
+/** Jarum jam: sudut searah jarum jam dari angka 12. */
+const Hand: React.FC<{ a: number; len: number; w: number; z: number; color?: string }> = ({ a, len, w, z, color = "#141414" }) => (
+  <group rotation={[0, 0, -a]} position={[0, 0, z]}>
+    <mesh geometry={box(w, len, 0.04, 0.01)} material={plastic(color)} position={[0, len / 2 - 0.08, 0]} />
+  </group>
+);
+
+export const Clock: React.FC<{ pos: V3; hour: number; minute: number; s?: number }> = ({ pos, hour, minute, s = 1 }) => {
+  const ha = (((hour % 12) + minute / 60) / 12) * Math.PI * 2;
+  const ma = (minute / 60) * Math.PI * 2;
   return (
     <group position={pos} scale={s}>
-      <mesh geometry={cyl(1.25, 1.25, 0.2, 40)} material={plastic("#2a2a2e", 0.4)} rotation={[Math.PI / 2, 0, 0]} />
-      <mesh geometry={cyl(1.1, 1.1, 0.02, 40)} material={face} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.11]} />
-      <mesh geometry={box(0.1, 0.6, 0.04, 0.01)} material={plastic("#141414")} position={[Math.sin(-ha) * 0.3, Math.cos(-ha) * 0.3, 0.15]} rotation={[0, 0, ha]} />
-      <mesh geometry={box(0.07, 0.9, 0.04, 0.01)} material={plastic("#141414")} position={[Math.sin(-ma) * 0.45, Math.cos(-ma) * 0.45, 0.17]} rotation={[0, 0, ma]} />
-      <mesh geometry={sphere(0.07, 12, 8)} material={plastic("#e23a2f")} position={[0, 0, 0.2]} />
+      <mesh geometry={cyl(1.3, 1.3, 0.2, 40)} material={plastic("#2a2a2e", 0.4)} rotation={[Math.PI / 2, 0, 0]} />
+      <Card m={clockFaceMat()} w={2.6} h={2.6} pos={[0, 0, 0.12]} />
+      <Hand a={ha} len={0.62} w={0.11} z={0.16} />
+      <Hand a={ma} len={0.95} w={0.07} z={0.19} />
+      <mesh geometry={sphere(0.08, 12, 8)} material={plastic("#e23a2f")} position={[0, 0, 0.22]} />
     </group>
   );
 };
@@ -341,7 +376,8 @@ export const LivingRoom: React.FC<{ T: number; board: "sks" | "kisi" | "foto"; l
       {/* buku berserakan */}
       {books.map((b, i) => {
         const nearTable = Math.abs(b.x) < 4.5 && Math.abs(b.z + 1) < 3;
-        if (nearTable) return null;
+        const underNote = Math.abs(b.x) < 3.4 && b.z > 2.4 && b.z < 9.8; // area sisipan buku catatan
+        if (nearTable || underNote) return null;
         return b.open ? (
           <group key={i} position={[b.x, 0.12, b.z]} rotation={[0, b.yaw, 0]} scale={0.8}>
             <mesh geometry={box(2.6, 0.1, 1.7, 0.03)} material={plastic(b.c)} castShadow />

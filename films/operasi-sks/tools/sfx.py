@@ -1,12 +1,12 @@
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR=48000; DUR=140.0; N=int(SR*DUR)
+SR=48000; DUR=140.04; N=int(SR*DUR)
 out=np.zeros(N); mus=np.zeros(N)
 rng=np.random.default_rng(7)
 def R(t):  # waktu lama -> baru (baris Yin diperpanjang 4.24 -> 5.87 dtk)
     if t<72.44: return t
-    if t<76.68: return 72.44+(t-72.44)*5.87/4.24
-    return t+1.63
+    if t<76.68: return 72.47+(t-72.44)*5.87/4.24
+    return t+1.66
 def put(buf,t,x,g=1.0):
     i=int(R(t)*SR); j=min(N,i+len(x)); 
     if i<N: buf[i:j]+=x[:j-i]*g
@@ -67,7 +67,7 @@ for k in [38.0,38.85]:
     n=lp(noise(0.7),300)*np.sin(np.linspace(0,np.pi,int(0.7*SR)))**2; put(out,k,n,1.2)
 # stabilo mencicit + stiker pop
 for k in np.arange(32.4,34.6,0.35): put(out,k,bp(noise(0.12),2500,6000)*env(int(0.12*SR),0.01,0.05),0.25)
-put(out,34.7,pluck(880,0.15,25,'sine')+pluck(1320,0.15,25,'sine'),0.4)
+put(out,34.66,pluck(880,0.15,25,'sine')+pluck(1320,0.15,25,'sine'),0.4)
 put(out,28.35,pluck(1046,0.4,8,'sine')+pluck(1568,0.4,8,'sine'),0.25)
 put(out,29.5,pluck(784,0.3,8,'sq')*0.4,0.25)
 # ── adegan 3
@@ -75,7 +75,7 @@ put(out,45.6,bp(noise(1.2),1500,7000)*env(int(1.2*SR),0.05,0.6),0.25)
 for k in np.arange(47.8,50.9,0.28): put(out,k,bp(noise(0.12),200,1200)*env(int(0.12*SR),0.005,0.08),0.4)
 put(out,47.85,tone(np.linspace(900,1000,int(0.6*SR)),0.6,'sine')*env(int(0.6*SR),0.05,0.2),0.12)
 put(out,50.95,whoosh(0.35),0.6); put(out,51.0,lp(noise(0.25),150)*np.exp(-np.arange(int(0.25*SR))/SR*15)*4,0.6)
-for k in np.arange(64.4,66.0,0.2): put(out,k,bp(noise(0.15),1800,5000)*env(int(0.15*SR),0.01,0.05),0.18)
+for k in np.arange(63.8,65.2,0.2): put(out,k,bp(noise(0.15),1800,5000)*env(int(0.15*SR),0.01,0.05),0.18)
 put(out,70.9,pluck(220,0.3,10,'saw'),0.15)
 # lampu kedip + angin
 bz=(tone(120,3.6,'saw')*0.4); bz=bz*(np.sin(2*np.pi*13*np.arange(len(bz))/SR)>0); put(out,76.6,lp(bz,2000)*env(len(bz),0.02,0.3),0.12)
@@ -105,12 +105,12 @@ for i,(m,dd) in enumerate([(62,0.45),(61,0.45),(60,0.45),(59,1.2)]):
     put(mus,t0,x,0.12)
 # duck musik di bawah VO
 import json
-lines=json.load(open('../vo/lines.json'))['lines']
+lines=json.load(open('vo/lines.json'))['lines']
 duck=np.ones(N)
 for l in lines:
     a=int(l['s']*SR); b=int(l['e']*SR); duck[a:b]=0.55
 duck=lp(duck,3,1)
 mix=out+mus*duck
 mix=mix/np.max(np.abs(mix))*0.6
-sf.write('/home/claude/sks/public/audio/sfx.wav',mix.astype(np.float32),SR)
+sf.write('public/audio/sfx.wav',mix.astype(np.float32),SR)
 print('ok',len(mix)/SR)

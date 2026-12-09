@@ -4,7 +4,7 @@ import type { ShotDef } from "../../engine/Film.tsx";
 import { box } from "../../engine/geo.ts";
 import { glow, plastic } from "../../engine/mats.ts";
 import { clamp, easeOut, pop, type V3 } from "../../engine/util.ts";
-import { CorridorCast, HOME, RoomCast, cheadY, cpos, head, zOff, type Name } from "./cast.tsx";
+import { CorridorCast, HOME, NAMES, RoomCast, cheadY, cpos, head, zOff, type Name } from "./cast.tsx";
 import { Card, Corridor, LivingRoom, Motes, SpeedBurst, textMat } from "./props.tsx";
 
 // ── set per waktu ───────────────────────────────────────────────────────────
@@ -78,10 +78,47 @@ const Choices: React.FC<{ T: number }> = ({ T }) => {
   );
 };
 
-const bunnyMat = () => {
-  const key = "bunny";
-  return textMat(key, 256, 256, "none", [{ t: "( •ᴥ• )", size: 50, color: "#e23a7a", y: 150 }, { t: "∩ ∩", size: 70, color: "#e23a7a", y: 70 }], { basic: true, transparent: true });
-};
+const bunnyMat = () =>
+  textMat("bunny-v2", 256, 256, "none", [], {
+    basic: true,
+    transparent: true,
+    draw: (g) => {
+      // stiker kelinci digambar dengan bentuk (tanpa glyph khusus)
+      const ell = (x: number, y: number, rx: number, ry: number, rot: number, fill: string) => {
+        g.beginPath();
+        g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
+        g.fillStyle = fill;
+        g.fill();
+      };
+      g.lineJoin = "round";
+      // pinggiran putih stiker
+      ell(128, 150, 96, 86, 0, "#ffffff");
+      ell(88, 66, 34, 66, -0.25, "#ffffff");
+      ell(168, 66, 34, 66, 0.25, "#ffffff");
+      // kepala & telinga pink
+      ell(88, 70, 24, 56, -0.25, "#ff8fc0");
+      ell(168, 70, 24, 56, 0.25, "#ff8fc0");
+      ell(88, 76, 11, 38, -0.25, "#ffd0e4");
+      ell(168, 76, 11, 38, 0.25, "#ffd0e4");
+      ell(128, 152, 84, 74, 0, "#ff8fc0");
+      // mata, pipi, hidung, mulut
+      ell(98, 142, 11, 14, 0, "#2a1a22");
+      ell(158, 142, 11, 14, 0, "#2a1a22");
+      ell(102, 137, 4, 4, 0, "#ffffff");
+      ell(162, 137, 4, 4, 0, "#ffffff");
+      ell(78, 172, 14, 9, 0, "#ff5a8f");
+      ell(178, 172, 14, 9, 0, "#ff5a8f");
+      ell(128, 164, 8, 6, 0, "#c8306a");
+      g.strokeStyle = "#2a1a22";
+      g.lineWidth = 5;
+      g.beginPath();
+      g.moveTo(128, 170);
+      g.quadraticCurveTo(118, 186, 108, 178);
+      g.moveTo(128, 170);
+      g.quadraticCurveTo(138, 186, 148, 178);
+      g.stroke();
+    },
+  });
 const Notebook: React.FC<{ T: number }> = ({ T }) => {
   const cols = ["#ff5aa0", "#ffd21f", "#5ad06a", "#4ab0ff", "#ff8a2a", "#b06aff"];
   const title = textMat("nb-title", 512, 128, "none", [{ t: "BAB 1: SEL", size: 80, color: "#2a2a2a", y: 66 }], { basic: true, transparent: true });
@@ -91,12 +128,12 @@ const Notebook: React.FC<{ T: number }> = ({ T }) => {
       {Array.from({ length: 10 }, (_, i) => (
         <mesh key={i} geometry={box(3.8, 0.01, 0.03, 0.002)} material={plastic("#9fc3e8", 0.9)} position={[0, 0.07, -1.8 + i * 0.42]} />
       ))}
-      <Card m={title} w={2.6} h={0.65} pos={[-0.2, 0.09, -2.05]} rot={[-Math.PI / 2, 0, 0]} />
+      <Card m={title} w={2.6} h={0.65} pos={[-0.55, 0.09, -2.05]} rot={[-Math.PI / 2, 0, 0]} />
       {cols.map((c, i) => {
         const k = clamp((T - 32.4 - i * 0.35) / 0.3);
         return k > 0 ? <mesh key={c} geometry={box(3.2 * k, 0.012, 0.28, 0.01)} material={plastic(c, 0.4)} position={[-1.6 + 1.6 * k, 0.085, -1.2 + i * 0.42]} /> : null;
       })}
-      {T >= 34.7 ? <Card m={bunnyMat()} w={1.6} h={1.6} pos={[1.3, 0.1, -2.05]} rot={[-Math.PI / 2, 0, 0.2]} s={1 + 0.4 * pop((T - 34.7) / 0.15) * (1 - clamp((T - 34.9) / 0.3))} /> : null}
+      {T >= 34.66 ? <Card m={bunnyMat()} w={1.35} h={1.35} pos={[1.35, 0.11, -1.95]} rot={[-Math.PI / 2, 0, -0.18]} s={easeOut(clamp((T - 34.66) / 0.12)) * (1 + 0.35 * pop((T - 34.66) / 0.15) * (1 - clamp((T - 34.9) / 0.3)))} /> : null}
     </group>
   );
 };
@@ -117,16 +154,38 @@ const LongWord: React.FC<{ T: number }> = ({ T }) => {
   );
 };
 
+const sunMat = () =>
+  textMat("faw-sun", 128, 128, "none", [], {
+    basic: true,
+    transparent: true,
+    draw: (g) => {
+      g.strokeStyle = "#e2801f";
+      g.lineWidth = 8;
+      g.lineCap = "round";
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        g.beginPath();
+        g.moveTo(64 + Math.cos(a) * 38, 64 + Math.sin(a) * 38);
+        g.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58);
+        g.stroke();
+      }
+      g.beginPath();
+      g.arc(64, 64, 28, 0, Math.PI * 2);
+      g.fillStyle = "#ffc21f";
+      g.fill();
+      g.stroke();
+    },
+  });
 const FawNote: React.FC<{ T: number }> = ({ T }) => {
-  const lines = ["Fotosintesis =", "foto-foto pas", "lagi sinting", "di bawah matahari ☼"];
+  const lines = ["Fotosintesis =", "foto-foto pas", "lagi sinting", "di bawah", "matahari!"];
   return (
     <group position={[0, 1.4, 0]}>
       <mesh geometry={box(4.2, 0.12, 5.0, 0.04)} material={plastic("#fff4d6", 0.85)} />
       {lines.map((l, i) => {
-        const k = clamp((T - 64.4 - i * 0.4) / 0.35);
-        return k > 0 ? <Card key={l} m={textMat(`faw-${i}`, 640, 120, "none", [{ t: l, size: 72, color: i === 3 ? "#e2801f" : "#d0306a", y: 62, x: 10, align: "left" }], { basic: true, transparent: true })} w={3.8} h={0.71} pos={[0, 0.08, -1.6 + i * 1.0]} rot={[-Math.PI / 2, 0, 0]} s={k} /> : null;
+        const k = clamp((T - 63.8 - i * 0.3) / 0.25);
+        return k > 0 ? <Card key={l} m={textMat(`faw2-${i}`, 640, 120, "none", [{ t: l, size: 76, color: i >= 3 ? "#d06a10" : "#d0306a", y: 62, x: 14, align: "left" }], { basic: true, transparent: true })} w={3.8} h={0.71} pos={[0, 0.08, -1.85 + i * 0.88]} rot={[-Math.PI / 2, 0, 0]} s={k} /> : null;
       })}
-      <Card m={textMat("faw-star", 128, 128, "none", [{ t: "★", size: 110, color: "#ffd21f", y: 66 }], { basic: true, transparent: true })} w={0.8} h={0.8} pos={[1.6, 0.09, -2.1]} rot={[-Math.PI / 2, 0, 0.3]} />
+      <Card m={sunMat()} w={0.9} h={0.9} pos={[1.35, 0.09, 1.65]} rot={[-Math.PI / 2, 0, 0.3]} s={easeOut(clamp((T - 65.3) / 0.2))} />
     </group>
   );
 };
@@ -240,8 +299,8 @@ export const SHOTS: ShotDef[] = [
     at: 32.3,
     set: "nb",
     look: "nightIn",
-    cam: { p: [[0.3, 6.3, 7.6], [0.1, 5.1, 7.0]], t: [[0, 0.2, 5.7], [0, 0.2, 5.6]], fov: [44, 40] },
-    punch: [{ at: 34.7, amt: 0.12 }],
+    cam: { p: [[0.05, 9.8, 8.9], [0.0, 9.5, 8.7]], t: [[0, 0.2, 7.0], [0, 0.2, 7.0]], fov: [54, 51] }, shake: 0.3,
+    punch: [{ at: 34.66, amt: 0.05 }],
     render: ({ T }) => (
       <>
         <LivingRoom T={T} board="kisi" />
@@ -251,7 +310,7 @@ export const SHOTS: ShotDef[] = [
       </>
     ),
   },
-  { at: 35.1, set: "room", look: "nightIn", cam: mc("cindy", { d: 10, ang: 0.5 }), render: ({ T }) => <Room T={T} /> },
+  { at: 36.3, set: "room", look: "nightIn", cam: mc("cindy", { d: 10, ang: 0.5 }), render: ({ T }) => <Room T={T} /> },
   { at: 37.9, set: "room", look: "nightIn", cam: fc("tobel", { d: 9, ang: -0.5, push: 0.8, tdy: -0.6, fov: [38, 34] }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
   { at: 39.6, set: "room", look: "nightIn", cam: mc("yaya", { d: 10, ang: -0.35, tdy: -0.5 }), punch: [{ at: 40.8, amt: 0.1 }], render: ({ T }) => <Room T={T} /> },
   { at: 42.0, set: "room", look: "nightIn", cam: { p: [[11, 7.5, -1.2], [10.3, 7.2, -1.0]], t: [[-2.5, 2.8, -2.5], [-2.5, 2.8, -2.5]], fov: [56, 52] }, punch: [{ at: 43.5, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
@@ -288,10 +347,10 @@ export const SHOTS: ShotDef[] = [
   },
   { at: 61.8, set: "room", look: "nightIn", cam: mc("faw", { d: 10, tdy: -0.6 }), punch: [{ at: 63.4, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
   {
-    at: 64.4,
+    at: 63.7,
     set: "nb2",
     look: "nightIn",
-    cam: { p: [[0.2, 7.2, 7.6], [0.1, 6.4, 7.2]], t: [[0, 0.2, 5.8], [0, 0.2, 5.7]], fov: [44, 40] },
+    cam: { p: [[0.05, 9.8, 8.9], [0.0, 9.5, 8.7]], t: [[0, 0.2, 7.0], [0, 0.2, 7.0]], fov: [54, 51] }, shake: 0.3,
     render: ({ T }) => (
       <>
         <LivingRoom T={T} board="kisi" />
@@ -301,9 +360,9 @@ export const SHOTS: ShotDef[] = [
       </>
     ),
   },
-  { at: 66.2, set: "room", look: "nightIn", cam: mc("yaya", { d: 10, tdy: -0.6 }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
+  { at: 66.7, set: "room", look: "nightIn", cam: mc("yaya", { d: 10, tdy: -0.6 }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
   { at: 68.9, set: "room", look: "nightIn", cam: { p: [[9.5, 5.2, 1.5], [9.0, 5.0, 1.0]], t: [[4.0, 3.3, -4.0], [4.0, 3.3, -4.0]], fov: [44, 42] }, punch: [{ at: 70.9, amt: 0.14 }], render: ({ T }) => <Room T={T} /> },
-  { at: 71.3, set: "room", look: "nightIn", cam: mc("yin", { d: 10, ang: 0.4 }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
+  { at: 71.3, set: "room", look: "nightIn", cam: mc("yin", { d: 9.5, ang: -0.4 }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
   { at: 72.4, set: "room", look: "nightIn", cam: fc("yin", { d: 6.5, ang: 0.4, push: 1.6, fov: [32, 28] }), shake: 0.3, exposure: 0.85, render: ({ T }) => <Room T={T} /> },
   { at: 74.4, set: "room", look: "nightIn", cam: fc("yin", { d: 4.5, dy: -1.4, push: 0.6, ang: -0.3, fov: [44, 40] }), shake: 0.6, exposure: 0.8, render: ({ T }) => <Room T={T} /> },
   {
@@ -362,7 +421,7 @@ export const SHOTS: ShotDef[] = [
   { at: 112.8, set: "hall", look: "golden", cam: cc("arjune", 112.8, 115.2, { d: 9, ang: 0.3, push: 0.6, fov: [38, 35], tdy: -0.5 }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 115.2, set: "hall", look: "golden", cam: { p: [[2.8, 6.8, 11.5], [2.4, 6.6, 10.8]], t: [[-1, 3.6, -1], [-1, 3.6, -1]], fov: [42, 40] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 118.2, set: "hall", look: "golden", cam: { p: [[-7.6, 4.8, 2.0], [-7.2, 4.7, 1.9]], t: [[-1.0, 3.9, 1.8], [-1.0, 3.9, 1.8]], fov: [52, 50] }, shake: 0.4, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
-  { at: 120.3, set: "hall", look: "golden", cam: { p: [[-1.45, 4.25, 0.2], [-1.5, 4.0, 0.5]], t: [[-1.75, 3.6, 2.2], [-1.75, 3.6, 2.2]], fov: [54, 52] }, shake: 0.5, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 120.3, set: "hall", look: "golden", cam: { p: [[-1.7, 3.95, -1.75], [-1.7, 3.9, -1.55]], t: [[-1.7, 3.47, 1.36], [-1.7, 3.47, 1.36]], fov: [44, 41] }, shake: 0.3, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} only={NAMES.filter((n) => n !== "godok")} /> },
   { at: 123.6, set: "hall", look: "golden", cam: cc("godok", 123.6, 126.6, { d: 10, ang: 0.6, push: 0.8, fov: [36, 33], tdy: -0.6 }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 126.6, set: "hall", look: "golden", cam: { p: [[-7.4, 5.4, 1.2], [-7.0, 5.2, 1.6]], t: [[-0.8, 3.8, 1.8], [-0.8, 3.8, 1.8]], fov: [50, 48] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 129.1, set: "hall", look: "golden", cam: { p: [[0.6, 9.0, -1.0], [0.6, 8.6, -0.3]], t: [[-0.6, 3.6, 3.3], [-0.6, 3.6, 3.3]], fov: [44, 40] }, punch: [{ at: 131.4, amt: 0.14 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },

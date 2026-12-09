@@ -5,6 +5,12 @@
 - Offset VO: 0 (jeda awal 0,3 dtk sudah ada di vo.wav). voLen 134,2, tail 5,6.
 - Revisi 1 (9 Des): suara Yin diganti rekaman baru (lebih panjang, shot dipetakan lewat `remap`), volume tiap baris disamakan, caption diselaraskan per frasa (jumlah kata per frasa dari ASR), close-up dikurangi (helper `mc` = medium shot), papan tulis tampil utuh (Mon pindah ke samping papan).
 - Caption: teks naskah dibagi ke frame bersuara tiap baris (words.json), bukan hasil ASR mentah.
+- Revisi 2 (9 Des): batas baris Cindy/Yaya dibetulkan (kata "tau" Cindy sempat masuk ke baris Yaya), caption diselaraskan ulang:
+  `tools/align.py` (segmen per jeda + jumlah kata ASR) → `tools/syll_align.py` (kata ditempel ke puncak suku kata) →
+  `tools/qc_align.py --write` (cek ulang tiap kata dengan ASR jendela ±0,45 dtk; geser >0,35 dtk dibatalkan).
+  Jam dinding digambar di kanvas (angka tegak), sisipan buku catatan Cindy + stiker kelinci (digambar, bukan emoji) dan catatan Faw
+  dibidik dari atas dengan fov 51–54 agar seluruh halaman terbaca di 9:16, layar HP jadwal UAS dibidik dari posisi Godok (Godok disembunyikan).
+- Alat `tools/*.py` dijalankan dari folder kerja yang berisi `vo/` (vo.mp3, yin_new.wav) dan folder proyek; model ASR di `M=` (sherpa-onnx whisper-small).
 - Musik + SFX orisinal hasil sintesis `tools/sfx.py` → `public/audio/sfx.wav` (sirene, detak jam, BGM komedi, dengkur,
   lampu kedip + angin, jam berdentang 3x, burung pagi, piringan tergores, gedebuk pingsan, terompet sedih).
 - Set: ruang tamu markas malam (look `nightIn` baru), koridor sekolah pagi (look `golden`).
