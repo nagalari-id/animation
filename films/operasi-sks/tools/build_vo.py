@@ -7,27 +7,27 @@ x=np.frombuffer(raw,np.float32).copy()
 def load(f):
     r=subprocess.run(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True).stdout
     return np.frombuffer(r,np.float32).copy()
-SRC={"main":x,"yin":load("vo/yin_new.wav"),"pisang":load("vo/pisang.mp3")}
+SRC={"main":x,"yin":load("vo/yin_new.wav"),"pisang":load("vo/pisang.mp3"),"cindy":load("vo/cindy_new.wav")}
 TARGET_DB=-19.0  # RMS bagian bersuara, sama untuk semua tokoh
 # id, speaker, src start, src end, pre-gap, caption text
 L=[
 ("G1","godok",0.0,13.10,0.30,"Besok Ujian Akhir Semester. Dan satu-satunya hal yang gue buka selama 6 bulan terakhir cuma tutup botol saus di kantin. Malam ini, hidup dan mati kami bergantung pada satu misi: Sistem Kebut Semalam!"),
-("M1","mon",26.42,32.30,1.10,"Oke, karena waktunya cuma semalam, kita langsung fokus ke kisi-kisi Matematika dan Biologi, ya."),
+("M1","mon",26.42,32.30,0.50,"Oke, karena waktunya cuma semalam, kita langsung fokus ke kisi-kisi Matematika dan Biologi, ya."),
 ("A1","arjune",39.08,48.45,0.35,"Nggak perlu ngapalin rumus, Mon. Secara statistik, kalau soal pilihan ganda dan kita mentok, jawab aja C. Peluang benernya 25%"),
-("C1","cindy",54.08,62.00,0.35,"Tunggu dulu! Jangan mulai dulu! Judul babnya belum aku kasih sticker kelinci, nanti materinya nggak masuk ke otak tahu!"),
+("C1","cindy:cindy",0.0,7.76,0.35,"Tunggu dulu! Jangan mulai dulu! Judul babnya belum aku kasih sticker kelinci, nanti materinya nggak masuk ke otak tahu!"),
 ("P1","pisang:pisang",0.0,3.32,3.30,"Ini belajar bareng apa pameran anak-anak yang siap tinggal kelas sih?!"),
-("G2","godok",13.28,18.62,1.00,"Otak gue ngebul! Gimana cara ngapalin istilah Biologi yang panjangnya kayak kereta api begini?!"),
+("G2","godok",13.28,18.62,0.45,"Otak gue ngebul! Gimana cara ngapalin istilah Biologi yang panjangnya kayak kereta api begini?!"),
 ("Z1","zeke",89.15,100.45,0.35,"Lemah! Belajar itu pakai metode jembatan keledai. Dengerin baik-baik: Fotosintesis artinya proses foto-foto pas lagi sinting di bawah sinar matahari!"),
 ("F1","faw",108.80,113.15,0.35,"Wah, pinter banget Kak Zeke! Aku catet ya biar nggak lupa!"),
 ("P2","pisang:pisang",3.55,8.20,0.35,"Kalau besok kertas ujian lo dicoret merah sama guru, gue ketawain paling depan, Zek."),
-("YIN","yin:yin",0.0,7.54,1.20,"Mitokondria... retikulum endoplasma... nukleus..."),
-("G3","godok",18.84,22.78,1.90,"Yin! Lo lagi baca rangkuman Biologi apa lagi manggil penghuni komplek sebelah?!"),
-("M2","mon",32.50,38.95,1.80,"Ini intisari paling penting yang udah aku rangkum. Tinggal 3 jam lagi sebelum berangkat. Ayo hafalin bareng-bareng!"),
-("Z2","zeke",100.90,108.78,4.60,"Gila, nggak sia-sia begadang semalaman. Semua rumus Matematika sama Biologi udah nempel permanen di kepala gue!"),
+("YIN","yin:yin",0.0,7.54,0.90,"Mitokondria... retikulum endoplasma... nukleus..."),
+("G3","godok",18.84,22.78,1.30,"Yin! Lo lagi baca rangkuman Biologi apa lagi manggil penghuni komplek sebelah?!"),
+("M2","mon",32.50,38.95,1.30,"Ini intisari paling penting yang udah aku rangkum. Tinggal 3 jam lagi sebelum berangkat. Ayo hafalin bareng-bareng!"),
+("Z2","zeke",100.90,108.78,3.60,"Gila, nggak sia-sia begadang semalaman. Semua rumus Matematika sama Biologi udah nempel permanen di kepala gue!"),
 ("G4","godok",22.90,26.10,0.35,"Sama! Pengawas bakal kaget ngeliat nilai kita hari ini!"),
-("Y3","yaya",71.80,76.60,1.20,"Kalian abis kesurupan massal apa gimana? Kok tampang udah kayak mayat hidup semua?"),
+("Y3","yaya",71.80,76.60,0.70,"Kalian abis kesurupan massal apa gimana? Kok tampang udah kayak mayat hidup semua?"),
 ("A2","arjune",48.60,53.90,0.35,"Biasa, Ya. Abis maraton ngapalin Matematika sama Biologi buat UAS hari ini."),
-("Y4","yaya",76.70,89.00,2.20,"Hari ini jadwalnya UAS Penjaskes, praktik lari keliling lapangan sepuluh putaran, sama Seni Budaya nyanyi lagu daerah. Matematika sama Biologi baru diuji minggu depan."),
+("Y4","yaya",76.70,89.00,1.50,"Hari ini jadwalnya UAS Penjaskes, praktik lari keliling lapangan sepuluh putaran, sama Seni Budaya nyanyi lagu daerah. Matematika sama Biologi baru diuji minggu depan."),
 ]
 TAIL=6.0
 hop=441

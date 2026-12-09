@@ -19,6 +19,11 @@
   jadi 3,3 dtk untuk adegan Tobel ngorok (rekaman `vo/snore.mp3` dari Brian, ditambahkan di tools/sfx.py setelah normalisasi).
   Shot Tobel mulai 38,3 (setelah Cindy selesai) dan direntang lewat `tobRemap`; buku di wajah Tobel terangkat saat ngorok.
   Setiap potongan VO diberi fade 15 ms agar tidak klik.
+- Revisi 5 (9 Des): suara Cindy diganti rekaman baru (`vo/cindy_new.wav`, sumber `cindy` di build_vo.py), caption C1 diselaraskan
+  per suku kata. Jam besar di menit 1:22 kini memakai komponen `Clock` yang sama dengan jam dinding (waktu dari `storyTime`).
+  Pacing: jeda antar baris dipangkas (total ±5 dtk, VO 135,08 dtk) dan dipetakan ke waktu shot lama lewat `pace.json`
+  (pasangan [waktu VO v5, waktu VO v4]) → `paceRemap` di film.ts dan `V5()` di tools/sfx.py. Shot panjang dipecah
+  (4,2 · 24,05 · 103,3/104,7 · 129,1/130,45/131,3), rata-rata shot 2,15 → 1,99 dtk. Lead-in Yin menyembunyikan Pisang (menghalangi).
 - Alat `tools/*.py` dijalankan dari folder kerja yang berisi `vo/` (vo.mp3, yin_new.wav) dan folder proyek; model ASR di `M=` (sherpa-onnx whisper-small).
 - Musik + SFX orisinal hasil sintesis `tools/sfx.py` → `public/audio/sfx.wav` (sirene, detak jam, BGM komedi, dengkur,
   lampu kedip + angin, jam berdentang 3x, burung pagi, piringan tergores, gedebuk pingsan, terompet sedih).

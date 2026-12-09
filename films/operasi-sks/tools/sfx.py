@@ -1,13 +1,13 @@
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR=48000; DUR=140.22; N=int(SR*DUR)
+SR=48000; DUR=135.08; N=int(SR*DUR)
 out=np.zeros(N); mus=np.zeros(N)
 rng=np.random.default_rng(7)
 def R2(t):  # waktu shot -> VO v2 (baris Yin diperpanjang 4.24 -> 5.87 dtk)
     if t<72.44: return t
     if t<76.68: return 72.47+(t-72.44)*5.87/4.24
     return t+1.66
-def R(t):  # waktu shot -> VO v3 (dua baris Yaya di ruang tamu diganti suara Pisang yang lebih pendek)
+def R3(t):  # waktu shot -> VO v3/v4 (dua baris Yaya di ruang tamu diganti suara Pisang yang lebih pendek)
     v=R2(t)
     if v<39.78: return v
     if v<44.30: return 39.78+(v-39.78)*3.32/4.52
@@ -18,8 +18,12 @@ def R(t):  # waktu shot -> VO v3 (dua baris Yaya di ruang tamu diganti suara Pis
     if v<38.3: return v
     if v<39.6: return 38.3+(v-38.3)*3.04/1.3
     return v+1.74
+import json as _j
+_K=np.array(_j.load(open('src/films/sks/pace.json')))
+def V5(v4): return float(np.interp(v4,_K[:,1],_K[:,0]))  # VO v4 -> v5 (Cindy baru + jeda dirapatkan)
+def R4(t): return V5(R3(t))
 def put(buf,t,x,g=1.0):
-    i=int(R(t)*SR); j=min(N,i+len(x)); 
+    i=int(R4(t)*SR); j=min(N,i+len(x)); 
     if i<N: buf[i:j]+=x[:j-i]*g
 def env(n,a=0.005,r=0.1):
     e=np.ones(n); na=max(1,int(a*SR)); nr=max(1,int(r*SR))
@@ -130,7 +134,7 @@ sn=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","vo/snore.mp3","-f",
 sn=sn[int(4.45*SR):int(7.45*SR)].copy()
 sn*=env(len(sn),0.02,0.45)
 loud=sn[:int(1.6*SR)]; sn*=10**(-24/20)/np.sqrt((loud**2).mean())  # RMS tarikan ngorok ~ -24 dBFS (setara suara dialog)
-i=int(38.42*SR); mix[i:i+len(sn)]+=sn
+i=int(V5(38.42)*SR); mix[i:i+len(sn)]+=sn
 print('snore peak',np.abs(sn).max(),'mix peak',np.abs(mix).max())
 sf.write('public/audio/sfx.wav',mix.astype(np.float32),SR)
 print('ok',len(mix)/SR)

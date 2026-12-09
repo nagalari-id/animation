@@ -5,7 +5,7 @@ import { box } from "../../engine/geo.ts";
 import { glow, plastic } from "../../engine/mats.ts";
 import { clamp, easeOut, pop, type V3 } from "../../engine/util.ts";
 import { CorridorCast, HOME, NAMES, RoomCast, cheadY, cpos, head, zOff, type Name } from "./cast.tsx";
-import { Card, Corridor, LivingRoom, Motes, SpeedBurst, textMat } from "./props.tsx";
+import { Card, Clock, Corridor, LivingRoom, Motes, SpeedBurst, storyTime, textMat } from "./props.tsx";
 
 // ── set per waktu ───────────────────────────────────────────────────────────
 const lampAt = (T: number) => {
@@ -190,22 +190,14 @@ const FawNote: React.FC<{ T: number }> = ({ T }) => {
   );
 };
 
+/** Jam dinding yang sama dengan di awal (muka jam & jarum identik), bergetar + bercahaya saat berdentang jam 3. */
 const BigClock: React.FC<{ T: number }> = ({ T }) => {
-  const m = textMat("clock-03", 512, 512, "#fbfaf4", [
-    { t: "12", size: 80, y: 70 },
-    { t: "3", size: 80, y: 256, x: 440 },
-    { t: "6", size: 80, y: 445 },
-    { t: "9", size: 80, y: 256, x: 72 },
-  ]);
   const ring = [82.6, 83.15, 83.7].some((c) => T >= c && T < c + 0.25);
+  const [hh, mm] = storyTime(Math.max(T, 82.6));
   return (
-    <group position={[8.5, 8.6, -12.6]} rotation={[0, 0, ring ? Math.sin(T * 60) * 0.04 : 0]}>
-      <mesh geometry={box(3.2, 3.2, 0.3, 1.4)} material={plastic("#2a2a2e", 0.4)} />
-      <Card m={m} w={2.8} h={2.8} pos={[0, 0, 0.17]} />
-      <mesh geometry={box(0.18, 0.95, 0.05, 0.02)} material={plastic("#141414")} position={[0.44, 0, 0.22]} rotation={[0, 0, -Math.PI / 2]} />
-      <mesh geometry={box(0.12, 1.25, 0.05, 0.02)} material={plastic("#141414")} position={[0, 0.6, 0.24]} />
-      <mesh geometry={box(0.2, 0.2, 0.08, 0.06)} material={plastic("#e23a2f")} position={[0, 0, 0.27]} />
-      {ring ? <mesh geometry={box(3.8, 3.8, 0.05, 1.7)} material={glow("#ffd21f", 0.6)} position={[0, 0, 0.05]} /> : null}
+    <group position={[8.5, 8.6, -12.75]} rotation={[0, 0, ring ? Math.sin(T * 60) * 0.04 : 0]}>
+      {ring ? <mesh geometry={box(3.2, 3.2, 0.05, 1.5)} material={glow("#ffd21f", 0.6)} position={[0, 0, -0.08]} /> : null}
+      <Clock pos={[0, 0, 0]} hour={hh} minute={mm} />
     </group>
   );
 };
@@ -255,7 +247,8 @@ export const SHOTS: ShotDef[] = [
     shake: 1.4,
     render: ({ T }) => <Room T={T} noCast />,
   },
-  { at: 1.85, set: "room", look: "nightIn", cam: mc("godok", { d: 10, tdy: -0.6 }), punch: [{ at: 4.6, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
+  { at: 1.85, set: "room", look: "nightIn", cam: mc("godok", { d: 10, tdy: -0.6 }), render: ({ T }) => <Room T={T} /> },
+  { at: 4.2, set: "room", look: "nightIn", cam: mc("godok", { d: 9.5, ang: 0.55, tdy: -0.5 }), punch: [{ at: 4.6, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
   {
     at: 5.6,
     set: "room",
@@ -280,6 +273,8 @@ export const SHOTS: ShotDef[] = [
   { at: 18.2, set: "room", look: "nightIn", cam: { p: [[0.5, 6.8, 9.5], [0.3, 6.4, 8.5]], t: [[0, 3.4, -5], [0, 3.4, -5]], fov: [52, 50] }, render: ({ T }) => <Room T={T} /> },
   { at: 20.6, set: "room", look: "nightIn", cam: fc("arjune", { d: 7.5, push: 1.0, fov: [34, 30] }), punch: [{ at: 21.1, amt: 0.15 }], render: ({ T }) => <Room T={T} /> },
   { at: 22.9, set: "room", look: "nightIn", cam: mc("arjune", { ang: 0.4 }), render: ({ T }) => <Room T={T} /> },
+  // reaksi: Godok mikir keras dengar "statistik"
+  { at: 24.05, set: "room", look: "nightIn", cam: mc("godok", { d: 10, ang: 0.3, tdy: -0.5 }), render: ({ T }) => <Room T={T} /> },
   { at: 26.0, set: "room", look: "nightIn", cam: { p: [[1.5, 5.6, 6.5], [1.8, 5.4, 5.8]], t: [[6.4, 3.0, -0.3], [6.4, 3.0, -0.3]], fov: [46, 44] }, render: ({ T }) => <Room T={T} /> },
   {
     at: 27.7,
@@ -363,7 +358,7 @@ export const SHOTS: ShotDef[] = [
   },
   { at: 66.7, set: "room", look: "nightIn", cam: mc("pisang", { d: 10, tdy: -0.6 }), exposure: 1.4, shake: 0.5, render: ({ T }) => <Room T={T} /> },
   { at: 68.9, set: "room", look: "nightIn", cam: { p: [[10.6, 6.6, 2.4], [10.2, 6.4, 1.9]], t: [[3.6, 3.4, -4.6], [3.6, 3.4, -4.6]], fov: [42, 40] }, exposure: 1.2, punch: [{ at: 70.9, amt: 0.14 }], render: ({ T }) => <Room T={T} /> },
-  { at: 71.3, set: "room", look: "nightIn", cam: mc("yin", { d: 9.5, ang: -0.4 }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
+  { at: 71.3, set: "room", look: "nightIn", cam: mc("yin", { d: 9.5, ang: -0.4 }), shake: 0.5, render: ({ T }) => <Room T={T} only={NAMES.filter((x) => x !== "pisang")} /> },
   { at: 72.4, set: "room", look: "nightIn", cam: fc("yin", { d: 6.5, ang: 0.4, push: 1.6, fov: [32, 28] }), shake: 0.3, exposure: 0.85, render: ({ T }) => <Room T={T} /> },
   { at: 74.4, set: "room", look: "nightIn", cam: fc("yin", { d: 4.5, dy: -1.4, push: 0.6, ang: -0.3, fov: [44, 40] }), shake: 0.6, exposure: 0.8, render: ({ T }) => <Room T={T} /> },
   {
@@ -417,7 +412,9 @@ export const SHOTS: ShotDef[] = [
   },
   { at: 98.0, set: "hall", look: "golden", cam: cc("zeke", 98, 101, { d: 9, tdy: -0.8, push: 1 }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 101.0, set: "hall", look: "golden", cam: cc("zeke", 101, 103.3, { d: 9.5, push: 0.8, fov: [36, 33], tdy: -0.6 }), punch: [{ at: 101.4, amt: 0.14 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
-  { at: 103.3, set: "hall", look: "golden", cam: cc("godok", 103.3, 106.6, { d: 9.5, ang: -0.2, push: 0.6, fov: [36, 33], tdy: -0.6 }), punch: [{ at: 104.6, amt: 0.12 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 103.3, set: "hall", look: "golden", cam: cc("godok", 103.3, 104.7, { d: 9.5, ang: -0.2, push: 0.3, fov: [36, 34], tdy: -0.6 }), punch: [{ at: 104.0, amt: 0.12 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  // rombongan sok yakin berjalan (tampak depan)
+  { at: 104.7, set: "hall", look: "golden", cam: shift({ p: [[2.4, 5.2, 12.5], [2.1, 5.0, 11.5]], t: [[-0.4, 3.6, -2], [-0.4, 3.6, -2]], fov: [44, 42] }, [zOff(104.7), zOff(106.6)]), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 106.6, set: "hall", look: "golden", cam: { p: [[-0.2, 7.2, -4.5], [-0.2, 7.0, -3.8]], t: [[-0.6, 3.8, 12], [-0.6, 3.8, 8]], fov: [40, 38] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 109.8, set: "hall", look: "golden", cam: cc("yaya", 109.8, 112.8, { d: 4.6, push: 0.5, fov: [48, 45], tdy: -0.6 }), punch: [{ at: 111.5, amt: 0.12 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 112.8, set: "hall", look: "golden", cam: cc("arjune", 112.8, 115.2, { d: 9, ang: 0.3, push: 0.6, fov: [38, 35], tdy: -0.5 }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
@@ -426,7 +423,10 @@ export const SHOTS: ShotDef[] = [
   { at: 120.3, set: "hall", look: "golden", cam: { p: [[-1.7, 3.95, -1.75], [-1.7, 3.9, -1.55]], t: [[-1.7, 3.47, 1.36], [-1.7, 3.47, 1.36]], fov: [44, 41] }, shake: 0.3, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} only={NAMES.filter((n) => n !== "godok")} /> },
   { at: 123.6, set: "hall", look: "golden", cam: cc("godok", 123.6, 126.6, { d: 10, ang: 0.6, push: 0.8, fov: [36, 33], tdy: -0.6 }), shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 126.6, set: "hall", look: "golden", cam: { p: [[-7.4, 5.4, 1.2], [-7.0, 5.2, 1.6]], t: [[-0.8, 3.8, 1.8], [-0.8, 3.8, 1.8]], fov: [50, 48] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
-  { at: 129.1, set: "hall", look: "golden", cam: { p: [[0.6, 9.0, -1.0], [0.6, 8.6, -0.3]], t: [[-0.6, 3.6, 3.3], [-0.6, 3.6, 3.3]], fov: [44, 40] }, punch: [{ at: 131.4, amt: 0.14 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 129.1, set: "hall", look: "golden", cam: { p: [[0.6, 9.0, -1.0], [0.6, 8.8, -0.65]], t: [[-0.6, 3.6, 3.3], [-0.6, 3.6, 3.3]], fov: [44, 42] }, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  // reaksi rombongan dari balik bahu Yaya ("baru diuji…")
+  { at: 130.45, set: "hall", look: "golden", cam: cc("godok", 130.45, 131.3, { d: 8.5, ang: -0.45, push: 0.5, fov: [36, 34], tdy: -0.5 }), shake: 0.6, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
+  { at: 131.3, set: "hall", look: "golden", cam: { p: [[0.6, 8.75, -0.55], [0.6, 8.6, -0.3]], t: [[-0.6, 3.6, 3.3], [-0.6, 3.6, 3.3]], fov: [42, 40] }, punch: [{ at: 131.4, amt: 0.14 }], shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 132.4, set: "hall", look: "golden", cam: { p: [[3.5, 9.0, 11], [3.2, 8.6, 10]], t: [[0, 3.2, -2], [0, 3.2, -2]], fov: [46, 44] }, punch: [{ at: 132.45, amt: 0.2 }], shake: 0, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 133.5, set: "hall", look: "golden", cam: { p: [[0, 10.2, 9], [0, 10.4, 8]], t: [[0, 0.5, -3], [0, 0.5, -3]], fov: [55, 55] }, shake: 1.8, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
   { at: 135.3, set: "hall", look: "golden", cam: { p: [[2.2, 4.6, 1.5], [3.0, 9.6, 8]], t: [[2.6, 3.9, -6.5], [1.5, 2.0, -4]], fov: [40, 50], ease: "io" }, shake: 0.5, shadow: { min: [-40, -2, -60], max: [40, 30, 40] }, render: ({ T }) => <Hall T={T} /> },
