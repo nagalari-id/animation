@@ -129,7 +129,7 @@ import subprocess
 sn=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","vo/snore.mp3","-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True).stdout,np.float32).astype(float)
 sn=sn[int(4.45*SR):int(7.45*SR)].copy()
 sn*=env(len(sn),0.02,0.45)
-loud=sn[:int(1.6*SR)]; sn*=10**(-21/20)/np.sqrt((loud**2).mean())  # RMS tarikan ngorok ~ -21 dBFS
+loud=sn[:int(1.6*SR)]; sn*=10**(-24/20)/np.sqrt((loud**2).mean())  # RMS tarikan ngorok ~ -24 dBFS (setara suara dialog)
 i=int(38.42*SR); mix[i:i+len(sn)]+=sn
 print('snore peak',np.abs(sn).max(),'mix peak',np.abs(mix).max())
 sf.write('public/audio/sfx.wav',mix.astype(np.float32),SR)
