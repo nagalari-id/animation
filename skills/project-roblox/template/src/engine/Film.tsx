@@ -14,7 +14,7 @@ import type { Captions } from "./captions.ts";
 import { clamp, easeInOut, easeOut, lerp, pop, v3lerp, wobble, type V3 } from "./util.ts";
 
 // ── Look cahaya ─────────────────────────────────────────────────────────────
-export type LookId = "day" | "golden" | "dusk" | "night" | "interior";
+export type LookId = "day" | "golden" | "dusk" | "night" | "interior" | "nightIn";
 type LookDef = { sky: SkyColors; sun: V3; sunColor: string; sunI: number; exposure: number; fog: number; env: number };
 export const LOOKS: Record<LookId, LookDef> = {
   day: {
@@ -62,7 +62,18 @@ export const LOOKS: Record<LookId, LookDef> = {
     fog: 0,
     env: 0.7,
   },
+  // ruangan malam: lampu rumah hangat, cahaya bulan kebiruan lewat jendela
+  nightIn: {
+    sky: { zenith: "#1a2a52", horizon: "#3a4a7a", glow: "#8fa8ff", halo: "#dfe8ff", ground: "#2a2230", sunDisk: 0 },
+    sun: [0.35, 0.8, 0.5],
+    sunColor: "#b8c8ff",
+    sunI: 0.45,
+    exposure: 0.95,
+    fog: 0,
+    env: 0.4,
+  },
 };
+const isIn = (id: LookId) => id === "interior" || id === "nightIn";
 
 // ── Definisi shot ───────────────────────────────────────────────────────────
 export type Ctx = { tl: number; u: number; T: number; dur: number };
@@ -128,6 +139,7 @@ const Scene: React.FC<{ shots: ShotDef[]; T: number; end: number; frame: number 
     dusk: useSkyEnvironment(LOOKS.dusk.sun, LOOKS.dusk.sky, LOOKS.dusk.env),
     night: useSkyEnvironment(LOOKS.night.sun, LOOKS.night.sky, LOOKS.night.env),
     interior: useSkyEnvironment(LOOKS.interior.sun, LOOKS.interior.sky, LOOKS.interior.env),
+    nightIn: useSkyEnvironment(LOOKS.nightIn.sun, LOOKS.nightIn.sky, LOOKS.nightIn.env),
   };
   const { s, tl, dur } = shotAt(shots, T, end);
   const id: LookId = s.look ?? "day";
@@ -142,8 +154,8 @@ const Scene: React.FC<{ shots: ShotDef[]; T: number; end: number; frame: number 
     background: L.sky.horizon,
     environment: envs[id],
     envIntensity: 1,
-    ao: id === "interior" ? 0.7 : 0.55,
-    bloom: id === "interior" ? 0.05 : 0.12,
+    ao: isIn(id) ? 0.7 : 0.55,
+    bloom: isIn(id) ? 0.08 : 0.12,
     vignette: 0.2,
     saturation: 1.08,
   };
@@ -151,7 +163,7 @@ const Scene: React.FC<{ shots: ShotDef[]; T: number; end: number; frame: number 
   const sb = shadowFor(s.set + id + box.min.join() + box.max.join(), L.sun, box.min, box.max);
   return (
     <Stage shot={cameraFor(s, tl, dur, T)} look={look} shadowBox={sb} frame={frame}>
-      {id !== "interior" ? <SkyDome key={id} sun={L.sun} colors={L.sky} /> : null}
+      {!isIn(id) ? <SkyDome key={id} sun={L.sun} colors={L.sky} /> : null}
       {s.render({ tl, u: clamp(tl / dur), T, dur })}
     </Stage>
   );
@@ -206,6 +218,10 @@ export type FilmConfig = {
   /** Ekor setelah VO selesai. */
   tail?: number;
   caption?: Partial<CaptionStyle>;
+  /** Opsional: petakan waktu VO ke waktu shot (mis. bila satu baris VO diganti dengan yang lebih panjang). Caption tetap memakai waktu VO. */
+  remap?: (T: number) => number;
+  /** Opsional: kegelapan layar 0..1 menurut waktu VO, untuk transisi pudar ke hitam antar adegan (caption tetap di atasnya). */
+  dip?: (T: number) => number;
 };
 
 export type FilmProps = { withVo?: boolean; startAt?: number };
@@ -240,8 +256,9 @@ export const createFilm = (cfg: FilmConfig) => {
               gl={{ antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }}
               camera={{ fov: 40, near: 0.15, far: 4000, position: [0, 5, 20] }}
             >
-              <Scene shots={cfg.shots} T={T} end={end} frame={frame} />
+              <Scene shots={cfg.shots} T={cfg.remap ? cfg.remap(T) : T} end={cfg.remap ? cfg.remap(end) : end} frame={frame} />
             </ThreeCanvas>
+            {cfg.dip && cfg.dip(T) > 0 ? <AbsoluteFill style={{ backgroundColor: "#000", opacity: clamp(cfg.dip(T)) }} /> : null}
             <div style={{ position: "absolute", inset: 0, width: 1080, height: 1920, transform: `scale(${width / 1080})`, transformOrigin: "0 0" }}>
               <Caption T={T} captions={cfg.captions} st={st} />
             </div>

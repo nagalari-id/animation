@@ -35,7 +35,8 @@ fs.mkdirSync(work, { recursive: true });
 // ── video per segmen ────────────────────────────────────────────────────────
 console.log("bundle…");
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
-const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions: { gl } });
+const browserExecutable = process.env.BROWSER_EXE || null;
+const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions: { gl }, browserExecutable, timeoutInMilliseconds: 300000 });
 const { durationInFrames: N, fps } = composition;
 const per = Math.max(1, Math.round(segSec * fps));
 const total = Math.ceil(N / per);
@@ -45,11 +46,18 @@ for (let a = 0, k = 0; a < N; a += per, k++) {
   const file = path.join(work, `seg_${String(k).padStart(4, "0")}.mp4`);
   segs.push(file);
   if (fs.existsSync(file) && fs.statSync(file).size > 1000) continue; // sudah ada → lanjut
+  // WORKER=k/n: beberapa proses paralel (tiap proses punya browser/GPU sendiri) membagi segmen
+  const [wk, wn] = (process.env.WORKER || "0/1").split("/").map(Number);
+  if (k % wn !== wk) continue;
   const tmp = file.replace(".mp4", ".part.mp4");
   const t0 = Date.now();
-  await renderMedia({ serveUrl, composition, codec: "h264", crf, muted: true, frameRange: [a, b], outputLocation: tmp, chromiumOptions: { gl }, pixelFormat: "yuv420p" });
+  await renderMedia({ serveUrl, composition, codec: "h264", crf, muted: true, frameRange: [a, b], outputLocation: tmp, chromiumOptions: { gl }, pixelFormat: "yuv420p", browserExecutable, timeoutInMilliseconds: 300000, concurrency: Number(process.env.CONCURRENCY || 4) });
   fs.renameSync(tmp, file);
   console.log(`segmen ${k + 1}/${total} (frame ${a}–${b}) ${((Date.now() - t0) / 1000).toFixed(0)} dtk`);
+}
+if (process.env.WORKER && !segs.every((f) => fs.existsSync(f))) {
+  console.log("worker selesai; segmen lain masih dikerjakan proses lain");
+  process.exit(0);
 }
 const list = path.join(work, "list.txt");
 fs.writeFileSync(list, segs.map((f) => `file '${path.resolve(f).replace(/\\/g, "/")}'`).join("\n"));
