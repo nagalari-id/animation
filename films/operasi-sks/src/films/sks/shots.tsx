@@ -18,7 +18,7 @@ const lampAt = (T: number) => {
   return 1;
 };
 const boardAt = (T: number) => (T < 14.4 ? "sks" : T >= 53.9 && T < 82.5 ? "foto" : "kisi") as "sks" | "kisi" | "foto";
-const Room: React.FC<{ T: number; only?: Name[]; noCast?: boolean }> = ({ T, only, noCast }) => (
+export const Room: React.FC<{ T: number; only?: Name[]; noCast?: boolean }> = ({ T, only, noCast }) => (
   <>
     <LivingRoom T={T} board={boardAt(T)} lamp={lampAt(T)} cool={T >= 82.5 && T < 93.9 ? 1 : 0} siren={T < 11.9 ? 0.5 + 0.5 * Math.sin(T * 9) : 0} dawn={T >= 93.9 && T < 95.4 ? clamp((T - 93.9) / 0.6) : 0} />
     {noCast ? null : <RoomCast T={T} only={only} />}

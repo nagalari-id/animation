@@ -45,3 +45,5 @@
 - Set: ruang tamu markas malam (look `nightIn` baru), koridor sekolah pagi (look `golden`).
 - Tambahan engine: ekspresi `sleep`, `dazed`, `fired`; `bags` (kantung mata); `rh`/`lh` benda di tangan; look `nightIn`.
 - Render: `BROWSER_EXE=/opt/pw-browsers/chromium_headless_shell GL=swangle`, final 1080x1920@30.
+- Sampul "Sistem Kebut Semalam": `node scripts/stills.mjs OperasiSKSCoverFinal 0.4 out/cover` (Godok mata api + garis semangat,
+  src/films/sks/cover.tsx), lalu `python3 tools/cover.py <still> out/cover_sks.jpg` untuk judul + label "H-1 UAS".

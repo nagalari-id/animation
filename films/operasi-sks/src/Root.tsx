@@ -3,6 +3,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { OperasiSKS } from "./films/sks/film.ts";
+import { OperasiSKSCover } from "./films/sks/cover.tsx";
 import type { FilmProps } from "./engine/Film.tsx";
 
 const PREVIEW = { width: 540, height: 960, fps: 30 };
@@ -12,7 +13,7 @@ type Entry = { id: string; film: { Film: React.FC<FilmProps>; seconds: number } 
 
 // Tambahkan filmmu di sini, mis. { id: "Konstantinopel", film: Konstantinopel }
 // (import dari "./films/konstantinopel/film.ts" setelah VO-nya ada di public/audio/).
-const FILMS: Entry[] = [{ id: "OperasiSKS", film: OperasiSKS }];
+const FILMS: Entry[] = [{ id: "OperasiSKS", film: OperasiSKS }, { id: "OperasiSKSCover", film: OperasiSKSCover }];
 
 export const RemotionRoot: React.FC = () => (
   <>
