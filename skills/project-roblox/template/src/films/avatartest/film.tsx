@@ -35,5 +35,9 @@ const SHOTS: ShotDef[] = [
   { at: 17, set: "a", shake: 0, cam: still([3.2, 5.4, 6.4], [0, 4.5, 0], 30), render: () => (<><G /><Avatar o={CAST.pisang} expr="smug" yaw={0.15} /></>) },
   { at: 18, set: "a", shake: 0, cam: still([0, 3.1, 14], [0, 2.9, 0], 30), render: () => (<><G />{(["grin", "shock", "angry", "smug"] as Expr[]).map((e, i) => <Avatar key={e} o={CAST.pisang} expr={e} pos={[(i % 2 - 0.5) * 2.4, i < 2 ? 2.6 : 0, 0]} scale={0.45} />)}</>) },
   { at: 19, set: "b", shake: 0, cam: still([0, 4.6, 17], [0, 4.1, 0], 22), render: ({ tl }) => (<><Ground tex="grass" size={200} rep={30} />{[CAST.pisang, { ...CAST.pisang, faceInk: undefined }, CAST.godok].map((o, i) => <Avatar key={i} o={o} pose={P.idle(tl, i)} expr="smile" pos={[(i - 1) * 3.4, 0, 0]} yaw={(1 - i) * 0.25} />)}</>) },
+  { at: 20, set: "b", shake: 0, cam: still([2.2, 3.6, 16], [0, 2.9, 0], 26), render: ({ tl }) => (<><Ground tex="grass" size={200} rep={30} /><Avatar o={CAST.uni} pose={P.idle(tl)} expr="smile" yaw={0.1} /></>) },
+  { at: 21, set: "a", shake: 0, cam: still([2.4, 4.6, 7.2], [0, 3.9, 0], 30), render: () => (<><G /><Avatar o={CAST.uni} expr="happy" yaw={0.15} /></>) },
+  { at: 22, set: "b", shake: 0, cam: still([-6, 3.8, -11], [0, 2.8, 0], 30), render: ({ tl }) => (<><Ground tex="grass" size={200} rep={30} /><Avatar o={CAST.uni} pose={P.idle(tl)} expr="smile" /></>) },
+  { at: 23, set: "a", shake: 0, cam: still([0, 3.1, 14], [0, 2.9, 0], 30), render: () => (<><G />{(["grin", "shock", "pout", "wink"] as Expr[]).map((e, i) => <Avatar key={e} o={CAST.uni} expr={e} pos={[(i % 2 - 0.5) * 2.4, i < 2 ? 2.6 : 0, 0]} scale={0.45} />)}</>) },
 ];
-export const AvatarTest = createFilm({ shots: SHOTS, captions: makeCaptions({ words: [] }), offset: 0, voLen: 20, tail: 0 });
+export const AvatarTest = createFilm({ shots: SHOTS, captions: makeCaptions({ words: [] }), offset: 0, voLen: 24, tail: 0 });

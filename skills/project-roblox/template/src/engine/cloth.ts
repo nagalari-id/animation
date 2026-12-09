@@ -3,9 +3,9 @@
 import { CanvasTexture, Color, MeshStandardMaterial, SRGBColorSpace } from "three";
 import { mulberry32 } from "./util.ts";
 
-export type Print = "none" | "star" | "stripe" | "bolt" | "heart" | "number" | "pocket" | "cat" | "doodle";
+export type Print = "none" | "star" | "stripe" | "bolt" | "heart" | "number" | "pocket" | "cat" | "doodle" | "graphic";
 /** Pola kain menyeluruh: belang (sweter), rajut (rib), denim, kotak-kotak, renda. */
-export type Pattern = "none" | "stripes" | "knit" | "denim" | "plaid" | "lace";
+export type Pattern = "none" | "stripes" | "knit" | "denim" | "plaid" | "lace" | "fishnet";
 type Kind = "shirtFront" | "shirtBack" | "shirtSide" | "sleeve" | "pantsFront" | "pantsBack" | "pantsSide" | "plain";
 
 const shade = (hex: string, k: number) => {
@@ -126,6 +126,26 @@ const paintPrint = (g: CanvasRenderingContext2D, base: string, p: Print, accent:
       g.stroke();
       break;
     }
+    case "graphic": {
+      // kaos grafis: tulisan tebal dua baris + gambar kecil merah di bawahnya
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.font = "900 44px Arial Black, Arial, sans-serif";
+      g.fillText("LIKE", S / 2, S * 0.3);
+      g.fillText("ME", S / 2, S * 0.47);
+      g.fillStyle = "#c8262e";
+      g.beginPath();
+      g.arc(S * 0.47, S * 0.66, 13, 0, Math.PI * 2);
+      g.arc(S * 0.56, S * 0.64, 11, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = "#2f6b2a";
+      g.lineWidth = 4;
+      g.beginPath();
+      g.moveTo(S * 0.51, S * 0.69);
+      g.lineTo(S * 0.5, S * 0.8);
+      g.stroke();
+      break;
+    }
     case "doodle": {
       // coretan lucu: tapak kucing, dua wajah kucing kecil, titik-titik
       g.lineWidth = 5;
@@ -227,6 +247,20 @@ const paintPattern = (g: CanvasRenderingContext2D, base: string, p: Pattern, pc:
       for (let i = 24; i < S; i += 48) {
         g.fillRect(i, 0, 3, S);
         g.fillRect(0, i, S, 3);
+      }
+      break;
+    case "fishnet":
+      // jaring diagonal rapat (kaus kaki jala)
+      g.strokeStyle = pc;
+      g.globalAlpha = 0.7;
+      g.lineWidth = 4;
+      for (let k = -S; k < S * 2; k += 30) {
+        g.beginPath();
+        g.moveTo(k, 0);
+        g.lineTo(k + S, S);
+        g.moveTo(k, 0);
+        g.lineTo(k - S, S);
+        g.stroke();
       }
       break;
     case "lace":

@@ -29,6 +29,9 @@ seperti trailer. Semua angka di bawah adalah nilai yang sudah terbukti di film c
   `socksHigh` (kaus kaki selutut), dasi `tie`, topi `catCap` (bertelinga kucing) dan `boxHat` (topi kotak bercoretan
   kucing + telinga terkulai); rambut tetap tampil di bawah topi bila `hairStyle` diisi.
 - Aksesori `acc` (+ `accColor`): daisyClip, bowClip, sunglassesHead, crossEarrings, bowNecklace, veil, scarf.
+  `glasses` = warna bingkai bulat sunglassesHead (lensa tembus pandang senada).
+- Detail tungkai: `shortsLen` (panjang celana pendek), `fray` (rumbai keliman), `socksLen` + `socksPattern`
+  (mis. "fishnet"), `shoeStyle: "fluffy"` (bot bulu). Rambut `longStraight` = lurus sampai lewat pinggang.
 - Pakaian sejarah tetap ada: sash, trim, robe, cape, beard, topi turbanBig, turban, turbanKid, turbanUlama,
   bork, helmet, fez (topi otomatis dilebarkan agar pas di kepala kotak).
 - Pemeran siap pakai di `CAST`: godok (avatar referensi pertama Brian: rambut merah runcing, bekas luka di pipi,
@@ -39,7 +42,9 @@ seperti trailer. Semua angka di bawah adalah nilai yang sudah terbukti di film c
   tobel (rambut ikal pendek hitam, tank top crop, celana rajut putih), mon (topi telinga kucing, rambut
   panjang putih, kaos belang + overall bergambar kucing, tali paha, kaus kaki berenda), cindy (topi kotak bercoretan kucing, kuncir dua
   cokelat muda, kemeja putih + dasi merah, rok merah, kaus kaki selutut, wajah "pout"), pisang (avatar klasik serba hitam,
-  kepala botak, wajah senyum klasik digambar abu terang lewat `faceInk` agar ekspresi tetap terbaca) + pemeran sejarah film contoh. Buat pemeran baru dengan menyalin lalu mengganti warna/gaya;
+  kepala botak, wajah senyum klasik digambar abu terang lewat `faceInk` agar ekspresi tetap terbaca), uni (gadis Thailand: rambut hitam lurus
+  sampai lewat pinggang, kacamata bingkai cokelat di atas kepala, kaos putih grafis, celana pendek denim abu berumbai,
+  kaus kaki jala selutut, bot bulu merah muda) + pemeran sejarah film contoh. Buat pemeran baru dengan menyalin lalu mengganti warna/gaya;
   tetap orisinal (tanpa logo/merek/tokoh bernama dari game).
 - Cek bentuk tokoh cepat: `npm run avatar-sheet` → `out/avatar/_sheet.jpg` (depan, 3/4, belakang, jajaran, ekspresi).
 - Pose selalu hidup: idle bernapas, walk/run berayun, cheer melompat, point, explain, think, shocked, laugh,

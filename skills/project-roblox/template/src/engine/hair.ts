@@ -6,7 +6,7 @@ import { cached } from "./geo.ts";
 import { HEAD } from "./face.ts";
 import { mulberry32 } from "./util.ts";
 
-export type HairStyle = "spiky" | "short" | "swoop" | "long" | "buzz" | "afro" | "ponytail" | "messyPony" | "wavy" | "curlyBob" | "bob" | "emo" | "pigtails";
+export type HairStyle = "spiky" | "short" | "swoop" | "long" | "buzz" | "afro" | "ponytail" | "messyPony" | "wavy" | "curlyBob" | "bob" | "emo" | "pigtails" | "longStraight";
 
 const UP = new Vector3(0, 1, 0);
 const flat = (g: BufferGeometry) => {
@@ -191,6 +191,26 @@ const build = (style: HairStyle): BufferGeometry => {
       }
       parts.push(slab(HEAD.w + 0.34, 1.6, 0.24, [0, T - 1.15, -HD - 0.07]));
       for (let i = 0; i < 7; i++) parts.push(spike([-0.72 + i * 0.24, T - 1.85, -HD - 0.07], [j(0.15), -1, -0.05], 0.7 + r() * 0.4, 0.16, 4, Math.PI / 4));
+      break;
+    }
+    case "longStraight": {
+      // rambut hitam lurus sangat panjang (sampai lewat pinggang): poni tipis berbelah, tirai samping
+      // membingkai wajah lalu jatuh di depan bahu, tirai belakang panjang yang sedikit melebar ke bawah
+      parts.push(...cap(0.11, 1.2, 1.1));
+      for (let i = 0; i < 6; i++) {
+        const x = -0.58 + i * 0.232;
+        const side = x < 0 ? -1 : 1;
+        parts.push(spike([x, T + 0.02, HD - 0.03], [side * 0.18 + j(0.1), -1, 0.32], 0.34 + r() * 0.12, 0.14, 4, r()));
+      }
+      for (const s of [-1, 1]) {
+        parts.push(slab(0.22, 1.45, 0.62, [s * (HW + 0.09), T - 0.72, 0.0]));
+        // helai depan: dari samping pipi turun di depan bahu sampai dada bawah
+        parts.push(slab(0.3, 1.3, 0.16, [s * 0.6, T - 1.75, 0.5], [0, 0, s * -0.04]));
+        for (let i = 0; i < 2; i++) parts.push(spike([s * (0.52 + i * 0.16), T - 2.35, 0.5], [s * 0.04, -1, 0.02], 0.4 + r() * 0.25, 0.12, 4, Math.PI / 4));
+      }
+      parts.push(slab(HEAD.w + 0.36, 1.9, 0.24, [0, T - 1.2, -HD - 0.08]));
+      parts.push(slab(HEAD.w + 0.46, 0.8, 0.22, [0, T - 2.4, -HD - 0.1]));
+      for (let i = 0; i < 8; i++) parts.push(spike([-0.84 + i * 0.24, T - 2.75, -HD - 0.1], [j(0.15), -1, -0.04], 0.3 + r() * 0.35, 0.15, 4, Math.PI / 4));
       break;
     }
     case "ponytail": {

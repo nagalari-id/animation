@@ -3,6 +3,7 @@
 // lengan pendek/panjang, tangan balok + jempol, sabuk, sepatu sneaker bersol.
 // Pivot: kaki di pinggul (y=2), lengan di bahu (y≈4). Titik asal di telapak kaki.
 import React from "react";
+import { Color, MeshStandardMaterial } from "three";
 import { box, cyl, sphere, torus } from "./geo.ts";
 import { faceMaterial, headGeometry, HEAD, type BrowStyle, type Expr, type EyeStyle, type FaceExtra } from "./face.ts";
 import { hairGeometry, hairMaterial, type HairStyle } from "./hair.ts";
@@ -40,7 +41,7 @@ export type Outfit = {
   belt?: string;
   /** Warna sol sepatu (default putih untuk sneaker). `shoeStyle` "sneaker" (default) | "boot". */
   soles?: string;
-  shoeStyle?: "sneaker" | "boot" | "chunky" | "mary";
+  shoeStyle?: "sneaker" | "boot" | "chunky" | "mary" | "fluffy";
   /** Aksen wajah: blush, freckles, bandage. */
   face?: FaceExtra;
   /** Gaya mata & alis (lihat face.ts). */
@@ -74,6 +75,16 @@ export type Outfit = {
   socks?: string;
   /** Kaus kaki selutut (bukan pendek). */
   socksHigh?: boolean;
+  /** Tinggi kaus kaki selutut (default 1.0 = sampai bawah celana pendek; lebih kecil = lutut terlihat). */
+  socksLen?: number;
+  /** Pola kaus kaki, mis. "fishnet" (jala) atau "lace". Default rajut. */
+  socksPattern?: Pattern;
+  /** Panjang celana pendek dari pinggul (default 0.95 dari kaki 2.0). */
+  shortsLen?: number;
+  /** Ujung celana pendek berumbai (denim sobek) dengan warna benang ini. */
+  fray?: string;
+  /** Warna bingkai kacamata `sunglassesHead` (default lensa hitam + bingkai perak). */
+  glasses?: string;
   /** Dasi di depan baju. */
   tie?: string;
   /** Tali paha (garter) di kaki kiri. */
@@ -84,7 +95,7 @@ export type Outfit = {
   wristband?: string;
   /** "block" (default) | "full" (brewok lebat + kumis, mulut tetap terlihat). */
   beardStyle?: "block" | "full";
-  /** Aksesori: daisyClip, sunglassesHead, crossEarrings, bowNecklace, veil, scarf, bowClip. */
+  /** Aksesori: daisyClip, sunglassesHead (warna bingkai: `glasses`), crossEarrings, bowNecklace, veil, scarf, bowClip. */
   acc?: Acc[];
   accColor?: string;
 };
@@ -111,6 +122,12 @@ export type Pose = {
 export const REST: Pose = { la: [0, 0.09], ra: [0, 0.09], ll: 0, rl: 0, hy: 0, hp: 0, lean: 0, bob: 0 };
 
 const S = { castShadow: true, receiveShadow: true } as const;
+/** Rumbai ujung celana pendek: [x, z, panjang, rotY] di sekeliling keliman. */
+const FRAY: [number, number, number, number][] = [
+  ...Array.from({ length: 9 }, (_, i) => [-0.42 + i * 0.105, 0.5, 0.1 + ((i * 7) % 5) * 0.035, 0] as [number, number, number, number]),
+  ...Array.from({ length: 9 }, (_, i) => [-0.42 + i * 0.105, -0.5, 0.08 + ((i * 3) % 4) * 0.03, 0] as [number, number, number, number]),
+  ...[-1, 1].flatMap((k) => Array.from({ length: 6 }, (_, i) => [k * 0.48, -0.38 + i * 0.15, 0.09 + ((i * 5) % 4) * 0.03, Math.PI / 2] as [number, number, number, number])),
+];
 const R = 0.09; // bevel
 
 const HatMesh: React.FC<{ o: Outfit }> = ({ o }) => {
@@ -236,6 +253,18 @@ const Shoe: React.FC<{ o: Outfit }> = ({ o }) => {
         <mesh geometry={box(1.04, 0.14, 1.16, 0.05)} material={plastic(o.soles ?? clothShade(c, 0.5), 0.8)} position={[0, -1.93, 0.05]} {...S} />
       </>
     );
+  if (o.shoeStyle === "fluffy")
+    return (
+      <>
+        {/* bot bulu: badan bot membulat + lingkar bulu bergumpal di atas */}
+        <mesh geometry={box(1.12, 0.42, 1.2, 0.2)} material={plastic(c, 0.95)} position={[0, -1.76, 0.04]} {...S} />
+        {Array.from({ length: 10 }, (_, i) => {
+          const a = (i / 10) * Math.PI * 2;
+          return <mesh key={i} geometry={sphere(0.22, 6, 4)} material={plastic(c, 0.95)} position={[Math.cos(a) * 0.5, -1.56 + (i % 2) * 0.05, Math.sin(a) * 0.52]} {...S} />;
+        })}
+        <mesh geometry={box(1.1, 0.12, 1.22, 0.05)} material={plastic(clothShade(c, 0.82), 0.8)} position={[0, -1.95, 0.05]} {...S} />
+      </>
+    );
   if (o.shoeStyle === "mary")
     return (
       <>
@@ -251,6 +280,17 @@ const Shoe: React.FC<{ o: Outfit }> = ({ o }) => {
       <mesh geometry={box(0.42, 0.05, 0.4, 0.02)} material={plastic(o.soles ?? "#f4f4f2", 0.7)} position={[0, chunky ? -1.46 : -1.55, 0.38]} rotation={[0.35, 0, 0]} {...S} />
     </>
   );
+};
+
+/** Lensa kacamata tembus pandang (sewarna bingkai, lebih terang). */
+const lensMats = new Map<string, MeshStandardMaterial>();
+const tintedLens = (c: string) => {
+  let m = lensMats.get(c);
+  if (!m) {
+    m = new MeshStandardMaterial({ color: new Color(clothShade(c, 1.6)), roughness: 0.1, transparent: true, opacity: 0.4, depthWrite: false });
+    lensMats.set(c, m);
+  }
+  return m;
 };
 
 /** Pita kecil (kalung, jepit rambut). */
@@ -282,6 +322,21 @@ const HeadAcc: React.FC<{ o: Outfit }> = ({ o }) => {
       ) : null}
       {acc.includes("bowClip") ? <Bow c={o.accColor ?? "#141414"} pos={[HW - 0.1, T + 0.12, 0.3]} s={1.4} /> : null}
       {acc.includes("sunglassesHead") ? (
+        o.glasses ? (
+        <group position={[0, T + 0.4, 0.22]} rotation={[-0.3, 0, 0]}>
+          {/* bingkai bulat berwarna + lensa tembus pandang berwarna senada */}
+          {[-1, 1].map((k) => (
+            <group key={k} position={[k * 0.29, 0, 0]}>
+              <mesh geometry={torus(0.18, 0.035, 6, 20)} material={plastic(o.glasses!, 0.35)} scale={[1.15, 0.9, 1]} {...S} />
+              <mesh geometry={cyl(0.17, 0.17, 0.02, 18)} material={tintedLens(o.glasses!)} scale={[1.15, 1, 0.9]} rotation={[Math.PI / 2, 0, 0]} />
+            </group>
+          ))}
+          <mesh geometry={box(0.16, 0.05, 0.05, 0.02)} material={plastic(o.glasses, 0.35)} position={[0, 0.06, 0]} />
+          {[-1, 1].map((k) => (
+            <mesh key={`a${k}`} geometry={box(0.05, 0.05, 0.8, 0.01)} material={plastic(o.glasses!, 0.35)} position={[k * 0.56, 0.04, -0.4]} />
+          ))}
+        </group>
+      ) : (
         <group position={[0, T + 0.4, 0.22]} rotation={[-0.3, 0, 0]}>
           {[-1, 1].map((k) => (
             <mesh key={k} geometry={box(0.42, 0.2, 0.06, 0.04)} material={metal("#1a1c20", 0.25)} position={[k * 0.27, 0, 0]} {...S} />
@@ -291,6 +346,7 @@ const HeadAcc: React.FC<{ o: Outfit }> = ({ o }) => {
             <mesh key={`a${k}`} geometry={box(0.04, 0.04, 0.8, 0.01)} material={metal("#c8ccd2", 0.3)} position={[k * 0.57, 0.06, -0.4]} />
           ))}
         </group>
+        )
       ) : null}
       {acc.includes("crossEarrings")
         ? [-1, 1].map((k) => (
@@ -342,6 +398,8 @@ export const Avatar: React.FC<{
   const acc = o.acc ?? [];
   const jk = o.jacket;
   const dLen = o.dressLen ?? 1.1;
+  const sockLen = o.socksLen ?? 1.0;
+  const sLen = o.shortsLen ?? 0.95;
   return (
     <group position={pos} rotation={[0, yaw, 0]} scale={scale}>
       <group position={[0, pose.bob - sit * B.hip * 0.5, 0]}>
@@ -351,8 +409,13 @@ export const Avatar: React.FC<{
             <group scale={B.legS}>
               {o.pantsStyle === "shorts" ? (
                 <>
-                  <mesh geometry={box(0.96, 0.95, 1, R)} material={pantsMats(o.pants, undefined, o.pantsPattern, o.pantsPatternColor)} position={[0, -0.47, 0]} {...S} />
-                  <mesh geometry={box(0.9, 1.15, 0.92, R)} material={plastic(o.skin, 0.55)} position={[0, -1.4, 0]} {...S} />
+                  <mesh geometry={box(0.96, sLen, 1, R)} material={pantsMats(o.pants, undefined, o.pantsPattern, o.pantsPatternColor)} position={[0, -sLen / 2 + 0.005, 0]} {...S} />
+                  <mesh geometry={box(0.9, 2.1 - sLen, 0.92, R)} material={plastic(o.skin, 0.55)} position={[0, -(sLen + 2.0) / 2 + 0.075, 0]} {...S} />
+                  {o.fray
+                    ? FRAY.map(([x, z, h, ry], i) => (
+                        <mesh key={i} geometry={box(0.07, h, 0.05, 0.015)} material={plastic(o.fray!, 0.9)} position={[x, -sLen - h / 2, z]} rotation={[0, ry, (i % 3 - 1) * 0.12]} />
+                      ))
+                    : null}
                 </>
               ) : (
                 <mesh geometry={box(0.96, 2, 1, R)} material={pantsMats(o.pants, o.cuff, o.pantsPattern, o.pantsPatternColor)} position={[0, -1, 0]} {...S} />
@@ -360,8 +423,8 @@ export const Avatar: React.FC<{
               {o.warmers ? <mesh geometry={box(1.06, 0.95, 1.08, 0.12)} material={cloth(o.warmers, "plain", "none", "", undefined, "knit")} position={[0, -1.35, 0]} {...S} /> : null}
               {o.socks ? (
                 <>
-                  <mesh geometry={box(0.98, o.socksHigh ? 1.0 : 0.42, 1.0, 0.1)} material={cloth(o.socks, "plain", "none", "", undefined, "knit")} position={[0, o.socksHigh ? -1.45 : -1.55, 0]} {...S} />
-                  <mesh geometry={box(1.16, 0.14, 1.18, 0.05)} material={cloth(o.socks, "plain", "none", "", undefined, o.socksHigh ? "knit" : "lace", "#b8b8b8")} position={[0, o.socksHigh ? -0.98 : -1.36, 0]} {...S} />
+                  <mesh geometry={box(0.98, o.socksHigh ? sockLen : 0.42, 1.0, 0.1)} material={cloth(o.socks, "plain", "none", "", undefined, o.socksPattern ?? "knit", "#9a9aa0")} position={[0, o.socksHigh ? -1.95 + sockLen / 2 : -1.55, 0]} {...S} />
+                  <mesh geometry={box(1.16, 0.14, 1.18, 0.05)} material={cloth(o.socks, "plain", "none", "", undefined, o.socksPattern ? "lace" : o.socksHigh ? "knit" : "lace", "#b8b8b8")} position={[0, o.socksHigh ? -1.98 + sockLen : -1.36, 0]} {...S} />
                 </>
               ) : null}
               {o.thighStrap && s < 0 ? (
@@ -570,5 +633,8 @@ export const CAST = {
   mon: { body: "slim", skin: "#f3d9cc", shirt: "#f6f6f6", shirtStyle: "tee", shirtPattern: "stripes", shirtPatternColor: "#1a1a1c", overalls: "#1a1a1c", overallsPrint: "cat", pants: "#1a1a1c", pantsStyle: "shorts", thighStrap: "#111113", socks: "#ffffff", shoes: "#111113", shoeStyle: "mary", hat: "catCap", hatColor: "#2a2a2e", hair: "#f1eff0", hairStyle: "long", eyes: "anime", brows: "thin", face: "blush" },
   // Pisang: avatar klasik serba hitam (badan, kaos, celana), kepala botak, wajah senyum klasik
   pisang: { skin: "#20272d", shirt: "#1b2126", shirtStyle: "tee", pants: "#15191d", shoes: "#0f1316", soles: "#262e35", hat: "none", eyes: "classic", brows: "none", faceInk: "#9aa4ad" },
+  // Uni: gadis Thailand, rambut hitam lurus sampai lewat pinggang, kacamata cokelat di atas kepala,
+  // kaos putih grafis, celana pendek denim abu muda berumbai, kaus kaki jala selutut, bot bulu merah muda
+  uni: { body: "slim", skin: "#f6e4dc", shirt: "#f8f7f4", shirtStyle: "tee", print: "graphic", printColor: "#5a3a26", pants: "#c9ccd2", pantsStyle: "shorts", pantsPattern: "denim", pantsPatternColor: "#8e939c", fray: "#f2f2f0", socks: "#f6f6f6", socksHigh: true, socksLen: 0.85, shortsLen: 0.7, socksPattern: "fishnet", shoes: "#f2c7d4", shoeStyle: "fluffy", hat: "none", hair: "#121014", hairStyle: "longStraight", eyes: "anime", brows: "thin", face: "blush", acc: ["sunglassesHead"], glasses: "#6e3a1a" },
   cindy: { body: "slim", skin: "#f0caa6", shirt: "#f7f7f5", shirtStyle: "tee", tie: "#b3202a", dress: "#a81e26", dressLen: 0.62, dressPattern: "plaid", pants: "#f0caa6", pantsStyle: "shorts", socks: "#f8f8f6", socksHigh: true, shoes: "#5a3820", shoeStyle: "mary", hat: "boxHat", hatColor: "#1a1a1c", hair: "#9a7a5e", hairStyle: "pigtails", eyes: "anime", brows: "thin", face: "blush" },
 } satisfies Record<string, Outfit>;
