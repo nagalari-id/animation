@@ -8,4 +8,7 @@ import words from "./words.json";
 const yinRemap = (T: number) => (T < 72.47 ? T : T < 78.34 ? 72.44 + ((T - 72.47) * 4.24) / 5.87 : T - 1.66);
 const CAPTIONS = makeCaptions(words, {}, (w) => w.replace(/\.\.\.$/, "").toUpperCase());
 
-export const OperasiSKS = createFilm({ shots: SHOTS, captions: CAPTIONS, vo: "audio/vo.wav", offset: 0, voLen: 134.23, tail: 5.6, remap: yinRemap });
+/** VO v3: dua baris Yaya di ruang tamu diganti suara Pisang (lebih pendek); waktu VO v3 → v2. */
+const pisRemap = (T: number) =>
+  T < 39.78 ? T : T < 43.1 ? 39.78 + ((T - 39.78) * 4.52) / 3.32 : T < 65.07 ? T + 1.2 : T < 69.71 ? 66.27 + ((T - 65.07) * 5.0) / 4.64 : T + 1.56;
+export const OperasiSKS = createFilm({ shots: SHOTS, captions: CAPTIONS, vo: "audio/vo.wav", offset: 0, voLen: 132.67, tail: 5.6, remap: (T) => yinRemap(pisRemap(T)) });

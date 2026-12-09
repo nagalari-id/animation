@@ -10,8 +10,10 @@ import { clamp, easeInOut, easeOut, lerp, type V3 } from "../../engine/util.ts";
 import { Book } from "../../engine/parts.tsx";
 import { Cup, Cushion, Marker, Motes, Paper, PhoneInHand, SauceBottle, Smoke, Zzz, scheduleScreen } from "./props.tsx";
 
-export type Name = "godok" | "mon" | "yaya" | "arjune" | "zeke" | "cindy" | "faw" | "yin" | "tobel";
-export const NAMES: Name[] = ["godok", "mon", "yaya", "arjune", "zeke", "cindy", "faw", "yin", "tobel"];
+export type Name = "godok" | "mon" | "yaya" | "arjune" | "zeke" | "cindy" | "faw" | "yin" | "tobel" | "pisang";
+export const NAMES: Name[] = ["godok", "mon", "yaya", "arjune", "zeke", "cindy", "faw", "yin", "tobel", "pisang"];
+/** Yaya tidak ikut belajar di ruang tamu (tempatnya diisi Pisang); ia baru muncul di koridor. */
+const ROOM_NAMES = NAMES.filter((n) => n !== "yaya");
 const O: Record<Name, Outfit> = {
   godok: CAST.godok,
   mon: CAST.mon,
@@ -22,6 +24,7 @@ const O: Record<Name, Outfit> = {
   faw: CAST.faw,
   yin: CAST.yin,
   tobel: CAST.tobel,
+  pisang: CAST.pisang,
 };
 const slim = (n: Name) => O[n].body === "slim";
 
@@ -43,6 +46,7 @@ export const HOME: Record<Name, Spot> = {
   arjune: { p: [-6.2, 0, -2.4], yaw: 0.95, sit: true, cushion: "#555a66" },
   cindy: { p: [-6.6, 0, 1.8], yaw: 1.35, sit: true, cushion: "#ff7fb0" },
   yaya: { p: [6.2, 0, -2.4], yaw: -0.95, sit: true, cushion: "#a58e74" },
+  pisang: { p: [6.2, 0, -2.4], yaw: -0.95, sit: true, cushion: "#e8c23a" },
   faw: { p: [6.6, 0, 1.8], yaw: -1.35, sit: true, cushion: "#7fd0ff" },
   yin: { p: [10, 0, -7], yaw: -0.7, sit: true, cushion: "#3a2a4a" },
   tobel: { p: [-11.93, 0.9, -8.26], yaw: 0.6, sit: true },
@@ -149,6 +153,17 @@ const roomState = (n: Name, T: number): St => {
         ) : null,
       };
     }
+    case "pisang": {
+      // tepuk tangan sinis (emote "Applaud") saat menyindir "pameran anak-anak"
+      if (inR(T, 40.9, 44.3)) {
+        const c = Math.abs(Math.sin(T * 6.5));
+        return { pose: sitP({ ra: [1.25, -0.42 + c * 0.32], la: [1.25, -0.42 + c * 0.32], hp: -0.05 }), expr: "smug" };
+      }
+      if (inR(T, 39.6, 40.9)) return { pose: sitP({ ra: [2.5, -0.05], la: [0.4, 0.1], hy: -0.2, hp: -0.05 }), expr: "angry" };
+      if (inR(T, 66.2, 71.3)) return { pose: sitP(P.armsCrossed()), expr: exprAt(T, [[66.2, "neutral"], [69.1, "smug"]]) };
+      if (night3) return { pose: sitIdle(T, ph), expr: "calm" };
+      return { pose: sitIdle(T, ph), expr: exprAt(T, [[0, "neutral"], [20.6, "think"], [30.2, "neutral"], [50.9, "think"], [71.3, "worried"]]) };
+    }
     case "yaya": {
       if (inR(T, 39.6, 44.3)) return { pose: sitP({ ra: [2.5, -0.05], la: [0.4, 0.1], hy: -0.2, hp: -0.05 }), expr: exprAt(T, [[39.6, "angry"], [42.0, "smug"]]) };
       if (inR(T, 66.2, 71.3)) return { pose: sitP(P.armsCrossed()), expr: exprAt(T, [[66.2, "neutral"], [69.1, "smug"]]) };
@@ -191,7 +206,7 @@ const roomState = (n: Name, T: number): St => {
 
 export const RoomCast: React.FC<{ T: number; only?: Name[] }> = ({ T, only }) => (
   <>
-    {NAMES.filter((n) => !only || only.includes(n)).map((n) => {
+    {ROOM_NAMES.filter((n) => !only || only.includes(n)).map((n) => {
       const h = HOME[n];
       const st = roomState(n, T);
       const o = st.o ?? O[n];
@@ -228,10 +243,11 @@ export const CBASE: Record<Name, V3> = {
   mon: [4.6, 0, -5.8],
   tobel: [-0.2, 0, -8.6],
   yaya: [-0.6, 0, 4.4],
+  pisang: [-4.6, 0, -7.4],
 };
 /** Geseran rombongan sepanjang koridor (0 saat berhenti). */
 export const zOff = (T: number) => WALK * (Math.min(T, STOP) - STOP);
-const FALL_AT: Partial<Record<Name, number>> = { godok: 133.7, zeke: 133.9, arjune: 133.6, cindy: 134.0, faw: 133.8, yin: 134.15 };
+const FALL_AT: Partial<Record<Name, number>> = { godok: 133.7, zeke: 133.9, arjune: 133.6, cindy: 134.0, faw: 133.8, yin: 134.15, pisang: 133.75 };
 
 const yayaPos = (T: number): V3 => {
   const z = T < 106.6 ? 18 : T < 108.6 ? lerp(18, 6.0, (T - 106.6) / 2.0) : T < 118.3 ? 6.0 : lerp(6.0, 3.3, easeInOut(clamp((T - 118.3) / 0.8)));

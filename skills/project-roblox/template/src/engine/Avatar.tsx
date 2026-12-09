@@ -46,6 +46,8 @@ export type Outfit = {
   /** Gaya mata & alis (lihat face.ts). */
   eyes?: EyeStyle;
   brows?: BrowStyle;
+  /** Warna garis wajah (mata, mulut, alis). Default hitam; untuk kulit sangat gelap pakai abu terang. */
+  faceInk?: string;
   /** "classic" (R6 kotak, default) | "slim" (badan & tungkai ramping, kepala tampak lebih besar). */
   body?: "classic" | "slim";
   /** Pola kain menyeluruh untuk baju / celana + warna polanya. */
@@ -469,7 +471,7 @@ export const Avatar: React.FC<{
           {/* kepala */}
           <group position={[0, B.th + HEAD.h / 2 + 0.06, 0]} rotation={[-pose.hp, pose.hy, 0]}>
             <mesh geometry={cyl(0.34, 0.38, 0.24, 20)} material={plastic(o.skin, 0.55)} position={[0, -HEAD.h / 2 - 0.04, 0]} />
-            <mesh geometry={headGeometry()} material={faceMaterial(o.skin, expr, o.face, o.eyes, o.brows, bags)} {...S} />
+            <mesh geometry={headGeometry()} material={faceMaterial(o.skin, expr, o.face, o.eyes, o.brows, bags, o.faceInk)} {...S} />
             {o.beard && o.beardStyle === "full" ? (
               <group>
                 {/* brewok: dagu + rahang + kumis, celah di mulut */}
@@ -566,5 +568,7 @@ export const CAST = {
   yin: { body: "slim", skin: "#f2ece8", shirt: "#141418", shirtStyle: "long", shirtPattern: "lace", shirtPatternColor: "#3a3a44", dress: "#141418", dressLen: 1.55, dressPattern: "lace", bellSleeves: true, pants: "#141418", shoes: "#0e0e10", shoeStyle: "mary", hat: "none", hair: "#e8e8ec", hairStyle: "bob", eyes: "droopy", brows: "thin", acc: ["veil", "bowNecklace"], accColor: "#101014" },
   tobel: { body: "slim", skin: "#f2d2c0", shirt: "#fbfbfa", shirtStyle: "tank", crop: true, pants: "#f2f0ec", pantsPattern: "knit", shoes: "#f2f0ec", hat: "none", hair: "#121014", hairStyle: "curlyBob", eyes: "droopy", brows: "thin", face: "blush" },
   mon: { body: "slim", skin: "#f3d9cc", shirt: "#f6f6f6", shirtStyle: "tee", shirtPattern: "stripes", shirtPatternColor: "#1a1a1c", overalls: "#1a1a1c", overallsPrint: "cat", pants: "#1a1a1c", pantsStyle: "shorts", thighStrap: "#111113", socks: "#ffffff", shoes: "#111113", shoeStyle: "mary", hat: "catCap", hatColor: "#2a2a2e", hair: "#f1eff0", hairStyle: "long", eyes: "anime", brows: "thin", face: "blush" },
+  // Pisang: avatar klasik serba hitam (badan, kaos, celana), kepala botak, wajah senyum klasik
+  pisang: { skin: "#20272d", shirt: "#1b2126", shirtStyle: "tee", pants: "#15191d", shoes: "#0f1316", soles: "#262e35", hat: "none", eyes: "classic", brows: "none", faceInk: "#9aa4ad" },
   cindy: { body: "slim", skin: "#f0caa6", shirt: "#f7f7f5", shirtStyle: "tee", tie: "#b3202a", dress: "#a81e26", dressLen: 0.62, dressPattern: "plaid", pants: "#f0caa6", pantsStyle: "shorts", socks: "#f8f8f6", socksHigh: true, shoes: "#5a3820", shoeStyle: "mary", hat: "boxHat", hatColor: "#1a1a1c", hair: "#9a7a5e", hairStyle: "pigtails", eyes: "anime", brows: "thin", face: "blush" },
 } satisfies Record<string, Outfit>;

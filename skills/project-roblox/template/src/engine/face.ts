@@ -27,7 +27,7 @@ const CW = Math.round(HEAD.w * PX);
 const CH = Math.round(HEAD.h * PX);
 const cache = new Map<string, Material[]>();
 
-const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra: FaceExtra, es: EyeStyle, bs: BrowStyle, bags = false) => {
+const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra: FaceExtra, es: EyeStyle, bs: BrowStyle, bags = false, inkCol?: string) => {
   const cute = es === "anime" || es === "star" || es === "droopy";
   const ms = cute ? 0.62 : 1; // mulut lebih kecil untuk wajah imut
   g.fillStyle = skin;
@@ -39,8 +39,8 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
   const u = (n: number) => n * PX;
   g.lineCap = "round";
   g.lineJoin = "round";
-  const ink = "#141012";
-  const mouthIn = "#3b0f14";
+  const ink = inkCol ?? "#141012";
+  const mouthIn = inkCol ? "#05070a" : "#3b0f14";
   const ex = 0.2, ey = 0.04;
 
   const stroke = (w: number, col = ink) => {
@@ -457,14 +457,15 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
 };
 
 /** Material kepala (array 6 sisi): kulit polos + sisi depan berwajah. */
-export const faceMaterial = (skin: string, expr: Expr, extra: FaceExtra = "none", es: EyeStyle = "classic", bs: BrowStyle = "thick", bags = false): Material[] => {
-  const key = `${skin}|${expr}|${extra}|${es}|${bs}|${bags}`;
+/** `ink`: warna garis wajah (default hitam); untuk kulit sangat gelap pakai abu terang agar ekspresi terbaca. */
+export const faceMaterial = (skin: string, expr: Expr, extra: FaceExtra = "none", es: EyeStyle = "classic", bs: BrowStyle = "thick", bags = false, ink?: string): Material[] => {
+  const key = `${skin}|${expr}|${extra}|${es}|${bs}|${bags}|${ink ?? ""}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const c = document.createElement("canvas");
   c.width = CW;
   c.height = CH;
-  paintFace(c.getContext("2d")!, skin, expr, extra, es, bs, bags);
+  paintFace(c.getContext("2d")!, skin, expr, extra, es, bs, bags, ink);
   const tex = new CanvasTexture(c);
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = 8;

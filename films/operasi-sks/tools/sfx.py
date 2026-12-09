@@ -1,12 +1,19 @@
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR=48000; DUR=140.04; N=int(SR*DUR)
+SR=48000; DUR=138.48; N=int(SR*DUR)
 out=np.zeros(N); mus=np.zeros(N)
 rng=np.random.default_rng(7)
-def R(t):  # waktu lama -> baru (baris Yin diperpanjang 4.24 -> 5.87 dtk)
+def R2(t):  # waktu shot -> VO v2 (baris Yin diperpanjang 4.24 -> 5.87 dtk)
     if t<72.44: return t
     if t<76.68: return 72.47+(t-72.44)*5.87/4.24
     return t+1.66
+def R(t):  # waktu shot -> VO v3 (dua baris Yaya di ruang tamu diganti suara Pisang yang lebih pendek)
+    v=R2(t)
+    if v<39.78: return v
+    if v<44.30: return 39.78+(v-39.78)*3.32/4.52
+    if v<66.27: return v-1.2
+    if v<71.27: return 65.07+(v-66.27)*4.64/5.0
+    return v-1.56
 def put(buf,t,x,g=1.0):
     i=int(R(t)*SR); j=min(N,i+len(x)); 
     if i<N: buf[i:j]+=x[:j-i]*g
@@ -85,7 +92,7 @@ put(out,76.6,whoosh(0.6),0.5)
 def bell(f0,d=1.6):
     t=np.arange(int(d*SR))/SR; x=sum(a*np.sin(2*np.pi*f0*r*t)*np.exp(-t*dk) for r,a,dk in [(1,1,2.5),(2.0,0.5,3.5),(2.76,0.35,5),(5.4,0.2,8)]); return x*env(len(x),0.002,0.2)
 for k in [82.6,83.15,83.7]: put(out,k,bell(523),0.25)
-for k in [90.8,91.35,91.9,92.45,93.0,93.5,93.95]: put(out,k,whoosh(0.3),0.45)
+for k in [90.8,91.35,91.9,92.45,93.0,93.5,93.95,94.4]: put(out,k,whoosh(0.3),0.45)
 # burung pagi
 for k in np.arange(94.0,97.5,0.33):
     if rng.random()<0.75:
@@ -103,6 +110,9 @@ for i,(m,dd) in enumerate([(62,0.45),(61,0.45),(60,0.45),(59,1.2)]):
     t0=135.4+i*0.48; f=440*2**((m-69)/12); tt=np.arange(int(dd*SR))/SR
     vib=f*(1+0.012*np.sin(2*np.pi*6*tt)*(tt>0.3)); x=lp(tone(vib,dd,'saw'),1800)*env(len(tt),0.03,0.15)
     put(mus,t0,x,0.12)
+# tepuk tangan sinis Pisang (emote Applaud): tangan bertemu saat sin(6.5 T) = 0
+for k in range(int(40.9*6.5/np.pi)+1, int(44.3*6.5/np.pi)+1):
+    put(out,k*np.pi/6.5,bp(noise(0.06),700,3800)*np.exp(-np.arange(int(0.06*SR))/SR*70)*2.2,0.22)
 # duck musik di bawah VO
 import json
 lines=json.load(open('vo/lines.json'))['lines']

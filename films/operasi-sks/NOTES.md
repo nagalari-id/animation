@@ -10,6 +10,11 @@
   `tools/qc_align.py --write` (cek ulang tiap kata dengan ASR jendela ±0,45 dtk; geser >0,35 dtk dibatalkan).
   Jam dinding digambar di kanvas (angka tegak), sisipan buku catatan Cindy + stiker kelinci (digambar, bukan emoji) dan catatan Faw
   dibidik dari atas dengan fov 51–54 agar seluruh halaman terbaca di 9:16, layar HP jadwal UAS dibidik dari posisi Godok (Godok disembunyikan).
+- Revisi 3 (9 Des): tokoh baru Pisang (preset `CAST.pisang`) menggantikan Yaya di ruang tamu; dua dialog Yaya di ruang tamu
+  (P1, P2) memakai suara `vo/pisang.mp3` yang lebih pendek, jadi waktu VO v3 dipetakan ke waktu shot lewat
+  `pisRemap` ∘ `yinRemap` di film.ts (dan `R()` di tools/sfx.py). Yaya hanya muncul di koridor akhir. Pisang ikut rombongan
+  ke sekolah (CBASE kiri belakang) dan ikut pingsan; shot Pisang memakai exposure 1,2–1,4 karena avatarnya serba hitam.
+  Tepuk tangan sinis Pisang (emote Applaud) + SFX tepukan saat "pameran anak-anak"; shot lebar berikutnya = sudut pandang Pisang.
 - Alat `tools/*.py` dijalankan dari folder kerja yang berisi `vo/` (vo.mp3, yin_new.wav) dan folder proyek; model ASR di `M=` (sherpa-onnx whisper-small).
 - Musik + SFX orisinal hasil sintesis `tools/sfx.py` → `public/audio/sfx.wav` (sirene, detak jam, BGM komedi, dengkur,
   lampu kedip + angin, jam berdentang 3x, burung pagi, piringan tergores, gedebuk pingsan, terompet sedih).

@@ -7,7 +7,7 @@ x=np.frombuffer(raw,np.float32).copy()
 def load(f):
     r=subprocess.run(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True).stdout
     return np.frombuffer(r,np.float32).copy()
-SRC={"main":x,"yin":load("vo/yin_new.wav")}
+SRC={"main":x,"yin":load("vo/yin_new.wav"),"pisang":load("vo/pisang.mp3")}
 TARGET_DB=-19.0  # RMS bagian bersuara, sama untuk semua tokoh
 # id, speaker, src start, src end, pre-gap, caption text
 L=[
@@ -15,11 +15,11 @@ L=[
 ("M1","mon",26.42,32.30,1.10,"Oke, karena waktunya cuma semalam, kita langsung fokus ke kisi-kisi Matematika dan Biologi, ya."),
 ("A1","arjune",39.08,48.45,0.35,"Nggak perlu ngapalin rumus, Mon. Secara statistik, kalau soal pilihan ganda dan kita mentok, jawab aja C. Peluang benernya 25%"),
 ("C1","cindy",54.08,61.86,0.35,"Tunggu dulu! Jangan mulai dulu! Judul babnya belum aku kasih sticker kelinci, nanti materinya nggak masuk ke otak tahu!"),
-("Y1","yaya",61.88,66.40,1.70,"Ini belajar bareng apa pameran anak-anak yang siap tinggal kelas sih?!"),
+("P1","pisang:pisang",0.0,3.32,1.70,"Ini belajar bareng apa pameran anak-anak yang siap tinggal kelas sih?!"),
 ("G2","godok",13.28,18.62,1.00,"Otak gue ngebul! Gimana cara ngapalin istilah Biologi yang panjangnya kayak kereta api begini?!"),
 ("Z1","zeke",89.15,100.45,0.35,"Lemah! Belajar itu pakai metode jembatan keledai. Dengerin baik-baik: Fotosintesis artinya proses foto-foto pas lagi sinting di bawah sinar matahari!"),
 ("F1","faw",108.80,113.15,0.35,"Wah, pinter banget Kak Zeke! Aku catet ya biar nggak lupa!"),
-("Y2","yaya",66.60,71.60,0.35,"Kalau besok kertas ujian lo dicoret merah sama guru, gue ketawain paling depan, Zek."),
+("P2","pisang:pisang",3.55,8.20,0.35,"Kalau besok kertas ujian lo dicoret merah sama guru, gue ketawain paling depan, Zek."),
 ("YIN","yin:yin",0.0,7.54,1.20,"Mitokondria... retikulum endoplasma... nukleus..."),
 ("G3","godok",18.84,22.78,1.90,"Yin! Lo lagi baca rangkuman Biologi apa lagi manggil penghuni komplek sebelah?!"),
 ("M2","mon",32.50,38.95,1.80,"Ini intisari paling penting yang udah aku rangkum. Tinggal 3 jam lagi sebelum berangkat. Ayo hafalin bareng-bareng!"),

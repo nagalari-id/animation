@@ -227,18 +227,18 @@ const mc = (n: Name, o: { d?: number; ang?: number; fov?: [number, number]; tdy?
 /** Papan tulis utuh (tanpa Godok/Zeke yang duduk di depannya). */
 const BOARD_FULL: Cam = { p: [[0, 6.4, 7.6], [0, 6.2, 6.6]], t: [[0, 5, -11.8], [0, 5, -11.8]], fov: [46, 45] };
 const BOARD_MON: Cam = { p: [[-1.0, 6.0, 8.0], [-1.0, 5.9, 7.2]], t: [[-1.2, 4.6, -11], [-1.2, 4.6, -11]], fov: [54, 53] };
-const NO_FRONT: Name[] = ["mon", "arjune", "cindy", "yaya", "faw", "yin", "tobel"];
+const NO_FRONT: Name[] = ["mon", "arjune", "cindy", "pisang", "faw", "yin", "tobel"];
 
 // ── daftar shot ─────────────────────────────────────────────────────────────
 const WIDE: Cam = { p: [[8, 10.8, 11.5], [6.5, 10, 10]], t: [[-1, 2.6, -4.5], [-1, 2.8, -4.5]], fov: [62, 58] };
-const montage = (n: Name): Omit<ShotDef, "at"> => ({
+const montage = (n: Name, hide: Name[] = []): Omit<ShotDef, "at"> => ({
   set: "room",
   look: "nightIn",
   cam: fc(n, { d: 7.5, push: 1.2, fov: [38, 32], dy: 0.1, tdy: -0.4 }),
   shake: 2.4,
   render: ({ T }) => (
     <>
-      <Room T={T} />
+      <Room T={T} only={hide.length ? NAMES.filter((x) => !hide.includes(x)) : undefined} />
       {burstFor(n, T)}
     </>
   ),
@@ -312,8 +312,9 @@ export const SHOTS: ShotDef[] = [
   },
   { at: 36.3, set: "room", look: "nightIn", cam: mc("cindy", { d: 10, ang: 0.5 }), render: ({ T }) => <Room T={T} /> },
   { at: 37.9, set: "room", look: "nightIn", cam: fc("tobel", { d: 9, ang: -0.5, push: 0.8, tdy: -0.6, fov: [38, 34] }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
-  { at: 39.6, set: "room", look: "nightIn", cam: mc("yaya", { d: 10, ang: -0.35, tdy: -0.5 }), punch: [{ at: 40.8, amt: 0.1 }], render: ({ T }) => <Room T={T} /> },
-  { at: 42.0, set: "room", look: "nightIn", cam: { p: [[11, 7.5, -1.2], [10.3, 7.2, -1.0]], t: [[-2.5, 2.8, -2.5], [-2.5, 2.8, -2.5]], fov: [56, 52] }, punch: [{ at: 43.5, amt: 0.12 }], render: ({ T }) => <Room T={T} /> },
+  { at: 39.6, set: "room", look: "nightIn", cam: mc("pisang", { d: 10, ang: -0.35, tdy: -0.5 }), exposure: 1.4, punch: [{ at: 40.8, amt: 0.1 }], render: ({ T }) => <Room T={T} /> },
+  // sudut pandang Pisang: "pameran anak-anak" (Pisang di belakang kamera, disembunyikan)
+  { at: 42.0, set: "room", look: "nightIn", cam: { p: [[11, 7.5, -1.2], [10.3, 7.2, -1.0]], t: [[-2.5, 2.8, -2.5], [-2.5, 2.8, -2.5]], fov: [56, 52] }, punch: [{ at: 43.5, amt: 0.12 }], render: ({ T }) => <Room T={T} only={NAMES.filter((x) => x !== "pisang")} /> },
   // ── SCENE 3 ──
   { at: 44.3, set: "room", look: "nightIn", cam: mc("godok", { d: 10, tdy: 0.2, fov: [40, 36] }), punch: [{ at: 45.8, amt: 0.16 }], shake: 1.6, render: ({ T }) => <Room T={T} /> },
   {
@@ -360,8 +361,8 @@ export const SHOTS: ShotDef[] = [
       </>
     ),
   },
-  { at: 66.7, set: "room", look: "nightIn", cam: mc("yaya", { d: 10, tdy: -0.6 }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
-  { at: 68.9, set: "room", look: "nightIn", cam: { p: [[9.5, 5.2, 1.5], [9.0, 5.0, 1.0]], t: [[4.0, 3.3, -4.0], [4.0, 3.3, -4.0]], fov: [44, 42] }, punch: [{ at: 70.9, amt: 0.14 }], render: ({ T }) => <Room T={T} /> },
+  { at: 66.7, set: "room", look: "nightIn", cam: mc("pisang", { d: 10, tdy: -0.6 }), exposure: 1.4, shake: 0.5, render: ({ T }) => <Room T={T} /> },
+  { at: 68.9, set: "room", look: "nightIn", cam: { p: [[10.6, 6.6, 2.4], [10.2, 6.4, 1.9]], t: [[3.6, 3.4, -4.6], [3.6, 3.4, -4.6]], fov: [42, 40] }, exposure: 1.2, punch: [{ at: 70.9, amt: 0.14 }], render: ({ T }) => <Room T={T} /> },
   { at: 71.3, set: "room", look: "nightIn", cam: mc("yin", { d: 9.5, ang: -0.4 }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
   { at: 72.4, set: "room", look: "nightIn", cam: fc("yin", { d: 6.5, ang: 0.4, push: 1.6, fov: [32, 28] }), shake: 0.3, exposure: 0.85, render: ({ T }) => <Room T={T} /> },
   { at: 74.4, set: "room", look: "nightIn", cam: fc("yin", { d: 4.5, dy: -1.4, push: 0.6, ang: -0.3, fov: [44, 40] }), shake: 0.6, exposure: 0.8, render: ({ T }) => <Room T={T} /> },
@@ -402,8 +403,9 @@ export const SHOTS: ShotDef[] = [
   { at: 91.9, ...montage("arjune") },
   { at: 92.45, ...montage("cindy") },
   { at: 93.0, ...montage("faw") },
-  { at: 93.5, ...montage("yin") },
-  { at: 93.95, set: "room", look: "nightIn", cam: { p: [[8, 10.8, 11.5], [5, 9.5, 8]], t: [[-3, 4, -4.5], [-3, 4, -4.5]], fov: [62, 56] }, render: ({ T }) => <Room T={T} /> },
+  { at: 93.5, ...montage("yin", ["pisang"]) },
+  { at: 93.95, ...montage("pisang") },
+  { at: 94.4, set: "room", look: "nightIn", cam: { p: [[8, 10.8, 11.5], [5, 9.5, 8]], t: [[-3, 4, -4.5], [-3, 4, -4.5]], fov: [62, 56] }, render: ({ T }) => <Room T={T} /> },
   // ── SCENE 5: koridor pagi ──
   {
     at: 95.3,
