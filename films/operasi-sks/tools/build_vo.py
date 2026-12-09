@@ -14,8 +14,8 @@ L=[
 ("G1","godok",0.0,13.10,0.30,"Besok Ujian Akhir Semester. Dan satu-satunya hal yang gue buka selama 6 bulan terakhir cuma tutup botol saus di kantin. Malam ini, hidup dan mati kami bergantung pada satu misi: Sistem Kebut Semalam!"),
 ("M1","mon",26.42,32.30,1.10,"Oke, karena waktunya cuma semalam, kita langsung fokus ke kisi-kisi Matematika dan Biologi, ya."),
 ("A1","arjune",39.08,48.45,0.35,"Nggak perlu ngapalin rumus, Mon. Secara statistik, kalau soal pilihan ganda dan kita mentok, jawab aja C. Peluang benernya 25%"),
-("C1","cindy",54.08,61.86,0.35,"Tunggu dulu! Jangan mulai dulu! Judul babnya belum aku kasih sticker kelinci, nanti materinya nggak masuk ke otak tahu!"),
-("P1","pisang:pisang",0.0,3.32,1.70,"Ini belajar bareng apa pameran anak-anak yang siap tinggal kelas sih?!"),
+("C1","cindy",54.08,62.00,0.35,"Tunggu dulu! Jangan mulai dulu! Judul babnya belum aku kasih sticker kelinci, nanti materinya nggak masuk ke otak tahu!"),
+("P1","pisang:pisang",0.0,3.32,3.30,"Ini belajar bareng apa pameran anak-anak yang siap tinggal kelas sih?!"),
 ("G2","godok",13.28,18.62,1.00,"Otak gue ngebul! Gimana cara ngapalin istilah Biologi yang panjangnya kayak kereta api begini?!"),
 ("Z1","zeke",89.15,100.45,0.35,"Lemah! Belajar itu pakai metode jembatan keledai. Dengerin baik-baik: Fotosintesis artinya proses foto-foto pas lagi sinting di bawah sinar matahari!"),
 ("F1","faw",108.80,113.15,0.35,"Wah, pinter banget Kak Zeke! Aku catet ya biar nggak lupa!"),
@@ -55,6 +55,7 @@ for lid,spk,a,b,gap,txt in L:
         else:i+=1
     mask=np.repeat(keep,hop); mask=np.concatenate([mask,np.ones(len(seg)-len(mask),bool)])
     seg=seg[mask]; v=v[keep]
+    fd=int(0.015*SR); seg[:fd]*=np.linspace(0,1,fd); seg[-fd:]*=np.linspace(1,0,fd)  # cegah klik di potongan
     t+=gap; out.append(np.zeros(int(gap*SR),np.float32))
     st=t; out.append(seg); t+=len(seg)/SR
     ws=txt.split()

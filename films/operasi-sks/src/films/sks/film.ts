@@ -11,4 +11,6 @@ const CAPTIONS = makeCaptions(words, {}, (w) => w.replace(/\.\.\.$/, "").toUpper
 /** VO v3: dua baris Yaya di ruang tamu diganti suara Pisang (lebih pendek); waktu VO v3 → v2. */
 const pisRemap = (T: number) =>
   T < 39.78 ? T : T < 43.1 ? 39.78 + ((T - 39.78) * 4.52) / 3.32 : T < 65.07 ? T + 1.2 : T < 69.71 ? 66.27 + ((T - 65.07) * 5.0) / 4.64 : T + 1.56;
-export const OperasiSKS = createFilm({ shots: SHOTS, captions: CAPTIONS, vo: "audio/vo.wav", offset: 0, voLen: 132.67, tail: 5.6, remap: (T) => yinRemap(pisRemap(T)) });
+/** VO v4: "tahu!" Cindy utuh (+0,14 dtk) dan adegan Tobel ngorok diperpanjang; waktu VO v4 → v3. */
+const tobRemap = (T: number) => (T < 38.3 ? T : T < 41.34 ? 38.3 + ((T - 38.3) * 1.3) / 3.04 : T - 1.74);
+export const OperasiSKS = createFilm({ shots: SHOTS, captions: CAPTIONS, vo: "audio/vo.wav", offset: 0, voLen: 134.41, tail: 5.6, remap: (T) => yinRemap(pisRemap(tobRemap(T))) });

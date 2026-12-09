@@ -1,6 +1,6 @@
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR=48000; DUR=138.48; N=int(SR*DUR)
+SR=48000; DUR=140.22; N=int(SR*DUR)
 out=np.zeros(N); mus=np.zeros(N)
 rng=np.random.default_rng(7)
 def R2(t):  # waktu shot -> VO v2 (baris Yin diperpanjang 4.24 -> 5.87 dtk)
@@ -13,7 +13,11 @@ def R(t):  # waktu shot -> VO v3 (dua baris Yaya di ruang tamu diganti suara Pis
     if v<44.30: return 39.78+(v-39.78)*3.32/4.52
     if v<66.27: return v-1.2
     if v<71.27: return 65.07+(v-66.27)*4.64/5.0
-    return v-1.56
+    v-=1.56
+    # VO v4: akhir "tahu!" Cindy utuh + adegan Tobel ngorok diperpanjang (shot 38.3-39.6 -> 38.3-41.34)
+    if v<38.3: return v
+    if v<39.6: return 38.3+(v-38.3)*3.04/1.3
+    return v+1.74
 def put(buf,t,x,g=1.0):
     i=int(R(t)*SR); j=min(N,i+len(x)); 
     if i<N: buf[i:j]+=x[:j-i]*g
@@ -69,9 +73,7 @@ put(mus,71.3,dr,0.12)
 th=tone(660+40*np.sin(2*np.pi*5.5*t)+120*np.sin(2*np.pi*0.3*t),12.8)*env(len(t),1.5,1.5)
 put(mus,71.3,th,0.035)
 # ── adegan 2
-# dengkur
-for k in [38.0,38.85]:
-    n=lp(noise(0.7),300)*np.sin(np.linspace(0,np.pi,int(0.7*SR)))**2; put(out,k,n,1.2)
+# dengkur Tobel: rekaman ngorok dari Brian, ditambahkan setelah normalisasi (lihat bawah)
 # stabilo mencicit + stiker pop
 for k in np.arange(32.4,34.6,0.35): put(out,k,bp(noise(0.12),2500,6000)*env(int(0.12*SR),0.01,0.05),0.25)
 put(out,34.66,pluck(880,0.15,25,'sine')+pluck(1320,0.15,25,'sine'),0.4)
@@ -122,5 +124,13 @@ for l in lines:
 duck=lp(duck,3,1)
 mix=out+mus*duck
 mix=mix/np.max(np.abs(mix))*0.6
+# ngorok Tobel (waktu VO v4): satu tarikan ngorok + awal hembusan, memudar sebelum Pisang bicara (41.52)
+import subprocess
+sn=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","vo/snore.mp3","-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True).stdout,np.float32).astype(float)
+sn=sn[int(4.45*SR):int(7.45*SR)].copy()
+sn*=env(len(sn),0.02,0.45)
+loud=sn[:int(1.6*SR)]; sn*=10**(-21/20)/np.sqrt((loud**2).mean())  # RMS tarikan ngorok ~ -21 dBFS
+i=int(38.42*SR); mix[i:i+len(sn)]+=sn
+print('snore peak',np.abs(sn).max(),'mix peak',np.abs(mix).max())
 sf.write('public/audio/sfx.wav',mix.astype(np.float32),SR)
 print('ok',len(mix)/SR)

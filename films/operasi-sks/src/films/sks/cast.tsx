@@ -182,19 +182,22 @@ const roomState = (n: Name, T: number): St => {
       const aura = inR(T, 72.3, 82.6) ? <Motes t={T} pos={[0, 0.5, 0]} color="#b46aff" n={30} r={2.4} h={5} amt={T < 76.6 ? 0.9 : 1} seed={4} /> : null;
       return { pose: sitP({ ra: [1.0, 0.25], la: [1.0, -0.25], hp: inR(T, 71.3, 76.7) ? -0.12 : 0, lean: inR(T, 71.3, 72.4) ? 0.2 : 0 }), expr: exprAt(T, [[0, "neutral"], [71.3, "think"], [72.4, "neutral"], [82.5, "calm"]]), rh: book, extra: aura };
     }
-    case "tobel":
+    case "tobel": {
+      // ngorok panjang (waktu shot 38.36-39.6): buku di wajah terangkat saat tarikan ngorok, jatuh lagi saat hembusan
+      const lift = T < 38.36 || T > 39.6 ? 0 : T < 39.05 ? easeInOut(clamp((T - 38.36) / 0.69)) : 1 - easeOut(clamp((T - 39.2) / 0.3));
       return {
-        pose: sitP({ la: [0.5, 0.1], ra: [0.5, 0.1], bob: Math.sin(T * 1.6) * 0.03 }),
+        pose: sitP({ la: [0.5, 0.1], ra: [0.5, 0.1], bob: Math.sin(T * 1.6) * 0.03 + lift * 0.06 }),
         expr: "sleep",
         extra: (
           <>
-            <group position={[0, 3.05, 0.72]} rotation={[-1.35, 0, 0]} scale={0.62}>
+            <group position={[0, 3.05 + lift * 0.45, 0.72 + lift * 0.15]} rotation={[-1.35 - lift * 0.35, 0, 0]} scale={0.62}>
               <Book pos={[0, 0, 0]} open color="#2c6e49" />
             </group>
-            <Zzz t={T} pos={[0.6, 4.3, 0.3]} s={0.9} />
+            <Zzz t={T} pos={[0.6, 4.3, 0.3]} s={0.9 + lift * 0.5} />
           </>
         ),
       };
+    }
     case "mon": {
       if (inR(T, 14.4, 20.6)) return { pose: P.explain(T), expr: exprAt(T, [[14.4, "smile"], [17.0, "happy"]]) };
       if (inR(T, 84.3, 90.8)) return { pose: T < 89.3 ? P0({ ra: [1.3, 0.05], la: [0.9, 0.1] }) : P.cheer(T), expr: T < 89.3 ? "smile" : "happy", rh: T < 89.3 ? <group rotation={[1.3, 0, 0]}><Paper pos={[0, -0.3, 0.6]} s={0.9} /></group> : undefined, lh: T < 89.3 ? <group rotation={[0.9, 0, 0]}><Cup pos={[0, -0.35, 0.1]} s={0.8} color="#f3c14a" /></group> : undefined };

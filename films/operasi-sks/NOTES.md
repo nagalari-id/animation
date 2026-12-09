@@ -15,6 +15,10 @@
   `pisRemap` ∘ `yinRemap` di film.ts (dan `R()` di tools/sfx.py). Yaya hanya muncul di koridor akhir. Pisang ikut rombongan
   ke sekolah (CBASE kiri belakang) dan ikut pingsan; shot Pisang memakai exposure 1,2–1,4 karena avatarnya serba hitam.
   Tepuk tangan sinis Pisang (emote Applaud) + SFX tepukan saat "pameran anak-anak"; shot lebar berikutnya = sudut pandang Pisang.
+- Revisi 4 (9 Des): akhir baris Cindy diperpanjang ke 62,00 dtk sumber (kata "tahu!" sebelumnya terpotong), jeda sebelum P1
+  jadi 3,3 dtk untuk adegan Tobel ngorok (rekaman `vo/snore.mp3` dari Brian, ditambahkan di tools/sfx.py setelah normalisasi).
+  Shot Tobel mulai 38,3 (setelah Cindy selesai) dan direntang lewat `tobRemap`; buku di wajah Tobel terangkat saat ngorok.
+  Setiap potongan VO diberi fade 15 ms agar tidak klik.
 - Alat `tools/*.py` dijalankan dari folder kerja yang berisi `vo/` (vo.mp3, yin_new.wav) dan folder proyek; model ASR di `M=` (sherpa-onnx whisper-small).
 - Musik + SFX orisinal hasil sintesis `tools/sfx.py` → `public/audio/sfx.wav` (sirene, detak jam, BGM komedi, dengkur,
   lampu kedip + angin, jam berdentang 3x, burung pagi, piringan tergores, gedebuk pingsan, terompet sedih).

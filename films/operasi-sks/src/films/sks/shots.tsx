@@ -311,7 +311,7 @@ export const SHOTS: ShotDef[] = [
     ),
   },
   { at: 36.3, set: "room", look: "nightIn", cam: mc("cindy", { d: 10, ang: 0.5 }), render: ({ T }) => <Room T={T} /> },
-  { at: 37.9, set: "room", look: "nightIn", cam: fc("tobel", { d: 9, ang: -0.5, push: 0.8, tdy: -0.6, fov: [38, 34] }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
+  { at: 38.3, set: "room", look: "nightIn", cam: fc("tobel", { d: 9, ang: -0.5, push: 0.8, tdy: -0.6, fov: [38, 34] }), shake: 0.5, render: ({ T }) => <Room T={T} /> },
   { at: 39.6, set: "room", look: "nightIn", cam: mc("pisang", { d: 10, ang: -0.35, tdy: -0.5 }), exposure: 1.4, punch: [{ at: 40.8, amt: 0.1 }], render: ({ T }) => <Room T={T} /> },
   // sudut pandang Pisang: "pameran anak-anak" (Pisang di belakang kamera, disembunyikan)
   { at: 42.0, set: "room", look: "nightIn", cam: { p: [[11, 7.5, -1.2], [10.3, 7.2, -1.0]], t: [[-2.5, 2.8, -2.5], [-2.5, 2.8, -2.5]], fov: [56, 52] }, punch: [{ at: 43.5, amt: 0.12 }], render: ({ T }) => <Room T={T} only={NAMES.filter((x) => x !== "pisang")} /> },
