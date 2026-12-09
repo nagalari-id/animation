@@ -28,6 +28,10 @@
   File WAV ini header-nya salah: `ffmpeg -ss` sebelum `-i` mendarat di 2× waktu, jadi potong dari hasil decode utuh (build_vo sudah begitu).
   Caption Y3/Y4 diset manual dari jendela ASR bertumbuh + puncak suku kata. `pace.json` kini [waktu VO v6, waktu VO v4]
   (peta v6→v5 per frasa Yaya digabung dengan peta v5→v4), voLen 130,24, total 135,9 dtk.
+- Revisi 7 (9 Des): musik latar sintetis diganti lagu kiriman Brian (`music/kokiri.m4a`, tidak disimpan di repo).
+  tools/sfx.py kini menulis sfx.wav stereo: SFX mono −3 dB per kanal (setara aformat ffmpeg) + lagu stereo. Lagu mulai detik 0,
+  +3 dB, turun −6 dB saat dialog dan ngorok, hilang di adegan seram Yin (dengung tetap), berhenti di bunyi piringan tergores.
+  Skala SFX tetap dihitung dari campuran lama agar volume efek tidak berubah. Ukuran: musik ±14 LU di bawah dialog, ±10 LU di jeda.
 - Alat `tools/*.py` dijalankan dari folder kerja yang berisi `vo/` (vo.mp3, yin_new.wav) dan folder proyek; model ASR di `M=` (sherpa-onnx whisper-small).
 - Musik + SFX orisinal hasil sintesis `tools/sfx.py` → `public/audio/sfx.wav` (sirene, detak jam, BGM komedi, dengkur,
   lampu kedip + angin, jam berdentang 3x, burung pagi, piringan tergores, gedebuk pingsan, terompet sedih).

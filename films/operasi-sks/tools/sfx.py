@@ -1,7 +1,7 @@
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 SR=48000; DUR=136.05; N=int(SR*DUR)
-out=np.zeros(N); mus=np.zeros(N)
+out=np.zeros(N); mus=np.zeros(N); amb=np.zeros(N)  # mus = musik sintetis lama (hanya untuk skala SFX), amb = dengung seram + terompet
 rng=np.random.default_rng(7)
 def R2(t):  # waktu shot -> VO v2 (baris Yin diperpanjang 4.24 -> 5.87 dtk)
     if t<72.44: return t
@@ -73,9 +73,9 @@ song(95.3,132.4,120,1.0,0.13)
 # seram: dengung + "theremin"
 t=np.arange(int(12.8*SR))/SR
 dr=(tone(55,12.8,'saw')*0.5+tone(55*1.5+0.7,12.8,'sine')); dr=lp(dr,400)*env(len(dr),1.0,1.5)
-put(mus,71.3,dr,0.12)
+put(amb,71.3,dr,0.12)
 th=tone(660+40*np.sin(2*np.pi*5.5*t)+120*np.sin(2*np.pi*0.3*t),12.8)*env(len(t),1.5,1.5)
-put(mus,71.3,th,0.035)
+put(amb,71.3,th,0.035)
 # ── adegan 2
 # dengkur Tobel: rekaman ngorok dari Brian, ditambahkan setelah normalisasi (lihat bawah)
 # stabilo mencicit + stiker pop
@@ -115,7 +115,7 @@ for k in [134.05,134.15,134.25,134.35,134.45,134.6]: put(out,k,lp(noise(0.3),180
 for i,(m,dd) in enumerate([(62,0.45),(61,0.45),(60,0.45),(59,1.2)]):
     t0=135.4+i*0.48; f=440*2**((m-69)/12); tt=np.arange(int(dd*SR))/SR
     vib=f*(1+0.012*np.sin(2*np.pi*6*tt)*(tt>0.3)); x=lp(tone(vib,dd,'saw'),1800)*env(len(tt),0.03,0.15)
-    put(mus,t0,x,0.12)
+    put(amb,t0,x,0.12)
 # tepuk tangan sinis Pisang (emote Applaud): tangan bertemu saat sin(6.5 T) = 0
 for k in range(int(40.9*6.5/np.pi)+1, int(44.3*6.5/np.pi)+1):
     put(out,k*np.pi/6.5,bp(noise(0.06),700,3800)*np.exp(-np.arange(int(0.06*SR))/SR*70)*2.2,0.22)
@@ -126,8 +126,9 @@ duck=np.ones(N)
 for l in lines:
     a=int(l['s']*SR); b=int(l['e']*SR); duck[a:b]=0.55
 duck=lp(duck,3,1)
-mix=out+mus*duck
-mix=mix/np.max(np.abs(mix))*0.6
+# skala SFX tetap sama seperti versi dengan musik sintetis (agar efek suara tidak berubah volumenya)
+g=0.6/np.max(np.abs(out+(mus+amb)*duck))
+mix=(out+amb*duck)*g
 # ngorok Tobel (waktu VO v4): satu tarikan ngorok + awal hembusan, memudar sebelum Pisang bicara (41.52)
 import subprocess
 sn=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","vo/snore.mp3","-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True).stdout,np.float32).astype(float)
@@ -136,5 +137,25 @@ sn*=env(len(sn),0.02,0.45)
 loud=sn[:int(1.6*SR)]; sn*=10**(-24/20)/np.sqrt((loud**2).mean())  # RMS tarikan ngorok ~ -24 dBFS (setara suara dialog)
 i=int(V5(38.42)*SR); mix[i:i+len(sn)]+=sn
 print('snore peak',np.abs(sn).max(),'mix peak',np.abs(mix).max())
-sf.write('public/audio/sfx.wav',mix.astype(np.float32),SR)
-print('ok',len(mix)/SR)
+# ── musik latar dari Brian (stereo): mulai dari detik 0, turun saat dialog/ngorok, hilang saat adegan seram Yin,
+# berhenti mendadak di bunyi piringan tergores (reaksi kaget akhir)
+km=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","music/kokiri.m4a","-f","f32le","-ac","2","-ar",str(SR),"-"],capture_output=True).stdout,np.float32).astype(float).reshape(-1,2)
+kk=np.zeros((N,2)); kk[:min(N,len(km))]=km[:N]
+MUS_DB=3.0; DUCK_DB=-6.0
+dm=np.ones(N)
+for l in lines:
+    a=int(l['s']*SR); b=int(l['e']*SR); dm[a:b]=10**(DUCK_DB/20)
+a=int(V5(38.42)*SR); dm[a:a+int(3.0*SR)]=10**(DUCK_DB/20)  # ngorok Tobel
+def ramp(t0,t1,v0,v1):  # kurva gain linear antara dua waktu VO
+    x=np.ones(N); a,b=int(t0*SR),int(t1*SR); x[:a]=v0; x[a:b]=np.linspace(v0,v1,b-a); x[b:]=v1; return x
+c0,c1=R4(71.3),R4(84.3); cut=R4(132.38)
+sec=ramp(c0-0.5,c0,1,0)+ramp(c1,c1+1.2,0,1)  # 1 → 0 sebelum adegan seram, 0 → 1 sesudahnya
+sec=np.clip(sec,0,1)
+dm=lp(dm,3,1)*sec*ramp(0,0.3,0,1)*ramp(cut-0.04,cut,1,0)
+kk*=(10**(MUS_DB/20)*dm)[:,None]
+st=np.stack([mix*np.sqrt(0.5)]*2,1)+kk  # mono SFX → stereo pada −3 dB per kanal (sama seperti aformat ffmpeg)
+print('music peak',np.abs(kk).max(),'stereo peak',np.abs(st).max())
+sf.write('public/audio/sfx.wav',st.astype(np.float32),SR)
+import os
+if os.environ.get('STEM'): sf.write('/tmp/music_stem.wav',kk.astype(np.float32),SR)
+print('ok',len(st)/SR)
