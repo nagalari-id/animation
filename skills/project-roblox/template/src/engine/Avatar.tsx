@@ -360,24 +360,43 @@ export const Strawberry: React.FC<{ s?: number; leaf?: string; seeds?: boolean }
   </group>
 );
 
-/** Garpu perak raksasa menusuk stroberi + pita merah besar di gagang (dipasang di punggung). */
+/** Garpu perak panjang (dipanggul melintang di punggung): ujung gagang bercap telapak kucing di dekat tanah,
+ *  kepala garpu berukir hati di atas bahu, pita merah di leher garpu, stroberi raksasa tertusuk di ujung garpu.
+ *  Titik asal = ujung gagang; sumbu garpu ke +y. */
+const FORK = metal("#eef0f4", 0.22);
 const BerryFork: React.FC = () => (
   <group>
-    <mesh geometry={box(0.2, 2.4, 0.09, 0.04)} material={metal("#e6e9ee", 0.25)} position={[0, 1.2, 0]} {...S} />
-    <mesh geometry={box(0.62, 0.32, 0.08, 0.04)} material={metal("#e6e9ee", 0.25)} position={[0, 2.5, 0]} {...S} />
-    {[-0.24, -0.08, 0.08, 0.24].map((x) => (
-      <mesh key={x} geometry={box(0.08, 0.75, 0.07, 0.02)} material={metal("#e6e9ee", 0.25)} position={[x, 3.0, 0]} {...S} />
+    {/* ujung gagang melebar + cap telapak (sisi depan & belakang) */}
+    <mesh geometry={sphere(0.3, 10, 6)} material={FORK} scale={[1, 1.35, 0.35]} position={[0, 0.25, 0]} {...S} />
+    {[-1, 1].map((f) => (
+      <group key={f} position={[0, 0.22, f * 0.1]} rotation={[0, f < 0 ? Math.PI : 0, 0]}>
+        <mesh geometry={sphere(0.09, 8, 4)} material={plastic("#c4c7ce", 0.5)} scale={[1, 0.85, 0.3]} position={[0, -0.05, 0]} />
+        {[-0.11, -0.04, 0.04, 0.11].map((x, i) => (
+          <mesh key={i} geometry={sphere(0.035, 6, 4)} material={plastic("#c4c7ce", 0.5)} scale={[1, 1, 0.3]} position={[x, 0.08 + (i === 1 || i === 2 ? 0.04 : 0), 0]} />
+        ))}
+      </group>
     ))}
-    <group position={[0, 3.85, 0]} rotation={[0, 0, 1.25]}>
-      <Strawberry s={1.2} />
+    <mesh geometry={cyl(0.09, 0.13, 5.0, 8)} material={FORK} position={[0, 2.95, 0]} {...S} />
+    <mesh geometry={sphere(0.14, 8, 6)} material={FORK} position={[0, 5.45, 0]} {...S} />
+    {/* kepala garpu + ukiran hati */}
+    <mesh geometry={box(0.7, 0.42, 0.08, 0.04)} material={FORK} position={[0, 5.75, 0]} {...S} />
+    {[-0.14, 0, 0.14].map((x) => (
+      <mesh key={x} geometry={torus(0.05, 0.012, 4, 10)} material={plastic("#b9bcc4", 0.5)} position={[x, 5.72, -0.045]} />
+    ))}
+    {[-0.27, -0.09, 0.09, 0.27].map((x) => (
+      <mesh key={x} geometry={box(0.09, 0.85, 0.07, 0.02)} material={FORK} position={[x, 6.35, 0]} {...S} />
+    ))}
+    <group position={[0, 7.05, 0]} rotation={[0, 0, 0.6]}>
+      <Strawberry s={1.15} />
     </group>
-    <group position={[0, 0.9, 0.12]} rotation={[0, 0, -0.2]}>
+    {/* pita merah besar di leher garpu */}
+    <group position={[0, 5.2, -0.1]} rotation={[0, 0, -0.3]}>
       {[-1, 1].map((k) => (
-        <mesh key={k} geometry={cyl(0.04, 0.3, 0.5, 4)} material={plastic("#d42a32", 0.45)} position={[k * 0.25, 0, 0]} rotation={[0, 0, (k * Math.PI) / 2]} {...S} />
+        <mesh key={k} geometry={cyl(0.05, 0.32, 0.55, 4)} material={plastic("#d42a32", 0.45)} position={[k * 0.28, 0, 0]} rotation={[0, 0, (k * Math.PI) / 2]} {...S} />
       ))}
-      <mesh geometry={box(0.16, 0.16, 0.12, 0.04)} material={plastic("#d42a32", 0.45)} {...S} />
+      <mesh geometry={box(0.18, 0.18, 0.14, 0.05)} material={plastic("#d42a32", 0.45)} {...S} />
       {[-1, 1].map((k) => (
-        <mesh key={`t${k}`} geometry={box(0.12, 0.6, 0.05, 0.02)} material={plastic("#d42a32", 0.45)} position={[k * 0.12, -0.34, 0]} rotation={[0, 0, k * 0.35]} {...S} />
+        <mesh key={`t${k}`} geometry={box(0.14, 0.7, 0.05, 0.02)} material={plastic("#d42a32", 0.45)} position={[k * 0.14, -0.4, 0]} rotation={[0, 0, k * 0.35]} {...S} />
       ))}
     </group>
   </group>
@@ -600,7 +619,7 @@ export const Avatar: React.FC<{
               <>
                 {/* panel korset depan + tali silang + pita kecil di leher */}
                 <mesh geometry={box(1.0, 1.3, 0.06, 0.03)} material={plastic(o.bodice, 0.7)} position={[0, 1.18, 0.52]} {...S} />
-                <mesh geometry={box(1.9, 0.22, 0.05, 0.03)} material={cloth(o.bodice, "plain", "none", "", undefined, "lace", "#c8c8c8")} position={[0, 0.12, 0.53]} {...S} />
+                <mesh geometry={box(2.06, 0.24, 1.06, 0.05)} material={cloth(o.bodice, "plain", "none", "", undefined, "lace", "#c8c8c8")} position={[0, 0.3, 0]} {...S} />
                 {[0.95, 1.2, 1.45].flatMap((y) =>
                   [-1, 1].map((k) => <mesh key={`${y}${k}`} geometry={box(1.0, 0.045, 0.03, 0.01)} material={plastic(o.laces ?? "#d42a32", 0.5)} position={[0, y, 0.565]} rotation={[0, 0, k * 0.22]} />),
                 )}
@@ -645,7 +664,7 @@ export const Avatar: React.FC<{
             ) : null}
           </group>
           {o.back === "berryFork" ? (
-            <group position={[-0.3, 0.95, -0.62 * B.torsoS[2]]} rotation={[-0.1, 0, 0.62]} scale={0.72}>
+            <group position={[2.1, -B.hip + 0.12, -0.75 * B.torsoS[2]]} rotation={[-0.06, 0, 0.69]} scale={0.82}>
               <BerryFork />
             </group>
           ) : null}
@@ -777,9 +796,10 @@ export const CAST = {
   yin: { body: "slim", skin: "#f2ece8", shirt: "#141418", shirtStyle: "long", shirtPattern: "lace", shirtPatternColor: "#3a3a44", dress: "#141418", dressLen: 1.55, dressPattern: "lace", bellSleeves: true, pants: "#141418", shoes: "#0e0e10", shoeStyle: "mary", hat: "none", hair: "#e8e8ec", hairStyle: "bob", eyes: "droopy", brows: "thin", acc: ["veil", "bowNecklace"], accColor: "#101014" },
   // Tobel: "ava stroberi" (ganti 2026-12-10 dari screenshot Brian): rambut bob merah berponi + topi tangkai daun
   // stroberi, jepit silang hijau, kulit putih pucat, mulut ":3" + bintik pipi, atasan apron gingham merah dengan
-  // korset bertali + hiasan bunga/stroberi, celana pendek putih, kaus kaki paha belang putih, sepatu merah,
-  // ekor kucing putih bercap telapak, stroberi raksasa ditusuk garpu di punggung
-  tobel: { body: "slim", skin: "#f7f4f3", shirt: "#fbf7f6", shirtStyle: "tank", shirtPattern: "gingham", shirtPatternColor: "#d8262f", bodice: "#fbfaf8", laces: "#d42a32", pants: "#f8f8f6", pantsStyle: "shorts", shortsLen: 0.7, socks: "#f7f7f7", socksHigh: true, socksLen: 1.05, socksPattern: "stripes", socksPatternColor: "#dcdce2", shoes: "#cf1f2a", shoeStyle: "mary", hat: "berryStem", hatColor: "#a9de80", hair: "#e2333d", hairStyle: "bobBangs", eyes: "anime", brows: "none", face: "blushFreckles", mouth: "cat", tail: "#f6f6f6", back: "berryFork", acc: ["xClip", "berryCharms"] },
+  // korset bertali + hiasan bunga/stroberi + keliman renda putih, celana pendek putih berkaret abu, kaus kaki paha
+  // belang putih, sepatu merah, garpu perak panjang melintang di punggung (ujung gagang bercap telapak dekat tanah,
+  // pita merah di leher garpu) dengan stroberi raksasa di atas bahu
+  tobel: { body: "slim", skin: "#f7f4f3", shirt: "#fbf7f6", shirtStyle: "tank", shirtPattern: "gingham", shirtPatternColor: "#d8262f", bodice: "#fbfaf8", laces: "#d42a32", pants: "#f8f8f6", pantsStyle: "shorts", belt: "#a9adb5", shortsLen: 0.7, socks: "#f7f7f7", socksHigh: true, socksLen: 1.05, socksPattern: "stripes", socksPatternColor: "#dcdce2", shoes: "#cf1f2a", shoeStyle: "mary", hat: "berryStem", hatColor: "#a9de80", hair: "#e2333d", hairStyle: "bobBangs", eyes: "anime", brows: "none", face: "blushFreckles", mouth: "cat", back: "berryFork", acc: ["xClip", "berryCharms"] },
   mon: { body: "slim", skin: "#f3d9cc", shirt: "#f6f6f6", shirtStyle: "tee", shirtPattern: "stripes", shirtPatternColor: "#1a1a1c", overalls: "#1a1a1c", overallsPrint: "cat", pants: "#1a1a1c", pantsStyle: "shorts", thighStrap: "#111113", socks: "#ffffff", shoes: "#111113", shoeStyle: "mary", hat: "catCap", hatColor: "#2a2a2e", hair: "#f1eff0", hairStyle: "long", eyes: "anime", brows: "thin", face: "blush" },
   // Pisang: avatar klasik serba hitam (badan, kaos, celana), kepala botak, wajah senyum klasik
   pisang: { skin: "#20272d", shirt: "#1b2126", shirtStyle: "tee", pants: "#15191d", shoes: "#0f1316", soles: "#262e35", hat: "none", eyes: "classic", brows: "none", faceInk: "#9aa4ad" },

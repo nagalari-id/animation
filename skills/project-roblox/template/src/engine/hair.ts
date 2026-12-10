@@ -147,8 +147,10 @@ const build = (style: HairStyle): BufferGeometry => {
         parts.push(slab(0.2, 1.2, 0.3, [s * (HW + 0.06), T - 0.7, HD - 0.06], [0, 0, s * -0.05]));
         for (let i = 0; i < 3; i++) parts.push(spike([s * (HW + 0.12), T - 1.15, 0.45 - i * 0.45], [s * 1, -0.55, j(0.4)], 0.38, 0.13, 4, r()));
       }
+      // belakang: bob penuh membulat + helai vertikal + ujung bergerigi
       parts.push(slab(HEAD.w + 0.42, 1.15, 0.26, [0, T - 0.68, -HD - 0.08]));
-      for (let i = 0; i < 5; i++) parts.push(spike([-0.62 + i * 0.31, T - 1.2, -HD - 0.08], [j(0.6), -0.6, -1], 0.36, 0.13, 4, r()));
+      for (let i = 0; i < 6; i++) parts.push(slab(0.24, 1.0 + (i % 2) * 0.12, 0.14, [-0.6 + i * 0.24, T - 0.62 - (i % 2) * 0.06, -HD - 0.24], [-0.08, 0, j(0.06)]));
+      for (let i = 0; i < 9; i++) parts.push(spike([-0.72 + i * 0.18, T - 1.18, -HD - 0.14], [j(0.5), -1, -0.25], 0.26 + r() * 0.16, 0.11, 4, r()));
       break;
     }
     case "emo": {
