@@ -6,7 +6,7 @@ import { cached } from "./geo.ts";
 import { HEAD } from "./face.ts";
 import { mulberry32 } from "./util.ts";
 
-export type HairStyle = "spiky" | "short" | "swoop" | "long" | "buzz" | "afro" | "ponytail" | "messyPony" | "wavy" | "curlyBob" | "bob" | "emo" | "pigtails" | "longStraight";
+export type HairStyle = "spiky" | "short" | "swoop" | "long" | "buzz" | "afro" | "ponytail" | "messyPony" | "wavy" | "curlyBob" | "bob" | "emo" | "pigtails" | "longStraight" | "bobBangs";
 
 const UP = new Vector3(0, 1, 0);
 const flat = (g: BufferGeometry) => {
@@ -132,6 +132,25 @@ const build = (style: HairStyle): BufferGeometry => {
       parts.push(spike([-0.15, T + 0.05, HD + 0.04], [-0.55, -1, 0.25], 0.75, 0.2, 4, 0.4));
       for (const s of [-1, 1]) parts.push(slab(0.26, 1.05, 0.9, [s * (HW + 0.08), T - 0.62, 0.02]));
       parts.push(slab(HEAD.w + 0.4, 1.05, 0.26, [0, T - 0.62, -HD - 0.08]));
+      break;
+    }
+    case "bobBangs": {
+      // bob sebahu berlapis: poni rata tebal (sedikit berhelai) di dahi, sisi membingkai pipi sampai dagu,
+      // ujung bawah melengkung keluar berjumput, belakang sampai tengkuk
+      parts.push(...cap(0.12, 1.0, 0.95));
+      parts.push(dome(0.1, 0.06));
+      for (let i = 0; i < 8; i++) parts.push(slab(0.19, 0.42 + (i % 3 === 1 ? 0.06 : 0), 0.12, [-0.6 + i * 0.172, T - 0.12, HD + 0.06], [0.1, 0, j(0.08)]));
+      for (let i = 0; i < 4; i++) parts.push(spike([-0.52 + i * 0.35, T - 0.28, HD + 0.08], [j(0.2), -1, 0.15], 0.2, 0.07, 4, 0.3));
+      for (const s of [-1, 1]) {
+        parts.push(slab(0.24, 1.15, 1.0, [s * (HW + 0.1), T - 0.68, 0.0]));
+        // helai depan telinga sampai dagu + jumput ujung keluar
+        parts.push(slab(0.2, 1.2, 0.3, [s * (HW + 0.06), T - 0.7, HD - 0.06], [0, 0, s * -0.05]));
+        for (let i = 0; i < 3; i++) parts.push(spike([s * (HW + 0.12), T - 1.15, 0.45 - i * 0.45], [s * 1, -0.55, j(0.4)], 0.38, 0.13, 4, r()));
+      }
+      // belakang: bob penuh membulat + helai vertikal + ujung bergerigi
+      parts.push(slab(HEAD.w + 0.42, 1.15, 0.26, [0, T - 0.68, -HD - 0.08]));
+      for (let i = 0; i < 6; i++) parts.push(slab(0.24, 1.0 + (i % 2) * 0.12, 0.14, [-0.6 + i * 0.24, T - 0.62 - (i % 2) * 0.06, -HD - 0.24], [-0.08, 0, j(0.06)]));
+      for (let i = 0; i < 9; i++) parts.push(spike([-0.72 + i * 0.18, T - 1.18, -HD - 0.14], [j(0.5), -1, -0.25], 0.26 + r() * 0.16, 0.11, 4, r()));
       break;
     }
     case "emo": {

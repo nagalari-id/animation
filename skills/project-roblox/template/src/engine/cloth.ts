@@ -5,7 +5,7 @@ import { mulberry32 } from "./util.ts";
 
 export type Print = "none" | "star" | "stripe" | "bolt" | "heart" | "number" | "pocket" | "cat" | "doodle" | "graphic";
 /** Pola kain menyeluruh: belang (sweter), rajut (rib), denim, kotak-kotak, renda. */
-export type Pattern = "none" | "stripes" | "knit" | "denim" | "plaid" | "lace" | "fishnet";
+export type Pattern = "none" | "stripes" | "knit" | "denim" | "plaid" | "lace" | "fishnet" | "gingham";
 type Kind = "shirtFront" | "shirtBack" | "shirtSide" | "sleeve" | "pantsFront" | "pantsBack" | "pantsSide" | "plain";
 
 const shade = (hex: string, k: number) => {
@@ -249,6 +249,19 @@ const paintPattern = (g: CanvasRenderingContext2D, base: string, p: Pattern, pc:
         g.fillRect(0, i, S, 3);
       }
       break;
+    case "gingham": {
+      // kotak-kotak gingham taplak piknik: lajur tembus 50% + persilangan penuh (warna pola di atas dasar terang)
+      const q = 32;
+      g.fillStyle = pc;
+      g.globalAlpha = 0.5;
+      for (let i = 0; i < S; i += q * 2) {
+        g.fillRect(i, 0, q, S);
+        g.fillRect(0, i, S, q);
+      }
+      g.globalAlpha = 0.5;
+      for (let x = 0; x < S; x += q * 2) for (let y = 0; y < S; y += q * 2) g.fillRect(x, y, q, q);
+      break;
+    }
     case "fishnet":
       // jaring diagonal rapat (kaus kaki jala)
       g.strokeStyle = pc;
