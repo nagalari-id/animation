@@ -30,6 +30,9 @@ seperti trailer. Semua angka di bawah adalah nilai yang sudah terbukti di film c
   kucing + telinga terkulai); rambut tetap tampil di bawah topi bila `hairStyle` diisi.
 - Aksesori `acc` (+ `accColor`): daisyClip, bowClip, sunglassesHead, crossEarrings, bowNecklace, veil, scarf.
   `glasses` = warna bingkai bulat sunglassesHead (lensa tembus pandang senada).
+- Opsi gaya stroberi (dipakai tobel): hairStyle `bobBangs`, hat `berryStem`, pola kain `gingham`, `face: "blushFreckles"`,
+  `mouth: "cat"` (mulut ω pada neutral/smile/calm/wink), `bodice` + `laces` (panel korset bertali), `tail` (ekor kucing),
+  `back: "berryFork"`, acc `xClip` dan `berryCharms`, `socksPatternColor`. Komponen `Strawberry` bisa dipakai sebagai properti.
 - Detail tungkai: `shortsLen` (panjang celana pendek), `fray` (rumbai keliman), `socksLen` + `socksPattern`
   (mis. "fishnet"), `shoeStyle: "fluffy"` (bot bulu). Rambut `longStraight` = lurus sampai lewat pinggang.
 - Pakaian sejarah tetap ada: sash, trim, robe, cape, beard, topi turbanBig, turban, turbanKid, turbanUlama,
@@ -39,7 +42,7 @@ seperti trailer. Semua angka di bawah adalah nilai yang sudah terbukti di film c
   kid, girl, sporty, worker, karakter Brian: yaya (kardigan, rambut kuncir abu, mata bintang), zeke (brewok,
   rambut panjang hitam, rompi), arjune (sweter belang, syal, kacamata di kepala, anting salib), faw (rambut
   pirang bergelombang, kalung pita, celana pendek denim), yin (gotik: kerudung renda, gaun hitam, mata sayu),
-  tobel (rambut ikal pendek hitam, tank top crop, celana rajut putih), mon (topi telinga kucing, rambut
+  tobel ("ava stroberi": rambut bob merah berponi + topi tangkai daun stroberi, jepit silang hijau, kulit putih pucat, mulut ":3" + bintik pipi, apron gingham merah bertali korset + hiasan bunga/stroberi, celana pendek putih, kaus kaki paha belang, sepatu merah, ekor kucing putih, stroberi raksasa di garpu pada punggung), mon (topi telinga kucing, rambut
   panjang putih, kaos belang + overall bergambar kucing, tali paha, kaus kaki berenda), cindy (topi kotak bercoretan kucing, kuncir dua
   cokelat muda, kemeja putih + dasi merah, rok merah, kaus kaki selutut, wajah "pout"), pisang (avatar klasik serba hitam,
   kepala botak, wajah senyum klasik digambar abu terang lewat `faceInk` agar ekspresi tetap terbaca), uni (gadis Thailand: rambut hitam lurus

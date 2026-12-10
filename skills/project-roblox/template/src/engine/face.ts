@@ -20,14 +20,16 @@ export type Expr =
 export type EyeStyle = "classic" | "anime" | "star" | "droopy" | "sharp";
 export type BrowStyle = "thick" | "thin" | "none";
 /** Aksen wajah opsional (bukan ekspresi): pipi merona, bintik, plester di pipi. */
-export type FaceExtra = "none" | "blush" | "freckles" | "bandage" | "scar";
+export type FaceExtra = "none" | "blush" | "freckles" | "blushFreckles" | "bandage" | "scar";
+/** Bentuk mulut santai: "cat" = mulut kucing ω (":3") untuk neutral/smile/calm/wink. */
+export type MouthStyle = "normal" | "cat";
 
 const PX = 420; // piksel per satuan dunia
 const CW = Math.round(HEAD.w * PX);
 const CH = Math.round(HEAD.h * PX);
 const cache = new Map<string, Material[]>();
 
-const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra: FaceExtra, es: EyeStyle, bs: BrowStyle, bags = false, inkCol?: string) => {
+const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra: FaceExtra, es: EyeStyle, bs: BrowStyle, bags = false, inkCol?: string, mouth: MouthStyle = "normal") => {
   const cute = es === "anime" || es === "star" || es === "droopy";
   const ms = cute ? 0.62 : 1; // mulut lebih kecil untuk wajah imut
   g.fillStyle = skin;
@@ -197,6 +199,16 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
     g.quadraticCurveTo(X(0), Y(y - depth), X(w), Y(y));
     stroke(lw);
   };
+  /** Mulut kucing ω (":3"): dua lengkung kecil berdampingan. Dipakai bila mouth = "cat". */
+  const catMouth = (y = -0.25, open = 0) => {
+    const w = 0.045;
+    g.beginPath();
+    g.moveTo(X(-2 * w), Y(y + 0.012));
+    g.quadraticCurveTo(X(-w), Y(y - 0.05 - open), X(0), Y(y + 0.008));
+    g.quadraticCurveTo(X(w), Y(y - 0.05 - open), X(2 * w), Y(y + 0.012));
+    stroke(0.02);
+  };
+  const relaxed = (w0: number, depth: number, y?: number) => (mouth === "cat" ? catMouth(-0.25, depth > 0.05 ? 0.012 : 0) : arcMouth(w0, depth, y));
   /** Mulut terbuka berbentuk D dengan deret gigi atas dan lidah. */
   const openMouth = (w0: number, d0: number, y = -0.22) => {
     const w = w0 * ms, d = d0 * ms;
@@ -257,13 +269,13 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
       eyes();
       brow(-1, 0, 0);
       brow(1, 0, 0);
-      arcMouth(0.09, 0.025);
+      relaxed(0.09, 0.025);
       break;
     case "smile":
       eyes();
       brow(-1, 0.01, -0.01);
       brow(1, 0.01, -0.01);
-      arcMouth(0.15, 0.09, -0.22);
+      relaxed(0.15, 0.09, -0.22);
       break;
     case "happy":
       shut(-1, true);
@@ -283,7 +295,7 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
       shut(1, true);
       brow(-1, 0.02, 0);
       brow(1, 0.05, 0.02);
-      arcMouth(0.14, 0.08, -0.22);
+      relaxed(0.14, 0.08, -0.22);
       break;
     case "shock":
       for (const s of [-1, 1] as const) {
@@ -332,7 +344,7 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
       shut(1, true);
       brow(-1, 0, 0);
       brow(1, 0, 0);
-      arcMouth(0.12, 0.06);
+      relaxed(0.12, 0.06);
       break;
     case "worried":
       eyes();
@@ -425,8 +437,11 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
     }
   }
 
-  if (extra === "blush") {
+  if (extra === "blush" || extra === "blushFreckles") {
     for (const s of [-1, 1]) oval(s * 0.33, -0.12, 0.08, 0.04, "rgba(240,110,110,0.35)");
+  }
+  if (extra === "blushFreckles") {
+    for (const s of [-1, 1]) for (const [dx, dy] of [[-0.03, 0.01], [0.01, -0.02], [0.04, 0.015], [0.0, 0.035]]) oval(s * (0.31 + dx), -0.11 + dy, 0.009, 0.009, "rgba(150,70,55,0.7)");
   } else if (extra === "freckles") {
     for (const s of [-1, 1]) for (const [dx, dy] of [[0, 0], [0.05, 0.03], [0.07, -0.02], [-0.04, -0.03]]) oval(s * (0.3 + dx), -0.1 + dy, 0.011, 0.011, "rgba(120,60,40,0.55)");
   } else if (extra === "scar") {
@@ -458,14 +473,14 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
 
 /** Material kepala (array 6 sisi): kulit polos + sisi depan berwajah. */
 /** `ink`: warna garis wajah (default hitam); untuk kulit sangat gelap pakai abu terang agar ekspresi terbaca. */
-export const faceMaterial = (skin: string, expr: Expr, extra: FaceExtra = "none", es: EyeStyle = "classic", bs: BrowStyle = "thick", bags = false, ink?: string): Material[] => {
-  const key = `${skin}|${expr}|${extra}|${es}|${bs}|${bags}|${ink ?? ""}`;
+export const faceMaterial = (skin: string, expr: Expr, extra: FaceExtra = "none", es: EyeStyle = "classic", bs: BrowStyle = "thick", bags = false, ink?: string, mouth: MouthStyle = "normal"): Material[] => {
+  const key = `${skin}|${expr}|${extra}|${es}|${bs}|${bags}|${ink ?? ""}|${mouth}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const c = document.createElement("canvas");
   c.width = CW;
   c.height = CH;
-  paintFace(c.getContext("2d")!, skin, expr, extra, es, bs, bags, ink);
+  paintFace(c.getContext("2d")!, skin, expr, extra, es, bs, bags, ink, mouth);
   const tex = new CanvasTexture(c);
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = 8;
