@@ -4,6 +4,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { Demo } from "./films/demo/film.tsx";
 import { AvatarTest } from "./films/avatartest/film.tsx";
+import { Roster } from "./films/roster/film.tsx";
 import type { FilmProps } from "./engine/Film.tsx";
 
 const PREVIEW = { width: 540, height: 960, fps: 30 };
@@ -25,5 +26,7 @@ export const RemotionRoot: React.FC = () => (
     ))}
     {/* uji jajaran pemeran dalam format lebar (npm run avatar-sheet memakai versi 9:16) */}
     <Composition id="AvatarTestWide" component={AvatarTest.Film} durationInFrames={Math.ceil(AvatarTest.seconds * 30)} width={1920} height={1080} fps={30} defaultProps={{ withVo: false, startAt: 0 }} />
+    {/* jajaran semua preset bernama, satu per detik (node scripts/stills.mjs RosterTile 0.5,1.5,... out/roster) */}
+    <Composition id="RosterTile" component={Roster.Film} durationInFrames={Math.ceil(Roster.seconds * 30)} width={600} height={780} fps={30} defaultProps={{ withVo: false, startAt: 0 }} />
   </>
 );
