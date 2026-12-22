@@ -34,7 +34,7 @@ fs.mkdirSync(work, { recursive: true });
 
 // ── video per segmen ────────────────────────────────────────────────────────
 console.log("bundle…");
-const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
+const serveUrl = process.env.SERVE_URL || (await bundle({ entryPoint: path.resolve("src/index.ts") })); // SERVE_URL: pakai bundel jadi (aman untuk beberapa proses sekaligus)
 const browserExecutable = process.env.BROWSER_EXE || null;
 const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions: { gl }, browserExecutable, timeoutInMilliseconds: 300000 });
 const { durationInFrames: N, fps } = composition;

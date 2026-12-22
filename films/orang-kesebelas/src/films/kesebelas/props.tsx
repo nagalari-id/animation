@@ -125,7 +125,7 @@ export const Umbrella: React.FC<{ pos: V3; rot?: V3; s?: number }> = ({ pos, rot
 );
 
 /** Sepeda sederhana menghadap +Z; roda menyentuh y=0. */
-export const Bike: React.FC<{ color?: string }> = ({ color = "#28a0c8" }) => {
+export const Bike: React.FC<{ color?: string; spin?: number }> = ({ color = "#28a0c8", spin = 0 }) => {
   const tube = (a: V3, b: V3, r = 0.08) => {
     const dy = b[1] - a[1], dz = b[2] - a[2];
     return <mesh geometry={cyl(r, r, Math.hypot(dy, dz), 10)} material={plastic(color, 0.35)} position={[0, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]} rotation={[Math.atan2(dz, dy), 0, 0]} {...S} />;
@@ -135,7 +135,7 @@ export const Bike: React.FC<{ color?: string }> = ({ color = "#28a0c8" }) => {
       {[-1.7, 1.7].map((z) => (
         <group key={z} position={[0, 1.05, z]} rotation={[0, Math.PI / 2, 0]}>
           <mesh geometry={torus(0.95, 0.12, 10, 36)} material={plastic("#1c1c20", 0.7)} {...S} />
-          {Array.from({ length: 6 }, (_, i) => <mesh key={i} geometry={cyl(0.02, 0.02, 1.9, 6)} material={metal("#d0d4da", 0.3)} rotation={[0, 0, (i / 6) * Math.PI]} />)}
+          {Array.from({ length: 6 }, (_, i) => <mesh key={i} geometry={cyl(0.02, 0.02, 1.9, 6)} material={metal("#d0d4da", 0.3)} rotation={[0, 0, (i / 6) * Math.PI - spin]} />)}
         </group>
       ))}
       {tube([0, 1.05, -1.7], [0, 1.0, 0])}

@@ -1,12 +1,17 @@
 # Orang Kesebelas
 
-Film pendek 9:16 (±90 detik) gaya avatar balok. Tahap sekarang: storyboard, menunggu voiceover.
+Film pendek 9:16 (1 menit 56 detik, 63 potongan) gaya avatar balok, dari 7 rekaman suara per tokoh.
 
 ```bash
 npm install
 export BROWSER_EXE=/opt/pw-browsers/chromium_headless_shell GL=swangle   # tanpa GPU
-node scripts/stills.mjs StoryboardPreview 0.5,1.5,2.5 out/sb             # panel n = detik n-0,5 (18 panel)
-python3 scripts/storyboard-sheet.py out/sb <folder keluar>
+python3 tools/build_vo.py <folder rekaman>   # potong & susun rekaman -> public/audio/vo.wav + src/films/kesebelas/lines.json
+python3 tools/sfx.py                         # musik & efek suara sintesis -> public/audio/sfx.wav
+node scripts/stills.mjs OrangKesebelasPreview 1.2,5.0 out/qa
+node scripts/render-final.mjs --comp=OrangKesebelasFinal --out=out/orang-kesebelas.mp4 --vo=public/audio/vo.wav --offset=0 --sfx=public/audio/sfx.wav --seg=3
 ```
 
-`src/films/kesebelas/`: props.tsx = set & properti, storyboard.tsx = susunan tokoh dan kamera tiap panel.
+- `src/films/kesebelas/shots.tsx`: semua potongan. Waktunya memakai nama frasa dari `lines.json`, jadi ikut bergeser bila susunan suara berubah.
+- `film.tsx`: caption dan bingkai galeri HP ("ZOOM 8x"). `props.tsx`: set & properti. `storyboard.tsx`: 18 panel storyboard (`StoryboardPreview`).
+- Render paralel: jalankan 4 proses dengan `WORKER=0/4` sampai `3/4` dan `CONCURRENCY=1`; buat bundel sekali lalu isi `SERVE_URL` agar tidak berebut cache.
+- Rekaman suara dan video tidak disimpan di repo.

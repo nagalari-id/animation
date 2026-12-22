@@ -233,6 +233,13 @@ export type FilmConfig = {
   remap?: (T: number) => number;
   /** Opsional: kegelapan layar 0..1 menurut waktu VO, untuk transisi pudar ke hitam antar adegan (caption tetap di atasnya). */
   dip?: (T: number) => number;
+  /** Opsional: kilat putih 0..1 menurut waktu VO (jepretan kamera, kilas balik). */
+  flash?: (T: number) => number;
+  /** Opsional: lapisan 2D di atas gambar 3D, di bawah caption (kanvas 1080x1920). */
+  overlay?: (T: number) => React.ReactNode;
+  /** Lama pudar di awal/akhir film (default 0.15 / 0.6; 0 = potongan keras, untuk video yang berulang). */
+  fadeIn?: number;
+  fadeOut?: number;
 };
 
 export type FilmProps = { withVo?: boolean; startAt?: number };
@@ -254,7 +261,8 @@ export const createFilm = (cfg: FilmConfig) => {
       });
     }, [handle]);
     const T = frame / fps + startAt - cfg.offset;
-    const fade = Math.min(clamp((frame / fps + startAt) / 0.15), clamp((end - T) / 0.6));
+    const fi = cfg.fadeIn ?? 0.15, fo = cfg.fadeOut ?? 0.6;
+    const fade = Math.min(fi ? clamp((frame / fps + startAt) / fi) : 1, fo ? clamp((end - T) / fo) : 1);
     return (
       <AbsoluteFill style={{ backgroundColor: "#000" }}>
         {ready ? (
@@ -269,8 +277,10 @@ export const createFilm = (cfg: FilmConfig) => {
             >
               <Scene shots={cfg.shots} T={cfg.remap ? cfg.remap(T) : T} end={cfg.remap ? cfg.remap(end) : end} frame={frame} />
             </ThreeCanvas>
+            {cfg.flash && cfg.flash(T) > 0 ? <AbsoluteFill style={{ backgroundColor: "#fff", opacity: clamp(cfg.flash(T)) }} /> : null}
             {cfg.dip && cfg.dip(T) > 0 ? <AbsoluteFill style={{ backgroundColor: "#000", opacity: clamp(cfg.dip(T)) }} /> : null}
             <div style={{ position: "absolute", inset: 0, width: 1080, height: 1920, transform: `scale(${width / 1080})`, transformOrigin: "0 0" }}>
+              {cfg.overlay?.(T)}
               <Caption T={T} captions={cfg.captions} st={st} />
             </div>
           </>

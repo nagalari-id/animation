@@ -519,7 +519,9 @@ export const Avatar: React.FC<{
   lh?: React.ReactNode;
   /** Kantung mata gelap (begadang). */
   bags?: boolean;
-}> = ({ o, pose = REST, expr = "neutral", pos = [0, 0, 0], yaw = 0, scale = 1, holding = "none", flagT = 0, rh, lh, bags = false }) => {
+  /** Bukaan mulut saat bicara: 0 (ikut ekspresi) sampai 3. */
+  talk?: number;
+}> = ({ o, pose = REST, expr = "neutral", pos = [0, 0, 0], yaw = 0, scale = 1, holding = "none", flagT = 0, rh, lh, bags = false, talk = 0 }) => {
   const sleeve = o.sleeve ?? o.shirt;
   const sit = pose.sit ?? 0;
   const legSit = -sit * Math.PI / 2;
@@ -699,7 +701,7 @@ export const Avatar: React.FC<{
           {/* kepala */}
           <group position={[0, B.th + HEAD.h / 2 + 0.06, 0]} rotation={[-pose.hp, pose.hy, 0]}>
             <mesh geometry={cyl(0.34, 0.38, 0.24, 20)} material={plastic(o.skin, 0.55)} position={[0, -HEAD.h / 2 - 0.04, 0]} />
-            <mesh geometry={headGeometry()} material={faceMaterial(o.skin, expr, o.face, o.eyes, o.brows, bags, o.faceInk, o.mouth)} {...S} />
+            <mesh geometry={headGeometry()} material={faceMaterial(o.skin, expr, o.face, o.eyes, o.brows, bags, o.faceInk, o.mouth, talk)} {...S} />
             {o.beard && o.beardStyle === "full" ? (
               <group>
                 {/* brewok: dagu + rahang + kumis, celah di mulut */}
