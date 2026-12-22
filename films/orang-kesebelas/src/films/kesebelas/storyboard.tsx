@@ -39,13 +39,13 @@ const Group: React.FC<{ spots: Spot[]; hot?: number }> = ({ spots, hot }) => (
   </>
 );
 const OLD: Spot[] = [
-  ["tobel", -2.9, 0, "happy"], ["uni", 0, 0, "wink"], ["mon", 2.9, 0, "smile", { ra: up }],
+  ["tobel", -2.9, 0, "happy"], ["mon", 0, 0, "wink"], ["uni", 2.9, 0, "smile", { ra: up }],
   ["yaya", -2.9, 1, "smile"], ["godok", 0, 1, "grin"], ["cindy", 3.0, 1, "pout"],
   ["zeke", -2.9, 2, "smug"], ["faw", 0, 2, "happy", { la: up }], ["yin", 2.9, 2, "neutral"],
   ["arjune", -1.6, 3, "neutral"], ["pisang", 2.0, 3, "smile"],
 ];
 const NEW: Spot[] = [
-  ["uni", -2.9, 0, "wink", { la: up }], ["pisang", 0, 0, "smile"], ["mon", 2.9, 0, "happy", { ra: up }],
+  ["mon", -2.9, 0, "wink", { la: up }], ["pisang", 0, 0, "smile"], ["uni", 2.9, 0, "happy", { ra: up }],
   ["yaya", -2.9, 1, "happy"], ["godok", 0, 1, "grin"], ["cindy", 3.0, 1, "smile"],
   ["zeke", -2.9, 2, "grin"], ["faw", 0, 2, "happy", { la: up }], ["yin", 2.9, 2, "smile"],
   ["arjune", -2.6, 3, "smile"], ["tobel", 0.5, 3, "happy"],
@@ -59,7 +59,7 @@ const Birthday = () => (
     {[-3.8, 0].map((x) => <mesh key={x} geometry={box(0.3, 1.7, 2.2, 0.05)} material={plastic("#8a5a3a", 0.7)} position={[x, 0.85, 1.7]} castShadow />)}
     <A n="tobel" pos={[-2.0, 0.3, -0.6]} e="happy" p={{ la: [1.4, -0.3], ra: [1.4, -0.3] }} />
     <A n="faw" pos={[-3.4, 0.8, -4]} e="happy" p={{ la: up }} />
-    <A n="mon" pos={[0.2, 0.8, -4]} e="happy" p={{ la: up }} />
+    <A n="uni" pos={[0.2, 0.8, -4]} e="happy" p={{ la: up }} />
     <A n="pisang" pos={[2.1, 0, -0.5]} yaw={-0.15} e="smile" p={{ la: [0.95, -0.1], ra: [0.95, -0.1], hy: 0 }} />
     <Cake pos={[1.15, 1.95, 1.6]} rot={[0.05, 0, -0.36]} s={0.88} />
   </>
@@ -93,14 +93,14 @@ export const PANELS: Panel[] = [
     <Markas />
     <A n="godok" pos={[-2.2, 0, 0]} yaw={0.55} e="worried" p={{ ra: [1.1, -0.2], hp: -0.2 }} />
     <A n="yaya" pos={[2.4, 0, 0.6]} yaw={-0.6} e="think" p={{ hp: -0.15 }} />
-    <A n="uni" pos={[-0.9, 0.6, -3]} yaw={0.1} e="neutral" p={{ hp: -0.1 }} />
+    <A n="mon" pos={[-0.9, 0.6, -3]} yaw={0.1} e="neutral" p={{ hp: -0.1 }} />
     <A n="zeke" pos={[1.9, 0.3, -3.2]} yaw={-0.25} e="think" p={{ hp: -0.1 }} />
     <Phone pos={[0.1, 2.9, 1.8]} rot={[-0.45, 0, 0]} s={1.3} />
   </>) },
-  // 3. Uni dan Zeke saling tunjuk
+  // 3. Mon dan Zeke saling tunjuk
   { look: "interior", cam: cam([0, 4.8, 17], [0, 3.6, 0], 41), render: () => (<>
     <Markas />
-    <A n="uni" pos={[-2.2, 0, 0.6]} yaw={0.75} e="wink" p={{ ra: [1.25, -0.1], la: [0.3, 0.6] }} />
+    <A n="mon" pos={[-2.2, 0, 0.6]} yaw={0.75} e="wink" p={{ ra: [1.25, -0.1], la: [0.3, 0.6] }} />
     <A n="zeke" pos={[2.2, 0, 0]} yaw={-0.6} e="shock" p={{ la: [1.25, 0], ra: [0.5, 0.4], lean: -0.1 }} />
     <A n="godok" pos={[-0.1, 0.7, -4.5]} e="worried" />
   </>) },
@@ -110,7 +110,7 @@ export const PANELS: Panel[] = [
     <A n="yaya" pos={[0, 0, 2.6]} e="think" />
     <A n="godok" pos={[-2.5, 0, -0.8]} yaw={0.35} e="shock" p={{ hy: 0.4 }} />
     <A n="zeke" pos={[2.5, 0, -0.8]} yaw={-0.35} e="nervous" p={{ hy: -0.4 }} />
-    <A n="uni" pos={[0, 1.6, -4]} e="shock" />
+    <A n="mon" pos={[0, 1.6, -4]} e="shock" />
   </>) },
   // 5–7. foto di-zoom ke wajah sosok hitam
   { look: "interior", exposure: 0.62, cam: cam([2.9, 5.0, 8.6], [2.05, 4.5, -0.5], 23, 0.06), render: Birthday },
@@ -168,7 +168,7 @@ export const PANELS: Panel[] = [
   { look: "interior", cam: cam([0, 4.7, 17], [0, 3.8, 0], 39), render: () => (<>
     <Markas eve />
     <A n="pisang" pos={[1.2, 0, 1]} yaw={-0.1} e="neutral" p={{ la: [0.6, 0.25], ra: [0.6, 0.25], hp: -0.25 }} />
-    <A n="uni" pos={[-2.3, 0, 0.8]} yaw={0.6} e="think" p={{ ra: [0.8, 0.1] }} />
+    <A n="mon" pos={[-2.3, 0, 0.8]} yaw={0.6} e="think" p={{ ra: [0.8, 0.1] }} />
     <A n="godok" pos={[-1.6, 1, -4.6]} yaw={0.2} e="shock" />
     <A n="yaya" pos={[3.3, 1.2, -4.8]} yaw={-0.2} e="shock" />
   </>) },

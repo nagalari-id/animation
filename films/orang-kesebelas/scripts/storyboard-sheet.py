@@ -11,8 +11,8 @@ BG, CARD, YEL, WHITE, GREY = "#121317", "#1f2128", "#ffd21f", "#ffffff", "#b4b8c
 # (adegan, gambar, dialog, kamera, gaya: None | "zoom" | "foto")
 P = [
  (1, "Foto geng di sekolah. Angka 1 sampai 10 muncul satu per satu, lalu angka 11 merah di atas sosok hitam.", "GODOK: Geng gue isinya sepuluh orang. Jadi kenapa di semua foto kami ada sebelas?", "Diam, lalu zoom cepat ke angka 11", None),
- (2, "Di markas, Godok, Yaya, Uni, dan Zeke mengerubungi HP.", "GODOK: Ini siapa?", "Agak dari atas, mendekat pelan", None),
- (2, "Uni dan Zeke saling tunjuk.", "UNI: Lah, bukannya itu sepupu lo, Zek?\nZEKE: Gue kira dia fans lo!", "Setinggi mata, potong cepat bolak-balik", None),
+ (2, "Di markas, Godok, Yaya, Mon, dan Zeke mengerubungi HP.", "GODOK: Ini siapa?", "Agak dari atas, mendekat pelan", None),
+ (2, "Mon dan Zeke saling tunjuk.", "MON: Lah, bukannya itu sepupu lo, Zek?\nZEKE: Gue kira dia fans lo!", "Setinggi mata, potong cepat bolak-balik", None),
  (2, "Semua membeku. Yaya paling dulu curiga.", "YAYA: Tunggu. Jadi nggak ada yang kenal dia?", "Diam dua detik, hening", None),
  (3, "Foto ulang tahun Tobel, di-zoom ke wajahnya. Seram.", "YAYA: Ulang tahun Tobel?\nGODOK: Ada dia.", "Hentakan zoom, bunyi drum", "zoom"),
  (3, "Foto waktu kehujanan, di-zoom juga.", "YAYA: Waktu kita kehujanan?\nGODOK: Ada dia.", "Hentakan zoom kedua", "zoom"),
@@ -26,7 +26,7 @@ P = [
  (5, "Kilas balik hari pertama sekolah. Godok melambai ke arah bangku.", "PISANG: Kamu.\nGODOK: Woi! Sini, duduk bareng kita!", "Dari belakang Godok, cahaya keemasan", None),
  (5, "Dia berdiri senang dan menunjuk dirinya. Ternyata ada Zeke di belakangnya.", "GODOK: Yang gue panggil itu Zeke.", "Geser ke samping sampai Zeke terlihat", None),
  (5, "Kembali ke markas. Godok mengulurkan tangan, Zeke melongo.", "GODOK: Itu salah panggil paling bener seumur hidup gue.", "Dua tokoh sejajar, mendekat pelan", None),
- (5, "Dia menatap badannya sendiri yang hitam. Semua diam.", "UNI: Pisang kan kuning?\nPISANG: Kematengan.", "Diam dua detik sebelum jawaban", None),
+ (5, "Dia menatap badannya sendiri yang hitam. Semua diam.", "MON: Pisang kan kuning?\nPISANG: Kematengan.", "Diam dua detik sebelum jawaban", None),
  (6, "Foto baru dengan Pisang di depan. Lalu muncul angka 12 di atas sosok putih.", "GODOK: Kenapa di foto ini ada dua belas?", "Sama persis dengan panel 1, lalu menyambung ke awal", None),
 ]
 TIME = {1: "0:00–0:08", 2: "0:08–0:25", 3: "0:25–0:43", 4: "0:43–0:59", 5: "0:59–1:22", 6: "1:22–1:32"}
