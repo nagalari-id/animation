@@ -29,7 +29,7 @@ const CW = Math.round(HEAD.w * PX);
 const CH = Math.round(HEAD.h * PX);
 const cache = new Map<string, Material[]>();
 
-const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra: FaceExtra, es: EyeStyle, bs: BrowStyle, bags = false, inkCol?: string, mouth: MouthStyle = "normal") => {
+const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra: FaceExtra, es: EyeStyle, bs: BrowStyle, bags = false, inkCol?: string, mouth: MouthStyle = "normal", talk = 0) => {
   const cute = es === "anime" || es === "star" || es === "droopy";
   const ms = cute ? 0.62 : 1; // mulut lebih kecil untuk wajah imut
   g.fillStyle = skin;
@@ -429,6 +429,13 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
     }
   }
 
+  // bicara: tutup mulut ekspresi dengan kulit, lalu gambar mulut terbuka 1..3
+  if (talk) {
+    g.fillStyle = skin;
+    g.fillRect(X(-0.21), Y(-0.165), u(0.42), u(0.26));
+    openMouth([0, 0.07, 0.1, 0.12][talk], [0, 0.028, 0.055, 0.085][talk], -0.215);
+  }
+
   if (bags) {
     for (const s of [-1, 1]) {
       const x = s * (cute ? 0.23 : ex);
@@ -473,14 +480,14 @@ const paintFace = (g: CanvasRenderingContext2D, skin: string, expr: Expr, extra:
 
 /** Material kepala (array 6 sisi): kulit polos + sisi depan berwajah. */
 /** `ink`: warna garis wajah (default hitam); untuk kulit sangat gelap pakai abu terang agar ekspresi terbaca. */
-export const faceMaterial = (skin: string, expr: Expr, extra: FaceExtra = "none", es: EyeStyle = "classic", bs: BrowStyle = "thick", bags = false, ink?: string, mouth: MouthStyle = "normal"): Material[] => {
-  const key = `${skin}|${expr}|${extra}|${es}|${bs}|${bags}|${ink ?? ""}|${mouth}`;
+export const faceMaterial = (skin: string, expr: Expr, extra: FaceExtra = "none", es: EyeStyle = "classic", bs: BrowStyle = "thick", bags = false, ink?: string, mouth: MouthStyle = "normal", talk = 0): Material[] => {
+  const key = `${skin}|${expr}|${extra}|${es}|${bs}|${bags}|${ink ?? ""}|${mouth}|${talk}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const c = document.createElement("canvas");
   c.width = CW;
   c.height = CH;
-  paintFace(c.getContext("2d")!, skin, expr, extra, es, bs, bags, ink, mouth);
+  paintFace(c.getContext("2d")!, skin, expr, extra, es, bs, bags, ink, mouth, talk);
   const tex = new CanvasTexture(c);
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = 8;
