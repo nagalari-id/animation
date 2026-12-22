@@ -103,7 +103,7 @@ if (!vo && !music && !sfx) {
     console.log(`kenyaringan awal ${m.input_i} LUFS → target −14 LUFS`);
   }
   // lintasan 2: terapkan
-  execFileSync("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", silent, ...inputs, "-filter_complex", `${pre},${norm}[a]`, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out]);
+  execFileSync("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", silent, ...inputs, "-filter_complex", `${pre},${norm}[a]`, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-aac_tns", "0", "-ar", "48000", "-movflags", "+faststart", out]);
 }
 
 const info = execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_name,width,height,r_frame_rate", "-of", "compact", out]).toString();
