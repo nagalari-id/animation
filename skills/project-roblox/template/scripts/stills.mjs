@@ -16,7 +16,7 @@ const inputProps = propsArg ? JSON.parse(propsArg.slice(8)) : {};
 const gl = process.env.GL || "angle";
 
 fs.mkdirSync(outDir, { recursive: true });
-const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
+const serveUrl = process.env.SERVE_URL || (await bundle({ entryPoint: path.resolve("src/index.ts") })); // SERVE_URL: pakai bundel jadi (aman untuk beberapa proses sekaligus)
 const composition = await selectComposition({ serveUrl, id: comp, inputProps, chromiumOptions: { gl }, browserExecutable: process.env.BROWSER_EXE || null, timeoutInMilliseconds: 300000 });
 const files = [];
 for (const s of times.split(",").map(Number)) {

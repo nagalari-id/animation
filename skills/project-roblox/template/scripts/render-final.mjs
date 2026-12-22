@@ -34,7 +34,7 @@ fs.mkdirSync(work, { recursive: true });
 
 // ── video per segmen ────────────────────────────────────────────────────────
 console.log("bundle…");
-const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
+const serveUrl = process.env.SERVE_URL || (await bundle({ entryPoint: path.resolve("src/index.ts") })); // SERVE_URL: pakai bundel jadi (aman untuk beberapa proses sekaligus)
 const browserExecutable = process.env.BROWSER_EXE || null;
 const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions: { gl }, browserExecutable, timeoutInMilliseconds: 300000 });
 const { durationInFrames: N, fps } = composition;
@@ -46,6 +46,7 @@ for (let a = 0, k = 0; a < N; a += per, k++) {
   const file = path.join(work, `seg_${String(k).padStart(4, "0")}.mp4`);
   segs.push(file);
   if (fs.existsSync(file) && fs.statSync(file).size > 1000) continue; // sudah ada → lanjut
+  if (process.env.ONLY && !process.env.ONLY.split(",").map(Number).includes(k)) continue; // ONLY=0,1,12: render segmen tertentu saja (demo)
   // WORKER=k/n: beberapa proses paralel (tiap proses punya browser/GPU sendiri) membagi segmen
   const [wk, wn] = (process.env.WORKER || "0/1").split("/").map(Number);
   if (k % wn !== wk) continue;
@@ -55,7 +56,7 @@ for (let a = 0, k = 0; a < N; a += per, k++) {
   fs.renameSync(tmp, file);
   console.log(`segmen ${k + 1}/${total} (frame ${a}–${b}) ${((Date.now() - t0) / 1000).toFixed(0)} dtk`);
 }
-if (process.env.WORKER && !segs.every((f) => fs.existsSync(f))) {
+if ((process.env.WORKER || process.env.ONLY) && !segs.every((f) => fs.existsSync(f))) {
   console.log("worker selesai; segmen lain masih dikerjakan proses lain");
   process.exit(0);
 }
@@ -83,8 +84,13 @@ if (!vo && !music && !sfx) {
   if (music) add(music, `volume=${musicDb}dB`, "m");
   if (sfx) add(sfx, "anull", "s"); // sfx.wav sudah disusun sepanjang film dari detik 0
   const mix = labels.length > 1 ? `${labels.join("")}amix=inputs=${labels.length}:duration=longest:normalize=0[a0]` : `${labels[0]}anull[a0]`;
-  const pre = [...chains, mix, `[a0]apad,atrim=0:${dur.toFixed(3)}`].join(";");
   const target = "I=-14:TP=-1.5:LRA=11";
+  // lintasan 0: naikkan ke −14 LUFS lebih dulu dan jinakkan puncak dentuman dengan pembatas,
+  // supaya loudnorm tetap linear (mode dinamis membuat volume dialog naik-turun)
+  const head = [...chains, mix].join(";");
+  const p0 = spawnSync("ffmpeg", ["-hide_banner", "-i", silent, ...inputs, "-filter_complex", `${head};[a0]ebur128`, "-f", "null", "-"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  const lufs = Number([...(p0.stderr || "").matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop()?.[1] ?? -14);
+  const pre = `${head};[a0]apad,atrim=0:${dur.toFixed(3)},volume=${(-13.4 - lufs).toFixed(2)}dB,alimiter=limit=0.70:level=false:attack=4:release=70:latency=1`;
 
   // lintasan 1: ukur
   const r = spawnSync("ffmpeg", ["-hide_banner", "-i", silent, ...inputs, "-filter_complex", `${pre},loudnorm=${target}:print_format=json`, "-f", "null", "-"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
@@ -92,6 +98,7 @@ if (!vo && !music && !sfx) {
   let norm = `loudnorm=${target}`;
   if (js) {
     const m = JSON.parse(js[0]);
+    console.log("mode loudnorm:", m.normalization_type);
     norm = `loudnorm=${target}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
     console.log(`kenyaringan awal ${m.input_i} LUFS → target −14 LUFS`);
   }

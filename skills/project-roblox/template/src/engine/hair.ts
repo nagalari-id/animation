@@ -1,6 +1,6 @@
 // Rambut low-poly: tudung + jumputan runcing (kerucut 4–5 sisi, flat shading) digabung jadi SATU
 // geometri per gaya, jadi kerumunan tetap ringan. Koordinat lokal kepala: pusat kepala di 0, wajah ke +z.
-import { BoxGeometry, BufferGeometry, ConeGeometry, IcosahedronGeometry, SphereGeometry, Euler, MeshStandardMaterial, Quaternion, Vector3, Color } from "three";
+import { BoxGeometry, BufferGeometry, ConeGeometry, IcosahedronGeometry, SphereGeometry, Euler, Float32BufferAttribute, MeshStandardMaterial, Quaternion, Vector3, Color } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { cached } from "./geo.ts";
 import { HEAD } from "./face.ts";
@@ -259,18 +259,34 @@ const build = (style: HairStyle): BufferGeometry => {
       break;
     }
   }
-  return mergeGeometries(parts.map((p) => (p.getAttribute("uv") ? (p.deleteAttribute("uv"), p) : p)), false)!;
+  const g = mergeGeometries(parts.map((p) => (p.getAttribute("uv") ? (p.deleteAttribute("uv"), p) : p)), false)!;
+  // gradasi helai: pangkal lebih gelap, ujung lebih terang, tiap helai sedikit berbeda
+  const col: number[] = [];
+  for (const p of parts) {
+    const a = p.getAttribute("position"), k = 0.9 + r() * 0.2;
+    let lo = Infinity, hi = -Infinity;
+    for (let i = 0; i < a.count; i++) { lo = Math.min(lo, a.getY(i)); hi = Math.max(hi, a.getY(i)); }
+    const down = (lo + hi) / 2 < T; // helai yang jatuh: ujungnya di bawah
+    for (let i = 0; i < a.count; i++) {
+      const u = (a.getY(i) - lo) / Math.max(0.01, hi - lo), t = down ? 1 - u : u, v = k * (0.8 + 0.42 * t);
+      col.push(v, v, v);
+    }
+  }
+  g.setAttribute("color", new Float32BufferAttribute(col, 3));
+  return g;
 };
 
 export const hairGeometry = (style: HairStyle) => cached(`hair|${style}`, () => build(style));
 
 const hm = new Map<string, MeshStandardMaterial>();
 /** Material rambut: flat shading agar sisi runcing terlihat tegas seperti mesh game. */
-export const hairMaterial = (color: string) => {
-  let m = hm.get(color);
+/** `plain`: untuk jenggot/kumis (geometri tanpa gradasi warna). */
+export const hairMaterial = (color: string, plain = false) => {
+  const key = color + plain;
+  let m = hm.get(key);
   if (!m) {
-    m = new MeshStandardMaterial({ color: new Color(color), roughness: 0.65, metalness: 0, flatShading: true });
-    hm.set(color, m);
+    m = new MeshStandardMaterial({ color: new Color(color), roughness: 0.46, metalness: 0, flatShading: true, vertexColors: !plain });
+    hm.set(key, m);
   }
   return m;
 };

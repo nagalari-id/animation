@@ -11,10 +11,12 @@ src/engine/     mesin (jangan disalin ulang per film; perbaiki di sini bila perl
   poses.ts      pustaka pose + mixPose/after
   crowd.tsx     Army (kerumunan berbaris)
   parts.tsx     komponen set
+  kit.tsx       set & properti detail siap pakai (rumah, pohon, pagar, sofa, jendela, hujan, lampu)
   fx.tsx        Blast, Ball, Impact, Sparkles, Splash
   mats.ts       plastic, metal, glow, textured, water
   captions.ts   makeCaptions(words, fix, post)
   geo.ts        box, cyl, sphere, torus, cached
+tools/sfxlib.py penyusun efek suara stereo; tools/sfx/ = 74 klip rekaman asli CC0
 src/films/<id>/ satu folder per film: sets/, shots.tsx, captions.ts, words.json, film.ts
 src/Root.tsx    daftar film → komposisi <Id>Preview & <Id>Final
 ```
@@ -70,3 +72,19 @@ Warna jenuh dan berbeda per tokoh agar terbaca di layar kecil.
 ## Medan berbukit
 Pakai fungsi tinggi `h(x,z)` untuk tanah (lihat `HeightGround` di film contoh) dan pakai fungsi yang sama
 untuk menaruh tokoh/benda (`y = h(x,z)`) dan memastikan kamera di atas tanah.
+
+## Set & properti detail (`kit.tsx`)
+Pakai komponen ini dulu sebelum menggambar dari nol:
+- Luar ruang: `Cottage`, `LeafTree`, `Hedge`, `Tufts`, `PicketFence`, `PowerLine`, `Hills`, `Puddles`, `OutWindow`.
+- Dalam ruang: `Sofa`, `FloorLamp`, `Plant`, `RoomWindow` (`night`), `Bulbs`, `Pennants`, `LightShaft`, `Motes`.
+- Hujan: `<RainFX t={T} keep={(x,y,z) => …} drip={{ c: [x,y,z], r }} />`; `keep` membuang tetes di bawah atap atau payung.
+- Banyak benda sama: `Inst` (satu geometri, banyak salinan). Gambar di kanvas: `painted` + `Pic`; foto kecil berisi tokoh: `drawMini`.
+- Tekstur (`textured`) kini punya normal map: planks, grass, roof, plaster, asphalt, cork, pavers, rug, wall, brick, dan lainnya di `mats.ts`.
+- Cahaya tepi tokoh diatur per look (`rim`) atau per shot (`rim: 0.5` untuk mengurangi).
+- Bila `LightShaft` atau `Motes` lewat di depan wajah, geser areanya ke belakang tokoh.
+
+## Efek suara (`tools/sfx.py`)
+`python3 tools/sfx.py <panjang film dtk>` menulis `public/audio/sfx.wav`; lalu render final dengan `--sfx=public/audio/sfx.wav`.
+- `m.put(klip, detik, dB, pan, room)` untuk bunyi, `m.bed(klip, t0, t1, dB)` untuk suasana. `room`: ruang, luar, gelap, mimpi.
+- Patokan dB: dialog ±-14, efek utama -20..-14, gerak kecil -34..-27, suasana -42..-34. Di bawah dialog beri jarak sekitar 10 dB.
+- Klip langkah, desir, pop, dan kicau punya beberapa variasi; gilir nomornya supaya tidak terdengar berulang.

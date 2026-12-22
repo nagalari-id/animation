@@ -15,7 +15,7 @@ export const cached = <G extends BufferGeometry>(key: string, make: () => G): G 
 };
 
 /** Kotak bersudut bulat (ciri khas balok plastik). `r` = jari-jari sudut. */
-export const box = (w: number, h: number, d: number, r = 0.04, seg = 2) => {
+export const box = (w: number, h: number, d: number, r = 0.04, seg = 3) => {
   const rr = Math.max(0.0001, Math.min(r, w * 0.49, h * 0.49, d * 0.49));
   return cached(`b|${w}|${h}|${d}|${rr}|${seg}`, () => new RoundedBoxGeometry(w, h, d, seg, rr));
 };
