@@ -38,7 +38,8 @@ seperti trailer. Semua angka di bawah adalah nilai yang sudah terbukti di film c
   pirang bergelombang, kalung pita, celana pendek denim), yin (gotik: kerudung renda, gaun hitam, mata sayu),
   tobel (rambut ikal pendek hitam, tank top crop, celana rajut putih), mon (topi telinga kucing, rambut
   panjang putih, kaos belang + overall bergambar kucing, tali paha, kaus kaki berenda), cindy (topi kotak bercoretan kucing, kuncir dua
-  cokelat muda, kemeja putih + dasi merah, rok merah, kaus kaki selutut, wajah "pout") + pemeran sejarah film contoh. Buat pemeran baru dengan menyalin lalu mengganti warna/gaya;
+  cokelat muda, kemeja putih + dasi merah, rok merah, kaus kaki selutut, wajah "pout"), pisang (avatar klasik serba hitam,
+  kepala botak, wajah senyum klasik digambar abu terang lewat `faceInk` agar ekspresi tetap terbaca) + pemeran sejarah film contoh. Buat pemeran baru dengan menyalin lalu mengganti warna/gaya;
   tetap orisinal (tanpa logo/merek/tokoh bernama dari game).
 - Cek bentuk tokoh cepat: `npm run avatar-sheet` → `out/avatar/_sheet.jpg` (depan, 3/4, belakang, jajaran, ekspresi).
 - Pose selalu hidup: idle bernapas, walk/run berayun, cheer melompat, point, explain, think, shocked, laugh,

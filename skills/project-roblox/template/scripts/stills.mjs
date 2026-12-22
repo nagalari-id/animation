@@ -17,12 +17,12 @@ const gl = process.env.GL || "angle";
 
 fs.mkdirSync(outDir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
-const composition = await selectComposition({ serveUrl, id: comp, inputProps, chromiumOptions: { gl }, browserExecutable: process.env.BROWSER_EXE || null });
+const composition = await selectComposition({ serveUrl, id: comp, inputProps, chromiumOptions: { gl }, browserExecutable: process.env.BROWSER_EXE || null, timeoutInMilliseconds: 300000 });
 const files = [];
 for (const s of times.split(",").map(Number)) {
   const frame = Math.min(composition.durationInFrames - 1, Math.round(s * composition.fps));
   const output = path.join(outDir, `${comp}_${s.toFixed(2).replace(".", "_")}s.jpg`);
-  await renderStill({ serveUrl, composition, frame, output, inputProps, imageFormat: "jpeg", jpegQuality: 92, chromiumOptions: { gl }, browserExecutable: process.env.BROWSER_EXE || null });
+  await renderStill({ serveUrl, composition, frame, output, inputProps, imageFormat: "jpeg", jpegQuality: 92, chromiumOptions: { gl }, browserExecutable: process.env.BROWSER_EXE || null, timeoutInMilliseconds: 300000 });
   files.push(output);
   console.log("still", s + "s", "→", output);
 }
