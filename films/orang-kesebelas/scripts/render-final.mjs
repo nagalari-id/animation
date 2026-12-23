@@ -80,7 +80,9 @@ if (!vo && !music && !sfx) {
     labels.push(`[${label}]`);
     n++;
   };
-  if (vo) add(vo, `adelay=${Math.round(offset * 1000)}:all=1`, "v");
+  // VO mono: ffmpeg mengecilkannya 3 dB saat dijadikan stereo, padahal sfx sudah stereo; kembalikan supaya imbangannya sesuai hitungan sfx.py
+  const kanal = vo ? execFileSync("ffprobe", ["-v", "error", "-select_streams", "a:0", "-show_entries", "stream=channels", "-of", "csv=p=0", vo]).toString().trim() : "2";
+  if (vo) add(vo, `volume=${kanal === "1" ? "3.01" : "0"}dB,adelay=${Math.round(offset * 1000)}:all=1`, "v");
   if (music) add(music, `volume=${musicDb}dB`, "m");
   if (sfx) add(sfx, "anull", "s"); // sfx.wav sudah disusun sepanjang film dari detik 0
   const mix = labels.length > 1 ? `${labels.join("")}amix=inputs=${labels.length}:duration=longest:normalize=0[a0]` : `${labels[0]}anull[a0]`;
@@ -98,8 +100,8 @@ if (!vo && !music && !sfx) {
   let norm = `loudnorm=${target}`;
   if (js) {
     const m = JSON.parse(js[0]);
-    console.log("mode loudnorm:", m.normalization_type);
-    norm = `loudnorm=${target}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+    // naikkan rata saja lalu batasi puncak: loudnorm lintasan 2 bisa jatuh ke mode dinamis dan mengangkat latar di jeda dialog
+    norm = `volume=${(-14 - Number(m.input_i)).toFixed(2)}dB,alimiter=limit=0.80:level=false:attack=3:release=60:latency=1`;
     console.log(`kenyaringan awal ${m.input_i} LUFS → target −14 LUFS`);
   }
   // lintasan 2: terapkan

@@ -219,14 +219,14 @@ const Mama: React.FC<Ctx> = ({ T }) => {
   const a = T - S("kaget");
   const j = Math.sin(clamp(a / 0.95) * Math.PI) * 1.5 + 1.6 * clamp(a / 0.12); // melompat ke punggung Godok
   const f = Math.sin(T * 30) * 0.2;
-  const fly = clamp(a / 1.6);
+  const fly = Math.min(a / 1.2, 1.53), jatuh = fly >= 1.53; // HP terlempar, lalu tergeletak di lantai
   return (
     <>
       <Markas eve lamp={a < 0.06 ? 0.2 : 0.75} t={T} />
       <A n="godok" T={T} pos={[-1.4 + Math.sin(T * 9) * 0.15, 0, 0.8]} yaw={0.15} e={a < 0.4 ? "shock" : "dazed"} p={{ lean: 0.12, la: [0.7 + f, 0.8], ra: [0.7 - f, 0.6], ll: 0.3 + f, rl: -0.3 - f }} />
       <A n="zeke" T={T} pos={[-0.7 + Math.sin(T * 9) * 0.15, Math.max(0, j), -0.7]} yaw={0.05} e="shock" p={{ la: [2.6 + f, 0.5], ra: [2.6 - f, 0.6], ll: 1.1 + f, rl: 0.7 - f }} />
       <A n="pisang" T={T} pos={[2.9, 0, -2.6]} yaw={-0.3} e="smile" />
-      <Phone pos={[2.0 + fly, 3.2 + Math.sin(fly * Math.PI * 0.8) * 4.6, 1.0]} rot={[a * 5, -0.3, 0.6 + a * 4]} s={1} />
+      <Phone pos={[2.0 + fly * 0.75, 3.2 + Math.sin(fly * Math.PI * 0.8) * 4.6, 1.0]} rot={jatuh ? [-Math.PI / 2, 0, 0.5] : [a * 5, -0.3, 0.6 + a * 4]} s={1} />
     </>
   );
 };

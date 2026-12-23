@@ -18,7 +18,7 @@ node scripts/render-final.mjs --comp=OrangKesebelasFinal --out=out/orang-kesebel
 - `ONLY=0,5,8` pada render-final merender segmen tertentu saja. `python3 tools/sfx.py --daftar` menampilkan semua bunyi beserta waktunya.
 - Rekaman suara dan video tidak disimpan di repo.
 
-## Versi 2 (naskah baru, 2 menit 15 detik, 80 potongan)
+## Versi 2 (naskah baru, 2 menit 22 detik, 80 potongan)
 
 ```bash
 python3 tools/build_vo2.py <folder: rev.wav godok.wav mp.wav zeke3.wav yaya3.wav>   # -> public/audio/vo2.wav + src/films/kesebelas2/lines.json

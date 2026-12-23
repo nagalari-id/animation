@@ -86,7 +86,7 @@ m.put("simbal-redam", S("kaget") - .02, -21, 0, "ruang", wide=.5); m.put("snare"
 m.put(seram(.9, (59, 62, 65, 68), 3000), S("kaget"), -23, 0, "ruang", wide=.6, name="akor kaget")
 m.put("jatuh1", S("kaget") + .12, -19, -.2); m.put("kain2", S("kaget") + .05, -21, .2)
 for k in range(11): m.put(f"lari-kayu{k % 5 + 1}", S("kaget") + .42 + k * .125, -22 - (k > 7) * 2, -.35 + .12 * (k % 3))
-m.put("desir4", S("kaget") + .5, -26, .6); m.put("hp-jatuh", S("kaget") + 1.66, -18, .65)
+m.put("desir4", S("kaget") + .5, -26, .6); m.put("hp-jatuh", S("kaget") + 1.80, -18, .65)
 for k in range(2): m.put(f"langkah-kayu{k + 1}", E("lari") + .1 + k * .3, -37, -.5)
 m.put("kain3", S("engah") + .15, -30, .4)
 for k in range(2): m.put(f"langkah-kayu{k + 3}", S("zoom") - .55 + k * .3, -28, .4)
