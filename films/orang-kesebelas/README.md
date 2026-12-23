@@ -17,3 +17,15 @@ node scripts/render-final.mjs --comp=OrangKesebelasFinal --out=out/orang-kesebel
 - `src/engine/kit.tsx`: set & properti detail yang bisa dipakai film lain. `tools/sfxlib.py`: campuran stereo, gema ruang, suasana.
 - `ONLY=0,5,8` pada render-final merender segmen tertentu saja. `python3 tools/sfx.py --daftar` menampilkan semua bunyi beserta waktunya.
 - Rekaman suara dan video tidak disimpan di repo.
+
+## Versi 2 (naskah baru, 2 menit 15 detik, 80 potongan)
+
+```bash
+python3 tools/build_vo2.py <folder: godok.wav yaya.wav zeke.wav mp.wav>   # -> public/audio/vo2.wav + src/films/kesebelas2/lines.json
+python3 tools/sfx2.py                                                     # -> public/audio/sfx2.wav (perlu vo2.wav: efek mengalah di pita suara bicara)
+node scripts/render-final.mjs --comp=OrangKesebelas2Final --out=out/orang-kesebelas-2.mp4 --vo=public/audio/vo2.wav --offset=0 --sfx=public/audio/sfx2.wav --seg=3
+```
+
+- Rekaman ElevenLabs: satu file per tokoh (Mon dan Pisang digabung di `mp.wav`), mono 24 kHz. Titik potong frasa ada di `build_vo2.py`; ganti bila rekamannya diulang.
+- `src/films/kesebelas2/film.tsx`: nama pembicara di atas subtitle. Pisang ditulis "???" sampai dia menyebut namanya.
+- Pratinjau cepat: komposisi `OrangKesebelas2Preview` (540x960, 30 fps).

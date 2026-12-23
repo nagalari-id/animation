@@ -7,6 +7,7 @@ import { AvatarTest } from "./films/avatartest/film.tsx";
 import { Roster } from "./films/roster/film.tsx";
 import { Storyboard } from "./films/kesebelas/storyboard.tsx";
 import { OrangKesebelas } from "./films/kesebelas/film.tsx";
+import { OrangKesebelas2 } from "./films/kesebelas2/film.tsx";
 import type { FilmProps } from "./engine/Film.tsx";
 
 const PREVIEW = { width: 540, height: 960, fps: 30 };
@@ -16,7 +17,7 @@ type Entry = { id: string; film: { Film: React.FC<FilmProps>; seconds: number } 
 
 // Tambahkan filmmu di sini, mis. { id: "Konstantinopel", film: Konstantinopel }
 // (import dari "./films/konstantinopel/film.ts" setelah VO-nya ada di public/audio/).
-const FILMS: Entry[] = [{ id: "OrangKesebelas", film: OrangKesebelas }, { id: "Storyboard", film: Storyboard }, { id: "Demo", film: Demo }, { id: "AvatarTest", film: AvatarTest }];
+const FILMS: Entry[] = [{ id: "OrangKesebelas", film: OrangKesebelas }, { id: "OrangKesebelas2", film: OrangKesebelas2 }, { id: "Storyboard", film: Storyboard }, { id: "Demo", film: Demo }, { id: "AvatarTest", film: AvatarTest }];
 
 export const RemotionRoot: React.FC = () => (
   <>
