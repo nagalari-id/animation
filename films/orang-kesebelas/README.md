@@ -21,11 +21,13 @@ node scripts/render-final.mjs --comp=OrangKesebelasFinal --out=out/orang-kesebel
 ## Versi 2 (naskah baru, 2 menit 15 detik, 80 potongan)
 
 ```bash
-python3 tools/build_vo2.py <folder: godok.wav yaya.wav zeke.wav mp.wav>   # -> public/audio/vo2.wav + src/films/kesebelas2/lines.json
+python3 tools/build_vo2.py <folder: rev.wav godok.wav zeke.wav mp.wav>   # -> public/audio/vo2.wav + src/films/kesebelas2/lines.json
 python3 tools/sfx2.py                                                     # -> public/audio/sfx2.wav (perlu vo2.wav: efek mengalah di pita suara bicara)
 node scripts/render-final.mjs --comp=OrangKesebelas2Final --out=out/orang-kesebelas-2.mp4 --vo=public/audio/vo2.wav --offset=0 --sfx=public/audio/sfx2.wav --seg=3
 ```
 
-- Rekaman ElevenLabs: satu file per tokoh (Mon dan Pisang digabung di `mp.wav`), mono 24 kHz. Titik potong frasa ada di `build_vo2.py`; ganti bila rekamannya diulang.
+- Rekaman ElevenLabs, mono 24 kHz: `rev.wav` revisi untuk Godok, Yaya, Zeke, dan Mon; `mp.wav` dipakai untuk Pisang; `godok.wav` dan `zeke.wav` (rekaman pertama) hanya untuk potongan yang dijelaskan di `build_vo2.py`. Titik potong frasa ada di sana juga; ganti bila rekamannya diulang.
+- "Zeke" dibaca "ze-ke" (dua suku kata).
+- `tools/selaras.py`: mencari awal tiap kata dari teks yang sudah diketahui (HMM kecil yang dilatih dari rekaman film ini), untuk waktu subtitle.
 - `src/films/kesebelas2/film.tsx`: nama pembicara di atas subtitle. Pisang ditulis "???" sampai dia menyebut namanya.
 - Pratinjau cepat: komposisi `OrangKesebelas2Preview` (540x960, 30 fps).
