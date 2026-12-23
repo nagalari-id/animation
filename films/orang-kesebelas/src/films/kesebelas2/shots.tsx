@@ -462,11 +462,11 @@ export const JEPRET = E("ti") + 0.12;
 
 const D: Def[] = [
   // 1. pembuka: angka muncul satu per satu, lalu foto-foto lain
-  { at: 0, cam: cam([0, 8.4, 26], [0, 6.6, -2], 41, [0, 8.6, 24.4], [0, 7.0, -2], 41, { ease: "lin" }), render: ({ T }) => <><School risers t={T} /><Group spots={OLD} T={T} num={(i) => (i > 10 ? Infinity : 0.02 + i * 0.14)} /></> },
+  { at: 0, cam: cam([0, 8.4, 27], [0, 5.0, -2], 41, [0, 8.6, 25.4], [0, 5.2, -2], 41, { ease: "lin" }), render: ({ T }) => <><School risers t={T} /><Group spots={OLD} T={T} num={(i) => (i > 10 ? Infinity : 0.02 + i * 0.14)} /></> },
   { at: S("tapi0") - 0.08, look: "interior", cam: med(-0.2, 1, 3.7, 11), render: ({ T }) => <><Markas t={T} /><A n="godok" T={T} pos={[-0.2, 0, 1]} e="think" p={{ ra: [1.2, 0.35], la: [1.2, 0.35], bob: 0 }} /><A n="yaya" T={T} pos={[2.6, 0.5, -3.5]} yaw={-0.3} e="think" /><A n="zeke" T={T} pos={[-2.9, 0.5, -3.8]} yaw={0.3} e="think" /></> },
   { at: FOTO1, shake: 0.2, cam: cam([0, 5.0, 16.5], [0, 3.6, 0], 40, [0, 5.0, 15.6], [0, 3.6, 0], 40, { roll: -0.03, ease: "lin" }), render: () => <Swafoto di="jalan" /> },
   { at: FOTO2, look: "interior", shake: 0.2, cam: cam([0.2, 5.0, 16.5], [0.1, 3.6, 0], 40, [0.2, 5.0, 15.6], [0.1, 3.6, 0], 40, { roll: 0.03, ease: "lin" }), render: () => <Swafoto di="markas" /> },
-  { at: S("g3") - 0.05, cam: cam([0, 8.6, 25], [0, 7.0, -2], 41, [0.3, 9.0, 23], [0.4, 7.8, -3], 41), punch: [{ at: SEBELAS, amt: 0.07 }], render: ({ T }) => <><School risers t={T} /><Group spots={OLD} T={T} num={(i) => (i > 10 ? SEBELAS : 0)} hot={11} /></> },
+  { at: S("g3") - 0.05, cam: cam([0, 8.6, 26], [0, 5.1, -2], 41, [0.3, 9.0, 24.4], [0.4, 5.6, -3], 41), punch: [{ at: SEBELAS, amt: 0.07 }], render: ({ T }) => <><School risers t={T} /><Group spots={OLD} T={T} num={(i) => (i > 10 ? SEBELAS : 0)} hot={11} /></> },
   { at: E("g3") + 0.05, cam: cam([1.7, 11.6, 6], [1.7, 11.7, -7], 38, [1.7, 11.7, 4.6], [1.85, 11.9, -7], 38, { ease: "lin" }), render: ({ T }) => <><School risers t={T} /><Group spots={OLD} T={T} num={(i) => (i === 11 ? 0 : Infinity)} hot={11} /></> },
   // 2. siapa dia
   { at: S("siapa") - 0.25, look: "interior", cam: cam([0, 7.4, 16.5], [0, 3.7, 0], 42, [0, 7.0, 15.2], [0, 3.7, 0], 42), render: (c) => <Huddle {...c} /> },
@@ -518,7 +518,7 @@ const D: Def[] = [
   { at: E("faw2") + 0.25, look: "interior", cam: cam([-0.2, 4.5, 14.6], [0, 3.6, 0], 41, [-0.1, 4.5, 13.8], [0, 3.6, 0], 41), render: (c) => <Haru {...c} /> },
   // hujannya "reda": hanya Yaya yang tampak, lalu kamera naik ke payung, lalu mundur
   { at: HUJ, look: "rain", shake: 0.5, cam: cam([-3.3, 3.9, 9.8], [-1.75, 3.5, 0.4], 30, [-3.2, 3.9, 9.0], [-1.7, 3.6, 0.4], 30, { ease: "lin" }), render: ({ T }) => <RainWalk t={hidup(T, HUJ)} tadah={easeInOut(k01(T, S("reda") - 0.1, 0.5))} reda /> },
-  { at: S("ternyata") - 0.3, look: "rain", shake: 0.5, cam: cam([-1.6, 2.9, 10.5], [-1.0, 3.9, 0.2], 36, [-0.8, 2.6, 10.5], [0.2, 6.4, 0], 38), render: ({ T }) => <RainWalk t={hidup(T, HUJ)} tadah={1} /> },
+  { at: S("ternyata") - 0.3, look: "rain", shake: 0.5, cam: cam([-1.6, 2.9, 10.5], [-1.0, 3.9, 0.2], 36, [-0.7, 2.6, 12.6], [0.1, 4.75, 0], 40), render: ({ T }) => <RainWalk t={hidup(T, HUJ)} tadah={1} /> },
   { at: S("payung") - 0.12, look: "rain", shake: 0.5, cam: zoomBalik(hujZ, hujU), render: ({ T }) => <RainWalk t={hidup(T, HUJ)} tadah={1 - easeInOut(k01(T, S("payung") + 0.2, 0.4))} /> },
   // 5. siapa yang mengajak
   { at: E("payung") + 0.6, look: "interior", cam: cam([0, 4.8, 18], [0, 3.8, 0], 40, [0, 4.8, 16.6], [0, 3.8, 0], 40), render: (c) => <Tanya {...c} /> },
@@ -544,10 +544,10 @@ const D: Def[] = [
   // 6. foto baru
   { at: S("oke") - 0.35, cam: cam([-1.6, 7.0, 29], [0, 6.0, -1], 41, [-1.0, 7.4, 27.5], [0, 6.2, -1], 41), render: (c) => <Baris {...c} /> },
   { at: S("depan") - 0.1, cam: cam([1.4, 6.0, 25], [0.6, 4.6, 1], 40, [0.4, 5.6, 22], [0, 4.4, 1], 40), render: (c) => <Baris {...c} /> },
-  { at: S("satu") - 0.12, cam: cam([0, 8.4, 28], [0, 6.6, -2], 42, [0, 8.6, 26], [0, 6.8, -2], 42, { ease: "lin" }), render: (c) => <Baris {...c} /> },
+  { at: S("satu") - 0.12, cam: cam([0, 8.4, 28], [0, 5.3, -2], 42, [0, 8.6, 26], [0, 5.4, -2], 42, { ease: "lin" }), render: (c) => <Baris {...c} /> },
   { at: JEPRET, shake: 0, cam: cam([0, 8.4, 24.4], [0, 6.0, -1], 38, [0, 8.4, 23], [0, 6.0, -1], 38, { ease: "lin" }), render: (c) => <FotoBaru {...c} num={hitung(S("resmi0"), 0.15)} /> },
   { at: S("jadi2") - 0.15, look: "interior", cam: med(-0.2, 1, 3.7, 11), render: (c) => <CekLagi {...c} /> },
-  { at: S("belas") - 0.05, cam: cam([0, 8.8, 25], [0, 7.3, -2], 42, [0.3, 9.3, 24], [0.5, 8.0, -3], 42), punch: [{ at: BELAS, amt: 0.05 }], render: (c) => <FotoBaru {...c} num={() => 0} dua={BELAS} /> },
+  { at: S("belas") - 0.05, cam: cam([0, 8.8, 26], [0, 5.5, -2], 42, [0.3, 9.3, 25], [0.5, 6.1, -3], 42), punch: [{ at: BELAS, amt: 0.05 }], render: (c) => <FotoBaru {...c} num={() => 0} dua={BELAS} /> },
 ];
 export const SHOTS: ShotDef[] = D.map((d) => ({ shadow: { min: [-24, -1, -26], max: [24, 18, 14] }, ...d, set: "s" + (d.look ?? "day") }));
 if (SHOTS.some((s, i) => i > 0 && s.at <= SHOTS[i - 1].at)) throw new Error("urutan shot kacau: " + SHOTS.filter((s, i) => i > 0 && s.at <= SHOTS[i - 1].at).map((s) => s.at).join());

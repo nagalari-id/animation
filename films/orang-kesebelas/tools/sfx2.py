@@ -171,7 +171,7 @@ for l in J["lines"]:  # efek & suasana mengalah saat ada suara; kalau masih menu
     turun = dasar - float(np.clip(kurang, 0, 9))
     a, b = int((l["s"] - .02) * SR), int(l["e"] * SR); fd[a:b] = db(turun); bd[a:b] = db(turun * .55)
 fx = m.fx() * filt(fd, 12, "low", 1)[:, None] + m.beds * filt(bd, 4, "low", 1)[:, None]
-x = limit(fx + reverb(mus * .7071, "ruang", .22), .6); x[-int(.012 * SR):] *= np.linspace(1, 0, int(.012 * SR))[:, None]
+x = limit(fx + reverb(mus * .7071, "ruang", .22), .36); x[-int(.012 * SR):] *= np.linspace(1, 0, int(.012 * SR))[:, None]
 sf.write("public/audio/sfx2.wav", x.astype(np.float32), SR)
 if "--daftar" in sys.argv:
     for t, n, lv in sorted(m.log): print(f"{t:7.2f}  {lv:6.1f} dB  {n}")
