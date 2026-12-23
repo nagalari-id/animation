@@ -154,24 +154,34 @@ def tegang(t0, t1, g=.12):
 kocak(0, W("g3", 3)); kocak(S("siapa") - .2, E("kenal") + .05); hangat(MKN, NNY); tegang(NNY, PDM + .15)
 kocak(S("engah") - .1, S("zoom") - .3, 126); hangat(KUE, S("jadi") - .4); kocak(S("jadi") - .1, S("iya") - .3, 104, .13); hangat(S("iya") - .2, S("pisang2") - .2)
 kocak(E("mateng") + .45, J0, 126, .17); kocak(J0 + .9, B, 126, .17)
-# musik turun saat ada dialog; rata-rata ±20 dB di bawah suara, ±13 dB saat jeda
-lv = np.sqrt(np.maximum(filt(mus ** 2, 1.5, "low"), 1e-12)); mus = mus * np.minimum(1.6, 10 ** (-33 / 20) / np.maximum(lv, 10 ** (-60 / 20)) * (lv > 10 ** (-58 / 20)))
+# musik turun saat ada dialog; rata-rata ±22 dB di bawah suara, ±15 dB saat jeda
+lv = np.sqrt(np.maximum(filt(mus ** 2, 1.5, "low"), 1e-12)); mus = mus * np.minimum(1.6, 10 ** (-35 / 20) / np.maximum(lv, 10 ** (-60 / 20)) * (lv > 10 ** (-58 / 20)))
 duck = np.ones(N)
 for l in J["lines"]: duck[int((l["s"] - .08) * SR):int((l["e"] + .05) * SR)] = 10 ** (-7 / 20)
 mus *= filt(duck, 4, "low", 1)
 
 # ── gabung ──────────────────────────────────────────────────────────────────
+EFEK, SUASANA = m.fx() * db(-5), m.beds * db(-6)        # Brian: latar jangan sampai mengalahkan suara tokoh
 fd, bd = np.ones(N), np.ones(N)
 suara, sr = sf.read("public/audio/vo2.wav"); pita = butter(4, [250, 5000], "band", fs=sr, output="sos"); suara = sosfilt(pita, suara)
 keras = lambda y: 20 * np.log10(np.sqrt(np.mean(y ** 2)) + 1e-9)
-kotor = sosfilt(pita, resample_poly((m.fx() + m.beds).mean(1), sr, SR))
+kotor = sosfilt(pita, resample_poly((EFEK + SUASANA).mean(1), sr, SR))
 for l in J["lines"]:  # efek & suasana mengalah saat ada suara; kalau masih menutupi dialog (pita bicara), diturunkan lagi
-    dasar, target = (-8, 13) if l["words"] else (-3, 7)
+    dasar, target = (-6, 24) if l["words"] else (-3, 14)
     i, j = int(l["s"] * sr), int(l["e"] * sr); kurang = target - (keras(suara[i:j]) - keras(kotor[i:j]) - dasar)
-    turun = dasar - float(np.clip(kurang, 0, 9))
-    a, b = int((l["s"] - .02) * SR), int(l["e"] * SR); fd[a:b] = db(turun); bd[a:b] = db(turun * .55)
-fx = m.fx() * filt(fd, 12, "low", 1)[:, None] + m.beds * filt(bd, 4, "low", 1)[:, None]
-x = limit(fx + reverb(mus * .7071, "ruang", .22), .36); x[-int(.012 * SR):] *= np.linspace(1, 0, int(.012 * SR))[:, None]
+    turun = dasar - float(np.clip(kurang, 0, 14)) if suara[i:j].any() else -3
+    a, b = int((l["s"] - .06) * SR), int((l["e"] + .02) * SR); fd[a:b] = db(turun); bd[a:b] = db(turun * .85)
+fx = EFEK * filt(fd, 12, "low", 1)[:, None] + SUASANA * filt(bd, 4, "low", 1)[:, None]
+fx = fx + reverb(mus * .7071, "ruang", .22)[:N]
+# pagar terakhir per 50 ms: dentuman yang jatuh tepat di tengah kata tetap 16 dB di bawah suara; di jeda pun tidak lebih keras dari dialog
+h = SR // 20; n = N // h + 1; mono = np.pad(sosfilt(butter(4, [250, 5000], "band", fs=SR, output="sos"), fx.mean(1)), (0, n * h - N)).reshape(n, h)
+penuh = np.pad(fx.mean(1), (0, n * h - N)).reshape(n, h); ek, ep = np.sqrt((mono ** 2).mean(1)) + 1e-9, np.sqrt((penuh ** 2).mean(1)) + 1e-9
+g = np.minimum(1, db(-26) / ep)
+for l in J["lines"]:
+    if l["words"]: i, j = int(l["s"] * 20), int(l["e"] * 20) + 1; g[i:j] = np.minimum(g[i:j], db(keras(suara[int(l["s"] * sr):int(l["e"] * sr)]) - 16) / ek[i:j])
+g = np.minimum(np.minimum(g, np.append(g[1:], 1)), np.append(1, g[:-1]))                     # turun sedikit lebih dulu, naik belakangan
+fx *= np.interp(np.arange(N), (np.arange(n) + .5) * h, g)[:, None]
+x = limit(fx, .30); x[-int(.012 * SR):] *= np.linspace(1, 0, int(.012 * SR))[:, None]
 sf.write("public/audio/sfx2.wav", x.astype(np.float32), SR)
 if "--daftar" in sys.argv:
     for t, n, lv in sorted(m.log): print(f"{t:7.2f}  {lv:6.1f} dB  {n}")

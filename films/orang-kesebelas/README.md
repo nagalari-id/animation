@@ -21,12 +21,13 @@ node scripts/render-final.mjs --comp=OrangKesebelasFinal --out=out/orang-kesebel
 ## Versi 2 (naskah baru, 2 menit 15 detik, 80 potongan)
 
 ```bash
-python3 tools/build_vo2.py <folder: rev.wav godok.wav zeke.wav mp.wav>   # -> public/audio/vo2.wav + src/films/kesebelas2/lines.json
+python3 tools/build_vo2.py <folder: rev.wav godok.wav mp.wav zeke3.wav yaya3.wav>   # -> public/audio/vo2.wav + src/films/kesebelas2/lines.json
 python3 tools/sfx2.py                                                     # -> public/audio/sfx2.wav (perlu vo2.wav: efek mengalah di pita suara bicara)
 node scripts/render-final.mjs --comp=OrangKesebelas2Final --out=out/orang-kesebelas-2.mp4 --vo=public/audio/vo2.wav --offset=0 --sfx=public/audio/sfx2.wav --seg=3
 ```
 
-- Rekaman ElevenLabs, mono 24 kHz: `rev.wav` revisi untuk Godok, Yaya, Zeke, dan Mon; `mp.wav` dipakai untuk Pisang; `godok.wav` dan `zeke.wav` (rekaman pertama) hanya untuk potongan yang dijelaskan di `build_vo2.py`. Titik potong frasa ada di sana juga; ganti bila rekamannya diulang.
+- Rekaman mono 24 kHz: `zeke3.wav` (Algenib) dan `yaya3.wav` (Kore) dari Google AI Studio; `rev.wav` (ElevenLabs) untuk Godok dan Mon; `mp.wav` untuk Pisang; `godok.wav` (rekaman pertama) hanya untuk dua kalimat yang menyebut Zeke. Titik potong, jeda yang dibuang, dan frasa yang dilambatkan ada di `build_vo2.py`; ganti bila rekamannya diulang.
+- Latar: saat ada kata, efek, suasana, dan musik minimal ±17 dB di bawah suara (pita 250-5000 Hz); di jeda tidak lebih keras dari dialog.
 - "Zeke" dibaca "ze-ke" (dua suku kata).
 - `tools/selaras.py`: mencari awal tiap kata dari teks yang sudah diketahui (HMM kecil yang dilatih dari rekaman film ini), untuk waktu subtitle.
 - `src/films/kesebelas2/film.tsx`: nama pembicara di atas subtitle. Pisang ditulis "???" sampai dia menyebut namanya.

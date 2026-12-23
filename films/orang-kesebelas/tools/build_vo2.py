@@ -1,17 +1,18 @@
 """Susun VO versi 2 (naskah v2): python3 tools/build_vo2.py <folder rekaman, semua 24 kHz mono>
-  rev.wav    rekaman revisi (satu berkas: Godok, Yaya, Zeke, Mon berurutan)
+  zeke3.wav  Zeke dari Google AI Studio (satu berkas, urut naskah)
+  yaya3.wav  Yaya dari Google AI Studio (yaya-1 lalu yaya-2 dalam satu berkas)
+  rev.wav    rekaman revisi ElevenLabs (yang dipakai: Godok dan Mon)
   mp.wav     rekaman pertama "mon dan pisang" (yang dipakai tinggal suara Pisang)
   godok.wav  rekaman pertama Godok (hanya kalimat yang menyebut "Ze-ke", di revisi terdengar satu suku kata)
-  zeke.wav   rekaman pertama Zeke (hanya napas terengah)
 Keluaran: public/audio/vo2.wav dan src/films/kesebelas2/lines.json.
 Batas frasa dari jeda, spektrogram, dan pencocokan dengan rekaman pertama (DTW MFCC); tidak didengarkan."""
 import json, subprocess, sys, tempfile, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfiltfilt
 SR = 24000
-SRC = {n: sf.read(f"{sys.argv[1]}/{n}.wav")[0] for n in ("rev", "mp", "godok", "zeke")}; SRC["diam"] = np.zeros(SR)
+SRC = {n: sf.read(f"{sys.argv[1]}/{n}.wav")[0] for n in ("rev", "mp", "godok", "zeke3", "yaya3")}; SRC["diam"] = np.zeros(SR)
 TARGET, JAGA = -19.0, 0.8   # JAGA: seberapa kuat tiap frasa disamakan kerasnya (1 = rata total, 0 = apa adanya)
-G, Y, Z, M, P = ("godok", "rev"), ("yaya", "rev"), ("zeke", "rev"), ("mon", "rev"), ("pisang", "mp")
-G1, Z1, DIAM = ("godok", "godok"), ("zeke", "zeke"), ("zeke", "diam")   # potongan dari rekaman pertama; DIAM: jeda tanpa suara
+G, Y, Z, M, P = ("godok", "rev"), ("yaya", "yaya3"), ("zeke", "zeke3"), ("mon", "rev"), ("pisang", "mp")
+G1, DIAM = ("godok", "godok"), ("zeke", "diam")   # potongan dari rekaman pertama; DIAM: jeda tanpa suara
 # id, (tokoh, rekaman), mulai, selesai (dtk sumber), jeda sebelum (None = menyambung tanpa jeda dari frasa sebelumnya), teks ("" = suara tanpa kata)
 L = [
  ("tawa", G, 0.08, 0.64, 0.10, ""),
@@ -22,46 +23,46 @@ L = [
  ("siapa", G, 8.47, 9.88, 1.15, "Yang di pojok belakang ini"),
  ("sih", G, 10.15, 10.83, 0.24, "siapa sih"),
  ("lah", M, 121.17, 123.30, 0.38, "Lho itu kan sepupunya Zeke"),
- ("z1", Z, 97.79, 99.24, 0.28, "Sepupu gue dari mana"),
- ("z2", Z, 99.40, 100.57, 0.20, "Itu kan temen les LO"),
- ("mon!", Z, 100.57, 101.10, None, "Mon"),
+ ("z1", Z, 0.00, 2.56, 0.28, "Sepupu gue dari mana"),
+ ("z2", Z, 3.04, 4.29, 0.20, "Itu kan temen les LO"),
+ ("mon!", Z, 4.29, 4.62, None, "Mon"),
  ("aku", M, 124.77, 125.74, 0.45, "Aku"),
  ("les", M, 125.84, 127.26, 0.10, "nggak pernah les"),
- ("tunggu", Y, 70.80, 71.52, 0.50, "Sebentar"),
- ("jadi0", Y, 71.83, 72.72, 0.36, "Jadi"),
- ("kenal", Y, 72.84, 74.18, 0.14, "nggak ada yang kenal dia"),
+ ("tunggu", Y, 0.00, 1.24, 0.50, "Sebentar"),
+ ("jadi0", Y, 2.18, 2.91, 0.36, "Jadi"),
+ ("kenal", Y, 3.49, 5.26, 0.14, "nggak ada yang kenal dia"),
  ("tiga", G, 12.46, 14.52, 1.55, "Tiga tahun dia ikut makan bareng"),
  ("patungan", G, 14.52, 15.60, None, "ikut patungan"),
  ("foto", G, 15.72, 16.60, 0.18, "ikut foto"),
  ("nanya", G, 17.26, 20.50, 0.50, "Dan nggak ada satu pun dari kami yang pernah nanya namanya"),
- ("cek", Y, 74.99, 76.46, 0.60, "Buka semua foto lama"),
- ("ultah", Y, 76.86, 78.12, 0.35, "Ulang tahun Tobel"),
+ ("cek", Y, 7.16, 8.17, 0.60, "Buka semua foto lama"),
+ ("ultah", Y, 8.94, 9.95, 0.35, "Ulang tahun Tobel"),
  ("kaget1", G, 21.30, 21.54, 0.22, ""),
  ("ada1", G, 21.96, 22.50, 0.36, "Ada dia"),
- ("hujan", Y, 78.48, 79.92, 0.42, "Waktu kita kehujanan"),
+ ("hujan", Y, 10.83, 12.72, 0.42, "Waktu kita kehujanan"),
  ("ada2", G, 23.18, 23.66, 0.42, "Ada"),
  ("senyum", G, 24.23, 25.06, 0.36, "Senyum"),
  ("lagi", G, 25.25, 25.76, 0.26, "lagi"),
- ("gasp", Y, 80.18, 80.48, 0.42, ""),
- ("sepeda", Y, 80.66, 82.46, 0.30, "Faw belajar naik sepeda"),
- ("ada3", Z, 102.11, 103.06, 0.40, "Ada dia"),
- ("belakang", Z, 103.28, 104.38, 0.20, "Nempel di belakangnya"),
- ("fix", Z, 105.26, 105.77, 0.75, "Fix"),
- ("arwah", Z, 106.20, 107.13, 0.36, "Kita punya hantu"),
- ("rajin", Z, 107.57, 108.53, 0.50, "Dan hantunya"),
- ("patung", Z, 108.82, 109.82, 0.32, "rajin patungan"),
+ ("gasp", Y, 13.57, 14.10, 0.42, ""),
+ ("sepeda", Y, 14.85, 16.19, 0.30, "Faw belajar naik sepeda"),
+ ("ada3", Z, 5.36, 8.42, 0.40, "Ada dia"),
+ ("belakang", Z, 9.59, 10.45, 0.20, "Nempel di belakangnya"),
+ ("fix", Z, 12.24, 12.84, 0.75, "Fix"),
+ ("arwah", Z, 13.48, 14.95, 0.36, "Kita punya hantu"),
+ ("rajin", Z, 16.21, 17.42, 0.50, "Dan hantunya"),
+ ("patung", Z, 17.82, 19.19, 0.32, "rajin patungan"),
  ("zek", G1, 65.44, 66.00, 1.85, "Zeke"),
  ("jangan", G, 27.76, 29.46, 0.55, "jangan nengok ke belakang"),
- ("dehem", Z, 110.98, 111.40, 0.70, ""),
- ("kenapa", Z, 111.78, 112.26, 0.36, "Kenapa"),
- ("emang", Z, 112.68, 113.98, 0.44, "Cuma mati lampu doang kan"),
+ ("dehem", Z, 19.98, 20.34, 0.70, ""),
+ ("kenapa", Z, 21.79, 22.62, 0.36, "Kenapa"),
+ ("emang", Z, 23.42, 24.60, 0.44, "Cuma mati lampu doang kan"),
  ("kaget", DIAM, 0.00, 0.19, 1.05, ""),
- ("mama", Z, 114.94, 115.66, 0.14, "MAMA"),
- ("tolong", Z, 115.80, 116.54, 0.14, "TOLONG"),
- ("lari", Y, 82.77, 84.24, 0.40, "Tunggu jangan lari"),
- ("engah", Z1, 24.60, 25.45, 0.35, ""),
- ("zoom", Y, 84.50, 86.80, 0.80, "Dari tadi kita cuma nge-zoom mukanya"),
- ("utuh", Y, 87.03, 88.56, 0.36, "Coba lihat fotonya yang utuh"),
+ ("mama", Z, 26.31, 27.50, 0.14, "MAMA"),
+ ("tolong", Z, 27.58, 28.67, 0.14, "TOLONG"),
+ ("lari", Y, 17.50, 18.31, 0.40, "Tunggu jangan lari"),
+ ("engah", Z, 24.78, 25.82, 0.35, ""),
+ ("zoom", Y, 19.92, 21.93, 0.80, "Dari tadi kita cuma nge-zoom mukanya"),
+ ("utuh", Y, 22.76, 24.04, 0.36, "Coba lihat fotonya yang utuh"),
  ("kue1", G, 30.31, 31.61, 1.00, "Di ulang tahun Tobel"),
  ("kue2", G, 31.82, 32.73, 0.22, "kuenya miring"),
  ("jatuh", G, 32.96, 33.74, 0.22, "hampir jatuh"),
@@ -69,11 +70,11 @@ L = [
  ("faw1", G, 35.96, 37.47, 0.80, "Waktu Faw belajar sepeda"),
  ("ketawa", G, 37.63, 39.07, 0.14, "kami semua sibuk ketawa"),
  ("faw2", G, 40.03, 41.11, 0.60, "Dia yang megangin"),
- ("terus", Y, 89.24, 89.94, 0.90, "Terus"),
- ("itu", Y, 89.94, 91.42, None, "yang hujan itu"),
- ("reda", Y, 91.58, 93.55, 0.36, "gue kira hujannya udah reda"),
- ("ternyata", Y, 93.88, 94.76, 0.65, "Ternyata"),
- ("payung", Y, 94.95, 96.32, 0.36, "gue dipayungin"),
+ ("terus", Y, 26.04, 26.64, 0.90, "Terus"),
+ ("itu", Y, 26.64, 27.71, None, "yang hujan itu"),
+ ("reda", Y, 30.37, 32.98, 0.36, "gue kira hujannya udah reda"),
+ ("ternyata", Y, 35.40, 36.10, 0.65, "Ternyata"),
+ ("payung", Y, 37.68, 38.74, 0.36, "gue dipayungin"),
  ("maaf", G, 41.90, 42.50, 1.30, "Maaf ya"),
  ("sebenernya", G, 43.10, 43.88, 0.45, "Sebenernya"),
  ("dulu", G, 44.11, 44.64, 0.26, "dulu"),
@@ -88,9 +89,9 @@ L = [
  ("tapi", G1, 64.00, 65.99, 0.45, "Tapi yang gue panggil itu ZEKE"),
  ("berdiri", G, 54.55, 55.13, 0.38, "yang berdiri"),
  ("pas", G, 55.13, 55.98, None, "pas di belakang dia"),
- ("jadi", Z, 117.41, 117.71, 1.10, "Jadi"),
- ("selama", Z, 117.71, 119.22, None, "selama tiga tahun ini"),
- ("salah", Z, 119.44, 120.82, 0.26, "lo SALAH manggil orang"),
+ ("jadi", Z, 30.73, 32.09, 1.10, "Jadi"),
+ ("selama", Z, 32.09, 33.32, None, "selama tiga tahun ini"),
+ ("salah", Z, 34.03, 35.04, 0.26, "lo SALAH manggil orang"),
  ("iya", G, 56.60, 57.86, 0.80, "Iya"),
  ("dan", G, 58.10, 58.72, 0.30, "Dan itu"),
  ("bener", G, 58.72, 61.24, None, "salah panggil paling bener seumur hidup gue"),
@@ -115,22 +116,35 @@ L = [
 # awal tiap kata (dtk dari awal frasa), hasil tools/selaras.py lalu dicek di spektrogram; frasa satu kata mulai dari bunyi pertamanya
 KATA = {
   "g1": [0, 0.34, 0.53, 0.72, 1.04], "tiap": [0, 0.16, 0.4, 0.61, 0.87], "g3": [0, 0.18, 0.61, 0.9], "siapa": [0, 0.24, 0.32, 0.63, 0.9], "sih": [0, 0.47],
-  "lah": [0.01, 0.48, 0.73, 0.96, 1.6], "z1": [0, 0.46, 0.62, 0.83], "z2": [0, 0.19, 0.37, 0.6, 0.88], "les": [0, 0.32, 0.77], "kenal": [0, 0.26, 0.39, 0.6, 0.91],
+  "lah": [0.01, 0.48, 0.73, 0.96, 1.6], "z1": [0.42, 1.17, 1.36, 1.59], "z2": [0.02, 0.19, 0.51, 0.83, 1.16], "les": [0, 0.32, 0.77], "kenal": [0, 0.46, 0.66, 1.16, 1.45],
   "tiga": [0, 0.22, 0.68, 0.77, 0.99, 1.31], "patungan": [0, 0.26], "foto": [0, 0.22], "nanya": [0, 0.48, 0.74, 0.86, 1.2, 1.44, 1.62, 1.92, 2.06, 2.46, 2.69],
-  "cek": [0.03, 0.44, 0.85, 1.06], "ultah": [0.01, 0.31, 0.64], "ada1": [0.03, 0.24], "hujan": [0, 0.33, 0.54], "sepeda": [0, 0.43, 0.79, 0.97],
-  "ada3": [0.42, 0.64], "belakang": [0, 0.46, 0.55], "arwah": [0, 0.24, 0.54], "rajin": [0.02, 0.26], "patung": [0, 0.48], "jangan": [0.04, 0.34, 1.05, 1.18],
-  "emang": [0, 0.23, 0.45, 0.72, 1.08], "lari": [0, 0.62, 0.88], "zoom": [0, 0.27, 0.65, 0.83, 1.1, 1.58], "utuh": [0, 0.32, 0.55, 0.89, 1.14],
+  "cek": [0.01, 0.28, 0.56, 0.72], "ultah": [0.01, 0.27, 0.59], "ada1": [0.03, 0.24], "hujan": [0.01, 0.98, 1.28], "sepeda": [0.01, 0.39, 0.7, 0.85],
+  "ada3": [0.46, 0.65], "belakang": [0, 0.3, 0.38], "arwah": [0, 0.56, 0.84], "rajin": [0.02, 0.22], "patung": [0, 0.53], "jangan": [0.04, 0.34, 1.05, 1.18],
+  "emang": [0, 0.22, 0.5, 0.72, 0.97], "lari": [0, 0.36, 0.57], "zoom": [0.01, 0.24, 0.54, 0.72, 1.04, 1.43], "utuh": [0.01, 0.27, 0.45, 0.85, 0.96],
   "kue1": [0, 0.12, 0.39, 0.65], "kue2": [0, 0.36], "jatuh": [0, 0.23], "nahan": [0, 0.31, 0.48], "faw1": [0, 0.3, 0.56, 0.83], "ketawa": [0, 0.27, 0.53, 0.96],
-  "faw2": [0, 0.32, 0.47], "itu": [0.02, 0.22, 0.69], "reda": [0.03, 0.31, 0.68, 1.12, 1.4], "payung": [0.02, 0.33], "maaf": [0.01, 0.36],
+  "faw2": [0, 0.32, 0.47], "itu": [0, 0.22, 0.53], "reda": [0, 0.2, 0.92, 1.38, 1.62], "payung": [0, 0.2], "maaf": [0.01, 0.36],
   "ngajak": [0, 0.42, 0.51, 0.74, 0.85], "duduk": [0, 0.23, 0.46], "hari": [0, 0.24, 0.56], "manggil": [0, 0.29, 0.57, 0.8],
-  "tapi": [0, 0.24, 0.37, 0.51, 0.8, 1.39], "berdiri": [0, 0.19], "pas": [0.01, 0.18, 0.24, 0.54], "selama": [0, 0.47, 0.74, 1.04],
-  "salah": [0.03, 0.22, 0.52, 0.93], "dan": [0, 0.32], "bener": [0, 0.46, 0.92, 1.32, 1.59, 1.93, 2.21], "nama": [0.02, 0.27, 0.35], "kuning": [0, 0.42, 0.7, 0.95],
+  "tapi": [0, 0.24, 0.37, 0.51, 0.8, 1.39], "berdiri": [0, 0.19], "pas": [0.01, 0.18, 0.24, 0.54], "selama": [0, 0.3, 0.52, 0.81],
+  "salah": [0, 0.18, 0.43, 0.76], "dan": [0, 0.32], "bener": [0, 0.46, 0.92, 1.32, 1.59, 1.93, 2.21], "nama": [0.02, 0.27, 0.35], "kuning": [0, 0.42, 0.7, 0.95],
   "oke": [0, 0.26, 0.47], "depan": [0, 0.26, 0.36, 0.65], "resmi": [0, 0.25, 0.54, 0.94, 1.29], "jadi2": [0, 0.46, 0.6, 0.88], "belas": [0, 0.18, 0.3, 0.48],
   "iya": [0.6],
+  "tunggu": [0.27],
+  "jadi": [0.48],
+  "kenapa": [0.02],
 }
+# jeda terlalu panjang di dalam satu frasa yang dibuang, dan bunyi napas yang diangkat (dtk sumber; waktu di L tetap waktu berkas asli)
+BUANG = {"zeke3": [(0.34, 0.72), (5.76, 7.84), (31.12, 31.64)], "yaya3": [(0.15, 0.50), (30.96, 31.44)]}
+ANGKAT = {"zeke3": [(5.30, 5.76, 17)]}
+def geser(src, t): return t - sum(min(t, b) - a for a, b in BUANG.get(src, []) if t > a)
+for n, r in ANGKAT.items():
+    for a, b, d in r: SRC[n][int(a * SR):int(b * SR)] *= 10 ** (d / 20)
+for n, r in BUANG.items():
+    for a, b in sorted(r, reverse=True): SRC[n] = np.concatenate([SRC[n][:int(a * SR)], SRC[n][int(b * SR):]])
+L = [(i, w, geser(w[1], a), geser(w[1], b), g, t) for i, w, a, b, g, t in L]
 TAIL = 1.5
 TRIM = {"zek": -5, "jangan": -2, "fix": -2, "arwah": -2, "rajin": -1, "patung": -1, "gasp": -5, "kaget1": -7, "engah": -7, "kekehg": -6, "kekehm": -6, "tawa": -3, "desah": -7, "dehem": -3, "mama": 4.5, "tolong": 4.5, "woi": 3, "duduk": 2.5, "ternyata": -1, "payung": -1}
-PELAN = {"zek": 0.88}     # dipanggil pelan dan ragu: dilambatkan tanpa mengubah nada
+# dilambatkan tanpa mengubah nada: panggilan "Zeke" yang ragu, dan frasa Google AI Studio yang terlalu cepat (di atas 8 suku kata per detik)
+PELAN = {"zek": 0.88, "cek": 0.84, "ultah": 0.9, "sepeda": 0.92, "lari": 0.9, "utuh": 0.88, "ada3": 0.92, "belakang": 0.84, "emang": 0.88, "salah": 0.9}
 def mouth(x):
     n = SR // 15; r = [float(np.sqrt((x[i:i + n] ** 2).mean())) for i in range(0, len(x), n)]; k = max(r) or 1
     return [0 if q < .12 * k else 1 if q < .35 * k else 2 if q < .65 * k else 3 for q in r]
