@@ -4,12 +4,10 @@ import React from "react";
 import { Avatar, CAST, type Pose } from "../../engine/Avatar.tsx";
 import type { Expr } from "../../engine/face.ts";
 import type { Ctx, ShotDef } from "../../engine/Film.tsx";
-import { box } from "../../engine/geo.ts";
-import { plastic } from "../../engine/mats.ts";
 import * as P from "../../engine/poses.ts";
 import { clamp, easeInOut, easeOut, lerp, pop, type V3 } from "../../engine/util.ts";
 import raw from "./lines.json";
-import { Bench, Bike, Cake, GlowFace, Markas, Num, Phone, Rain, School, Street, Umbrella } from "./props.tsx";
+import { Bench, Bike, Cake, GlowFace, Markas, Num, PartyTable, Phone, RainFX, School, Street, Umbrella } from "./props.tsx";
 import { PUTIH } from "./storyboard.tsx";
 
 type Name = keyof typeof CAST;
@@ -90,14 +88,13 @@ const Birthday: React.FC<{ t: number | null }> = ({ t }) => {
   const T = t === null ? 1 : a;
   return (
     <>
-      <Markas eve party />
-      <mesh geometry={box(4.4, 0.3, 2.6, 0.06)} material={plastic("#fbfaf4", 0.8)} position={[-1.9, 1.75, 1.7]} castShadow receiveShadow />
-      {[-3.8, 0].map((x) => <mesh key={x} geometry={box(0.3, 1.7, 2.2, 0.05)} material={plastic("#8a5a3a", 0.7)} position={[x, 0.85, 1.7]} castShadow />)}
+      <Markas eve party t={T} />
+      <PartyTable pos={[-1.9, 0, 1.7]} />
       <A n="tobel" T={T} pos={[-2.0, 0.3, -0.6]} e={t !== null && save > 0.1 && save < 1 ? "shock" : "happy"} p={{ la: [1.4 + (t === null ? 0 : Math.abs(Math.sin(a * 9)) * 0.5), -0.3], ra: [1.4 + (t === null ? 0 : Math.abs(Math.sin(a * 9)) * 0.5), -0.3] }} mute />
       <A n="faw" T={T} pos={[-3.4, 0.8, -4]} e="happy" p={{ la: up, bob: t === null ? 0 : Math.abs(Math.sin(a * 7)) * 0.25 }} mute />
       <A n="uni" T={T} pos={[0.2, 0.8, -4]} e="happy" p={{ la: up, bob: t === null ? 0 : Math.abs(Math.sin(a * 7 + 1)) * 0.25 }} mute />
       <A n="pisang" T={T} pos={[lerp(2.9, 2.1, save), 0, -0.5]} yaw={-0.15} e="smile" p={{ la: [0.95, -0.1], ra: [0.95, -0.1], hy: 0, lean: 0.12 * (1 - save) }} mute />
-      <Cake pos={[1.15, 1.95, 1.6]} rot={[0.05, 0, tilt]} s={0.88} />
+      <Cake pos={[1.15, 1.95, 1.6]} rot={[0.05, 0, tilt]} s={0.88} t={T} />
     </>
   );
 };
@@ -125,7 +122,7 @@ const RainWalk: React.FC<{ t: number | null }> = ({ t }) => {
       <A n="yaya" T={1 + a} pos={[-1.1, 0, 0.4]} e="smile" p={{ ll: 0.45 * s, rl: -0.45 * s, la: [-0.4 * s, 0.06], ra: [0.4 * s, 0.06], bob: b }} mute />
       <A n="pisang" T={1 + a} pos={[1.9, 0, -1.5]} yaw={-0.1} e="smile" p={{ la: [2.0, 0], ra: [0, 0.1], ll: -0.35 * s, rl: 0.35 * s, bob: b }} mute />
       <Umbrella pos={[0.3, 4.7 + b, 0.1]} rot={[0.05, 0.2, 0.28]} />
-      <Rain t={a} keep={(x, y, z) => !(y < 7.4 && Math.hypot(x + 0.7, z - 0.3) < 2.2)} />
+      <RainFX t={a + 3} drip={{ c: [-0.45, 6.6, 0.6], r: 2.45 }} keep={(x, y, z) => !(y < 7.4 && Math.hypot(x + 0.7, z - 0.3) < 2.2)} />
     </>
   );
 };
@@ -133,7 +130,7 @@ const RainWalk: React.FC<{ t: number | null }> = ({ t }) => {
 // ── markas: empat sahabat mengerubungi HP ───────────────────────────────────
 const Huddle: React.FC<Ctx & { god?: Expr; ya?: Expr; mo?: Expr; ze?: Expr; look?: number; lamp?: number }> = ({ T, god = "worried", ya = "think", mo = "neutral", ze = "think", look = 0, lamp = 1 }) => (
   <>
-    <Markas eve={lamp < 1} lamp={lamp} />
+    <Markas eve={lamp < 1} lamp={lamp} t={T} />
     <A n="godok" T={T} pos={[-2.2, 0, 0]} yaw={0.55} e={god} p={{ ra: [1.1, -0.2], hp: -0.2 * (1 - look), hy: look * 0.4 }} />
     <A n="yaya" T={T} pos={[2.4, 0, 0.6]} yaw={-0.6} e={ya} p={{ hp: -0.15 * (1 - look), hy: -look * 0.4 }} />
     <A n="mon" T={T} pos={[-0.9, 0.6, -3]} yaw={0.1} e={mo} p={{ hp: -0.1 }} />
@@ -148,7 +145,7 @@ const Tuduh: React.FC<Ctx> = ({ T }) => {
   const kaget = easeOut(k01(T, S("z1") - 0.15, 0.15));
   return (
     <>
-      <Markas />
+      <Markas t={T} />
       <A n="mon" T={T} pos={[-2.2, 0, 0.6]} yaw={0.75} e={ex(T, "neutral", [S("lah"), "smug"], [S("z2") + 0.5, "shock"])} p={mix({}, { ra: [1.35, -0.1], la: [0.25, 0.6] }, m)} />
       <A n="zeke" T={T} pos={[2.2, 0, 0]} yaw={-0.6} e={ex(T, "neutral", [S("z1") - 0.15, "shock"], [S("z2"), "angry"], [E("z2"), "shock"])} p={{ ...mix(mix({}, { la: [1.1, -0.75], ra: [0.4, 0.5] }, kaget), { la: [1.35, 0], ra: [0.5, 0.4] }, z), lean: -0.1 * kaget }} />
       <A n="godok" T={T} pos={[-0.1, 0.7, -4.5]} e="worried" p={{ hy: T < S("z1") - 0.1 ? -0.35 : T < S("z2") ? 0.35 : -0.3 }} />
@@ -160,7 +157,7 @@ const Diam: React.FC<Ctx> = ({ T }) => {
   const c = 1 - easeInOut(k01(T, E("kenal") + 0.85, 0.3));
   return (
     <>
-      <Markas />
+      <Markas t={T} />
       <A n="yaya" T={T} pos={[0, 0, 2.6]} e={ex(T, "think", [S("kenal"), "worried"])} p={{ ra: [lerp(2.6, 0.1, easeOut(k01(T, S("kenal"), 0.4))), 0.1], hy: Math.sin(T * 1.1) * 0.25 * c * (1 - k) }} />
       <A n="godok" T={T} pos={[-2.5, 0, -0.8]} yaw={0.35} e={ex(T, "worried", [E("kenal"), "shock"])} p={{ hy: 0.55 * k * c - 0.3 * (1 - c) }} />
       <A n="zeke" T={T} pos={[2.5, 0, -0.8]} yaw={-0.35} e="nervous" p={{ hy: -0.55 * k * c + 0.3 * (1 - c) }} />
@@ -170,7 +167,7 @@ const Diam: React.FC<Ctx> = ({ T }) => {
 };
 const Tahun: React.FC<Ctx> = ({ T }) => (
   <>
-    <Markas />
+    <Markas t={T} />
     <A n="godok" T={T} pos={[-1.2, 0, 1]} yaw={0.12} e={ex(T, "nervous", [S("nanya"), "worried"], [W("nanya", 8), "shock"])} p={T < S("nanya") ? { la: [0.85, 0.35], ra: [0.1, 0.1] } : { ra: [0.7, 0.55], la: [0.7, 0.55], hy: Math.sin(T * 5) * 0.12 }} />
     <A n="yaya" T={T} pos={[1.9, 0.2, -1.8]} yaw={-0.25} e="worried" p={{ ra: [0.6, -0.3] }} />
     <A n="zeke" T={T} pos={[3.6, 0.4, -4.8]} yaw={-0.3} e="nervous" />
@@ -179,7 +176,7 @@ const Tahun: React.FC<Ctx> = ({ T }) => (
 );
 const YayaHP: React.FC<Ctx & { e?: Expr; eve?: boolean; lift?: number }> = ({ T, e = "determined", eve, lift = 1 }) => (
   <>
-    <Markas eve={eve} />
+    <Markas eve={eve} t={T} />
     <A n="yaya" T={T} pos={[0, 0, 1]} yaw={0.05} e={e} p={{ la: [1.25 * lift, -0.35], ra: [1.35 * lift + Math.max(0, Math.sin(T * 9)) * 0.12, -0.45], hp: -0.12 }} />
     <Phone pos={[0.05, 2.6 * lift + 0.2, 2.75]} rot={[-0.5, 0, 0]} s={0.95} />
     <A n="zeke" T={T} pos={[2.4, 0.4, -3.5]} yaw={-0.3} e="nervous" p={{ hp: -0.05 }} />
@@ -192,7 +189,7 @@ const Takut: React.FC<Ctx> = ({ T }) => {
   const lamp = T < E("arwah") + 0.15 ? 1 : [0.25, 0.9, 0.3, 0.7, 0.05][Math.min(4, Math.floor((T - E("arwah") - 0.15) * 14))];
   return (
     <>
-      <Markas eve lamp={lamp} />
+      <Markas eve lamp={lamp} t={T} />
       <A n="zeke" T={T} pos={[lerp(1.0, 0.4, hug) + g, 0, 1.4]} yaw={-0.12} e={ex(T, "nervous", [S("arwah"), "shock"])} p={T < S("arwah") - 0.1 ? P.armsCrossed() : { la: [1.4, -0.4], ra: [1.6, 0.35], bob: Math.abs(g) }} />
       <A n="godok" T={T} pos={[lerp(-2.6, -1.4, hug) - g, 0, 0.9]} yaw={0.45} e="shock" p={{ la: [1.5, -0.35], ra: [1.0, -0.3] }} />
       <A n="mon" T={T} pos={[2.9, 0.5, -3]} yaw={-0.3} e="shock" p={{ la: [2.2, -0.4], ra: [2.2, -0.4] }} />
@@ -206,7 +203,7 @@ const Gelap: React.FC<Ctx> = ({ T }) => {
   const kedip = Math.floor(T * 10) % 23 === 0 ? 0.1 : 1;
   return (
     <>
-      <Markas eve lamp={0.2} />
+      <Markas eve lamp={0.2} t={T} />
       <A n="zeke" T={T} pos={[0.5, 0, 1.6]} yaw={-0.2} e={ex(T, "nervous", [S("kenapa"), "smug"], [S("emang") + 0.4, "nervous"])} p={{ hy: lerp(-0.2, 0.95, turn) }} />
       <A n="godok" T={T} pos={[-2.5, 0, 0]} yaw={0.6} e="shock" p={{ la: [0.9 + Math.sin(T * 40) * 0.03, 0.3], bob: Math.sin(T * 38) * 0.02 }} />
       {on ? <group scale={[1, kedip, 1]} position={[0, 5 * (1 - kedip), 0]}><GlowFace pos={[2.75, 5.0, -1.6]} yaw={-0.1} s={1.35} /></group> : null}
@@ -220,7 +217,7 @@ const Mama: React.FC<Ctx> = ({ T }) => {
   const fly = clamp(a / 1.6);
   return (
     <>
-      <Markas eve lamp={a < 0.06 ? 0.2 : 0.75} />
+      <Markas eve lamp={a < 0.06 ? 0.2 : 0.75} t={T} />
       <A n="godok" T={T} pos={[-1.4 + Math.sin(T * 9) * 0.15, 0, 0.8]} yaw={0.15} e={a < 0.4 ? "shock" : "dazed"} p={{ lean: 0.12, la: [0.7 + f, 0.8], ra: [0.7 - f, 0.6], ll: 0.3 + f, rl: -0.3 - f }} />
       <A n="zeke" T={T} pos={[-0.7 + Math.sin(T * 9) * 0.15, Math.max(0, j), -0.7]} yaw={0.05} e="shock" p={{ la: [2.6 + f, 0.5], ra: [2.6 - f, 0.6], ll: 1.1 + f, rl: 0.7 - f }} />
       <A n="pisang" T={T} pos={[2.9, 0, -2.6]} yaw={-0.3} e="smile" />
@@ -233,7 +230,7 @@ const Engah: React.FC<Ctx> = ({ T }) => {
   const wave = easeOut(k01(T, S("engah") + 0.15, 0.3));
   return (
     <>
-      <Markas eve />
+      <Markas eve t={T} />
       <A n="zeke" T={T} pos={[-1.9, 0, -0.9]} yaw={0.4} e="nervous" p={{ lean: 0.1 + h * 0.08, la: [1.3, -0.3], ra: [1.3, -0.3], bob: h * 0.06 }} />
       <A n="godok" T={T} pos={[-3.0, 0, 1.1]} yaw={0.7} e="nervous" p={{ lean: 0.08 + h * 0.06, la: [0.5, 0.2], ra: [0.5, 0.2] }} />
       <A n="pisang" T={T} pos={[1.9, 0, 0]} yaw={-0.3} e="smile" p={{ la: [2.6 * wave, 0.25 + Math.sin(T * 10) * 0.2 * wave] }} />
@@ -244,7 +241,7 @@ const Sodor: React.FC<Ctx> = ({ T }) => {
   const k = easeOut(k01(T, S("bentar") - 0.6, 0.35));
   return (
     <>
-      <Markas eve />
+      <Markas eve t={T} />
       <A n="pisang" T={T} pos={[1.7, 0, -0.6]} yaw={-0.15} e="smile" p={{ la: [1.15 * k, -0.1], hy: -0.2 }} />
       <Phone pos={[lerp(1.0, 0.4, k), lerp(2.2, 3.0, k), 1.9]} rot={[-0.2, -0.05, 0.05]} s={1.15} />
       <A n="yaya" T={T} pos={[-2.3, 0, 0.9]} yaw={0.8} e={ex(T, "shock", [S("bentar"), "think"], [S("utuh"), "smile"])} p={{ ra: [lerp(0.2, 0.9, k), 0], la: [0.3, 0.2] }} />
@@ -255,7 +252,7 @@ const Sodor: React.FC<Ctx> = ({ T }) => {
 /** Yaya mendekat ke Pisang, malu-malu. */
 const Haru: React.FC<Ctx> = ({ T }) => (
   <>
-    <Markas eve />
+    <Markas eve t={T} />
     <A n="yaya" T={T} pos={[-1.7, 0, 0.8]} yaw={0.35} e={ex(T, "worried", [S("terus"), "sad"])} p={{ la: [0.9, -0.45], ra: [0.9, -0.45], hp: -0.08 }} />
     <A n="pisang" T={T} pos={[1.9, 0, -0.4]} yaw={-0.35} e="smile" p={{ hy: -0.15 }} />
     <A n="mon" T={T} pos={[0, 1.0, -4.6]} e="worried" />
@@ -269,7 +266,7 @@ const Tanya: React.FC<Ctx> = ({ T }) => {
   const tuding = easeOut(k01(T, S("lo") - 0.05, 0.15)) * (1 - easeOut(k01(T, S("iya"), 0.4)));
   return (
     <>
-      <Markas eve />
+      <Markas eve t={T} />
       <A n="godok" T={T} pos={[-2.1, 0, 0.4]} yaw={0.55} e={ex(T, "worried", [S("kamu"), "shock"], [S("jadi") - 1.2, "nervous"], [S("bener"), "smile"], [S("nama"), "grin"], [E("nama"), "smile"])} p={malu ? { ra: [2.7 + Math.sin(T * 12) * 0.08, -0.15], la: [0.1, 0.1], hp: -0.08 } : mix(T < S("kamu") ? { ra: [0.8, 0.1] } : {}, { ra: [1.15, -0.05] }, salam)} />
       <A n="pisang" T={T} pos={[2.1, 0, 0.4]} yaw={-0.5} e="smile" p={{ ...mix(mix({}, { la: [1.5, -0.05] }, pt), { ra: [1.15, -0.1] }, easeOut(k01(T, S("nama") + 0.1, 0.4))), hy: T > S("jadi") && T < S("iya") ? -0.35 : -0.05 }} />
       <A n="zeke" T={T} pos={[0, 0.9, -4.2]} e={ex(T, "nervous", [S("jadi") - 1.2, "think"], [S("lo"), "shock"], [S("bener"), "smile"])} p={{ ...mix({}, { ra: [1.5, 0.25], la: [0.5, 0.5] }, tuding), hy: tuding * -0.3 }} />
@@ -282,7 +279,7 @@ const Zek: React.FC<Ctx> = ({ T }) => {
   const t = easeOut(k01(T, S("lo") - 0.05, 0.15));
   return (
     <>
-      <Markas eve />
+      <Markas eve t={T} />
       <A n="zeke" T={T} pos={[0.5, 0, 1]} yaw={-0.15} e={ex(T, "think", [S("lo"), "angry"], [E("salah"), "shock"])} p={{ ...mix(P.armsCrossed(), { ra: [1.5, 0.3], la: [0.5, 0.55] }, t), hy: -0.25 * t }} />
       <A n="yaya" T={T} pos={[3.0, 0.8, -3.6]} yaw={-0.25} e={ex(T, "think", [S("salah"), "shock"])} />
       <A n="mon" T={T} pos={[-2.2, 0.8, -3.8]} yaw={0.25} e={ex(T, "neutral", [S("salah"), "shock"])} />
@@ -294,7 +291,7 @@ const Kocak: React.FC<Ctx> = ({ T }) => {
   const l = P.laugh(T);
   return (
     <>
-      <Markas eve />
+      <Markas eve t={T} />
       <A n="pisang" T={T} pos={[1.2, 0, 1]} yaw={-0.1} e={ex(T, "smile", [S("kuning") + 0.3, "neutral"], [h + 0.5, "smile"])} p={{ la: [0.6 * k01(T, S("mateng"), 0.2), 0.07 + 0.18 * k01(T, S("mateng"), 0.2)], ra: [0.6 * k01(T, S("mateng"), 0.2), 0.07 + 0.18 * k01(T, S("mateng"), 0.2)], hp: T > S("kuning") + 0.6 && T < S("mateng") + 0.3 ? -0.25 : 0 }} />
       <A n="mon" T={T} pos={[-2.3, 0, 0.8]} yaw={0.6} e={ex(T, "think", [E("kuning") + 0.2, "neutral"], [h, "happy"])} p={tawa ? l : { ra: [2.2, -0.5], hy: Math.sin(T * 2.2) * 0.15, lean: 0.06 }} />
       <A n="godok" T={T} pos={[-1.6, 1, -4.6]} yaw={0.2} e={ex(T, "smile", [S("kuning"), "shock"], [h, "happy"])} p={tawa ? P.laugh(T + 0.4) : {}} />
@@ -309,7 +306,7 @@ const Woi: React.FC<Ctx> = ({ T }) => {
   const tunjuk = easeInOut(k01(T, E("duduk") + 0.15, 0.35));
   return (
     <>
-      <School />
+      <School t={T} />
       <A n="godok" T={T} pos={[-1.9, 0, 4.2]} yaw={2.75} e="grin" p={{ la: [3.0 * w, 0.05 + Math.sin(T * 13) * 0.25 * w], ra: [0.2, 0.2], bob: Math.abs(Math.sin(T * 7)) * 0.15 * w }} />
       <Bench pos={[2.7, 0, -4]} yaw={-0.2} />
       <A n="pisang" T={T} pos={[2.7, 0.15, -3.8]} yaw={-0.25} e={ex(T, "neutral", [E("woi"), "shock"], [E("duduk") + 0.1, "smile"])} p={{ sit: 1, ra: [lerp(0.6, 1.05, tunjuk), -0.55 * tunjuk], la: [0.6, 0], hy: T < E("woi") ? 0.7 : -0.1, hp: T < E("woi") ? -0.2 : 0 }} />
@@ -318,13 +315,13 @@ const Woi: React.FC<Ctx> = ({ T }) => {
 };
 const Panggil: React.FC<Ctx> = ({ T }) => (
   <>
-    <School />
+    <School t={T} />
     <A n="godok" T={T} pos={[0, 0, 5]} yaw={0.08} e="grin" p={{ la: up, ra: [2.95, 0.05 + Math.sin(T * 13) * 0.25], bob: Math.abs(Math.sin(T * 7)) * 0.2 }} mute />
   </>
 );
 const Belakang: React.FC<Ctx> = ({ T }) => (
   <>
-    <School />
+    <School t={T} />
     <A n="pisang" T={T} pos={[-1.5, 0, -1.2]} yaw={0.05} e="smile" p={{ ra: [0.9 + 0.7 * easeOut(k01(T, S("tapi") - 0.2, 0.4)), -0.55], la: [0.2, 0.2] }} mute />
     <Bench pos={[0.6, 0, -4]} yaw={-0.1} />
     <A n="zeke" T={T} pos={[2.5, 0, -6.6]} yaw={-0.15} e={ex(T, "smile", [S("berdiri") + 0.6, "worried"])} p={{ la: [2.75, 0.25 + Math.sin(T * 9) * 0.25] }} mute />
@@ -336,7 +333,7 @@ const Baris: React.FC<Ctx> = ({ T }) => {
   const m = 1 - easeInOut(k01(T, E("depan"), 0.35));
   return (
     <>
-      <School risers />
+      <School risers t={T} />
       <Group spots={NEW} T={T} num={never} hide={["mon", "pisang"]} />
       <A n="mon" T={T} pos={[lerp(-2.9, -2.6, m), 0, lerp(1.5, 6.5, m)]} yaw={T < S("depan") ? 2.7 : lerp(0, 2.4, m)} e={m > 0.5 ? "grin" : "wink"} p={m > 0.3 ? { la: [2.5 + Math.sin(T * 10) * 0.3, 0.5], ra: [2.5 - Math.sin(T * 10) * 0.3, 0.5] } : { la: up }} />
       <A n="pisang" T={T} pos={[lerp(5.8, 0, easeInOut(j)), Math.sin(j * Math.PI) * 0.7, lerp(2.2, 1.5, j)]} yaw={lerp(-0.7, 0, j)} e="smile" p={j > 0 && j < 1 ? { ll: Math.sin(T * 14) * 0.6, rl: -Math.sin(T * 14) * 0.6 } : {}} />
@@ -346,7 +343,7 @@ const Baris: React.FC<Ctx> = ({ T }) => {
 /** Foto baru: diam membeku setelah jepretan; orang kedua belas muncul begitu saja. */
 const FotoBaru: React.FC<Ctx & { num?: (i: number) => number; dua?: number }> = ({ T, num = never, dua = Infinity }) => (
   <>
-    <School risers />
+    <School risers t={1} />
     <Group spots={NEW} T={T} num={num} still />
     <Avatar o={PUTIH} pos={[3.3, 7.5, -7.7]} pose={{ ...P.idle(1), ra: [2.8, 0.35] }} expr="smile" />
     {T >= dua ? <Num n={12} hot pos={[3.3, 13.9, -6.6]} s={pop(k01(T, dua, 0.22))} /> : null}
@@ -374,10 +371,10 @@ export const JEPRET = E("ti") + 0.12;
 
 const D: Def[] = [
   // 1. pembuka: angka muncul satu per satu
-  { at: 0, cam: cam([0, 8.4, 26], [0, 6.6, -2], 41, [0, 8.6, 24.4], [0, 7.0, -2], 41, { ease: "lin" }), render: ({ T }) => <><School risers /><Group spots={OLD} T={T} num={(i) => (i > 10 ? Infinity : 0.05 + i * 0.17)} /></> },
-  { at: S("g2") - 0.08, look: "interior", cam: med(-0.2, 1, 3.7, 11), render: ({ T }) => <><Markas /><A n="godok" T={T} pos={[-0.2, 0, 1]} e="worried" p={{ ra: [1.2, 0.35], la: [1.2, 0.35], bob: 0 }} /><A n="yaya" T={T} pos={[2.6, 0.5, -3.5]} yaw={-0.3} e="think" /><A n="zeke" T={T} pos={[-2.9, 0.5, -3.8]} yaw={0.3} e="think" /></> },
-  { at: S("g3") - 0.05, cam: cam([0, 8.6, 25], [0, 7.0, -2], 41, [0.3, 9.0, 23], [0.4, 7.8, -3], 41), punch: [{ at: SEBELAS, amt: 0.07 }], render: ({ T }) => <><School risers /><Group spots={OLD} T={T} num={(i) => (i > 10 ? SEBELAS : 0)} hot={11} /></> },
-  { at: E("g3") + 0.05, cam: cam([1.7, 11.6, 6], [1.7, 11.7, -7], 38, [1.7, 11.7, 4.6], [1.85, 11.9, -7], 38, { ease: "lin" }), render: ({ T }) => <><School risers /><Group spots={OLD} T={T} num={(i) => (i === 11 ? 0 : Infinity)} hot={11} /></> },
+  { at: 0, cam: cam([0, 8.4, 26], [0, 6.6, -2], 41, [0, 8.6, 24.4], [0, 7.0, -2], 41, { ease: "lin" }), render: ({ T }) => <><School risers t={T} /><Group spots={OLD} T={T} num={(i) => (i > 10 ? Infinity : 0.05 + i * 0.17)} /></> },
+  { at: S("g2") - 0.08, look: "interior", cam: med(-0.2, 1, 3.7, 11), render: ({ T }) => <><Markas t={T} /><A n="godok" T={T} pos={[-0.2, 0, 1]} e="worried" p={{ ra: [1.2, 0.35], la: [1.2, 0.35], bob: 0 }} /><A n="yaya" T={T} pos={[2.6, 0.5, -3.5]} yaw={-0.3} e="think" /><A n="zeke" T={T} pos={[-2.9, 0.5, -3.8]} yaw={0.3} e="think" /></> },
+  { at: S("g3") - 0.05, cam: cam([0, 8.6, 25], [0, 7.0, -2], 41, [0.3, 9.0, 23], [0.4, 7.8, -3], 41), punch: [{ at: SEBELAS, amt: 0.07 }], render: ({ T }) => <><School risers t={T} /><Group spots={OLD} T={T} num={(i) => (i > 10 ? SEBELAS : 0)} hot={11} /></> },
+  { at: E("g3") + 0.05, cam: cam([1.7, 11.6, 6], [1.7, 11.7, -7], 38, [1.7, 11.7, 4.6], [1.85, 11.9, -7], 38, { ease: "lin" }), render: ({ T }) => <><School risers t={T} /><Group spots={OLD} T={T} num={(i) => (i === 11 ? 0 : Infinity)} hot={11} /></> },
   // 2. siapa dia
   { at: S("siapa") - 0.2, look: "interior", cam: cam([0, 7.4, 16.5], [0, 3.7, 0], 42, [0, 7.0, 15.2], [0, 3.7, 0], 42), render: (c) => <Huddle {...c} /> },
   { at: S("lah") - 0.1, look: "interior", cam: cam([0.2, 4.8, 17], [0, 3.6, 0], 41, [0, 4.8, 16], [0, 3.6, 0], 41, { ease: "lin" }), render: (c) => <Tuduh {...c} /> },
@@ -394,13 +391,13 @@ const D: Def[] = [
   { at: S("hujan") - 0.12, look: "rain", shake: 0.2, cam: cam([-2.4, 4.0, 11.5], [-1.5, 3.4, 0.4], 34, [-2.3, 4.0, 11], [-1.5, 3.4, 0.4], 34), render: () => <RainWalk t={null} /> },
   { at: S("ada2") - 0.08, look: "rain", exposure: 0.7, shake: 0.3, cam: cam([1.2, 4.6, 8.6], [1.8, 4.5, -1.5], 26, [1.4, 4.7, 6.6], [1.85, 4.55, -1.5], 22, { ease: "out", roll: -0.05 }), render: () => <RainWalk t={null} /> },
   { at: S("sepeda") - 0.12, shake: 0.2, cam: cam([7.6, 5.2, 8.5], [0.4, 4.0, 0.3], 34, [7.3, 5.2, 8.2], [0.4, 4.0, 0.3], 34), render: () => <BikeRide t={null} /> },
-  { at: S("gasp") - 0.1, look: "interior", cam: cam([0.6, 4.9, 8.6], [0.4, 4.4, 1], 40, [0.5, 4.9, 8.0], [0.4, 4.4, 1], 38, { ease: "out" }), render: ({ T }) => <><Markas eve /><A n="zeke" T={T} pos={[0.4, 0, 1]} yaw={-0.05} e="shock" p={{ la: [2.45, 0.02], ra: [2.45, 0.02], lean: -0.08 }} /></> },
+  { at: S("gasp") - 0.1, look: "interior", cam: cam([0.6, 4.9, 8.6], [0.4, 4.4, 1], 40, [0.5, 4.9, 8.0], [0.4, 4.4, 1], 38, { ease: "out" }), render: ({ T }) => <><Markas eve t={T} /><A n="zeke" T={T} pos={[0.4, 0, 1]} yaw={-0.05} e="shock" p={{ la: [2.45, 0.02], ra: [2.45, 0.02], lean: -0.08 }} /></> },
   { at: S("ada3") - 0.08, exposure: 0.8, shake: 0.4, punch: [{ at: S("belakang"), amt: 0.14 }], cam: cam([8.0, 5.4, 1.4], [-0.4, 4.6, -3.0], 25, [6.9, 5.3, 0.6], [-0.45, 4.6, -3.0], 23, { ease: "out", roll: 0.05 }), render: () => <BikeRide t={null} /> },
   { at: S("fix") - 0.25, look: "interior", cam: med(0.6, 1.4, 3.8, 10.5), render: (c) => <Takut {...c} /> },
   { at: S("arwah") - 0.1, look: "interior", cam: cam([-0.3, 4.8, 16], [-0.2, 3.7, 0], 41, [-0.3, 4.6, 15], [-0.2, 3.7, 0], 41, { ease: "lin" }), render: (c) => <Takut {...c} /> },
   { at: E("arwah") + 0.5, look: "nightIn", exposure: 0.9, shake: 0.5, cam: cam([0.2, 4.7, 18], [0.2, 4.0, 0], 42, [0.2, 4.7, 16.4], [0.2, 4.0, 0], 42, { ease: "lin" }), render: (c) => <Gelap {...c} /> },
   { at: S("kenapa") - 0.15, look: "nightIn", exposure: 1.7, shake: 0.5, cam: cam([0.9, 4.8, 13], [1.5, 4.2, 0], 40, [1.2, 4.8, 12], [1.6, 4.3, 0], 40, { ease: "lin" }), render: (c) => <Gelap {...c} /> },
-  { at: E("emang") + 0.05, look: "nightIn", exposure: 0.95, shake: 0.3, cam: cam([2.2, 5.0, 6.5], [2.6, 4.75, -1.6], 40, [2.3, 5.0, 4.6], [2.7, 4.8, -1.6], 38, { ease: "lin" }), render: () => <><Markas eve lamp={0.2} /><GlowFace pos={[2.75, 5.0, -1.6]} yaw={-0.1} s={1.35} /></> },
+  { at: E("emang") + 0.05, look: "nightIn", exposure: 0.95, shake: 0.3, cam: cam([2.2, 5.0, 6.5], [2.6, 4.75, -1.6], 40, [2.3, 5.0, 4.6], [2.7, 4.8, -1.6], 38, { ease: "lin" }), render: ({ T }) => <><Markas eve lamp={0.2} t={T} /><GlowFace pos={[2.75, 5.0, -1.6]} yaw={-0.1} s={1.35} /></> },
   { at: S("mama") - 0.02, look: "interior", exposure: 0.85, shake: 4, cam: cam([-0.2, 3.6, 18.5], [0.3, 4.4, 0], 42, [-0.2, 3.6, 16.6], [0.3, 4.4, 0], 41, { ease: "out", roll: -0.07 }), punch: [{ at: S("mama") + 0.7, amt: 0.08 }], render: (c) => <Mama {...c} /> },
   { at: E("mama") + 0.12, look: "interior", cam: cam([0, 4.8, 17], [-0.4, 3.7, 0], 41, [-0.1, 4.8, 16], [-0.4, 3.7, 0], 41), render: (c) => <Engah {...c} /> },
   // 4. foto utuh
@@ -440,7 +437,7 @@ const D: Def[] = [
   { at: S("depan") - 0.1, cam: cam([1.4, 6.0, 25], [0.6, 4.6, 1], 40, [0.4, 5.6, 22], [0, 4.4, 1], 40), render: (c) => <Baris {...c} /> },
   { at: S("satu") - 0.12, cam: cam([0, 8.4, 28], [0, 6.6, -2], 42, [0, 8.6, 26], [0, 6.8, -2], 42, { ease: "lin" }), render: (c) => <Baris {...c} /> },
   { at: JEPRET, shake: 0, cam: cam([0, 8.4, 24.4], [0, 6.0, -1], 38, [0, 8.4, 23], [0, 6.0, -1], 38, { ease: "lin" }), render: (c) => <FotoBaru {...c} num={hitung(S("resmi"), 0.15)} /> },
-  { at: S("jadi2") - 0.15, look: "interior", cam: med(-0.2, 1, 3.7, 11), render: ({ T }) => <><Markas /><A n="godok" T={T} pos={[-0.2, 0, 1]} e="worried" p={{ ra: [1.2, 0.35], la: [1.2, 0.35], bob: 0 }} /><A n="yaya" T={T} pos={[2.6, 0.5, -3.5]} yaw={-0.3} e="think" /><A n="pisang" T={T} pos={[-2.9, 0.5, -3.8]} yaw={0.3} e="shock" /></> },
+  { at: S("jadi2") - 0.15, look: "interior", cam: med(-0.2, 1, 3.7, 11), render: ({ T }) => <><Markas t={T} /><A n="godok" T={T} pos={[-0.2, 0, 1]} e="worried" p={{ ra: [1.2, 0.35], la: [1.2, 0.35], bob: 0 }} /><A n="yaya" T={T} pos={[2.6, 0.5, -3.5]} yaw={-0.3} e="think" /><A n="pisang" T={T} pos={[-2.9, 0.5, -3.8]} yaw={0.3} e="shock" /></> },
   { at: S("belas") - 0.05, cam: cam([0, 8.8, 25], [0, 7.3, -2], 42, [0.3, 9.3, 24], [0.5, 8.0, -3], 42), punch: [{ at: BELAS, amt: 0.05 }], render: (c) => <FotoBaru {...c} num={() => 0} dua={W("belas", 4)} /> },
 ];
 export const SHOTS: ShotDef[] = D.map((d) => ({ shadow: { min: [-24, -1, -26], max: [24, 18, 14] }, ...d, set: "s" + (d.look ?? "day") }));

@@ -7,7 +7,7 @@ import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame,
 import { ThreeCanvas } from "@remotion/three";
 import { PCFShadowMap } from "three";
 import { Stage, type Look, type ShadowBox, type Shot } from "./Panggung.tsx";
-import { SkyDome, useSkyEnvironment, type SkyColors } from "./Langit.tsx";
+import { SkyDome, skyTime, useSkyEnvironment, type SkyColors } from "./Langit.tsx";
 import { Voiceover } from "./Voiceover.tsx";
 import { setWaterTime } from "./mats.ts";
 import type { Captions } from "./captions.ts";
@@ -15,72 +15,79 @@ import { clamp, easeInOut, easeOut, lerp, pop, v3lerp, wobble, type V3 } from ".
 
 // ── Look cahaya ─────────────────────────────────────────────────────────────
 export type LookId = "day" | "golden" | "dusk" | "night" | "interior" | "nightIn" | "rain";
-type LookDef = { sky: SkyColors; sun: V3; sunColor: string; sunI: number; exposure: number; fog: number; env: number };
+type LookDef = { sky: SkyColors; sun: V3; sunColor: string; sunI: number; exposure: number; fog: number; env: number; rim?: Look["rim"] };
 export const LOOKS: Record<LookId, LookDef> = {
   day: {
-    sky: { zenith: "#3f86d8", horizon: "#cfe6f7", glow: "#fff6e0", halo: "#ffffff", ground: "#7a8a5a", sunDisk: 14 },
+    sky: { zenith: "#3f86d8", horizon: "#cfe6f7", glow: "#fff6e0", halo: "#ffffff", ground: "#7a8a5a", sunDisk: 14, clouds: 0.62 },
     sun: [0.45, 0.78, 0.55],
     sunColor: "#fff3e0",
-    sunI: 3.4,
-    exposure: 1.05,
+    sunI: 3.1,
+    exposure: 1.0,
     fog: 0.0016,
-    env: 0.85,
+    env: 0.68,
+    rim: { color: "#e8f4ff", I: 0.7 },
   },
   golden: {
-    sky: { zenith: "#4a78c0", horizon: "#ffd9a8", glow: "#ffb86b", halo: "#fff1d0", ground: "#7a6a4a", sunDisk: 18 },
+    sky: { zenith: "#4a78c0", horizon: "#ffe2bf", glow: "#ffb86b", halo: "#fff1d0", ground: "#7a6a4a", sunDisk: 18, clouds: 0.5 },
     sun: [-0.55, 0.32, 0.75],
-    sunColor: "#ffc98a",
-    sunI: 3.6,
-    exposure: 1.02,
+    sunColor: "#ffdcae",
+    sunI: 3.4,
+    exposure: 0.98,
     fog: 0.0019,
     env: 0.8,
+    rim: { color: "#ffd9a0", I: 1.5 },
   },
   dusk: {
-    sky: { zenith: "#2b3f78", horizon: "#f08a5d", glow: "#ff8a4a", halo: "#ffd0a0", ground: "#4a3a3a", sunDisk: 22 },
+    sky: { zenith: "#2b3f78", horizon: "#f08a5d", glow: "#ff8a4a", halo: "#ffd0a0", ground: "#4a3a3a", sunDisk: 22, clouds: 0.55 },
     sun: [-0.5, 0.12, 0.85],
     sunColor: "#ff9a5a",
     sunI: 2.6,
     exposure: 0.95,
     fog: 0.0022,
     env: 0.6,
+    rim: { color: "#ffb080", I: 1.3 },
   },
   night: {
-    sky: { zenith: "#0b1430", horizon: "#2a3a6a", glow: "#8fa8ff", halo: "#dfe8ff", ground: "#141a26", sunDisk: 10 },
+    sky: { zenith: "#0b1430", horizon: "#2a3a6a", glow: "#8fa8ff", halo: "#dfe8ff", ground: "#141a26", sunDisk: 10, clouds: 0.3 },
     sun: [0.3, 0.6, -0.7],
     sunColor: "#9fb6ff",
     sunI: 1.1,
     exposure: 1.0,
     fog: 0.002,
     env: 0.45,
+    rim: { color: "#a9c2ff", I: 1.2 },
   },
   interior: {
-    sky: { zenith: "#9cc4e8", horizon: "#f3e6cf", glow: "#fff0d0", halo: "#ffffff", ground: "#8a6a4a", sunDisk: 0 },
+    sky: { zenith: "#9cc4e8", horizon: "#f3e6cf", glow: "#fff0d0", halo: "#ffffff", ground: "#8a6a4a", sunDisk: 0, softbox: "#fff1dc" },
     sun: [0.35, 0.8, 0.5],
-    sunColor: "#fff0d8",
-    sunI: 1.2,
-    exposure: 0.92,
+    sunColor: "#fff6ea",
+    sunI: 1.25,
+    exposure: 0.98,
     fog: 0,
-    env: 0.7,
+    env: 0.55,
+    rim: { color: "#ffe6c4", I: 1.25 },
   },
   // hujan mendung: langit abu kebiruan, bayangan lembut
   rain: {
-    sky: { zenith: "#5d6f86", horizon: "#a9b9c8", glow: "#c9d6e2", halo: "#d8e2ea", ground: "#56606a", sunDisk: 0 },
+    sky: { zenith: "#5d6f86", horizon: "#a9b9c8", glow: "#c9d6e2", halo: "#d8e2ea", ground: "#56606a", sunDisk: 0, clouds: 0.85 },
     sun: [0.35, 0.8, 0.5],
     sunColor: "#dfe9f5",
     sunI: 1.3,
     exposure: 0.95,
     fog: 0.006,
     env: 0.8,
+    rim: { color: "#dcecff", I: 1.5 },
   },
   // ruangan malam: lampu rumah hangat, cahaya bulan kebiruan lewat jendela
   nightIn: {
-    sky: { zenith: "#1a2a52", horizon: "#3a4a7a", glow: "#8fa8ff", halo: "#dfe8ff", ground: "#2a2230", sunDisk: 0 },
+    sky: { zenith: "#1a2a52", horizon: "#3a4a7a", glow: "#8fa8ff", halo: "#dfe8ff", ground: "#2a2230", sunDisk: 0, softbox: "#7f95d8" },
     sun: [0.35, 0.8, 0.5],
     sunColor: "#b8c8ff",
     sunI: 0.45,
     exposure: 0.95,
     fog: 0,
     env: 0.4,
+    rim: { color: "#8fb0ff", I: 0.9 },
   },
 };
 const isIn = (id: LookId) => id === "interior" || id === "nightIn";
@@ -101,6 +108,8 @@ export type ShotDef = {
   punch?: { at: number; amt: number }[];
   dof?: number;
   exposure?: number;
+  /** Pengali cahaya tepi (default 1). */
+  rim?: number;
   shadow?: { min: V3; max: V3 };
   render: (c: Ctx) => React.ReactNode;
 };
@@ -139,7 +148,7 @@ const cameraFor = (s: ShotDef, tl: number, dur: number, T: number): Shot => {
   pos = [pos[0] + wobble(T, seed) * a, pos[1] + wobble(T, seed + 4) * a * 0.7, pos[2] + wobble(T, seed + 9) * a * 0.5];
   target = [target[0] + wobble(T * 0.8, seed + 2) * a * 0.8, target[1] + wobble(T * 0.8, seed + 6) * a * 0.6, target[2]];
   const roll = wobble(T * 0.6, seed + 11) * 0.006 * sh + (c.roll ?? 0);
-  return { pos, target, fov, roll, near: 0.15, far: 4000, focus: dist, aperture: s.dof ?? 0, maxBlur: s.dof ? 0.006 : 0 };
+  return { pos, target, fov, roll, near: 0.15, far: 4000, focus: dist, aperture: s.dof ?? (isIn(s.look ?? "day") ? 0.00026 : 0), maxBlur: (s.dof ?? 1) ? 0.005 : 0 };
 };
 
 const Scene: React.FC<{ shots: ShotDef[]; T: number; end: number; frame: number }> = ({ shots, T, end, frame }) => {
@@ -156,6 +165,7 @@ const Scene: React.FC<{ shots: ShotDef[]; T: number; end: number; frame: number 
   const id: LookId = s.look ?? "day";
   const L = LOOKS[id];
   setWaterTime(T);
+  skyTime.value = T;
   const look: Look = {
     sun: L.sun,
     sunColor: L.sunColor,
@@ -165,10 +175,11 @@ const Scene: React.FC<{ shots: ShotDef[]; T: number; end: number; frame: number 
     background: L.sky.horizon,
     environment: envs[id],
     envIntensity: 1,
-    ao: isIn(id) ? 0.7 : 0.55,
+    ao: isIn(id) ? 0.6 : 0.5,
     bloom: isIn(id) ? 0.08 : 0.12,
-    vignette: 0.2,
-    saturation: 1.08,
+    vignette: 0.24,
+    saturation: 1.1,
+    rim: s.rim === undefined ? L.rim : L.rim && { ...L.rim, I: L.rim.I * s.rim },
   };
   const box = s.shadow ?? { min: [-60, -2, -60] as V3, max: [60, 30, 60] as V3 };
   const sb = shadowFor(s.set + id + box.min.join() + box.max.join(), L.sun, box.min, box.max);

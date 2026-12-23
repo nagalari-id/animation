@@ -37,6 +37,8 @@ proyek ditulis di `NOTES.md` proyek.
 5. **Bangun.** Baca [references/membangun-film.md](references/membangun-film.md). Buat
    `src/films/<id>/` (sets, shots, captions, film.ts), daftarkan di `src/Root.tsx`. Pelajari film contoh
    `src/films/konstantinopel/` (bila disalin dengan `--with-example`) sebagai pola lengkap 45 shot.
+   Untuk set dan properti, ambil dulu dari `src/engine/kit.tsx`. Efek suara: susun di `tools/sfx.py` memakai
+   74 klip rekaman CC0 di `tools/sfx/`, bukan bunyi sintetis.
 6. **Cek still.** `npm run typecheck`, lalu `node scripts/stills.mjs <Id>Preview <detik,...> out/qa`
    di tengah setiap shot. Periksa memakai [references/qa-dan-masalah.md](references/qa-dan-masalah.md);
    perbaiki dan ulangi sampai semua shot lolos.
@@ -60,4 +62,5 @@ proyek ditulis di `NOTES.md` proyek.
 Kode di skill ini milik Ridwan Tamami. Remotion memakai lisensinya sendiri (gratis untuk perorangan dan
 perusahaan kecil ≤ 3 karyawan; perusahaan lebih besar butuh lisensi perusahaan — cek remotion.dev/license).
 three.js, React, R3F: MIT. Font Plus Jakarta Sans: SIL OFL 1.1 (`template/public/fonts/OFL-plus-jakarta-sans.txt`).
+Efek suara di `template/tools/sfx/`: Freesound CC0 1.0 (daftar pembuat di `KREDIT.md`).
 VO, musik, dan gambar dari user harus milik user atau berlisensi.

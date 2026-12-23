@@ -6,7 +6,7 @@ Film pendek 9:16 (1 menit 56 detik, 63 potongan) gaya avatar balok, dari 7 rekam
 npm install
 export BROWSER_EXE=/opt/pw-browsers/chromium_headless_shell GL=swangle   # tanpa GPU
 python3 tools/build_vo.py <folder rekaman>   # potong & susun rekaman -> public/audio/vo.wav + src/films/kesebelas/lines.json
-python3 tools/sfx.py                         # musik & efek suara sintesis -> public/audio/sfx.wav
+python3 tools/sfx.py                         # musik sintesis + 74 klip rekaman CC0 (tools/sfx) -> public/audio/sfx.wav
 node scripts/stills.mjs OrangKesebelasPreview 1.2,5.0 out/qa
 node scripts/render-final.mjs --comp=OrangKesebelasFinal --out=out/orang-kesebelas.mp4 --vo=public/audio/vo.wav --offset=0 --sfx=public/audio/sfx.wav --seg=3
 ```
@@ -14,4 +14,6 @@ node scripts/render-final.mjs --comp=OrangKesebelasFinal --out=out/orang-kesebel
 - `src/films/kesebelas/shots.tsx`: semua potongan. Waktunya memakai nama frasa dari `lines.json`, jadi ikut bergeser bila susunan suara berubah.
 - `film.tsx`: caption dan bingkai galeri HP ("ZOOM 8x"). `props.tsx`: set & properti. `storyboard.tsx`: 18 panel storyboard (`StoryboardPreview`).
 - Render paralel: jalankan 4 proses dengan `WORKER=0/4` sampai `3/4` dan `CONCURRENCY=1`; buat bundel sekali lalu isi `SERVE_URL` agar tidak berebut cache.
+- `src/engine/kit.tsx`: set & properti detail yang bisa dipakai film lain. `tools/sfxlib.py`: campuran stereo, gema ruang, suasana.
+- `ONLY=0,5,8` pada render-final merender segmen tertentu saja. `python3 tools/sfx.py --daftar` menampilkan semua bunyi beserta waktunya.
 - Rekaman suara dan video tidak disimpan di repo.

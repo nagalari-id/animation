@@ -305,7 +305,13 @@ const Shoe: React.FC<{ o: Outfit }> = ({ o }) => {
     <>
       <mesh geometry={box(1.04, 0.4, 1.16, 0.14)} material={plastic(c, 0.45)} position={[0, chunky ? -1.66 : -1.74, 0.07]} {...S} />
       <mesh geometry={box(1.08, chunky ? 0.3 : 0.15, 1.24, 0.06)} material={plastic(o.soles ?? "#f4f4f2", 0.7)} position={[0, chunky ? -1.86 : -1.93, 0.09]} {...S} />
-      <mesh geometry={box(0.42, 0.05, 0.4, 0.02)} material={plastic(o.soles ?? "#f4f4f2", 0.7)} position={[0, chunky ? -1.46 : -1.55, 0.38]} rotation={[0.35, 0, 0]} {...S} />
+      {/* lidah + tiga tali, tutup ujung karet, dan garis samping */}
+      <group position={[0, chunky ? 0.08 : 0, 0]}>
+        <mesh geometry={box(0.5, 0.07, 0.42, 0.03)} material={plastic(clothShade(c, 1.35), 0.7)} position={[0, -1.54, 0.38]} rotation={[0.35, 0, 0]} {...S} />
+        {[0, 1, 2].map((i) => <mesh key={i} geometry={box(0.56, 0.05, 0.055, 0.02)} material={plastic(o.soles ?? "#f4f4f2", 0.6)} position={[0, -1.475 - i * 0.045, 0.27 + i * 0.12]} rotation={[0.35, 0, 0]} />)}
+        <mesh geometry={box(1.06, 0.17, 0.3, 0.08)} material={plastic(o.soles ?? "#f4f4f2", 0.55)} position={[0, -1.82, 0.54]} />
+        {[-1, 1].map((k) => <mesh key={k} geometry={box(0.03, 0.1, 0.62, 0.012)} material={plastic(o.soles ?? "#f4f4f2", 0.55)} position={[k * 0.525, -1.71, -0.02]} rotation={[-0.3, 0, 0]} />)}
+      </group>
     </>
   );
 };
@@ -705,15 +711,15 @@ export const Avatar: React.FC<{
             {o.beard && o.beardStyle === "full" ? (
               <group>
                 {/* brewok: dagu + rahang + kumis, celah di mulut */}
-                <mesh geometry={box(1.3, 0.34, 0.36, 0.12)} material={hairMaterial(o.beard!)} position={[0, -0.55, 0.52]} {...S} />
+                <mesh geometry={box(1.3, 0.34, 0.36, 0.12)} material={hairMaterial(o.beard!, true)} position={[0, -0.55, 0.52]} {...S} />
                 {[-0.42, -0.14, 0.14, 0.42].map((x, i) => (
-                  <mesh key={`b${i}`} geometry={cyl(0, 0.2, 0.36, 4)} material={hairMaterial(o.beard!)} position={[x, -0.82, 0.48]} rotation={[Math.PI, (i * 0.7) % 1, 0]} {...S} />
+                  <mesh key={`b${i}`} geometry={cyl(0, 0.2, 0.36, 4)} material={hairMaterial(o.beard!, true)} position={[x, -0.82, 0.48]} rotation={[Math.PI, (i * 0.7) % 1, 0]} {...S} />
                 ))}
                 {[-1, 1].map((k) => (
-                  <mesh key={k} geometry={box(0.2, 0.75, 0.9, 0.08)} material={hairMaterial(o.beard!)} position={[k * 0.67, -0.25, 0.1]} {...S} />
+                  <mesh key={k} geometry={box(0.2, 0.75, 0.9, 0.08)} material={hairMaterial(o.beard!, true)} position={[k * 0.67, -0.25, 0.1]} {...S} />
                 ))}
-                <mesh geometry={box(0.6, 0.12, 0.1, 0.05)} material={hairMaterial(o.beard!)} position={[0, -0.19, 0.63]} {...S} />
-                <mesh geometry={box(0.34, 0.12, 0.1, 0.04)} material={hairMaterial(o.beard!)} position={[0, -0.4, 0.63]} {...S} />
+                <mesh geometry={box(0.6, 0.12, 0.1, 0.05)} material={hairMaterial(o.beard!, true)} position={[0, -0.19, 0.63]} {...S} />
+                <mesh geometry={box(0.34, 0.12, 0.1, 0.04)} material={hairMaterial(o.beard!, true)} position={[0, -0.4, 0.63]} {...S} />
               </group>
             ) : o.beard ? (
               <mesh geometry={box(1.1, 0.5, 0.34, 0.12)} material={plastic(o.beard, 0.8)} position={[0, -0.5, 0.56]} {...S} />

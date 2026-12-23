@@ -37,6 +37,8 @@ export type Look = {
   vignette: number;
   /** 1 = netral; >1 warna lebih "pop" seperti cuplikan game. */
   saturation?: number;
+  /** Cahaya tepi dari belakang tokoh (mengikuti kamera): memisahkan tokoh gelap dari latar. */
+  rim?: { color: string; I: number };
 };
 
 export type ShadowBox = { min: V3; max: V3; mapWidth: number; sun: V3 };
@@ -83,8 +85,8 @@ const GradeShader = {
       vec3 c = texture2D(tDiffuse, vUv).rgb;
       float l = dot(c, vec3(0.299, 0.587, 0.114));
       c = mix(vec3(l), c, uSat);                         // warna lebih hidup
-      c = mix(c, smoothstep(0.0, 1.0, c), 0.12);           // kontras lembut
-      c += vec3(0.008, 0.004, -0.006) * smoothstep(0.5, 1.0, l); // sorot hangat
+      c = mix(c, smoothstep(0.0, 1.0, c), 0.22);           // kontras lembut
+      c += (vec3(0.0, 0.012, 0.022) * (1.0 - smoothstep(0.0, 0.45, l)) + vec3(0.012, 0.006, -0.008) * smoothstep(0.45, 1.0, l)); // bayangan sejuk, terang hangat
       vec2 q = (vUv - 0.5) * vec2(1.0, 1.15);
       c *= 1.0 - uVig * smoothstep(0.38, 0.98, length(q));
       c += (rnd(vUv * uRes) - 0.5) * 0.01;
@@ -114,8 +116,8 @@ const makeSun = (box: ShadowBox | null) => {
     sc.updateProjectionMatrix();
     light.shadow.mapSize.set(box.mapWidth, box.mapWidth);
     light.shadow.bias = -0.00025;
-    light.shadow.normalBias = 0.025;
-    light.shadow.radius = 1.5;
+    light.shadow.normalBias = 0.06;
+    light.shadow.radius = 3.2;
   }
   return { light, aim };
 };
@@ -128,6 +130,8 @@ export const Stage: React.FC<{ shot: Shot; look: Look; shadowBox: ShadowBox | nu
     if (!s) suns.set(shadowBox, (s = makeSun(shadowBox)));
     return s;
   }, [shadowBox]);
+
+  const rim = useMemo(() => [new DirectionalLight("#ffffff", 0), new DirectionalLight("#ffffff", 0)], []);
 
   const fx = useMemo(() => {
     const { width: w, height: h } = size;
@@ -179,6 +183,17 @@ export const Stage: React.FC<{ shot: Shot; look: Look; shadowBox: ShadowBox | nu
     sun.light.color.set(look.sunColor);
     sun.light.intensity = look.sunI;
 
+    // dua lampu tepi di balik sasaran kamera, kiri dan kanan, sedikit di atas kepala
+    const [px, , pz] = shot.pos, [tx, ty, tz] = shot.target;
+    const fl = Math.hypot(tx - px, tz - pz) || 1, fxx = (tx - px) / fl, fz = (tz - pz) / fl;
+    rim.forEach((l, i) => {
+      const s = i ? -1 : 1;
+      l.color.set(look.rim?.color ?? "#ffffff");
+      l.intensity = (look.rim?.I ?? 0) * (i ? 0.75 : 1);
+      l.target.position.set(tx, ty, tz);
+      l.position.set(tx + fxx * 14 - fz * 17 * s, ty + 7, tz + fz * 14 + fxx * 17 * s);
+    });
+
     fx.ao.enabled = look.ao > 0;
     fx.ao.blendIntensity = look.ao;
     const ap = shot.aperture ?? 0;
@@ -192,7 +207,7 @@ export const Stage: React.FC<{ shot: Shot; look: Look; shadowBox: ShadowBox | nu
     g.uSat.value = look.saturation ?? 1.08;
     g.uVig.value = look.vignette;
     g.uSeed.value = (frame % 613) * 0.37;
-  }, [shot, look, camera, gl, scene, sun, fx, frame]);
+  }, [shot, look, camera, gl, scene, sun, rim, fx, frame]);
 
   // Ambil alih render: komposer yang menggambar frame, bukan render bawaan.
   useFrame(() => fx.composer.render(), 1);
@@ -201,6 +216,7 @@ export const Stage: React.FC<{ shot: Shot; look: Look; shadowBox: ShadowBox | nu
     <>
       <primitive object={sun.aim} />
       <primitive object={sun.light} />
+      {rim.map((l, i) => <React.Fragment key={i}><primitive object={l.target} /><primitive object={l} /></React.Fragment>)}
       {children}
     </>
   );

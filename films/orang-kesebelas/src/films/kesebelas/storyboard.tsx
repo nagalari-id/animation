@@ -6,7 +6,7 @@ import { createFilm, type ShotDef } from "../../engine/Film.tsx";
 import { makeCaptions } from "../../engine/captions.ts";
 import * as P from "../../engine/poses.ts";
 import type { V3 } from "../../engine/util.ts";
-import { Bench, Bike, Cake, GlowFace, Markas, Num, Phone, Rain, School, Street, Umbrella } from "./props.tsx";
+import { Bench, Bike, Cake, GlowFace, Markas, Num, Phone, RainFX, School, Street, Umbrella } from "./props.tsx";
 import { box } from "../../engine/geo.ts";
 import { plastic } from "../../engine/mats.ts";
 
@@ -80,7 +80,7 @@ const RainWalk: React.FC<{ t: number }> = ({ t }) => (
     <A n="yaya" pos={[-1.1, 0, 0.4]} e="smile" p={{ ll: 0.45, rl: -0.45, la: [-0.4, 0.06], ra: [0.4, 0.06] }} />
     <A n="pisang" pos={[1.9, 0, -1.5]} yaw={-0.1} e="smile" p={{ la: [2.0, 0], ra: [0, 0.1], ll: -0.35, rl: 0.35 }} />
     <Umbrella pos={[0.3, 4.7, 0.1]} rot={[0.05, 0.2, 0.28]} />
-    <Rain t={t} keep={(x, y, z) => !(y < 7.4 && Math.hypot(x + 0.7, z - 0.3) < 2.2)} />
+    <RainFX t={t} keep={(x, y, z) => !(y < 7.4 && Math.hypot(x + 0.7, z - 0.3) < 2.2)} />
   </>
 );
 

@@ -1,17 +1,21 @@
-"""Musik orisinal + efek suara hasil sintesis, disusun dari waktu frasa di lines.json.
-python3 tools/sfx.py  ->  public/audio/sfx.wav (dipakai render-final --sfx)"""
-import json, numpy as np, soundfile as sf
-from scipy.signal import butter, sosfilt
-SR = 48000
-J = json.load(open("src/films/kesebelas/lines.json")); DUR = J["duration"]; N = int(SR * DUR) + 1
+"""Musik orisinal + efek suara, disusun dari waktu frasa di lines.json.
+python3 tools/sfx.py  ->  public/audio/sfx.wav (stereo, dipakai render-final --sfx)
+Efek: rekaman asli CC0 di tools/sfx/ lewat pustaka tools/sfxlib.py; musik dan dengung tegang hasil sintesis."""
+import json, os, sys
+import numpy as np, soundfile as sf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sfxlib import SR, Mix, clip, db, filt, limit, reverb
+J = json.load(open("src/films/kesebelas/lines.json")); DUR = J["duration"]
 L = {l["id"]: l for l in J["lines"]}
 S = lambda i: L[i]["s"]; E = lambda i: L[i]["e"]; W = lambda i, k: L[i]["words"][k]["s"]
-rng = np.random.default_rng(11)
-fx = np.zeros(N); mus = np.zeros(N)
+m = Mix(DUR); N = m.N; mus = np.zeros(N); hz = lambda n: 440 * 2 ** ((n - 69) / 12)
+KUE, SEP, HUJ, KIL, J0 = E("utuh") + .2, E("nahan") + .25, S("itu") - .12, E("kamu") + .35, E("ti") + .12
+B = W("belas", 4)
+
+# ── alat sintesis (musik & dengung) ─────────────────────────────────────────
 def put(buf, t, x, g=1.0):
     i = int(t * SR); a = max(0, -i); i = max(0, i); j = min(N, i + len(x) - a)
     if i < N: buf[i:j] += x[a:a + j - i] * g
-def filt(x, f, kind, o=2): return sosfilt(butter(o, f, kind, fs=SR, output="sos"), x)
 def env(n, a=.005, r=.1):
     e = np.ones(n); na, nr = max(1, int(a * SR)), max(1, int(r * SR)); e[:na] *= np.linspace(0, 1, na)[:n]; e[-nr:] *= np.linspace(1, 0, nr)[-n:]; return e
 def tt(d): return np.arange(int(d * SR)) / SR
@@ -19,53 +23,106 @@ def osc(f, d, sh="sine"):
     p = 2 * np.pi * (np.cumsum(f) / SR if np.ndim(f) else f * tt(d))
     return np.sin(p) if sh == "sine" else 2 / np.pi * np.arcsin(np.sin(p)) if sh == "tri" else 2 * ((p / 2 / np.pi) % 1) - 1
 def pluck(f, d=.25, dec=12, sh="tri"): return osc(f, d, sh) * np.exp(-tt(d) * dec) * env(int(d * SR), .003, .02)
-def noise(d): return rng.standard_normal(int(d * SR))
-def whoosh(d=.4, lo=300, hi=3000): n = noise(d); return filt(n, [lo, hi], "band") * np.sin(np.pi * np.linspace(0, 1, len(n))) ** 2
-def thud(d=.25, f=150): return filt(noise(d), f, "low") * np.exp(-tt(d) * 15) * 5
-def boom(d=1.6): return osc(np.linspace(75, 34, int(d * SR)), d) * np.exp(-tt(d) * 2.4) * env(int(d * SR), .004, .3)
-def shutter(): x = np.zeros(int(.16 * SR)); c = filt(noise(.03), 1500, "high") * np.exp(-tt(.03) * 160); x[:len(c)] += c; k = int(.085 * SR); x[k:k + len(c)] += c * .8; return x
 def bell(f, d=1.2): t = tt(d); return sum(a * np.sin(2 * np.pi * f * r * t) * np.exp(-t * k) for r, a, k in [(1, 1, 4), (2, .4, 6), (3.01, .2, 9)]) * env(len(t), .002, .1)
-hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+def seram(d, notes=(47, 53, 59), lp=1100):
+    """Akor gesek menyeramkan dengan getar pelan."""
+    t = tt(d); x = sum(osc(hz(n) * (1 + .004 * np.sin(2 * np.pi * (4.6 + q * .4) * t + q)), d, "saw") for q, n in enumerate(notes))
+    return filt(x, lp, "low") * env(len(x), .02, d * .7)
 
-# ── efek suara ──────────────────────────────────────────────────────────────
-for i in range(1, 11): put(fx, .05 + i * .17, pluck(hz(72 + i), .12, 28, "sine"), .28)      # angka 1..10
-put(fx, S("g3") - .1, whoosh(.35), .4)
-put(fx, W("g3", 6), boom(), .5); put(fx, W("g3", 6), pluck(hz(60), .5, 6, "saw"), .1)          # "sebelas"
-for a in ("lah", "z2", "lo"): put(fx, S(a) - .1, whoosh(.28), .4)
-put(fx, S("salah"), thud(), .5)
-for i in range(4): put(fx, E("kenal") + .12 + i * .42, filt(noise(.02), 2500, "high") * np.exp(-tt(.02) * 300), .3)  # jam berdetak saat semua diam
-for a in ("ultah", "hujan", "sepeda"): put(fx, S(a) - .14, shutter() * .6, .35); put(fx, S(a) - .14, whoosh(.2, 800, 5000), .25)     # geser foto
-for a in ("ada1", "ada2", "ada3"):                                                              # zoom ke wajah gelap
-    put(fx, S(a) - .12, whoosh(.3, 200, 1500), .5); put(fx, S(a) - .05, boom(1.3), .36)
-    c = sum(osc(hz(m), 1.1, "saw") for m in (47, 53, 59)); put(fx, S(a) - .05, filt(c, 900, "low") * env(int(1.1 * SR), .01, .8), .05)
-put(fx, S("belakang"), boom(1.2), .34)
-r = filt(noise(E("ada2") - S("hujan") + .3), [900, 7000], "band"); put(fx, S("hujan") - .12, r * env(len(r), .05, .15), .05)  # hujan di foto
-for k, g in enumerate([.5, .3, .4, .3, .6]): put(fx, E("arwah") + .15 + k / 14, filt(osc(120, .06, "saw"), 2500, "low") * env(int(.06 * SR), .002, .01), g * .3)
-put(fx, E("arwah") + .45, thud(.4, 260), .7)                                                    # lampu padam
-d = S("mama") - E("arwah") - .5; dr = filt(osc(49, d, "saw") * .5 + osc(73.9, d) + osc(52, d) * .5, 380, "low"); put(fx, E("arwah") + .5, dr * env(len(dr), .4, .05), .12)
-put(fx, S("zek") - .75, osc(1250 + 25 * np.sin(2 * np.pi * 6 * tt(1.6)), 1.6) * env(int(1.6 * SR), .3, 1.0), .035)          # wajah menyala
-for k in range(3):                                                                              # detak jantung
-    for o in (0, .17): put(fx, S("kenapa") - .1 + k * .62 + o, thud(.18, 90), .7)
-put(fx, E("emang"), osc(np.linspace(180, 900, int(.8 * SR)), .8, "saw") * np.linspace(0, 1, int(.8 * SR)) ** 2 * env(int(.8 * SR), .01, .02), .05)
-put(fx, S("mama") - .02, thud(.4, 400), .6); c = sum(osc(hz(m), .9, "saw") for m in (59, 62, 65, 68)); put(fx, S("mama"), filt(c, 2500, "low") * np.exp(-tt(.9) * 4), .07)
-for k in range(9): put(fx, S("mama") + .95 + k * .13, thud(.09, 500), .3)                        # kaki panik
-put(fx, S("mama") + 1.75, filt(noise(.05), [600, 3500], "band") * np.exp(-tt(.05) * 70), .7)     # HP jatuh
-KUE, SEP, HUJ, KIL = E("utuh") + .2, E("nahan") + .25, S("itu") - .12, E("kamu") + .35
-for t in (KUE, SEP, HUJ): put(fx, t, whoosh(.8, 400, 5000), .35); put(fx, t + .3, bell(hz(79)), .07); put(fx, t + .42, bell(hz(83)), .06)
-put(fx, S("kue2") + .2, osc(np.linspace(700, 420, int(.7 * SR)), .7) * env(int(.7 * SR), .05, .1), .06); put(fx, S("nahan") - .1, thud(.2, 200), .5)
-for k in np.arange(SEP + .7, E("faw2"), .11): put(fx, k, filt(noise(.015), 3000, "high") * np.exp(-tt(.015) * 350), .07)
-d = E("berhenti") + .55 - HUJ; r = filt(noise(d), [700, 7500], "band"); put(fx, HUJ, r * env(len(r), .3, .4), .055)
-for t in (KIL - .15, E("berdiri") + .15): put(fx, t, whoosh(.7, 500, 6000), .45); put(fx, t + .15, bell(hz(84), 1.5), .08)
-d = E("berdiri") + .3 - KIL                                                                     # burung di sekolah
-for k in np.arange(KIL + .3, KIL + d - .4, .9): put(fx, k + rng.random() * .3, osc(np.linspace(3300, 4300, int(.09 * SR)), .09) * env(int(.09 * SR), .005, .03), .05)
-for k in range(3): put(fx, E("kuning") + .55 + k * .5, sum(osc(f * (1 + .02 * np.sin(2 * np.pi * 20 * tt(.09))), .09) for f in (4100, 4600)) * env(int(.09 * SR), .005, .03), .035)  # jangkrik
-for k in (0, .11): put(fx, E("mateng") + .08 + k, thud(.12, 300), .5)
-put(fx, E("mateng") + .32, filt(noise(.5), 5000, "high") * np.exp(-tt(.5) * 9), .18)            # ba dum tss
-for k in range(4): put(fx, S("depan") + .15 + k * .15, thud(.07, 600), .35)
-for a in ("satu", "dua", "ti"): put(fx, S(a), pluck(hz(88), .12, 25, "sine"), .14)
-J0 = E("ti") + .12; put(fx, J0 - .02, shutter(), .9)
-for i in range(1, 12): put(fx, S("resmi") + (i - 1) * .15, pluck(hz(72 + i), .12, 28, "sine"), .2)
-B = W("belas", 4); put(fx, B, boom(2.2), .75); c = sum(osc(hz(m), 1.8, "saw") for m in (47, 53, 59, 62)); put(fx, B, filt(c, 1100, "low") * env(int(1.8 * SR), .01, 1.2), .07)
+# ── suasana tiap lokasi ─────────────────────────────────────────────────────
+for a, b in ((0, S("g2") - .08), (S("g3") - .05, S("siapa") - .2), (S("oke") - .35, S("jadi2") - .15), (S("belas") - .05, DUR)):  # halaman sekolah
+    m.bed("bed-burung", a, b, -43, fi=.05, fo=.05); m.bed("bed-sekolah", a, b, -40, fi=.05, fo=.05, lp=5000)
+m.bed("bed-burung", KIL, E("berdiri") + .3, -39); m.bed("bed-sekolah", KIL, E("berdiri") + .3, -34, lp=5500, at=4)  # kilas balik: jam masuk sekolah
+for a, b in ((S("fix") - .25, E("arwah") + .4), (E("mama") + .12, S("utuh")), (E("faw2") + .25, HUJ), (E("berhenti") + .55, KIL), (E("berdiri") + .3, S("oke") - .35)):
+    m.bed("bed-jangkrik", a, b, -47, fi=.3, fo=.3)                                              # markas malam: jangkrik jauh di luar jendela
+m.bed("bed-hujan", S("hujan") - .12, S("sepeda") - .12, -37, lp=3200, at=2)                      # foto hujan: teredam, seperti dari HP
+m.bed("bed-hujan", HUJ, E("berhenti") + .55, -34, fi=.3, fo=.4); m.bed("bed-hujan-payung", HUJ, E("berhenti") + .55, -33, fi=.4, fo=.35)
+m.bed("bed-burung", SEP, E("faw2") + .25, -39); m.bed("bed-roda", SEP + .45, E("faw2") + .25, -31, fi=.2)
+m.bed("hore", KUE + .1, S("kue1") + 1.0, -33, fi=.3, fo=.8)
+
+# ── adegan 1: menghitung ────────────────────────────────────────────────────
+SKALA = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17]
+def hitung(t, i, lv=-22):
+    p = -.55 + .11 * i
+    m.put(f"pop{i % 4 + 1}", t, lv, p, "luar", SKALA[i - 1] * .5); m.put("glock", t, lv - 5, p, "mimpi", SKALA[i - 1] + 12, send=.25)
+for i in range(1, 11): hitung(.05 + i * .17, i)
+m.put("desir4", S("g3") - .25, -26, -.3, "luar")
+m.put("dentum2", W("g3", 6), -15, 0, "gelap"); m.put("tom1", W("g3", 6), -19, 0, "gelap"); m.put(seram(1.5), W("g3", 6), -31, 0, "gelap", wide=.6, name="akor seram")
+# ── adegan 2: saling tuduh ──────────────────────────────────────────────────
+m.put("desir3", S("siapa") - .3, -29, .2)
+for a, p, k in (("lah", -.45, 1), ("z2", .45, 2), ("lo", .1, 3)): m.put(f"sabet{k % 2 + 1}", S(a) - .1, -24, p); m.put(f"kain{k}", S(a) - .06, -29, p)
+m.put("kain2", S("z1") - .16, -27, .45); m.put("langkah-kayu2", S("z1") - .1, -27, .5)
+m.put("dentum3", S("tunggu") - .03, -27, 0)
+for i in range(3): m.put(f"tik{i + 1}", E("kenal") + .12 + i * .42, -27 + i * 1.5, .55 * (-1) ** i, "ruang", send=.5)      # hening: jam dinding
+for k, d in ((1, 0), (2, .24)): m.put(f"jangkrik{k}", E("kenal") + 1.12 + d, -31, .65, "luar")
+m.put("kain1", S("tiga") - .1, -31, -.2)
+# ── adegan 3: periksa foto ──────────────────────────────────────────────────
+for q, a in enumerate(("cek", "bentar", "fotonya")): m.put(f"pop{q + 1}", S(a) - .1, -30, .1, semi=5)                       # ketuk layar
+for a in ("ultah", "hujan", "sepeda"): m.put("jepret2", S(a) - .15, -25, .05, "ruang"); m.put("desir2", S(a) - .2, -27, -.3, "ruang", semi=3)
+for q, a in enumerate(("ada1", "ada2", "ada3")):                                                                           # ZOOM 8x ke wajah gelap
+    for k in range(4): m.put(f"tik{k + 1}", S(a) - .2 + k * .045, -29, .1, semi=4 + k)
+    m.put("desir5", S(a) - .3, -23, 0, "gelap", semi=-5); m.put("dentum1", S(a) - .05, -16 + q, 0, "gelap"); m.put(seram(1.5, (47 + q, 53 + q, 59 + q)), S(a) - .05, -34 + q, 0, "gelap", wide=.6, name="akor seram")
+m.put("guntur", S("ada2") - .35, -25, -.4, "gelap", send=.3)
+m.put("dentum2", S("belakang"), -17, 0, "gelap")
+m.put("kain3", S("gasp") - .1, -31, .1)
+# ── adegan 4: lampu padam ───────────────────────────────────────────────────
+m.put("kain1", S("arwah") - .1, -26, -.1); m.put("langkah-kayu1", S("arwah") - .05, -26, -.35); m.put("jatuh2", S("arwah") + .08, -30, -.1)
+for k, (n, lv) in enumerate((("listrik1", -23), ("listrik2", -26), ("listrik1", -22), ("listrik3", -21))): m.put(n, E("arwah") + .15 + k / 14, lv, .5 - k * .1, "ruang", semi=(k % 2) * 3)
+m.put("saklar", E("arwah") + .43, -19, 0, "gelap"); m.put("dentum3", E("arwah") + .45, -19, 0, "gelap", semi=-5)
+d = S("mama") - E("arwah") - .5; dr = filt(osc(49, d, "saw") * .5 + osc(73.9, d) + osc(52, d) * .5 + osc(98.4 + 1.5 * np.sin(tt(d) * 2), d) * .35, 420, "low")
+m.put(dr * env(len(dr), .5, .06) * np.linspace(.6, 1, len(dr)), E("arwah") + .5, -33, 0, "gelap", wide=.8, name="dengung")
+r = clip("simbal")[:int(1.0 * SR)]; m.put(r, S("zek") - 1.55, -28, .5, "gelap", rev=True, name="simbal terbalik")               # wajah menyala
+m.put("glock", S("zek") - .62, -28, .55, "gelap", semi=1); m.put("glock", S("zek") - .4, -30, .6, "gelap", semi=7)
+t, gap = S("zek") - .1, .8
+while t < S("mama") - .35:                                                                                                 # detak jantung makin cepat
+    lv = -21 + 5 * (t - S("zek")) / 4; m.put("dentum1", t, lv, 0, "ruang", semi=5); m.put("dentum1", t + .17, lv - 3, 0, "ruang", semi=3); t += gap; gap = max(.42, gap * .9)
+r = clip("simbal")[:int(.85 * SR)]; m.put(r, S("mama") - .87, -23, 0, "gelap", rev=True, name="simbal terbalik")
+m.put("simbal-redam", S("mama") - .02, -21, 0, "ruang", wide=.5); m.put("snare", S("mama") - .02, -17, 0); m.put("dentum2", S("mama") - .02, -16, 0, "ruang")
+m.put(seram(.9, (59, 62, 65, 68), 3000), S("mama"), -23, 0, "ruang", wide=.6, name="akor kaget")
+m.put("jatuh1", S("mama") + .12, -19, -.2); m.put("kain2", S("mama") + .05, -21, .2)
+for k in range(11): m.put(f"lari-kayu{k % 5 + 1}", S("mama") + .42 + k * .125, -22 - (k > 7) * 2, -.35 + .12 * (k % 3))
+m.put("desir4", S("mama") + .5, -26, .6); m.put("hp-jatuh", S("mama") + 1.72, -18, .65)
+for k in range(2): m.put(f"langkah-kayu{k + 1}", E("mama") + .3 + k * .3, -37, -.5)
+m.put("kain3", S("engah") + .15, -30, .4)
+for k in range(2): m.put(f"langkah-kayu{k + 3}", S("bentar") - .6 + k * .3, -28, .4)
+m.put("desir1", S("bentar") - .55, -29, .2)
+# ── adegan 5: foto utuh jadi hidup ──────────────────────────────────────────
+for q, t in enumerate((KUE, SEP, HUJ)):
+    m.put("desir-besar", t - .15, -23, 0, "mimpi", wide=.7, semi=q); m.put("chimes", t + .02, -29, .25 - .25 * q, "mimpi", wide=.5)
+m.put("piring-goyang", S("kue1") + .75, -23, .4); m.put("piring-goyang", S("kue2") + .55, -21, .45, semi=2)
+m.put(osc(np.linspace(760, 430, int(.75 * SR)), .75) * env(int(.75 * SR), .05, .12), S("kue2") + .2, -29, .4, name="siul meluncur")
+m.put("desir2", S("nahan") - .22, -22, .5); m.put("piring", S("nahan") + .02, -19, .4); m.put("dentum3", S("nahan") + .02, -24, .4); m.put("glock", S("nahan") + .3, -27, .4, "mimpi", semi=12)
+m.put("bel-sepeda", SEP + .62, -25, -.35, "luar")
+k = 0
+while SEP + .7 + k * .393 < E("faw2") + .15: m.put(f"langkah-semen{k % 4 + 1}", SEP + .7 + k * .393, -28, .3, "luar"); k += 1
+m.put("kain1", S("faw2") + .1, -30, .3)
+k = 0
+while HUJ + .5 + k * .628 < E("berhenti") + .4:
+    m.put(f"langkah-semen{k % 4 + 1}", HUJ + .5 + k * .628, -29, -.3 + .6 * (k % 2), "luar", semi=-3); m.put(f"tes{k % 2 + 1}", HUJ + .53 + k * .628, -31, -.3 + .6 * (k % 2), "luar"); k += 1
+m.put("guntur", HUJ + 1.7, -30, .5, "luar", semi=-3)
+# ── adegan 6: kilas balik ───────────────────────────────────────────────────
+m.put("sabet2", S("kamu") - .5, -25, .4); m.put("kain1", S("kamu") - .48, -28, .4)
+r = clip("simbal")[:int(.6 * SR)]
+for t in (KIL, E("berdiri") + .3): m.put(r, t - .62, -26, 0, "mimpi", rev=True, name="simbal terbalik"); m.put("desir-besar", t - .3, -22, 0, "mimpi", wide=.7); m.put("chimes", t, -27, 0, "mimpi", wide=.6)
+for k, t in enumerate((KIL + .6, S("hari") - .3, S("manggil") - .1, S("tapi") + .4)): m.put(f"kicau{k + 1}", t, -33, (-.7, .7, -.4, .6)[k], "luar")
+m.put("sabet1", S("woi") - .15, -26, -.4, "luar"); m.put("kain3", S("woi") + .1, -29, -.4, "luar")
+for k in range(2): m.put("stik", E("duduk") + .3 + k * .17, -27, .35, "luar", semi=-9)                                       # tepuk bangku
+m.put("desir1", S("hari") - .2, -29, 0, "luar"); m.put("dentum3", W("tapi", 5), -24, 0, "luar")
+# ── adegan 7: salah panggil & Pisang ────────────────────────────────────────
+m.put("tom1", S("salah"), -17, 0); m.put("simbal-redam", S("salah"), -25, 0, wide=.4); m.put("dentum3", S("salah"), -19, 0)
+m.put("kain2", S("iya") - .2, -30, -.4); m.put("kain1", S("bener") + .3, -30, -.4); m.put("glock", S("bener") - .05, -29, -.3, "mimpi", semi=7)
+m.put("sabet1", S("nama") + .08, -30, .4); m.put("glock", S("pisang") - .12, -28, .4, "mimpi", semi=12)
+for k in range(3): m.put("jangkrik1", E("kuning") + .55 + k * .5, -25, .5, "luar"); m.put("jangkrik2", E("kuning") + .77 + k * .5, -26, .5, "luar")   # krik, krik
+m.put("tom1", E("mateng") + .08, -17, -.25, semi=2); m.put("tom2", E("mateng") + .22, -17, .25, semi=-2); m.put("simbal", E("mateng") + .40, -21, .1, wide=.5); m.put("stik", E("mateng") + .40, -22, 0)   # ba dum tss
+m.put("tawa", E("mateng") + .55, -26, 0, "ruang", semi=-3, wide=.6)
+# ── adegan 8: foto baru ─────────────────────────────────────────────────────
+for k in range(4): m.put(f"langkah-semen{k % 4 + 1}", S("oke") - .2 + k * .24, -28, -.4, "luar")
+for k in range(4): m.put(f"lari-kayu{k + 1}", S("depan") + .15 + k * .15, -26, .5 - k * .15, "luar")
+for k, a in enumerate(("satu", "dua", "ti")): m.put("pop1", S(a), -24, 0, "luar", semi=k * 2); m.put("glock", S(a), -26, 0, "mimpi", semi=(7, 7, 12)[k] + 12, send=.2)
+m.put("flash-isi", J0 - .42, -28, .1, "luar"); m.put("jepret", J0 - .06, -14, 0, "luar"); m.put("dentum3", J0, -24, 0, "luar"); m.put("hore", J0 + .12, -30, 0, "luar", wide=.7)
+for i in range(1, 12): hitung(S("resmi") + (i - 1) * .15, i, -25)
+r = clip("simbal")[:int(1.1 * SR)]; m.put(r, B - 1.12, -25, 0, "gelap", rev=True, name="simbal terbalik")                       # orang kedua belas
+m.put("dentum2", B, -13, 0, "gelap"); m.put("tom1", B, -17, 0, "gelap"); m.put(seram(2.0, (47, 53, 59, 62), 1300), B, -28, 0, "gelap", wide=.7, name="akor seram")
 
 # ── musik ───────────────────────────────────────────────────────────────────
 def kocak(t0, t1, bpm=112, g=.16, up=0):   # petik jenaka
@@ -96,10 +153,14 @@ lv = np.sqrt(np.maximum(filt(mus ** 2, 1.5, "low"), 1e-12)); mus = mus * np.mini
 duck = np.ones(N)
 for l in J["lines"]: duck[int((l["s"] - .08) * SR):int((l["e"] + .05) * SR)] = 10 ** (-7 / 20)
 mus *= filt(duck, 4, "low", 1)
-fx = np.tanh(fx * 1.1) * .62
-fd = np.ones(N)
-for l in J["lines"]:  # efek ikut mengalah saat ada kata, supaya dialog tetap jelas
-    if l["words"]: fd[int((l["s"] - .02) * SR):int(l["e"] * SR)] = .42
-fx *= filt(fd, 12, "low", 1)
-x = fx + mus; print("puncak", abs(x).max(), "musik dB", 20 * np.log10(mus.std()))
-sf.write("public/audio/sfx.wav", np.stack([x, x], 1).astype(np.float32) * .7071, SR)
+
+# ── gabung ──────────────────────────────────────────────────────────────────
+fd, bd = np.ones(N), np.ones(N)
+for l in J["lines"]:  # efek & suasana mengalah saat ada kata, supaya dialog tetap jelas
+    if l["words"]: a, b = int((l["s"] - .02) * SR), int(l["e"] * SR); fd[a:b] = db(-8); bd[a:b] = db(-4.5)
+fx = m.fx() * filt(fd, 12, "low", 1)[:, None] + m.beds * filt(bd, 4, "low", 1)[:, None]
+x = limit(fx + reverb(mus * .7071, "ruang", .22), .6); x[-int(.012 * SR):] *= np.linspace(1, 0, int(.012 * SR))[:, None]
+sf.write("public/audio/sfx.wav", x.astype(np.float32), SR)
+if "--daftar" in sys.argv:
+    for t, n, lv in sorted(m.log): print(f"{t:7.2f}  {lv:6.1f} dB  {n}")
+print(len(m.log), "bunyi, puncak", round(float(np.abs(x).max()), 2), "efek dB", round(20 * np.log10(fx.std()), 1), "musik dB", round(20 * np.log10(mus.std() * .7071), 1))

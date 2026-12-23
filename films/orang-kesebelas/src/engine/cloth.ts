@@ -1,6 +1,7 @@
 // Tekstur pakaian prosedural untuk avatar: lipatan kain lembut, kerah, keliman, sablon sederhana,
 // lipatan celana, manset. Satu kanvas per (warna, jenis), di-cache. Seed tetap → hasil deterministik.
 import { CanvasTexture, Color, MeshStandardMaterial, SRGBColorSpace } from "three";
+import { normalFrom } from "./mats.ts";
 import { mulberry32 } from "./util.ts";
 
 export type Print = "none" | "star" | "stripe" | "bolt" | "heart" | "number" | "pocket" | "cat" | "doodle" | "graphic";
@@ -18,14 +19,15 @@ const lum = (hex: string) => {
   return 0.3 * c.r + 0.59 * c.g + 0.11 * c.b;
 };
 
-const S = 256;
+const S = 256; // satuan lukis
+const K = 2; // piksel per satuan (kanvas 512)
 const folds = (g: CanvasRenderingContext2D, base: string, r: () => number, n: number, vertical: boolean) => {
   const light = lum(base) > 0.6;
   g.save();
-  g.filter = "blur(7px)";
+  g.filter = `blur(${7 * K}px)`;
   for (let i = 0; i < n; i++) {
     const dark = r() < 0.6;
-    g.strokeStyle = dark ? shade(base, light ? 0.76 : 0.7) : shade(base, light ? 1.04 : 1.25);
+    g.strokeStyle = dark ? shade(base, light ? 0.9 : 0.74) : shade(base, light ? 1.05 : 1.3);
     g.globalAlpha = 0.35 + r() * 0.35;
     g.lineWidth = 6 + r() * 12;
     g.beginPath();
@@ -299,9 +301,9 @@ export const cloth = (base: string, kind: Kind, print: Print = "none", accent = 
   let m = mats.get(key);
   if (m) return m;
   const c = document.createElement("canvas");
-  c.width = S;
-  c.height = S;
+  c.width = c.height = S * K;
   const g = c.getContext("2d")!;
+  g.scale(K, K);
   const r = mulberry32([...key].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) >>> 0);
   g.fillStyle = base;
   g.fillRect(0, 0, S, S);
@@ -343,7 +345,7 @@ export const cloth = (base: string, kind: Kind, print: Print = "none", accent = 
       // kerutan lutut & pergelangan
       g.save();
       g.globalAlpha = 0.45;
-      g.filter = "blur(4px)";
+      g.filter = `blur(${4 * K}px)`;
       g.strokeStyle = shade(base, 0.7);
       g.lineWidth = 5;
       for (let i = 0; i < 4; i++) {
@@ -370,10 +372,20 @@ export const cloth = (base: string, kind: Kind, print: Print = "none", accent = 
       paintPrint(g, base, print, accent);
       break;
   }
+  // anyaman halus + setik ganda di atas keliman
+  g.globalAlpha = 0.022;
+  for (let q = 0; q < S; q += 1.5) { g.fillStyle = q % 3 ? "#000" : "#fff"; g.fillRect(0, q, S, 0.75); g.fillRect(q, 0, 0.75, S); }
+  g.globalAlpha = 1;
+  if (kind !== "plain") {
+    g.strokeStyle = shade(base, lum(base) > 0.3 ? 0.72 : 1.5); g.lineWidth = 0.9; g.setLineDash([4, 2.6]);
+    for (const y of kind === "sleeve" ? [S - 30, S - 34] : kind.startsWith("shirt") ? [S - 20, S - 24] : [S - 12]) { g.beginPath(); g.moveTo(0, y); g.lineTo(S, y); g.stroke(); }
+    g.setLineDash([]);
+  }
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
   t.anisotropy = 8;
-  m = new MeshStandardMaterial({ map: t, roughness: 0.82, metalness: 0 });
+  // kain: lipatan & anyaman halus timbul lewat peta normal, bukan lewat noda gelap di warna
+  m = new MeshStandardMaterial({ map: t, roughness: 0.78, metalness: 0, normalMap: normalFrom(c, 1.7, 256) });
   mats.set(key, m);
   return m;
 };
