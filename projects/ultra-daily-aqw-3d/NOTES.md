@@ -27,7 +27,7 @@
 
 ## Naskah v5 (menunggu VO)
 - `voice/naskah_v5.txt` (bersih), `voice/naskah_v5_tts.txt` (untuk Gemini 3.8 Flash TTS). Riset dan sumber: `RISET_ULTRA.md`. Video v2 masih memakai naskah lama dan rambut lama.
-- Aturan Gemini 3.8 TTS: semua isi kotak teks dibaca, kecuali tag bunyi dan jeda seperti `<short pause>`, `<long pause>`. Emosi dan tempo ditulis pendek di kolom style. Style yang dipakai: `speaking slowly, warm and friendly, like a gamer teaching a friend`.
+- Aturan Gemini 3.8 TTS: semua isi kotak teks dibaca, kecuali tag bunyi dan jeda seperti `<short pause>`, `<long pause>`. Emosi dan tempo ditulis pendek di kolom style. Style yang dipakai: `excited and energetic, like a hyped gaming YouTuber, at an unhurried, clear pace`.
 - User minta tempo pelan: jangan percepat VO ini.
 
 ## Perintah
