@@ -25,8 +25,10 @@
 ## Rambut (dilukis, `potongan()` di `cast.ts`)
 - Hero (Warrior dan Pyromancer, orang yang sama): jabrik perak. Lord Of Order: panjang belah tengah. ArchPaladin: pendek klimis. Legion Revenant: poni miring + kuncir.
 
-## Naskah v4 (menunggu VO)
-- `voice/naskah_v4.txt` (bersih), `voice/naskah_v4_tts.txt` (untuk Google AI Studio, tanpa tag karena tag `< >` ikut terbaca). User minta tempo lebih pelan: jangan percepat VO ini. Riset dan sumber: `RISET_ULTRA.md`. Video v2 masih memakai naskah lama dan rambut lama.
+## Naskah v5 (menunggu VO)
+- `voice/naskah_v5.txt` (bersih), `voice/naskah_v5_tts.txt` (untuk Gemini 3.8 Flash TTS). Riset dan sumber: `RISET_ULTRA.md`. Video v2 masih memakai naskah lama dan rambut lama.
+- Aturan Gemini 3.8 TTS: semua isi kotak teks dibaca, kecuali tag bunyi dan jeda seperti `<short pause>`, `<long pause>`. Emosi dan tempo ditulis pendek di kolom style. Style yang dipakai: `speaking slowly, warm and friendly, like a gamer teaching a friend`.
+- User minta tempo pelan: jangan percepat VO ini.
 
 ## Perintah
 - Lembar kontak cepat: `scripts/cek.sh <awalan> <tiap-n-frame>` atau `scripts/daftar.sh <awalan> "f,f,f;f,f,f"`.
