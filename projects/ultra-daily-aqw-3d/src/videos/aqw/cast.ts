@@ -373,7 +373,7 @@ const S: Record<number, (t: number, cam: CamInfo, out: Stage) => void> = {
     boss(out, "warden", WD, t, { sc: 1 + 0.07 * siap, flash: t < 32.1 ? kena(t, H) : [0.75, 0.45, 1, 0.2 * siap], dx: guncang(t, [...H, g0], 0.1), amp: 1.3 + siap }); cahaya(out, WD[0], 3.6, WD[2] - 0.8, 9 + 3 * siap, "#b98cff", 0.5 + 0.5 * siap);
     H.forEach((h, i) => { sabet(out, t, h, 0.3 + i * 0.25, 2.6 + (i % 2) * 0.7, -1.0, 2.2, i, "#8fd0ff", "#e4f4ff"); angka(out, t, h, "100", 0.4 + i * 0.35, 3.8, -0.8, "#ffffff", 0.55, 0.6); });
     for (let i = 0; i < 4; i++) { const u = (t - g0 - i * 0.15) / 0.95; if (u > 0 && u < 1) { out.spr.push({ id: "cin#d7a2ff", cv: cvCincin("#d7a2ff"), x: WD[0], y: 0.08 + i * 0.02, z: WD[2], w: 26 * easeOut(u), h: 26 * easeOut(u), flat: true, add: true, glow: 1.25, alpha: 0.8 * (1 - u * u), order: 2.5 }); if (!i) { const r = 12 * easeOut(u); out.bola.push({ x: WD[0], y: 1.2, z: WD[2], rx: r, ry: r * 0.55, col: [0.62, 0.3, 0.95], a: 0.55 * (1 - u) }); } } }
-    ledak(out, t, kn, HERO_W[0] + 0.2, 1.3, HERO_W[2] + 0.3, 2.6, "#fbe3ff", "#b05aff"); angka(out, t, kn + 0.02, "HP 1", HERO_W[0], 2.0, 1.6, "#ff3a2a", 0.62, 1.3);
+    ledak(out, t, kn, HERO_W[0] + 0.2, 1.3, HERO_W[2] + 0.3, 2.6, "#fbe3ff", "#b05aff"); angka(out, t, kn + 0.02, "HP 1", HERO_W[0], 1.62, 1.6, "#ff3a2a", 0.42, 1.3, 0.14);
     const j = clamp01((t - kn) / 0.35);
     orang(out, cam, t, [HERO_W[0] - 0.2 * j, 0, HERO_W[2]], t < kn ? { sj: "pedang", facing: 1, k: tebas(t, H), expr: kejut(t, [[0, "stern"], [32.3, "nervous"], [32.7, "shock"]]), hop: Math.max(0, ...H.map((h) => lompat(t, h - 0.3, 0.34, 0.4))) } : { mode: j < 1 ? "fall" : "sit", expr: j < 1 ? "shock" : "dazed", hop: lompat(t, kn, 0.35, 0.6) });
     if (j >= 1) pusing(out, t, HERO_W[0] - 0.2, 1.62, HERO_W[2]);
@@ -411,7 +411,7 @@ const S: Record<number, (t: number, cam: CamInfo, out: Stage) => void> = {
   },
   15: (t, cam, out) => {
     const on = smooth((t - 46.75) / 0.25), md = smooth((t - 46.4) / 0.4); boss(out, "engineer", EN, t, {}); cahaya(out, EN[0], 3.6, EN[2] - 0.8, 9, "#9fd4ff", 0.5);
-    out.dyn.droneD = { s: pop(t, 45.2) * (1 + 0.03 * md * Math.sin(t * 40)), panas: md }; out.dyn.droneA = { s: pop(t, 45.2), panas: 0 }; label(out, "Defense Drone", DRONE_D[0], DRONE_D[1] + 1.32, DRONE_D[2], 0.42, "#ff4a3a", pop(t, 45.5));
+    out.dyn.droneD = { s: pop(t, 45.2) * (1 + 0.03 * md * Math.sin(t * 40)), panas: md }; out.dyn.droneA = { s: pop(t, 45.2), panas: 0 }; label(out, "Defense Drone", DRONE_D[0], DRONE_D[1] + 1.32, DRONE_D[2], 0.42, "#ff4a3a", pop(t, 45.5) * (1 - smooth((t - 46.68) / 0.14)));
     kubah(out, t, DRONE_D[0], DRONE_D[1] + 0.1, DRONE_D[2], 1.35, 1.35, [1.6, 0.5, 0.2], "#ff8a3a", on); orang(out, cam, t, [HERO_S[0] + 0.55 - 0.45 * on, 0, HERO_S[2] - 0.5], { sj: "pedang", facing: 1, ...(t < 46.75 ? { k: 0.12 } : { arms: "up" as const, ang: -0.35 }), expr: kejut(t, [[0, "stern"], [46.4, "nervous"], [46.85, "shock"]]), hop: lompat(t, 46.8, 0.26, 0.2) });
   },
   16: (t, cam, out) => {
