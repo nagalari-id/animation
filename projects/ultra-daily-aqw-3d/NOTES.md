@@ -1,8 +1,8 @@
-# Ultra Daily AQW: film 3D Stickman 9:16 (84,9 detik)
+# Ultra Daily AQW: film 3D Stickman 9:16 (versi 3: 163 detik)
 
 - Gaya: mesin 3D Stickman (three.js + Remotion). Tokoh stickman 2D di arena 3D, boss dan item dari gambar asli game (`public/aqw/`).
-- VO: `voice/voice.wav` (VO kedua dari user, jeda dirapatkan, tempo 1,05x). Waktu per kata: `voice/words.json`.
-- Alur: `src/videos/aqw/story.ts` (26 shot, kamera, guncangan, fokus), `cast.ts` (tokoh, boss, efek per shot), `sets.ts` (latar dari lukisan map asli), `sprites.ts` (gambar game + gerak sayap/api), `overlay.tsx` (subtitle + label).
+- VO: `voice/voice.wav` (VO ketiga dari user, tidak dipercepat dan tidak dipotong, 162,93 detik). Waktu per kata: `voice/words.json`.
+- Alur: `src/videos/aqw/story.ts` (40 shot, kamera, guncangan, fokus), `cast.ts` (tokoh, boss, efek per shot), `sets.ts` (latar dari lukisan map asli), `sprites.ts` (gambar game + gerak sayap/api), `overlay.tsx` (subtitle + label).
 - Suara: `audio/film_audio.py` -> `audio/out/mix.wav` (perlu numpy + scipy). Cek level: `scripts/cek_suara.py`.
 
 ## Armor class
@@ -25,15 +25,21 @@
 ## Rambut (dilukis, `potongan()` di `cast.ts`)
 - Hero (Warrior dan Pyromancer, orang yang sama): jabrik perak. Lord Of Order: panjang belah tengah. ArchPaladin: pendek klimis. Legion Revenant: poni miring + kuncir.
 
-## Naskah v5 (menunggu VO)
-- `voice/naskah_v5.txt` (bersih), `voice/naskah_v5_tts.txt` (untuk Gemini 3.8 Flash TTS). Riset dan sumber: `RISET_ULTRA.md`. Video v2 masih memakai naskah lama dan rambut lama.
+## Naskah v5 (VO sudah ada, dipakai di versi 3)
+- `voice/naskah.txt` (yang dibaca VO), `voice/naskah_v5_tts.txt` (untuk Gemini 3.8 Flash TTS). Riset dan sumber: `RISET_ULTRA.md`.
 - Aturan Gemini 3.8 TTS: semua isi kotak teks dibaca, kecuali tag bunyi dan jeda seperti `<short pause>`, `<long pause>`. Emosi dan tempo ditulis pendek di kolom style. Style yang dipakai: `excited and energetic, like a hyped gaming YouTuber, at an unhurried, clear pace`.
 - User minta tempo pelan: jangan percepat VO ini.
+
+## Tambahan versi 3
+- Class DPS: Void Highlord (Ezrajal, Warden, Engineer) dan Chaos Avenger (Tyndarius, taunt bawaan = skill Flux). Armor, senjata, ikon skill dari AQW Wiki, dipotong `scripts/potong_v3.py` dan `scripts/potong_senjata.py`.
+- Neveya, Scroll of Enrage, dan ruang spellcraft juga dari AQW Wiki (`public/aqw/neveya.png`, `enrage.png`, `peta/spell.jpg`).
+- Efek di `cast.ts`: `lafal` (baca scroll), `bidik` (tanda target), `tarik` (garis taunt), `laser` (lembaran cahaya tebal), `silang` (tanda X). Papan tugas Tyndarius: `Papan` di `overlay.tsx`.
+- Suara: satu gain tetap untuk seluruh mix supaya VO tetap satu nada (-14,5 LUFS).
 
 ## Perintah
 - Lembar kontak cepat: `scripts/cek.sh <awalan> <tiap-n-frame>` atau `scripts/daftar.sh <awalan> "f,f,f;f,f,f"`.
 - Cek framing tanpa render: `node scripts/proyeksi.mjs <frame,...>`.
-- Render final: `scripts/final.sh tmp/final2 <folder-bundle> 3`, lalu gabungkan potongan dan mux dengan `audio/out/mix.wav`.
+- Render final: `scripts/final.sh tmp/final3 <folder-bundle> 3`, lalu gabungkan potongan dan mux dengan `audio/out/mix.wav`.
 - Tanpa GPU: WebGL `swangle`, sekitar 2 detik per frame per proses.
 
 ## Fakta (sumber: aqwwiki.wikidot.com, screenshot game user)
