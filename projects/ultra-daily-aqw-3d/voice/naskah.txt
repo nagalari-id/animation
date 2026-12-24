@@ -1,9 +1,59 @@
-Tiap hari kamu main AQW, tapi damage kamu masih segitu-segitu aja? Bisa jadi kamu ngelewatin empat boss ini. Namanya Ultra Daily!
-Beda sama Ultra Weekly, yang ini reset tiap hari, sekitar jam 11 atau 12 siang WIB. Pertarungannya lebih cepet, dan mekaniknya gampang dihafal.
-Pertama, Ultra Ezrajal. Hati-hati, dia punya Counter Attack. Semua damage kamu dipantulin balik! Jadi begitu dia ancang-ancang, stop mukul dulu sampai efeknya hilang.
-Kedua, Ultra Warden. Makin tipis darahnya, dia bakal ngeluarin gelombang yang bikin HP kamu sisa satu! Makanya, healer wajib siaga.
-Ketiga, Ultra Engineer. Selama dua drone-nya masih hidup, dia kebal! Hancurin Defense Drone dulu, baru Attack Drone. Ingat, Defense Drone juga punya Counter Attack.
-Kumpulin insignia dari tiga boss tadi buat bikin Exalted Apotheosis, senjata plus 51 persen damage ke semua monster!
-Keempat, Ultra Tyndarius. Hancurin orb kiri dulu, baru orb kanan, terus bosnya. Jangan sampai dua orb mati barengan! Hadiahnya, armor Infernal Flame Pyromancer. Damage naik 35 persen, plus bonus 25 persen Gold, XP, Rep, dan Class Points.
-Tim amannya: Lord of Order, ArchPaladin, Legion Revenant, sama satu DPS.
-Cukup 10 sampai 15 menit sehari, akun kamu bakal makin sakit! Dari empat boss ini, mana yang paling sering bikin tim kamu wipe? Tulis di komentar!
+Tiap hari kamu main AQW, tapi damage kamu masih segitu-segitu aja?!
+Bisa jadi, kamu ngelewatin empat boss ini!
+Namanya Ultra Daily!
+
+Reset-nya tiap hari, sekitar jam 11 atau 12 siang WIB!
+
+Sebelum masuk, siapin satu item wajib: Scroll of Enrage!
+Fungsinya buat taunt. Artinya, boss dipaksa nyerang kamu doang, selama 6 detik!
+Bikinnya di map spellcraft, pakai Zealous Ink.
+
+Nah, tim dasarnya empat orang!
+Lord of Order, buat buff!
+ArchPaladin, buat heal!
+Legion Revenant, buat taunt!
+Dan satu DPS, misalnya Void Highlord!
+
+Pertama! Ultra Ezrajal!
+Awas Counter Attack-nya! Selama 6 detik, semua damage kamu dipantulin balik!
+Begitu dia ancang-ancang, langsung pencet Escape, biar kamu berhenti mukul!
+Lanjut lagi, pas efeknya hilang.
+
+Kedua! Ultra Warden!
+Tiap darahnya turun 5 persen, dia ngeluarin gelombang yang bikin HP kamu sisa satu!
+Makanya, Legion Revenant harus terus pakai Scroll of Enrage, biar gelombangnya ketarik ke dia!
+Siapin taunt lagi, pas darahnya sisa 30 persen. Di situ, dia ngamuk!
+
+Ketiga! Ultra Engineer!
+Pas masuk ruangan, jangan langsung maju! Bisa mati sekali tembak!
+Selama drone-nya masih hidup, dia kebal!
+Hancurin Defense Drone dulu, baru Attack Drone, terus bosnya!
+Ingat, Defense Drone juga punya Counter Attack!
+Tiap 45 detik, dia nembak laser raksasa! Damage-nya dibagi ke semua pemain.
+Jadi, makin banyak yang hidup, makin aman!
+
+Kumpulin insignia dari tiga boss tadi, buat bikin Exalted Apotheosis!
+Senjata plus 51 persen damage, ke semua monster! Gila, kan?!
+
+Keempat, yang paling butuh kerja sama! Ultra Tyndarius!
+Dia ditemenin dua orb api! Makin lama orb-nya hidup, makin sakit, dan makin keras!
+Kuncinya, bagi tugas!
+ArchPaladin masuk duluan, dan taunt Tyndarius!
+Legion Revenant, taunt orb kiri!
+DPS, taunt orb kanan! Di sini, Chaos Avenger cocok banget, karena udah punya taunt bawaan!
+Lord of Order nggak usah taunt. Cukup buff tim, sambil mukul bosnya!
+
+Urutannya: orb kiri, orb kanan, baru bosnya!
+Orb bakal hidup lagi, setelah 30 detik.
+Jadi, jangan sampai dua orb mati barengan! Nanti munculnya juga barengan!
+Ulangi terus, sampai Tyndarius tumbang!
+
+Hadiahnya, armor Infernal Flame Pyromancer!
+Damage naik 35 persen!
+Plus bonus 25 persen Gold, XP, Rep, dan Class Points!
+
+Kalau timnya udah kompak, satu boss cuma hitungan menit!
+Dan akun kamu, bakal makin sakit!
+
+Dari empat boss ini, mana yang paling sering bikin tim kamu mati?
+Tulis di komentar!
