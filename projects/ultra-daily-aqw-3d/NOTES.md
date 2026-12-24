@@ -22,3 +22,8 @@
 - Ezrajal: ancang-ancang lalu Counter Attack. Warden: Celestial Shockwaves menyisakan HP 1. Engineer: kebal selama dua drone hidup, Defense Drone punya Counter Attack.
 - Exalted Apotheosis: +51% damage ke semua monster. Infernal Flame Pyromancer: +35% damage, +25% gold/XP/rep/class points.
 - Tidak dikonfirmasi wiki (dari draf user): urutan drone, urutan orb kiri lalu kanan, durasi 10-15 menit.
+
+## Hasil akhir
+- `out/UltraDaily_AQW_3D.mp4` (127 MB, crf 15) dan `out/UltraDaily_AQW_3D_kirim.mp4` (75 MB, crf 19, untuk diunggah). 1080x1920, 30 fps, 2548 frame, 84,93 s.
+- Cek: `scripts/cek_frame.py` (0 kedip, 0 hitam, 0 beku, sambungan mulus), mix -14,4 LUFS / -1,5 dBTP. Lompatan di f252, 938, 949, 963 memang disengaja (kilat judul, pukulan ke Warden).
+- Gabung potongan: `scripts/gabung.sh tmp/final out/<nama>.mp4`.
