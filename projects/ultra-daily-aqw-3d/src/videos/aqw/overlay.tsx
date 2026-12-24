@@ -84,7 +84,7 @@ const Langkah: React.FC<{ on: number; n: number; s: string; c: string }> = ({ on
   <div style={{ display: "flex", alignItems: "center", gap: 10, background: on > 0 ? c : "#4a3a44", opacity: on > 0 ? 1 : 0.78, border: "7px solid #1a1016", borderRadius: 26, padding: "8px 22px 10px 14px", transform: `scale(${1 + 0.1 * Math.sin(clamp01(on) * Math.PI)})`, boxShadow: "0 7px 0 rgba(20,8,14,.45)" }}>
     <span style={{ width: 58, height: 58, borderRadius: 30, background: "#fff", color: "#1a1016", fontFamily: F1, fontSize: 44, display: "flex", alignItems: "center", justifyContent: "center" }}>{n}</span><span style={{ fontFamily: F1, fontSize: 44, color: "#fff", whiteSpace: "nowrap", ...garis(8) }}>{s}</span></div>
 );
-const TIM: [number, number, string, [string, string]][] = [[73.74, 74.7, "LORD OF ORDER", ["#ffffff", "#8fc0ff"]], [74.72, 75.46, "ARCHPALADIN", EMAS], [75.48, 76.42, "LEGION REVENANT", ["#efe0ff", "#a66cff"]], [76.46, 77.5, "1 DPS", ["#ffe2b8", "#ff7a2a"]]];
+const TIM: [number, number, string, [string, string]][] = [[73.74, 74.7, "LORD OF ORDER", ["#fff3da", "#e0a050"]], [74.72, 75.46, "ARCHPALADIN", EMAS], [75.48, 76.42, "LEGION REVENANT", ["#e2f3ff", "#3f9dff"]], [76.46, 77.5, "1 DPS", ["#ffe2b8", "#ff7a2a"]]];
 
 export const Overlay: React.FC = () => {
   const t = useF() / FPS;

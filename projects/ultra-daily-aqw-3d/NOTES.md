@@ -5,6 +5,12 @@
 - Alur: `src/videos/aqw/story.ts` (26 shot, kamera, guncangan, fokus), `cast.ts` (tokoh, boss, efek per shot), `sets.ts` (6 arena), `sprites.ts` (gambar game + gerak sayap/api), `overlay.tsx` (subtitle + label).
 - Suara: `audio/film_audio.py` -> `audio/out/mix.wav` (perlu numpy + scipy). Cek level: `scripts/cek_suara.py`.
 
+## Armor class
+- Gambar asli dari AQW Wiki: Lord Of Order (i.imgur.com/6I5Gum8.png), ArchPaladin (0 AC) (lqq9RWF.png), Legion Revenant (dF9m16T.png). Infernal Flame Pyromancer dari screenshot user.
+- Diperbesar 4x (`scripts/perbesar_gambar.py`, model garis anime ONNX), dipotong jadi badan/lengan/kaki (`scripts/potong_armor.py`) -> `public/aqw/kelas/*.png` + `src/videos/aqw/kelas.json` (titik sendi).
+- Digerakkan sebagai wayang oleh `bodyArmor` di `toon.ts`: sudut lengan `naik: [depan, belakang]`, jubah melambai, kepala stickman.
+- Healer = Lord Of Order (skill Ordinance menyembuhkan 7 teman setim). DPS = Infernal Flame Pyromancer + Exalted Apotheosis.
+
 ## Perintah
 - Lembar kontak cepat: `scripts/cek.sh <awalan> <tiap-n-frame>` atau `scripts/daftar.sh <awalan> "f,f,f;f,f,f"`.
 - Cek framing tanpa render: `node scripts/proyeksi.mjs <frame,...>`.

@@ -71,7 +71,7 @@ export const WD: V3 = [1.1, 1.0, -3.2], HERO_W: V3 = [-0.95, 0, 1.0], HEAL_W: V3
 export const EN: V3 = [1.55, 0.35, -4.4], HERO_S: V3 = [-1.55, 0, 1.1], DRONE_D: V3 = [0.25, 2.0, -0.7], DRONE_A: V3 = [-1.35, 3.1, -3.6];
 export const TY: V3 = [0, -0.35, -7.5], ORB_L: V3 = [-3.75, 3.7, -5.6], ORB_R: V3 = [3.75, 3.7, -5.6], HERO_L: V3 = [-0.9, 0, 1.2];
 export const BOSS4: { n: string; p: V3; h: number }[] = [
-  { n: "ezrajal", p: [-1.75, 0.55, -1.6], h: 4.1 }, { n: "warden", p: [1.85, 0.8, -1.4], h: 3.5 },
+  { n: "ezrajal", p: [-1.75, 0.55, -1.6], h: 4.1 }, { n: "warden", p: [1.85, 1.05, -1.4], h: 3.5 },
   { n: "engineer", p: [-1.9, 4.35, -4.4], h: 4.6 }, { n: "tyndarius", p: [1.95, 4.2, -4.6], h: 4.7 },
 ];
 /** kedalaman tokoh di depan empat boss */
@@ -113,8 +113,8 @@ const D_ = (f: number, f0: number, pos: V3, look: V3, rate = 0.0016, rest: Parti
 const CAMS: Record<number, Key[]> = {
   1: [
     { f: 0, s: (f) => D_(f, 0, [0.6, 1.7, 8.6], [-0.05, 1.0, 0], 0.0022, { fov: 40, roll: -0.02 }) },
-    { f: 47, cut: true, s: (f) => D_(f, 47, [1.9, 1.4, 6.2], [-0.1, 1.15, 0], 0.0022, { fov: 40, roll: 0.03 }) },     // "damage"
-    { f: 76, cut: true, s: (f) => D_(f, 76, [-0.75, 1.75, 3.5], [-1.0, 1.35, 0.2], 0.0022, { fov: 40, roll: -0.03 }, 0.006) }, // "segitu-segitu aja"
+    { f: 47, cut: true, s: (f) => D_(f, 47, [1.6, 1.4, 7.0], [0.0, 1.15, 0], 0.0022, { fov: 40, roll: 0.03 }) },     // "damage"
+    { f: 76, cut: true, s: (f) => D_(f, 76, [-0.8, 1.75, 4.0], [-1.02, 1.42, 0.2], 0.0022, { fov: 40, roll: -0.03 }, 0.006) }, // "segitu-segitu aja"
   ],
   2: [{ f: 131, s: (f) => D_(f, 131, [0.2, 2.6, 13.4], [0, 2.85, -2], 0.0024, { fov: 48 }) }],
   3: [{ f: 241, s: (f) => D_(f, 241, [0, 2.2, 12.0], [0, 3.0, -2], 0.0022, { fov: 50 }, 0.004) }],

@@ -5,7 +5,8 @@ import { staticFile } from "remotion";
 import { NOINK } from "./ink";
 import { Pen } from "./toon";
 
-export const NAMA = ["ezrajal", "warden", "engineer", "tyndarius", "orb", "pyromancer", "apotheosis", "meriam"] as const;
+export const NAMA = ["ezrajal", "warden", "engineer", "tyndarius", "orb", "pyromancer", "apotheosis", "meriam",
+  ...["loo", "ap", "lr", "pyro"].flatMap((k) => ["badan", "lengan", "kaki"].map((b) => `kelas/${k}_${b}`))];
 export const IMG: Record<string, THREE.Texture> = {};
 export const ASP: Record<string, number> = {};
 export const muatAset = async () => {
