@@ -22,6 +22,12 @@
 - Pemain: armor Warrior + Default Sword, lalu Exalted Apotheosis. Lord Of Order: Lord of Order Polearm. ArchPaladin: Blinding Light of Destiny (Axe). Legion Revenant: Blade of the Loyal Legion Warrior.
 - Monster latihan di Battleon: Frogzard. Ikon skill class (`public/aqw/ikon/`) dari halaman class di wiki.
 
+## Rambut (dilukis, `potongan()` di `cast.ts`)
+- Hero (Warrior dan Pyromancer, orang yang sama): jabrik perak. Lord Of Order: panjang belah tengah. ArchPaladin: pendek klimis. Legion Revenant: poni miring + kuncir.
+
+## Naskah v3 (menunggu VO)
+- `voice/naskah_v3.txt` (bersih), `voice/naskah_v3_tts.txt` (dengan tag ekspresi). Riset dan sumber: `RISET_ULTRA.md`. Video v2 masih memakai naskah lama dan rambut lama.
+
 ## Perintah
 - Lembar kontak cepat: `scripts/cek.sh <awalan> <tiap-n-frame>` atau `scripts/daftar.sh <awalan> "f,f,f;f,f,f"`.
 - Cek framing tanpa render: `node scripts/proyeksi.mjs <frame,...>`.

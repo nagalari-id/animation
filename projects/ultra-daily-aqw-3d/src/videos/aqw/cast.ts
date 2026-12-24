@@ -194,13 +194,44 @@ const rambut = (col: string, tua: string) => (p: Pen, k: Gear) => {
   p.shadedFill(L, col, tua, -0.7, 60 * k.u, 0.4); p.poly(L, null, 4.4 * k.u);
   for (const [a, b, c, d] of [[-34, -54, -30, -34], [-8, -66, -4, -42], [22, -62, 18, -40], [46, -44, 40, -26]]) p.stroke([u_(k, a, b), u_(k, c, d)], 2.4 * k.u, tua);
 };
+/** garis tertutup halus lewat titik-titik; titik bertanda 1 tetap runcing */
+type Tk = [number, number, 1?];
+const halus = (k: Gear, T: Tk[]): [number, number][] => {
+  const n = T.length, O: [number, number][] = [], tg = (i: number, d: 0 | 1) => (T[i][2] ? 0 : ((T[(i + 1) % n][d] as number) - (T[(i + n - 1) % n][d] as number)) * 0.5);
+  for (let i = 0; i < n; i++) { const a = T[i], j = (i + 1) % n, b = T[j]; for (let m = 0; m < 8; m++) { const h = m / 8, h2 = h * h, h3 = h2 * h, f = (d: 0 | 1) => (2 * h3 - 3 * h2 + 1) * a[d] + (h3 - 2 * h2 + h) * tg(i, d) + (3 * h2 - 2 * h3) * b[d] + (h3 - h2) * tg(j, d); O.push(u_(k, f(0), f(1))); } }
+  return O;
+};
+type Gaya = { depan: Tk[]; belakang?: Tk[]; helai: number[][]; helaiB?: number[][]; ikat?: [number, number, string] };
+const potongan = (col: string, tua: string, g: Gaya): Pick<Outfit, "kepala" | "belakang"> => {
+  const cat = (p: Pen, k: Gear, T: Tk[], c: string, H: number[][] = []) => { const L = halus(k, T); p.shadedFill(L, c, tua, -0.7, 60 * k.u, 0.4); p.poly(L, null, 4.4 * k.u); for (const [a, b, c1, d, e, f] of H) p.stroke([u_(k, a, b), u_(k, c1, d), u_(k, e, f)], 2.4 * k.u, tua); };
+  return { kepala: (p, k) => cat(p, k, g.depan, col, g.helai), belakang: g.belakang && ((p, k) => { cat(p, k, g.belakang!, col, g.helaiB); if (g.ikat) { const [x, y, c] = g.ikat; p.stroke([u_(k, x - 7, y - 5), u_(k, x + 7, y + 5)], 9 * k.u, c); } }) };
+};
+// Lord Of Order: panjang belah tengah, jatuh ke bahu
+const PANJANG: Gaya = {
+  belakang: [[-30, -62], [-60, -40], [-70, 0], [-72, 40], [-80, 84], [-62, 78, 1], [-60, 98, 1], [-42, 76], [-20, 60], [20, 60], [42, 76], [60, 98, 1], [62, 78, 1], [80, 84], [72, 40], [70, 0], [60, -40], [30, -62]],
+  helaiB: [[-66, 10, -66, 40, -70, 70], [66, 10, 66, 40, 70, 70]],
+  depan: [[0, -66], [-30, -66], [-54, -44], [-63, -8], [-62, 26], [-54, 48, 1], [-50, 20], [-44, -6], [-24, -24], [0, -44, 1], [24, -24], [44, -6], [50, 20], [54, 48, 1], [62, 26], [63, -8], [54, -44], [30, -66]],
+  helai: [[-10, -56, -34, -42, -52, -12], [10, -56, 34, -42, 52, -12], [-24, -58, -46, -38, -57, 2], [24, -58, 46, -38, 57, 2]],
+};
+// ArchPaladin: pendek rapi, disisir naik ke samping
+const KLIMIS: Gaya = {
+  depan: [[-51, 12, 1], [-58, -10], [-54, -34], [-40, -54], [-14, -70], [20, -80], [50, -74], [66, -56, 1], [58, -50], [56, -30], [56, -8], [51, 12, 1], [45, -12], [38, -30], [14, -30], [-14, -26], [-34, -20], [-45, -8]],
+  helai: [[-36, -34, -8, -52, 34, -62], [-24, -30, 6, -42, 46, -50], [-44, -34, -26, -52, 0, -62]],
+};
+// Legion Revenant: poni miring menutup sebelah mata, kuncir panjang di belakang
+const PONI: Gaya = {
+  belakang: [[-34, -40], [-62, -44], [-88, -20], [-96, 24], [-88, 70], [-96, 104, 1], [-72, 82], [-62, 44], [-58, 10], [-40, -8]],
+  helaiB: [[-66, -28, -82, 6, -80, 60], [-54, -16, -70, 14, -72, 50]], ikat: [-56, -30, "#4fb4ff"],
+  depan: [[-52, 14, 1], [-60, -12], [-54, -42], [-28, -66], [6, -74], [36, -64], [56, -40], [62, -8], [58, 16], [50, 34, 1], [44, 18], [26, 11, 1], [18, -2], [-2, -12, 1], [-8, -16], [-30, -16, 1], [-38, -18], [-46, -4]],
+  helai: [[-22, -52, 10, -34, 34, 10], [-4, -60, 30, -40, 48, 8], [-38, -46, -20, -34, 4, -18]],
+};
 // armor asli dari AQW Wiki (Warrior untuk hero di awal, lalu Lord Of Order, ArchPaladin (0 AC), Legion Revenant, Infernal Flame Pyromancer), dipasang ke stickman
 const armor = (n: "warrior" | "loo" | "ap" | "lr" | "pyro", pundak: number[][], kain: boolean, celana?: [string, number]): Armor => ({ ...(KELAS[n] as unknown as Omit<Armor, "gambar" | "pundak">), pundak, kain, celana, gambar: (b) => IMGEL(`kelas/${n}_${b}`) });
-const kelasOutfit = (a: Armor, skin: string, kepala: Outfit["kepala"]): Outfit => ({ jacket: "#444", pants: "#444", boots: "#444", skin, kepala, armor: a });
+const kelasOutfit = (a: Armor, skin: string, r: Outfit["kepala"] | Pick<Outfit, "kepala" | "belakang">): Outfit => ({ jacket: "#444", pants: "#444", boots: "#444", skin, ...(typeof r === "function" ? { kepala: r } : r), armor: a });
 const HERO = kelasOutfit(armor("warrior", [[107, 9], [92, 62], [113, 57], [128, 69], [146, 110], [144, 154], [113, 164], [60, 169], [45, 152], [27, 158], [25, 128], [36, 80], [62, 66], [76, 40]], false), SKINS[0], rambut("#dfe4ee", "#97a1b8"));
-const LOO = kelasOutfit(armor("loo", [[30, 230], [60, 100], [95, 0], [180, 70], [200, 150], [176, 196], [146, 210], [110, 212], [75, 214]], true), SKINS[0], rambut("#f3dc9a", "#c79f52"));
-const AP = kelasOutfit(armor("ap", [[0, 190], [0, 0], [150, 0], [150, 90], [141, 166], [118, 166], [104, 171], [100, 188]], false), SKINS[1], rambut("#7a4a2c", "#4a2a18"));
-const LR = kelasOutfit(armor("lr", [[50, 178], [60, 60], [184, 60], [172, 120], [176, 150], [158, 164], [146, 157], [122, 160], [96, 164]], true, ["#12141f", 54]), "#e6cdb6", rambut("#2f3752", "#161a2c"));
+const LOO = kelasOutfit(armor("loo", [[30, 230], [60, 100], [95, 0], [180, 70], [200, 150], [176, 196], [146, 210], [110, 212], [75, 214]], true), SKINS[0], potongan("#f3dc9a", "#c79f52", PANJANG));
+const AP = kelasOutfit(armor("ap", [[0, 190], [0, 0], [150, 0], [150, 90], [141, 166], [118, 166], [104, 171], [100, 188]], false), SKINS[1], potongan("#7a4a2c", "#4a2a18", KLIMIS));
+const LR = kelasOutfit(armor("lr", [[50, 178], [60, 60], [184, 60], [172, 120], [176, 150], [158, 164], [146, 157], [122, 160], [96, 164]], true, ["#12141f", 54]), "#e6cdb6", potongan("#3d4a78", "#1b2140", PONI));
 const PYROMAN = kelasOutfit(armor("pyro", [[100, 214], [100, 60], [250, 60], [275, 120], [262, 200], [250, 246], [218, 274], [196, 236], [180, 216], [150, 200], [122, 217]], true, ["#4d1212", 84]), SKINS[0], rambut("#dfe4ee", "#97a1b8"));
 
 // ---------------- lukisan efek ----------------
