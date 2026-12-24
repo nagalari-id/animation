@@ -200,3 +200,26 @@ def arena_b(c, t, o):
 
 
 DN.SET["arena"] = (arena_b, lambda c, t, o: None)
+
+
+# ------------------------------------------------------------------ penyesuaian mesin (hanya untuk proyek ini)
+import adegan as AD
+import film as FM
+import tokoh as TK
+
+TK.POSE["hunus"] = TK._P((46, -112, "m"), (112, 14, "f"))      # pedang terhunus di samping kepala
+
+
+def _bawa(self, c, st, hands, bawa, t):
+    """Mesin asli menganggap posisi tangan = piksel layar, padahal koordinat dunia -> benda tergambar di luar layar."""
+    b = {"jenis": bawa} if isinstance(bawa, str) else bawa
+    s = st["s"] * self.tk.p["skala"]
+    x, y = hands["L" if b.get("tangan") == "kiri" else "R"]["pos"]
+    BD.gambar(c, b["jenis"], x, y, s * b.get("skala", 1.0), b.get("rot", 0) * st["flip"], t)
+    if b["jenis"] == "pedang":
+        c.ell(x, y, 17 * s, 17 * s, PUTIH, 4 * s)
+
+
+AD.Aktor._bawa = _bawa
+_eb = FM.e_back
+FM.e_back = lambda p, s=1.70158: 0.0 if s == 3 else _eb(p, s)   # kata aktif subtitle tidak membesar (menabrak kata sebelah)

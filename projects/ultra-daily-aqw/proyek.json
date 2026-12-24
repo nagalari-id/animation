@@ -5,7 +5,7 @@
   1920
  ],
  "fps": 30,
- "vo": null,
+ "vo": "input/vo.wav",
  "musik": "auto",
  "mood_musik": "semangat",
  "subtitle": true,
@@ -78,17 +78,18 @@
       {
        "kata": "Mau dapet",
        "geser": 0.5,
-       "pose": "ide",
+       "pose": "hunus",
        "ekspresi": "terpana",
        "bawa": {
         "jenis": "pedang",
         "tangan": "kanan",
-        "rot": 14
+        "rot": 16,
+        "skala": 1.1
        }
       },
       {
        "kata": "armor boost",
-       "pose": "sorak",
+       "pose": "hunus",
        "ekspresi": "semangat"
       },
       {
@@ -100,7 +101,7 @@
       },
       {
        "kata": "Kuncinya",
-       "pose": "ide",
+       "pose": "hunus",
        "ekspresi": "semangat"
       }
      ]
@@ -347,7 +348,8 @@
       }
      }
     ]
-   }
+   },
+   "mulai": 9.87
   },
   {
    "latar": "taman",
@@ -388,7 +390,8 @@
      "bawa": {
       "jenis": "pedang",
       "tangan": "kanan",
-      "rot": 14
+      "rot": 16,
+      "skala": 1.1
      }
     },
     {
@@ -453,7 +456,7 @@
       }
      },
      {
-      "jenis": "pan",
+      "jenis": "pindah",
       "kata": "cocok banget",
       "dur": 0.9,
       "ke": {
@@ -463,7 +466,8 @@
       }
      }
     ]
-   }
+   },
+   "mulai": 15.81
   },
   {
    "tipe": "komik",
@@ -587,7 +591,8 @@
       "gerak": []
      }
     }
-   ]
+   ],
+   "mulai": 21.69
   },
   {
    "latar": "arena",
@@ -604,7 +609,7 @@
     {
      "id": "raka",
      "x": -230,
-     "pose": "kepal",
+     "pose": "hunus",
      "ekspresi": "semangat",
      "hadap": "kanan",
      "aksi": [
@@ -624,7 +629,8 @@
      "bawa": {
       "jenis": "pedang",
       "tangan": "kanan",
-      "rot": 14
+      "rot": 16,
+      "skala": 1.1
      }
     }
    ],
@@ -709,7 +715,8 @@
       }
      }
     ]
-   }
+   },
+   "mulai": 24.21
   },
   {
    "latar": "arena",
@@ -726,7 +733,7 @@
     {
      "id": "raka",
      "x": -290,
-     "pose": "kepal",
+     "pose": "hunus",
      "ekspresi": "marah",
      "hadap": "kanan",
      "aksi": [
@@ -867,7 +874,8 @@
       }
      }
     ]
-   }
+   },
+   "mulai": 28.13
   },
   {
    "latar": "arena",
@@ -890,19 +898,20 @@
      "aksi": [
       {
        "kata": "dua drone",
-       "pose": "tunjuk_atas",
+       "pose": "hunus",
        "ekspresi": "kaget"
       },
       {
        "kata": "beresin",
-       "pose": "ide",
+       "pose": "hunus",
        "ekspresi": "semangat"
       }
      ],
      "bawa": {
       "jenis": "pedang",
       "tangan": "kanan",
-      "rot": 14
+      "rot": 16,
+      "skala": 1.1
      }
     }
    ],
@@ -973,17 +982,17 @@
       }
      },
      {
-      "jenis": "crane",
+      "jenis": "pindah",
       "kata": "dua drone",
       "dur": 0.7,
       "ke": {
-       "x": 90,
-       "y": -500,
-       "z": 1.08
+       "x": 30,
+       "y": -430,
+       "z": 0.95
       }
      },
      {
-      "jenis": "pan",
+      "jenis": "pindah",
       "kata": "beresin",
       "dur": 0.8,
       "ke": {
@@ -998,7 +1007,8 @@
       "kuat": 0.12
      }
     ]
-   }
+   },
+   "mulai": 32.93
   },
   {
    "latar": "polos",
@@ -1028,12 +1038,13 @@
       },
       {
        "kata": "Exalted",
-       "pose": "ide",
+       "pose": "hunus",
        "ekspresi": "bangga",
        "bawa": {
         "jenis": "pedang",
         "tangan": "kanan",
-        "rot": 0
+        "rot": 16,
+        "skala": 1.1
        },
        "efek": "kilau",
        "efek_dur": 1.5
@@ -1107,7 +1118,7 @@
      "gaya": "seru",
      "posisi": [
       0.5,
-      0.2
+      0.22
      ],
      "ukuran": 110,
      "kata": "51 persen",
@@ -1118,7 +1129,7 @@
      "gaya": "seru",
      "posisi": [
       0.5,
-      0.2
+      0.22
      ],
      "ukuran": 110,
      "warna": "hijau",
@@ -1188,7 +1199,8 @@
       }
      }
     ]
-   }
+   },
+   "mulai": 37.09
   },
   {
    "latar": "arena",
@@ -1205,25 +1217,26 @@
     {
      "id": "raka",
      "x": -230,
-     "pose": "kepal",
+     "pose": "hunus",
      "ekspresi": "marah",
      "hadap": "kanan",
      "aksi": [
       {
        "kata": "Dari sini",
-       "pose": "ide",
+       "pose": "hunus",
        "ekspresi": "semangat"
       },
       {
        "kata": "Infernal",
-       "pose": "sorak",
+       "pose": "hunus",
        "ekspresi": "terpana"
       }
      ],
      "bawa": {
       "jenis": "pedang",
       "tangan": "kanan",
-      "rot": 14
+      "rot": 16,
+      "skala": 1.1
      }
     }
    ],
@@ -1295,7 +1308,8 @@
       }
      }
     ]
-   }
+   },
+   "mulai": 45.173
   },
   {
    "latar": "arena",
@@ -1323,7 +1337,7 @@
       },
       {
        "kata": "35 persen",
-       "pose": "kepal",
+       "pose": "hunus",
        "ekspresi": "marah"
       },
       {
@@ -1452,7 +1466,8 @@
       "dur": 0.5
      }
     ]
-   }
+   },
+   "mulai": 50.63
   },
   {
    "latar": "arena",
@@ -1501,7 +1516,7 @@
       {
        "kata": "inget tiga",
        "ekspresi": "semangat",
-       "pose": "kepal"
+       "pose": "hunus"
       }
      ],
      "skala": 0.8
@@ -1586,11 +1601,14 @@
       }
      }
     ]
-   }
+   },
+   "mulai": 56.31
   },
   {
-   "latar": "lapangan",
-   "waktu": "siang",
+   "latar": "arena",
+   "opsi": {
+    "tema": "hijau"
+   },
    "musik": "semangat",
    "transisi": {
     "jenis": "whip",
@@ -1610,12 +1628,7 @@
        "pose": "sorak"
       }
      ],
-     "skala": 0.68,
-     "masuk": {
-      "dari": "pop",
-      "kata": "Lord",
-      "t": 0
-     }
+     "skala": 0.68
     },
     {
      "id": "ap",
@@ -1645,8 +1658,8 @@
     },
     {
      "id": "raka",
-     "x": 315,
-     "pose": "ide",
+     "x": 300,
+     "pose": "hunus",
      "ekspresi": "semangat",
      "hadap": "depan",
      "aksi": [],
@@ -1654,7 +1667,8 @@
      "bawa": {
       "jenis": "pedang",
       "tangan": "kanan",
-      "rot": 14
+      "rot": 16,
+      "skala": 1.1
      }
     }
    ],
@@ -1693,7 +1707,9 @@
      "ukuran": 92,
      "warna": "putih",
      "kata": "ArchPaladin",
-     "sampai": 0
+     "sampai": {
+      "kata": "Legion"
+     }
     },
     {
      "isi": "LEGION REVENANT",
@@ -1738,7 +1754,7 @@
       }
      },
      {
-      "jenis": "pan",
+      "jenis": "pindah",
       "kata": "ArchPaladin",
       "dur": 0.4,
       "ke": {
@@ -1748,7 +1764,7 @@
       }
      },
      {
-      "jenis": "pan",
+      "jenis": "pindah",
       "kata": "Legion",
       "dur": 0.4,
       "ke": {
@@ -1762,9 +1778,9 @@
       "kata": "ditambah",
       "dur": 0.8,
       "ke": {
-       "x": 0,
+       "x": 15,
        "y": -280,
-       "z": 0.95
+       "z": 0.88
       }
      },
      {
@@ -1773,7 +1789,8 @@
       "kuat": 0.1
      }
     ]
-   }
+   },
+   "mulai": 59.47
   },
   {
    "latar": "arena",
@@ -1790,25 +1807,25 @@
     {
      "id": "raka",
      "x": -230,
-     "pose": "kepal",
+     "pose": "hunus",
      "ekspresi": "marah",
      "hadap": "kanan",
      "aksi": [
       {
        "kata": "lawan",
-       "pose": "ide",
+       "pose": "hunus",
        "ekspresi": "semangat"
       },
       {
        "kata": "Engineer",
-       "pose": "kepal",
+       "pose": "hunus",
        "ekspresi": "marah"
       },
       {
        "kata": "langsung berhenti",
        "pose": "kaget",
        "ekspresi": "kaget",
-       "bawa": null
+       "bawa": false
       },
       {
        "kata": "Counter",
@@ -1821,7 +1838,8 @@
      "bawa": {
       "jenis": "pedang",
       "tangan": "kanan",
-      "rot": 14
+      "rot": 16,
+      "skala": 1.1
      }
     }
    ],
@@ -1833,14 +1851,6 @@
      "skala": 1.2,
      "lapis": "belakang",
      "t": 0
-    },
-    {
-     "jenis": "silang",
-     "x": -230,
-     "y": -640,
-     "skala": 1.8,
-     "kata": "berhenti",
-     "sampai_kata": "muncul"
     }
    ],
    "teks": [
@@ -1876,7 +1886,7 @@
       0.22
      ],
      "ukuran": 92,
-     "warna": "merah",
+     "warna": "kuning",
      "kata": "Counter",
      "sampai": 99
     }
@@ -1942,7 +1952,8 @@
       "kuat": 0.15
      }
     ]
-   }
+   },
+   "mulai": 65.83
   },
   {
    "latar": "arena",
@@ -2063,18 +2074,18 @@
       "dur": 0.6,
       "ke": {
        "x": 20,
-       "y": -520,
-       "z": 1.3
+       "y": -420,
+       "z": 0.98
       }
      },
      {
-      "jenis": "pan",
+      "jenis": "pindah",
       "kata": "baru Attack",
       "dur": 0.5,
       "ke": {
-       "x": 230,
-       "y": -520,
-       "z": 1.3
+       "x": 110,
+       "y": -450,
+       "z": 1.12
       }
      },
      {
@@ -2089,7 +2100,8 @@
       }
      }
     ]
-   }
+   },
+   "mulai": 70.71
   },
   {
    "latar": "arena",
@@ -2158,7 +2170,10 @@
      "y": -330,
      "skala": 1.7,
      "kata": "kiri",
-     "geser": 0.4
+     "geser": 0.4,
+     "sampai": {
+      "kata": "jangan bunuh"
+     }
     },
     {
      "jenis": "centang",
@@ -2167,7 +2182,9 @@
      "skala": 1.7,
      "kata": "kanan",
      "geser": 0.4,
-     "sampai": 99
+     "sampai": {
+      "kata": "jangan bunuh"
+     }
     }
    ],
    "teks": [
@@ -2235,7 +2252,7 @@
       }
      },
      {
-      "jenis": "pan",
+      "jenis": "pindah",
       "kata": "orb kiri",
       "dur": 0.5,
       "ke": {
@@ -2245,7 +2262,7 @@
       }
      },
      {
-      "jenis": "pan",
+      "jenis": "pindah",
       "kata": "orb kanan",
       "dur": 0.5,
       "ke": {
@@ -2271,7 +2288,8 @@
       "dur": 0.5
      }
     ]
-   }
+   },
+   "mulai": 75.35
   },
   {
    "latar": "padang",
@@ -2298,7 +2316,7 @@
       },
       {
        "kata": "progres",
-       "pose": "ide",
+       "pose": "hunus",
        "ekspresi": "tertawa",
        "hadap": "depan",
        "efek": "kilau",
@@ -2308,7 +2326,8 @@
      "bawa": {
       "jenis": "pedang",
       "tangan": "kanan",
-      "rot": 14
+      "rot": 16,
+      "skala": 1.1
      }
     }
    ],
@@ -2365,7 +2384,8 @@
       "kuat": 0.14
      }
     ]
-   }
+   },
+   "mulai": 79.69
   },
   {
    "latar": "taman",
@@ -2463,7 +2483,7 @@
      }
     ]
    },
-   "durasi": 6.2
+   "mulai": 83.75
   }
  ]
 }
