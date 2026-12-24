@@ -1,6 +1,6 @@
 // Lapisan 2D yang tajam di atas dunia 3D: subtitle per kata + label penting (nama boss, map, urutan, bonus).
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import kata from "../../../voice/words.json";
 import { useF } from "./frame";
 import { FPS, clamp01, smooth, pop, lin } from "./story";
@@ -84,6 +84,8 @@ const Langkah: React.FC<{ on: number; n: number; s: string; c: string }> = ({ on
   <div style={{ display: "flex", alignItems: "center", gap: 10, background: on > 0 ? c : "#4a3a44", opacity: on > 0 ? 1 : 0.78, border: "7px solid #1a1016", borderRadius: 26, padding: "8px 22px 10px 14px", transform: `scale(${1 + 0.1 * Math.sin(clamp01(on) * Math.PI)})`, boxShadow: "0 7px 0 rgba(20,8,14,.45)" }}>
     <span style={{ width: 58, height: 58, borderRadius: 30, background: "#fff", color: "#1a1016", fontFamily: F1, fontSize: 44, display: "flex", alignItems: "center", justifyContent: "center" }}>{n}</span><span style={{ fontFamily: F1, fontSize: 44, color: "#fff", whiteSpace: "nowrap", ...garis(8) }}>{s}</span></div>
 );
+/** ikon skill asli tiap class (AQW Wiki) */
+const SKILL: Record<string, string[]> = { "LORD OF ORDER": ["LoO1", "LoO2", "LoO3", "LoO4"], ARCHPALADIN: ["Skill218", "Skill219", "Skill220", "Skill221"], "LEGION REVENANT": ["LRA1", "LRA2", "LRA3", "LRA4"] };
 const TIM: [number, number, string, [string, string]][] = [[73.74, 74.7, "LORD OF ORDER", ["#fff3da", "#e0a050"]], [74.72, 75.46, "ARCHPALADIN", EMAS], [75.48, 76.42, "LEGION REVENANT", ["#e2f3ff", "#3f9dff"]], [76.46, 77.5, "1 DPS", ["#ffe2b8", "#ff7a2a"]]];
 
 export const Overlay: React.FC = () => {
@@ -105,7 +107,7 @@ export const Overlay: React.FC = () => {
       <Muncul t={t} a={41.76} b={42.74} y={225} getar={26}><Besar s="KEBAL!" px={230} g={BIRU} st={0.13} /></Muncul>
       <Muncul t={t} a={42.84} b={45.2} y={235}><div style={{ display: "flex", gap: 18 }}><Langkah on={1} n={1} s="DEFENSE" c="#d8322c" /><Langkah on={clamp01((t - 44.1) / 0.25)} n={2} s="ATTACK" c="#2f6fd0" /></div></Muncul>
       <Muncul t={t} a={46.82} b={47.72} y={215} getar={30}><Besar s="COUNTER" px={168} g={MERAH} /><div style={{ marginTop: -8 }}><Besar s="ATTACK!" px={168} g={MERAH} /></div></Muncul>
-      <Muncul t={t} a={48.0} b={50.35} y={235}><Besar s="INSIGNIA" px={130} g={EMAS} /></Muncul>
+      <Muncul t={t} a={48.0} b={50.35} y={112}><Besar s="INSIGNIA" px={130} g={EMAS} /></Muncul>
       <Muncul t={t} a={50.62} b={52.12} y={210} getar={16}><Besar s="EXALTED" px={138} g={EMAS} /><Besar s="APOTHEOSIS" px={138} g={EMAS} /></Muncul>
       <Muncul t={t} a={53.08} b={56.0} y={205} getar={26}><Besar s="+51%" px={270} g={EMAS} st={0.12} /><div style={{ marginTop: -6 }}><Besar s={t < 54.72 ? "DAMAGE" : "KE SEMUA MONSTER"} px={t < 54.72 ? 110 : 92} /></div></Muncul>
       <Boss t={t} a={56.8} b={58.34} n={4} nama="ULTRA TYNDARIUS" map="ultratyndarius" />
@@ -115,7 +117,7 @@ export const Overlay: React.FC = () => {
       <Muncul t={t} a={67.26} b={68.42} y={205} getar={26}><Besar s="+35%" px={270} g={EMAS} st={0.12} /><div style={{ marginTop: -6 }}><Besar s="DAMAGE" px={110} /></div></Muncul>
       <Muncul t={t} a={68.76} b={72.45} y={175}><Besar s="+25% BONUS" px={150} g={EMAS} /><div style={{ display: "flex", gap: 20, marginTop: 20 }}><Chip t={t} a={69.58} n="GOLD" /><Chip t={t} a={70.14} n="XP" /><Chip t={t} a={70.77} n="REP" /></div><div style={{ marginTop: 16 }}><Chip t={t} a={71.26} n="CLASS POINTS" /></div></Muncul>
       <Muncul t={t} a={72.6} b={73.7} y={240}><Besar s="TIM AMAN" px={170} /></Muncul>
-      {TIM.map(([a, b, s, g]) => <Muncul key={s} t={t} a={a} b={b} y={250} getar={12}><Besar s={s} px={s.length > 13 ? 116 : 132} g={g} /></Muncul>)}
+      {TIM.map(([a, b, s, g]) => <Muncul key={s} t={t} a={a} b={b} y={250} getar={12}><Besar s={s} px={s.length > 13 ? 116 : 132} g={g} />{SKILL[s] && <div style={{ display: "flex", gap: 16, marginTop: 14 }}>{SKILL[s].map((n, i) => <Img key={n} src={staticFile(`aqw/ikon/${n}.png`)} style={{ width: 124, height: 115, transform: `scale(${pop(t, a + 0.1 + i * 0.05, 0.22)})`, filter: "drop-shadow(0 6px 0 rgba(20,8,14,.55))" }} />)}</div>}</Muncul>)}
       <Muncul t={t} a={77.76} b={79.35} y={205}><Besar s="10–15 MENIT" px={156} g={EMAS} /><Pil px={56} st={{ marginTop: 10 }}>cukup sekali sehari</Pil></Muncul>
       <Muncul t={t} a={79.92} b={80.8} y={225} getar={26}><Besar s="MAKIN SAKIT!" px={150} g={["#ffe2a8", "#ff4a1f"]} /></Muncul>
       {t > 84.12 && <div style={{ position: "absolute", left: 0, right: 0, top: 250, display: "flex", flexDirection: "column", alignItems: "center", transform: `scale(${pop(t, 84.12, 0.24)})` }}><div style={{ background: "#fff", border: "10px solid #1a1016", borderRadius: 54, padding: "26px 54px 30px", position: "relative", boxShadow: "0 12px 0 rgba(20,8,14,.45)" }}><Besar s="KOMENTAR" px={136} g={["#ff8a5a", "#e2281c"]} st={0.1} /><div style={{ position: "absolute", left: 120, bottom: -56, width: 0, height: 0, borderLeft: "10px solid transparent", borderRight: "64px solid transparent", borderTop: "56px solid #1a1016" }} /></div></div>}

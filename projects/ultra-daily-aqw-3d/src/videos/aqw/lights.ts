@@ -63,12 +63,12 @@ export const LOOK: Record<"day" | "golden", WorldLook> = {
 };
 
 // ---------------- AQW: cahaya per arena (turunan "day") ----------------
-export type LightName = "day" | "hall" | "space" | "lava" | "vault";
+export type LightName = "day" | "inn" | "hall" | "space" | "lava";
 const base = LIGHTS.day;
 export const RIG: Record<LightName, LightPreset> = {
   day: base,
   hall: { ...base, az: 140, el: 48, lit: [1.3, 1.22, 1.2], shade: [0.5, 0.45, 0.52], lift: [0.03, 0.02, 0.05], charTint: [1, 0.95, 0.95], fog: "#241633", fogNear: 200, fogFar: 900 },
   space: { ...base, az: 135, el: 46, lit: [1.28, 1.18, 1.28], shade: [0.46, 0.4, 0.6], lift: [0.03, 0.02, 0.08], charTint: [0.97, 0.94, 1.0], fog: "#160d33", fogNear: 200, fogFar: 900 },
   lava: { ...base, az: 150, el: 50, lit: [1.7, 1.12, 0.78], shade: [0.62, 0.27, 0.18], lift: [0.05, 0.008, 0], charTint: [1, 0.88, 0.78], fog: "#7a1c08", fogNear: 60, fogFar: 420 },
-  vault: { ...base, az: 135, el: 50, lit: [1.15, 1.25, 1.25], shade: [0.36, 0.46, 0.5], lift: [0.0, 0.03, 0.04], charTint: [0.97, 0.98, 0.97], fog: "#0e3a3a", fogNear: 200, fogFar: 900 },
+  inn: { ...base, az: 140, el: 48, lit: [1.35, 1.2, 1.02], shade: [0.46, 0.38, 0.36], lift: [0.03, 0.02, 0.02], charTint: [1, 0.94, 0.86], fog: "#2a1c12", fogNear: 200, fogFar: 900 },
 };

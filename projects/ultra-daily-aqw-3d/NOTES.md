@@ -2,7 +2,7 @@
 
 - Gaya: mesin 3D Stickman (three.js + Remotion). Tokoh stickman 2D di arena 3D, boss dan item dari gambar asli game (`public/aqw/`).
 - VO: `voice/voice.wav` (VO kedua dari user, jeda dirapatkan, tempo 1,05x). Waktu per kata: `voice/words.json`.
-- Alur: `src/videos/aqw/story.ts` (26 shot, kamera, guncangan, fokus), `cast.ts` (tokoh, boss, efek per shot), `sets.ts` (6 arena), `sprites.ts` (gambar game + gerak sayap/api), `overlay.tsx` (subtitle + label).
+- Alur: `src/videos/aqw/story.ts` (26 shot, kamera, guncangan, fokus), `cast.ts` (tokoh, boss, efek per shot), `sets.ts` (latar dari lukisan map asli), `sprites.ts` (gambar game + gerak sayap/api), `overlay.tsx` (subtitle + label).
 - Suara: `audio/film_audio.py` -> `audio/out/mix.wav` (perlu numpy + scipy). Cek level: `scripts/cek_suara.py`.
 
 ## Armor class
@@ -11,10 +11,21 @@
 - Digerakkan sebagai wayang oleh `bodyArmor` di `toon.ts`: sudut lengan `naik: [depan, belakang]`, jubah melambai, kepala stickman.
 - Healer = Lord Of Order (skill Ordinance menyembuhkan 7 teman setim). DPS = Infernal Flame Pyromancer + Exalted Apotheosis.
 
+## Latar: map asli AQW
+- Lukisan map dari AQW Wiki dibersihkan dari tokoh dan HUD (`scripts/latar_aqw.py`), diperbesar 4x, disimpan di `public/aqw/peta/*.jpg`.
+- Dipetakan dengan proyeksi kamera ke lantai + dinding belakang (`lukisan()` di `sets.ts`, setelan `PETA` di `story.ts`), jadi kamera tetap bisa bergerak di dalam lukisan.
+- Tempat: Battleon Town (`kota`), Inn at the Edge of Time (`inn` pulau melayang, `jam` jam dinding 13 angka, `papan` papan "Challenges!" Sir Cole), Ultra Ezrajal, Ultra Warden, Ultra Engineer, Ultra Avatar Tyndarius (`lava`, `ladang`).
+- Muka jam digambar ulang di `kamarJam()` karena jarumnya bergerak. Di game memang ada angka XIII. Pulau melayang dipotong `scripts/potong_pulau.py`.
+
+## Senjata dan musuh: asli AQW
+- Dipotong `scripts/potong_senjata.py` -> `public/aqw/senjata/*.png` + `src/videos/aqw/senjata.json` (titik genggam).
+- Pemain: armor Warrior + Default Sword, lalu Exalted Apotheosis. Lord Of Order: Lord of Order Polearm. ArchPaladin: Blinding Light of Destiny (Axe). Legion Revenant: Blade of the Loyal Legion Warrior.
+- Monster latihan di Battleon: Frogzard. Ikon skill class (`public/aqw/ikon/`) dari halaman class di wiki.
+
 ## Perintah
 - Lembar kontak cepat: `scripts/cek.sh <awalan> <tiap-n-frame>` atau `scripts/daftar.sh <awalan> "f,f,f;f,f,f"`.
 - Cek framing tanpa render: `node scripts/proyeksi.mjs <frame,...>`.
-- Render final: `scripts/final.sh tmp/final <folder-bundle> 3`, lalu gabungkan potongan dan mux dengan `audio/out/mix.wav`.
+- Render final: `scripts/final.sh tmp/final2 <folder-bundle> 3`, lalu gabungkan potongan dan mux dengan `audio/out/mix.wav`.
 - Tanpa GPU: WebGL `swangle`, sekitar 2 detik per frame per proses.
 
 ## Fakta (sumber: aqwwiki.wikidot.com, screenshot game user)

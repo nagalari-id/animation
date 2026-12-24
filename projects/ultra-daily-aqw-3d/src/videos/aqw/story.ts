@@ -18,38 +18,39 @@ export const lin = (pts: [number, number][], x: number) => {
 export const pop = (t: number, t0: number, d = 0.28) => { const u = clamp01((t - t0) / d); return u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2; };
 
 // ---------------- tempat + shot ----------------
-export type Place3 = "town" | "hallA" | "hallW" | "space" | "lava" | "vault";
-export type Light = "day" | "hall" | "space" | "lava" | "vault";
+/** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn (Inn at the Edge of Time), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius */
+export type Place3 = "kota" | "jam" | "papan" | "inn" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang";
+export type Light = "day" | "inn" | "hall" | "space" | "lava";
 export type ShotDef = { id: number; a: number; b: number; light: Light; place: Place3 };
 const D: [number, Place3][] = [
-  [0, "town"],      // 1 tiap hari main AQW, damage segitu aja
-  [131, "vault"],   // 2 empat boss
-  [241, "vault"],   // 3 ULTRA DAILY
-  [301, "town"],    // 4 reset tiap hari (menara jam)
-  [459, "town"],    // 5 lebih cepet, gampang dihafal
-  [564, "hallA"],   // 6 Ultra Ezrajal
-  [645, "hallA"],   // 7 Counter Attack, dipantulin
-  [766, "hallA"],   // 8 stop mukul dulu
-  [862, "hallW"],   // 9 Ultra Warden
-  [931, "hallW"],   // 10 gelombang, HP sisa satu
-  [1056, "hallW"],  // 11 healer
-  [1127, "space"],  // 12 Ultra Engineer
-  [1196, "space"],  // 13 dua drone, kebal
-  [1282, "space"],  // 14 Defense Drone dulu, baru Attack Drone
-  [1355, "space"],  // 15 Defense Drone juga Counter Attack
-  [1432, "vault"],  // 16 insignia -> Exalted Apotheosis
-  [1565, "town"],   // 17 +51 persen
+  [0, "kota"],      // 1 tiap hari main AQW, damage segitu aja
+  [131, "inn"],   // 2 empat boss
+  [241, "inn"],   // 3 ULTRA DAILY
+  [301, "jam"],    // 4 reset tiap hari (jam dinding Inn)
+  [459, "kota"],    // 5 lebih cepet, gampang dihafal
+  [564, "ezrajal"],   // 6 Ultra Ezrajal
+  [645, "ezrajal"],   // 7 Counter Attack, dipantulin
+  [766, "ezrajal"],   // 8 stop mukul dulu
+  [862, "warden"],   // 9 Ultra Warden
+  [931, "warden"],   // 10 gelombang, HP sisa satu
+  [1056, "warden"],  // 11 healer
+  [1127, "engineer"],  // 12 Ultra Engineer
+  [1196, "engineer"],  // 13 dua drone, kebal
+  [1282, "engineer"],  // 14 Defense Drone dulu, baru Attack Drone
+  [1355, "engineer"],  // 15 Defense Drone juga Counter Attack
+  [1432, "papan"],  // 16 insignia -> Exalted Apotheosis
+  [1565, "kota"],   // 17 +51 persen
   [1683, "lava"],   // 18 Ultra Tyndarius
   [1750, "lava"],   // 19 orb kiri, orb kanan, boss
   [1853, "lava"],   // 20 jangan barengan
-  [1907, "vault"],  // 21 Infernal Flame Pyromancer
-  [1991, "vault"],  // 22 +35 persen, bonus 25 persen
-  [2175, "hallA"],  // 23 tim aman
-  [2327, "town"],   // 24 10-15 menit
-  [2423, "vault"],  // 25 mana yang paling sering bikin wipe
-  [2523, "vault"],  // 26 tulis di komentar
+  [1907, "ladang"],  // 21 Infernal Flame Pyromancer
+  [1991, "ladang"],  // 22 +35 persen, bonus 25 persen
+  [2175, "ezrajal"],  // 23 tim aman
+  [2327, "jam"],   // 24 10-15 menit
+  [2423, "inn"],  // 25 mana yang paling sering bikin wipe
+  [2523, "inn"],  // 26 tulis di komentar
 ];
-const LIGHT_OF: Record<Place3, Light> = { town: "day", hallA: "hall", hallW: "hall", space: "space", lava: "lava", vault: "vault" };
+const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava" };
 export const SHOTS: ShotDef[] = D.map(([a, place], i) => ({ id: i + 1, a, b: D[i + 1]?.[0] ?? TOTAL, place, light: LIGHT_OF[place] }));
 export const XFADE: Record<number, number> = { 9: 10, 12: 10, 16: 10, 23: 10 };
 /** kilat putih 4 frame: judul, Apotheosis lahir, baju Pyromancer */
@@ -64,8 +65,7 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 };
 
 // ---------------- letak tokoh (dipakai kamera + cast) ----------------
-export const HERO_T: V3 = [-1.05, 0, 0.2], DUMMY: V3 = [0.95, 0, -0.1];
-export const TOWER: V3 = [0.4, 0, -17];
+export const HERO_T: V3 = [-1.05, 0, 0.2], FROG: V3 = [0.8, 0, -0.1];
 export const EZ: V3 = [1.15, 0.75, -3.4], HERO_A: V3 = [-1.4, 0, 0.7];
 export const WD: V3 = [1.1, 1.0, -3.2], HERO_W: V3 = [-0.95, 0, 1.0], HEAL_W: V3 = [-2.15, 0, 0.1];
 export const EN: V3 = [1.55, 0.35, -4.4], HERO_S: V3 = [-1.55, 0, 1.1], DRONE_D: V3 = [0.25, 2.0, -0.7], DRONE_A: V3 = [-1.35, 3.1, -3.6];
@@ -74,10 +74,36 @@ export const BOSS4: { n: string; p: V3; h: number }[] = [
   { n: "ezrajal", p: [-1.75, 0.55, -1.6], h: 4.1 }, { n: "warden", p: [1.85, 1.05, -1.4], h: 3.5 },
   { n: "engineer", p: [-1.9, 4.35, -4.4], h: 4.6 }, { n: "tyndarius", p: [1.95, 4.2, -4.6], h: 4.7 },
 ];
+/** pulau batu yang melayang di halaman Inn: letak = tengah permukaan atasnya; "depan" = digambar sebelum tokoh, di atas lantai */
+export const PULAU: { n: string; w: number; p: V3; cermin?: boolean; depan?: boolean }[] = [
+  { n: "pulau1", w: 3.9, p: [-1.75, 0.5, -1.7] }, { n: "pulau2", w: 3.3, p: [1.85, 1.0, -1.5] }, { n: "pulau1", w: 4.4, p: [-1.9, 4.3, -4.5], cermin: true }, { n: "pulau1", w: 4.4, p: [1.95, 4.15, -4.7] },
+  { n: "pulau1", w: 5.0, p: [0, 0.42, 0.9], cermin: true, depan: true },
+];
 /** kedalaman tokoh di depan empat boss */
-export const H4Z = 0.9;
-export const APO: V3 = [0, 2.75, -1.2], PYRO: V3 = [0.75, 0.28, -1.0], HERO_V: V3 = [-1.0, 0, 0.9];
+export const H4Z = 0.9, H4Y = 0.42;
+export const APO: V3 = [0, 2.75, -1.2], PYRO: V3 = [0.75, 0, -1.0], HERO_V: V3 = [-1.0, 0, 0.9];
 export const TEAM: V3[] = [[-1.7, 0, -0.7], [-0.6, 0, 0.3], [0.6, 0, 0.3], [1.62, 0, -0.7]];
+
+// ---------------- proyeksi lukisan map (dipakai sets.ts) ----------------
+/** cx = kolom lukisan di tengah panggung, yb = baris tepi belakang lantai, zb = letak layar tegak, f = piksel per satuan sudut (kecil = lukisan lebih besar) */
+export type Peta = { cx: number; yb: number; zb: number; f: number; denyut?: number; getar?: number };
+export const MATA = { y: 1.8, z: 9 };
+export const PETA: Record<Place3, Peta> = {
+  kota: { cx: 500, yb: 360, zb: -5, f: 740 },
+  jam: { cx: 640, yb: 330, zb: -5, f: 640, denyut: 0.1 },
+  papan: { cx: 555, yb: 332, zb: -4.5, f: 650, denyut: 0.1 },
+  inn: { cx: 510, yb: 292, zb: -20, f: 640 },
+  ezrajal: { cx: 480, yb: 262, zb: -8, f: 505 },
+  warden: { cx: 480, yb: 262, zb: -8, f: 505 },
+  engineer: { cx: 455, yb: 338, zb: -7, f: 600 },
+  lava: { cx: 390, yb: 290, zb: -15, f: 640, denyut: 0.16, getar: 1.1 },
+  ladang: { cx: 470, yb: 304, zb: -9, f: 740, denyut: 0.2, getar: 0.8 },
+};
+export const yh = (p: Peta) => p.yb - (MATA.y * p.f) / (MATA.z - p.zb);
+/** titik lukisan (px, py) di layar tegak -> posisi dunia */
+export const titik = (n: Place3, px: number, py: number): [number, number, number] => { const p = PETA[n], D = MATA.z - p.zb; return [((px - p.cx) * D) / p.f, MATA.y - ((py - yh(p)) * D) / p.f, p.zb]; };
+export const JAM: V3 = titik("jam", 728, 70.8);
+export const RJ = (51.5 * (MATA.z - PETA.jam.zb)) / PETA.jam.f;
 
 // ---------------- kamera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -112,16 +138,16 @@ const D_ = (f: number, f0: number, pos: V3, look: V3, rate = 0.0016, rest: Parti
 
 const CAMS: Record<number, Key[]> = {
   1: [
-    { f: 0, s: (f) => D_(f, 0, [0.6, 1.7, 8.6], [-0.05, 1.0, 0], 0.0022, { fov: 40, roll: -0.02 }) },
-    { f: 47, cut: true, s: (f) => D_(f, 47, [1.6, 1.4, 7.0], [0.0, 1.15, 0], 0.0022, { fov: 40, roll: 0.03 }) },     // "damage"
+    { f: 0, s: (f) => D_(f, 0, [0.4, 1.7, 9.0], [0.0, 1.35, 0], 0.0022, { fov: 42, roll: -0.02 }) },
+    { f: 47, cut: true, s: (f) => D_(f, 47, [1.1, 1.4, 7.8], [-0.05, 1.35, 0], 0.0022, { fov: 42, roll: 0.03 }) },     // "damage"
     { f: 76, cut: true, s: (f) => D_(f, 76, [-0.8, 1.75, 4.0], [-1.02, 1.42, 0.2], 0.0022, { fov: 40, roll: -0.03 }, 0.006) }, // "segitu-segitu aja"
   ],
   2: [{ f: 131, s: (f) => D_(f, 131, [0.2, 2.6, 13.4], [0, 2.85, -2], 0.0024, { fov: 48 }) }],
   3: [{ f: 241, s: (f) => D_(f, 241, [0, 2.2, 12.0], [0, 3.0, -2], 0.0022, { fov: 50 }, 0.004) }],
   4: [
-    { f: 301, s: (f) => D_(f, 301, [-0.6, 1.5, 6.6], [0.1, 1.25, -4], 0.0016, { fov: 46 }) },
-    { f: 349, dur: 28, s: (f) => D_(f, 349, [0.4, 2.0, 2.2], [0.4, 6.2, -17], 0.0014, { fov: 40, roll: 0.02 }) },     // "reset tiap hari"
-    { f: 384, cut: true, s: (f) => D_(f, 384, [0.4, 6.0, -4.6], [0.4, 6.9, -17], 0.002, { fov: 38, roll: -0.03 }) },    // "jam 11"
+    { f: 301, s: (f) => D_(f, 301, [-1.5, 1.7, 7.9], [-1.5, 2.35, -3], 0.0016, { fov: 48, roll: -0.015 }) },
+    { f: 349, dur: 28, s: (f) => D_(f, 349, [-1.3, 1.75, 7.2], [-1.3, 2.3, -3], 0.0018, { fov: 48, roll: 0.015 }) },     // "reset tiap hari"
+    { f: 384, cut: true, s: (f) => D_(f, 384, [JAM[0] - 0.2, JAM[1] - 0.75, 2.5], [JAM[0], JAM[1] - 0.12, -5], 0.0014, { fov: 38, roll: -0.03 }) },    // "jam 11"
   ],
   5: [
     { f: 459, s: () => ({ pos: [2.4, 1.3, 6.4], look: [-0.2, 1.1, 0], fov: 44, roll: 0.03 }) },
@@ -132,7 +158,7 @@ const CAMS: Record<number, Key[]> = {
     { f: 578, dur: 40, s: (f) => D_(f, 578, [-0.7, 1.5, 9.8], [0.1, 2.35, -3.4], 0.0022, { fov: 50 }) },
   ],
   7: [
-    { f: 645, s: (f) => D_(f, 645, [-0.2, 2.6, 5.4], [0.9, 3.9, -3.4], 0.0022, { fov: 50, roll: -0.03 }) },
+    { f: 645, s: (f) => D_(f, 645, [0.0, 2.2, 6.6], [0.9, 3.2, -3.4], 0.0022, { fov: 50, roll: -0.03 }) },
     { f: 697, cut: true, s: (f) => D_(f, 697, [-1.7, 1.7, 9.4], [-0.1, 1.75, -1.6], 0.0016, { fov: 50, roll: 0.02 }) },  // "Semua damage"
     { f: 731, dur: 14, s: (f) => D_(f, 731, [-2.0, 1.4, 7.8], [-1.0, 1.35, -0.6], 0.0016, { fov: 50, roll: -0.05 }) },    // "dipantulin"
   ],
@@ -168,7 +194,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   15: [{ f: 1355, s: (f) => D_(f, 1355, [-1.2, 1.7, 7.8], [-0.35, 1.5, -0.4], 0.0022, { fov: 48, roll: 0.02 }) }],
   16: [
-    { f: 1427, s: (f) => D_(f, 1427, [0, 2.2, 8.6], [0, 2.1, -1.2], 0.0016, { fov: 48 }) },
+    { f: 1427, s: (f) => D_(f, 1427, [0, 1.9, 9.0], [0, 2.28, -1.2], 0.0009, { fov: 48 }) },
     { f: 1515, cut: true, s: (f) => D_(f, 1515, [0.3, 2.1, 7.6], [0, 2.05, -1.2], 0.002, { fov: 48, roll: 0.03 }, 0.005) },
   ],
   17: [
@@ -202,11 +228,11 @@ const CAMS: Record<number, Key[]> = {
     { f: 2308, dur: 16, s: (f) => D_(f, 2308, [0, 1.7, 9.8], [0, 1.4, -0.4], 0.002, { fov: 46 }) },
   ],
   24: [
-    { f: 2327, s: (f) => D_(f, 2327, [0.4, 1.6, 7.2], [-0.2, 1.7, 0], 0.0018, { fov: 42, roll: 0.02 }) },
-    { f: 2380, cut: true, s: (f) => D_(f, 2380, [-0.3, 0.8, 5.0], [-0.55, 1.6, 0.2], 0.0022, { fov: 44, roll: -0.03 }, 0.006) }, // "makin sakit"
+    { f: 2327, s: (f) => D_(f, 2327, [0.9, 1.7, 7.8], [0.6, 2.0, 0], 0.0018, { fov: 46, roll: 0.02 }) },
+    { f: 2380, cut: true, s: (f) => D_(f, 2380, [0.35, 0.95, 5.4], [0.1, 1.6, 0.2], 0.0022, { fov: 44, roll: -0.03 }, 0.006) }, // "makin sakit"
   ],
   25: [{ f: 2423, s: (f) => D_(f, 2423, [0, 2.4, 14.4], [0, 3.35, -2], 0.0022, { fov: 48 }) }],
-  26: [{ f: 2523, s: (f) => D_(f, 2523, [0.0, 1.5, 6.4], [0, 1.9, 1.2], 0.002, { fov: 44, roll: 0.02 }) }],
+  26: [{ f: 2523, s: (f) => D_(f, 2523, [0.0, 1.5, 6.0], [0, 1.9, 0.9], 0.002, { fov: 46, roll: 0.02 }) }],
 };
 
 // ---------------- guncangan ----------------
@@ -229,9 +255,9 @@ export const CUTS = Object.entries(CAMS).flatMap(([id, ks]) => [SHOTS[+id - 1].a
 
 // ---------------- lensa ----------------
 export type Dof = { f: number; cInf: number; focus?: V3 };
-const DOF: Dof[] = [
-  { f: 0, cInf: 7 }, { f: 47, cInf: 9 }, { f: 76, cInf: 12, focus: [-1, 1.4, 0.2] }, { f: 131, cInf: 0 }, { f: 301, cInf: 0 }, { f: 459, cInf: 8 }, { f: 499, cInf: 11, focus: [-1, 1.3, 0.2] },
-  { f: 564, cInf: 4 }, { f: 806, cInf: 10, focus: [-1.4, 1.4, 0.7] }, { f: 832, cInf: 4 }, { f: 1005, cInf: 11, focus: [-1.0, 1.3, 1.0] }, { f: 1056, cInf: 10, focus: [-1.6, 1.3, 0.5] },
-  { f: 1122, cInf: 3 }, { f: 1427, cInf: 6 }, { f: 1565, cInf: 9 }, { f: 1683, cInf: 0 }, { f: 1907, cInf: 6 }, { f: 2170, cInf: 7 }, { f: 2327, cInf: 9 }, { f: 2423, cInf: 0 }, { f: 2523, cInf: 6, focus: [0, 1.4, 1.2] },
+const DOF: Dof[] = [ // latarnya lukisan map: blur dibuat tipis supaya tetap terbaca
+  { f: 0, cInf: 2.5 }, { f: 47, cInf: 3 }, { f: 76, cInf: 7, focus: [-1, 1.4, 0.2] }, { f: 131, cInf: 0 }, { f: 301, cInf: 0 }, { f: 459, cInf: 2.5 }, { f: 499, cInf: 6, focus: [-1, 1.3, 0.2] },
+  { f: 564, cInf: 0 }, { f: 806, cInf: 6, focus: [-1.4, 1.4, 0.7] }, { f: 832, cInf: 0 }, { f: 1005, cInf: 7, focus: [-1.0, 1.3, 1.0] }, { f: 1056, cInf: 5, focus: [-1.6, 1.3, 0.5] },
+  { f: 1122, cInf: 0 }, { f: 1427, cInf: 2 }, { f: 1565, cInf: 3 }, { f: 1683, cInf: 0 }, { f: 1907, cInf: 2.5 }, { f: 2170, cInf: 3 }, { f: 2327, cInf: 2.5 }, { f: 2423, cInf: 0 }, { f: 2523, cInf: 3, focus: [0, 1.4, 0.9] },
 ];
 export const dofAt = (f: number) => { let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++; return DOF[i]; };

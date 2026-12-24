@@ -5,8 +5,10 @@ import { staticFile } from "remotion";
 import { NOINK } from "./ink";
 import { Pen } from "./toon";
 
-export const NAMA = ["ezrajal", "warden", "engineer", "tyndarius", "orb", "pyromancer", "apotheosis", "meriam",
-  ...["loo", "ap", "lr", "pyro"].flatMap((k) => ["badan", "lengan", "kaki"].map((b) => `kelas/${k}_${b}`))];
+export const NAMA = ["ezrajal", "warden", "engineer", "tyndarius", "orb", "pyromancer", "apotheosis", "frogzard", "pulau1", "pulau2",
+  ...["default_sword", "loo_polearm", "blod_axe", "loyal_blade"].map((n) => `senjata/${n}`),
+  ...["kota", "jam", "papan", "inn", "ezrajal", "warden", "engineer", "lava", "ladang"].map((n) => `peta/${n}`),
+  ...["loo", "ap", "lr", "pyro", "warrior"].flatMap((k) => ["badan", "lengan", "kaki"].map((b) => `kelas/${k}_${b}`))];
 export const IMG: Record<string, THREE.Texture> = {};
 export const ASP: Record<string, number> = {};
 export const muatAset = async () => {
@@ -15,7 +17,7 @@ export const muatAset = async () => {
     const ff = new FontFace(n, `url(${staticFile(f)})`, { weight: w }); (document.fonts as unknown as { add: (f: FontFace) => void }).add(await ff.load());
   }));
   await Promise.all(NAMA.map(async (n) => {
-    const im = new Image(); im.src = staticFile(`aqw/${n}.png`); await im.decode();
+    const im = new Image(); im.src = staticFile(`aqw/${n}.${n.startsWith("peta/") ? "jpg" : "png"}`); await im.decode();
     const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true;
     IMG[n] = t; ASP[n] = im.width / im.height;
   }));
@@ -39,7 +41,7 @@ const texOf = (s: Spr) => {
   return t;
 };
 const VERT = /* glsl */ `
-uniform vec2 uPiv, uSize; uniform float uWarp, uAmp, uT, uMir; varying vec2 vUv;
+uniform vec2 uPiv, uSize; uniform float uWarp, uAmp, uT, uMir; varying vec2 vUv; varying float vY;
 vec2 putar(vec2 p, vec2 c, float a){ p -= c; return c + vec2(p.x*cos(a)-p.y*sin(a), p.x*sin(a)+p.y*cos(a)); }
 void main(){
   vUv = uv; vec2 A = uSize, q = uv * A; float T = uT, k = uAmp;
@@ -62,17 +64,19 @@ void main(){
     q.y += k * 0.012 * A.y * sin(T * 2.2) * uv.y + k * 0.01 * A.y * sin(uv.x * 30.0 + T * 9.0) * u;
   }
   vec2 p = q - uPiv * A; p.x *= uMir;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 0.0, 1.0);
+  vY = (modelMatrix * vec4(p, 0.0, 1.0)).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 0.0, 1.0);
 }`;
-const FRAG = /* glsl */ `
-uniform sampler2D map; uniform float uAlpha, uGlow, uAdd; uniform vec3 uTint; uniform vec4 uFlash; varying vec2 vUv;
-vec3 untone(vec3 c){ // kebalikan tone map Neutral
+export const UNTONE = /* glsl */ `vec3 untone(vec3 c){ // kebalikan tone map Neutral
   float x = min(c.r, min(c.g, c.b)); c += x < 0.04 ? 0.5 * x : 0.04;
   float np = max(c.r, max(c.g, c.b)); if (np > 0.76) { float n = min(np, 0.97), d = 0.24; c *= (d * d / (1.0 - n) - d + 0.76) / np; }
   return c;
-}
+}`;
+const FRAG = /* glsl */ `
+uniform sampler2D map; uniform float uAlpha, uGlow, uAdd, uLantai; uniform vec3 uTint; uniform vec4 uFlash; varying vec2 vUv; varying float vY;
+${UNTONE}
 void main(){
   vec4 t = texture2D(map, vUv); float a = t.a * uAlpha; if (uAdd < 0.5 && a < 0.008) discard;
+  if (uLantai > 0.5) a *= smoothstep(0.0, 1.3, vY); // cahaya memudar sebelum menyentuh lantai, tidak terpotong garis lurus
   vec3 c = mix(t.rgb, uFlash.rgb, uFlash.a) * uTint;
   if (uAdd > 0.5) gl_FragColor = vec4(c * uGlow * a, 1.0); else gl_FragColor = vec4(untone(c) * uGlow, a);
 }`;
@@ -82,14 +86,14 @@ export class SprMesh {
   constructor(parent: THREE.Object3D) {
     this.mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: true, side: THREE.DoubleSide, fog: false,
       uniforms: { map: { value: null }, uPiv: { value: new THREE.Vector2() }, uSize: { value: new THREE.Vector2(1, 1) }, uWarp: { value: 0 }, uAmp: { value: 1 }, uT: { value: 0 }, uMir: { value: 1 },
-        uAlpha: { value: 1 }, uGlow: { value: 1 }, uAdd: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uFlash: { value: new THREE.Vector4() } } });
+        uAlpha: { value: 1 }, uGlow: { value: 1 }, uAdd: { value: 0 }, uLantai: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uFlash: { value: new THREE.Vector4() } } });
     this.mesh = new THREE.Mesh(GEO, this.mat); this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.layers.set(NOINK); parent.add(this.mesh);
   }
   set(s: Spr, cam: THREE.PerspectiveCamera, i: number) {
     const U = this.mat.uniforms, m = this.mesh, al = s.alpha ?? 1;
     m.visible = al > 0.01 && s.w > 1e-3; if (!m.visible) return;
     U.map.value = texOf(s); U.uPiv.value.set(s.px ?? 0.5, s.py ?? 0.5); U.uSize.value.set(s.w, s.h); U.uWarp.value = s.warp ?? 0; U.uAmp.value = s.amp ?? 1; U.uT.value = s.t ?? 0;
-    U.uMir.value = s.mirror ? -1 : 1; U.uAlpha.value = al; U.uGlow.value = s.glow ?? 1; U.uAdd.value = s.add ? 1 : 0;
+    U.uMir.value = s.mirror ? -1 : 1; U.uAlpha.value = al; U.uGlow.value = s.glow ?? 1; U.uAdd.value = s.add ? 1 : 0; U.uLantai.value = s.add && !s.flat && !s.front && s.h > 2.5 ? 1 : 0;
     U.uTint.value.set(...(s.tint ?? [1, 1, 1])); U.uFlash.value.set(...(s.flash ?? [0, 0, 0, 0]));
     this.mat.blending = s.add ? THREE.AdditiveBlending : THREE.NormalBlending; this.mat.depthWrite = !s.add && !s.flat && al > 0.98; this.mat.depthFunc = s.front ? THREE.AlwaysDepth : THREE.LessEqualDepth; // yang di depan tetap menulis kedalaman supaya garis tinta tidak menembusnya
     m.position.set(s.x, s.y, s.z);
