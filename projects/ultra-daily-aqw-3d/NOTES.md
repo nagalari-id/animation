@@ -25,8 +25,8 @@
 ## Rambut (dilukis, `potongan()` di `cast.ts`)
 - Hero (Warrior dan Pyromancer, orang yang sama): jabrik perak. Lord Of Order: panjang belah tengah. ArchPaladin: pendek klimis. Legion Revenant: poni miring + kuncir.
 
-## Naskah v3 (menunggu VO)
-- `voice/naskah_v3.txt` (bersih), `voice/naskah_v3_tts.txt` (dengan tag ekspresi). Riset dan sumber: `RISET_ULTRA.md`. Video v2 masih memakai naskah lama dan rambut lama.
+## Naskah v4 (menunggu VO)
+- `voice/naskah_v4.txt` (bersih), `voice/naskah_v4_tts.txt` (untuk Google AI Studio, tanpa tag karena tag `< >` ikut terbaca). User minta tempo lebih pelan: jangan percepat VO ini. Riset dan sumber: `RISET_ULTRA.md`. Video v2 masih memakai naskah lama dan rambut lama.
 
 ## Perintah
 - Lembar kontak cepat: `scripts/cek.sh <awalan> <tiap-n-frame>` atau `scripts/daftar.sh <awalan> "f,f,f;f,f,f"`.
