@@ -1,9 +1,9 @@
-// "Ultra Daily" AQW (9:16, 30 fps): 26 shot yang ditempel ke waktu kata VO (voice/words.json).
+// "Ultra Daily" AQW versi 3 (9:16, 30 fps): 40 shot yang ditempel ke waktu kata VO (voice/words.json).
 // Isi: tempat, shot, kamera, guncangan, fokus lensa. Reaksi gambar jatuh 0-3 frame sebelum katanya.
 import { W as FW, H as FH } from "./format";
 
 export const FPS = 30;
-export const TOTAL = 2548; // 84.93 s (VO 84.88 s)
+export const TOTAL = 4889; // 162.97 s (VO 162.93 s)
 export const D0 = 0;
 export type V3 = [number, number, number];
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -18,43 +18,57 @@ export const lin = (pts: [number, number][], x: number) => {
 export const pop = (t: number, t0: number, d = 0.28) => { const u = clamp01((t - t0) / d); return u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2; };
 
 // ---------------- tempat + shot ----------------
-/** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn (Inn at the Edge of Time), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius */
-export type Place3 = "kota" | "jam" | "papan" | "inn" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang";
+/** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn, spell = kelas Craft Magic (/spellcraft), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius */
+export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang";
 export type Light = "day" | "inn" | "hall" | "space" | "lava";
 export type ShotDef = { id: number; a: number; b: number; light: Light; place: Place3 };
 const D: [number, Place3][] = [
-  [0, "kota"],      // 1 tiap hari main AQW, damage segitu aja
-  [131, "inn"],   // 2 empat boss
-  [241, "inn"],   // 3 ULTRA DAILY
-  [301, "jam"],    // 4 reset tiap hari (jam dinding Inn)
-  [459, "kota"],    // 5 lebih cepet, gampang dihafal
-  [564, "ezrajal"],   // 6 Ultra Ezrajal
-  [645, "ezrajal"],   // 7 Counter Attack, dipantulin
-  [766, "ezrajal"],   // 8 stop mukul dulu
-  [862, "warden"],   // 9 Ultra Warden
-  [931, "warden"],   // 10 gelombang, HP sisa satu
-  [1056, "warden"],  // 11 healer
-  [1127, "engineer"],  // 12 Ultra Engineer
-  [1196, "engineer"],  // 13 dua drone, kebal
-  [1282, "engineer"],  // 14 Defense Drone dulu, baru Attack Drone
-  [1355, "engineer"],  // 15 Defense Drone juga Counter Attack
-  [1432, "papan"],  // 16 insignia -> Exalted Apotheosis
-  [1565, "kota"],   // 17 +51 persen
-  [1683, "lava"],   // 18 Ultra Tyndarius
-  [1750, "lava"],   // 19 orb kiri, orb kanan, boss
-  [1853, "lava"],   // 20 jangan barengan
-  [1907, "ladang"],  // 21 Infernal Flame Pyromancer
-  [1991, "ladang"],  // 22 +35 persen, bonus 25 persen
-  [2175, "ezrajal"],  // 23 tim aman
-  [2327, "jam"],   // 24 10-15 menit
-  [2423, "inn"],  // 25 mana yang paling sering bikin wipe
-  [2523, "inn"],  // 26 tulis di komentar
+  [0, "kota"],         // 1 tiap hari main AQW, damage segitu aja
+  [139, "inn"],        // 2 empat boss
+  [227, "inn"],        // 3 ULTRA DAILY
+  [300, "jam"],        // 4 reset tiap hari, jam 11-12 WIB
+  [429, "papan"],      // 5 item wajib: Scroll of Enrage
+  [575, "warden"],     // 6 taunt: boss dipaksa nyerang kamu, 6 detik
+  [725, "spell"],      // 7 /join spellcraft, Zealous Ink
+  [819, "ezrajal"],    // 8 tim: LoO, AP, LR, DPS (Void Highlord)
+  [1143, "ezrajal"],   // 9 Ultra Ezrajal
+  [1218, "ezrajal"],   // 10 Counter Attack 6 detik, dipantulin
+  [1356, "ezrajal"],   // 11 ancang-ancang -> Escape
+  [1475, "ezrajal"],   // 12 lanjut lagi
+  [1547, "warden"],    // 13 Ultra Warden
+  [1605, "warden"],    // 14 tiap 5 persen: gelombang, HP sisa satu
+  [1737, "warden"],    // 15 Legion Revenant: Scroll of Enrage, gelombang ketarik
+  [1895, "warden"],    // 16 taunt lagi di 30 persen, ngamuk
+  [2040, "engineer"],  // 17 Ultra Engineer
+  [2102, "engineer"],  // 18 jangan langsung maju
+  [2214, "engineer"],  // 19 drone hidup -> kebal
+  [2292, "engineer"],  // 20 Defense Drone, Attack Drone, boss
+  [2412, "engineer"],  // 21 Defense Drone juga Counter Attack
+  [2490, "engineer"],  // 22 laser raksasa dibagi rata
+  [2714, "papan"],     // 23 insignia -> Exalted Apotheosis
+  [2847, "kota"],      // 24 +51 persen ke semua monster
+  [2982, "lava"],      // 25 Ultra Tyndarius
+  [3125, "lava"],      // 26 dua orb api, makin sakit, makin keras
+  [3308, "lava"],      // 27 bagi tugas
+  [3368, "lava"],      // 28 ArchPaladin taunt Tyndarius
+  [3456, "lava"],      // 29 Legion Revenant taunt orb kiri
+  [3536, "lava"],      // 30 DPS taunt orb kanan, Chaos Avenger
+  [3722, "lava"],      // 31 Lord Of Order buff tim
+  [3849, "lava"],      // 32 urutan: orb kiri, orb kanan, boss
+  [3960, "lava"],      // 33 orb hidup lagi setelah 30 detik
+  [4038, "lava"],      // 34 jangan mati barengan
+  [4170, "lava"],      // 35 ulangi sampai tumbang
+  [4263, "ladang"],    // 36 Infernal Flame Pyromancer
+  [4361, "ladang"],    // 37 +35 persen, bonus 25 persen
+  [4578, "jam"],       // 38 tim kompak, hitungan menit
+  [4754, "inn"],       // 39 mana yang paling sering bikin mati
+  [4857, "inn"],       // 40 tulis di komentar
 ];
-const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava" };
+const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava" };
 export const SHOTS: ShotDef[] = D.map(([a, place], i) => ({ id: i + 1, a, b: D[i + 1]?.[0] ?? TOTAL, place, light: LIGHT_OF[place] }));
-export const XFADE: Record<number, number> = { 9: 10, 12: 10, 16: 10, 23: 10 };
-/** kilat putih 4 frame: judul, Apotheosis lahir, baju Pyromancer */
-export const FLASHES = [252, 1515, 1938];
+export const XFADE: Record<number, number> = { 8: 10, 13: 10, 17: 10, 23: 10, 36: 10, 38: 10 };
+/** kilat putih 4 frame: judul, Apotheosis lahir, ganti class Chaos Avenger, baju Pyromancer */
+export const FLASHES = [261, 2800, 3628, 4306];
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
   for (const s of SHOTS) {
@@ -81,7 +95,12 @@ export const PULAU: { n: string; w: number; p: V3; cermin?: boolean; depan?: boo
 ];
 /** kedalaman tokoh di depan empat boss */
 export const H4Z = 0.9, H4Y = 0.42;
-export const APO: V3 = [0, 2.75, -1.2], PYRO: V3 = [0.75, 0, -1.0], HERO_V: V3 = [-1.0, 0, 0.9];
+export const APO: V3 = [0, 2.75, -1.2], PYRO: V3 = [0.75, 0, -1.0], HERO_V: V3 = [-0.78, 0, 0.7];
+/** regu di arena (boss di kanan): Lord Of Order, ArchPaladin, Legion Revenant, DPS */
+export const REGU: V3[] = [[-1.35, 0, -1.9], [-2.5, 0, -1.3], [-1.72, 0, 0.6], [-0.5, 0, 1.1]];
+/** regu menghadang laser Engineer, dan regu di depan Tyndarius */
+export const BARIS: V3[] = [[-1.8, 0, -0.3], [-0.64, 0, 0.7], [0.6, 0, 0.7], [1.72, 0, -0.3]], API4: V3[] = [[-1.95, 0, 0.7], [-0.68, 0, 1.5], [0.62, 0, 1.5], [1.9, 0, 0.7]];
+export const NEV: V3 = [0.95, 0, -0.5], GUL: V3 = [0, 2.75, -1.2];
 export const TEAM: V3[] = [[-1.7, 0, -0.7], [-0.6, 0, 0.3], [0.6, 0, 0.3], [1.62, 0, -0.7]];
 
 // ---------------- proyeksi lukisan map (dipakai sets.ts) ----------------
@@ -92,6 +111,7 @@ export const PETA: Record<Place3, Peta> = {
   kota: { cx: 500, yb: 360, zb: -5, f: 740 },
   jam: { cx: 640, yb: 330, zb: -5, f: 640, denyut: 0.1 },
   papan: { cx: 555, yb: 332, zb: -4.5, f: 650, denyut: 0.1 },
+  spell: { cx: 478, yb: 322, zb: -5, f: 740 },
   inn: { cx: 510, yb: 292, zb: -20, f: 640 },
   ezrajal: { cx: 480, yb: 262, zb: -8, f: 505 },
   warden: { cx: 480, yb: 262, zb: -8, f: 505 },
@@ -139,105 +159,156 @@ const D_ = (f: number, f0: number, pos: V3, look: V3, rate = 0.0016, rest: Parti
 const CAMS: Record<number, Key[]> = {
   1: [
     { f: 0, s: (f) => D_(f, 0, [0.4, 1.7, 9.0], [0.0, 1.35, 0], 0.0022, { fov: 42, roll: -0.02 }) },
-    { f: 47, cut: true, s: (f) => D_(f, 47, [1.1, 1.4, 7.8], [-0.05, 1.35, 0], 0.0022, { fov: 42, roll: 0.03 }) },     // "damage"
-    { f: 76, cut: true, s: (f) => D_(f, 76, [-0.8, 1.75, 4.0], [-1.02, 1.42, 0.2], 0.0022, { fov: 40, roll: -0.03 }, 0.006) }, // "segitu-segitu aja"
+    { f: 66, cut: true, s: (f) => D_(f, 66, [1.1, 1.4, 7.8], [-0.05, 1.35, 0], 0.0022, { fov: 42, roll: 0.03 }) },     // "tapi damage"
+    { f: 98, cut: true, s: (f) => D_(f, 98, [-0.8, 1.75, 4.0], [-1.02, 1.42, 0.2], 0.0022, { fov: 40, roll: -0.03 }, 0.006) }, // "segitu-segitu aja"
   ],
-  2: [{ f: 131, s: (f) => D_(f, 131, [0.2, 2.6, 13.4], [0, 2.85, -2], 0.0024, { fov: 48 }) }],
-  3: [{ f: 241, s: (f) => D_(f, 241, [0, 2.2, 12.0], [0, 3.0, -2], 0.0022, { fov: 50 }, 0.004) }],
+  2: [{ f: 139, s: (f) => D_(f, 139, [0.2, 2.6, 13.4], [0, 2.85, -2], 0.0022, { fov: 48 }) }],
+  3: [{ f: 227, s: (f) => D_(f, 227, [0, 2.2, 12.2], [0, 3.0, -2], 0.0018, { fov: 50 }, 0.004) }],
   4: [
-    { f: 301, s: (f) => D_(f, 301, [-1.5, 1.7, 7.9], [-1.5, 2.35, -3], 0.0016, { fov: 48, roll: -0.015 }) },
-    { f: 349, dur: 28, s: (f) => D_(f, 349, [-1.3, 1.75, 7.2], [-1.3, 2.3, -3], 0.0018, { fov: 48, roll: 0.015 }) },     // "reset tiap hari"
-    { f: 384, cut: true, s: (f) => D_(f, 384, [JAM[0] - 0.2, JAM[1] - 0.75, 2.5], [JAM[0], JAM[1] - 0.12, -5], 0.0014, { fov: 38, roll: -0.03 }) },    // "jam 11"
+    { f: 300, s: (f) => D_(f, 300, [-1.5, 1.7, 7.7], [-1.4, 2.4, -3], 0.0018, { fov: 48, roll: -0.015 }) },
+    { f: 343, cut: true, s: (f) => D_(f, 343, [JAM[0] - 0.2, JAM[1] - 0.75, 2.9], [JAM[0], JAM[1] - 0.12, -5], 0.0014, { fov: 38, roll: -0.03 }) },    // "jam 11"
   ],
   5: [
-    { f: 459, s: () => ({ pos: [2.4, 1.3, 6.4], look: [-0.2, 1.1, 0], fov: 44, roll: 0.03 }) },
-    { f: 499, cut: true, s: (f) => D_(f, 499, [-0.6, 1.6, 4.6], [-1.0, 1.3, 0.2], 0.0022, { fov: 40, roll: -0.02 }, 0.005) }, // "gampang dihafal"
+    { f: 429, s: (f) => D_(f, 429, [0.2, 1.7, 7.4], [0.35, 1.75, 0], 0.0016, { fov: 44, roll: 0.015 }) },
+    { f: 516, dur: 26, s: (f) => D_(f, 516, [0, 1.9, 9.0], [0, 2.3, -1.2], 0.0018, { fov: 47 }) },                         // "Scroll of Enrage"
   ],
   6: [
-    { f: 564, s: (f) => D_(f, 564, [-2.2, 0.8, 8.2], [0.0, 1.5, -3.4], 0.0016, { fov: 50, roll: 0.03 }) },
-    { f: 578, dur: 40, s: (f) => D_(f, 578, [-0.7, 1.5, 9.8], [0.1, 2.35, -3.4], 0.0022, { fov: 50 }) },
+    { f: 575, s: (f) => D_(f, 575, [-0.4, 1.8, 10.0], [-0.1, 2.2, -2.6], 0.0016, { fov: 50, roll: 0.02 }) },
+    { f: 642, dur: 24, s: (f) => D_(f, 642, [-0.9, 1.8, 9.0], [0.0, 2.1, -2.2], 0.002, { fov: 50, roll: -0.02 }) },        // "boss dipaksa"
+    { f: 669, cut: true, s: (f) => D_(f, 669, [-0.7, 1.75, 6.0], [-0.9, 1.82, 1.0], 0.0016, { fov: 44, roll: 0.03 }, 0.005) }, // "kamu doang"
   ],
   7: [
-    { f: 645, s: (f) => D_(f, 645, [0.0, 2.2, 6.6], [0.9, 3.2, -3.4], 0.0022, { fov: 50, roll: -0.03 }) },
-    { f: 697, cut: true, s: (f) => D_(f, 697, [-1.7, 1.7, 9.4], [-0.1, 1.75, -1.6], 0.0016, { fov: 50, roll: 0.02 }) },  // "Semua damage"
-    { f: 731, dur: 14, s: (f) => D_(f, 731, [-2.0, 1.4, 7.8], [-1.0, 1.35, -0.6], 0.0016, { fov: 50, roll: -0.05 }) },    // "dipantulin"
+    { f: 725, s: (f) => D_(f, 725, [0.2, 1.7, 9.0], [0.05, 1.85, -0.5], 0.002, { fov: 46, roll: -0.015 }) },
+    { f: 776, dur: 24, s: (f) => D_(f, 776, [0.3, 1.6, 7.4], [0.1, 1.75, -0.3], 0.0018, { fov: 46, roll: 0.02 }) },         // "Zealous Ink"
   ],
   8: [
-    { f: 766, s: (f) => D_(f, 766, [-1.0, 1.7, 9.6], [-0.1, 1.95, -2.4], 0.0018, { fov: 50 }) },
-    { f: 806, cut: true, s: (f) => D_(f, 806, [-1.1, 1.6, 5.2], [-1.3, 1.35, 0.7], 0.0014, { fov: 42, roll: 0.03 }, 0.005) }, // "stop"
-    { f: 832, dur: 20, s: (f) => D_(f, 832, [-1.0, 1.8, 9.2], [-0.2, 1.8, -1.6], 0.0014, { fov: 50 }) },
+    { f: 814, s: (f) => D_(f, 814, [0, 1.7, 10.2], [0, 1.45, -0.5], 0.0016, { fov: 46 }) },
+    { f: 880, dur: 16, s: (f) => D_(f, 880, [-1.7, 1.5, 4.3], [-1.9, 1.4, -0.7], 0.0011, { fov: 42, roll: 0.02 }) },
+    { f: 944, dur: 15, s: (f) => D_(f, 944, [-0.5, 1.5, 5.3], [-0.6, 1.4, 0.3], 0.0012, { fov: 42, roll: -0.02 }) },
+    { f: 995, dur: 15, s: (f) => D_(f, 995, [0.6, 1.5, 5.3], [0.65, 1.4, 0.3], 0.0012, { fov: 42, roll: 0.02 }) },
+    { f: 1050, dur: 16, s: (f) => D_(f, 1050, [1.7, 1.5, 4.9], [1.8, 1.5, -0.7], 0.0012, { fov: 42, roll: -0.02 }) },
+    { f: 1112, dur: 20, s: (f) => D_(f, 1112, [0, 1.7, 9.8], [0, 1.4, -0.4], 0.0014, { fov: 46 }) },
   ],
   9: [
-    { f: 857, s: (f) => D_(f, 857, [2.6, 0.9, 6.6], [0.8, 2.2, -3.2], 0.002, { fov: 50, roll: -0.03 }) },
-    { f: 880, dur: 34, s: (f) => D_(f, 880, [-0.4, 1.6, 10.0], [-0.05, 2.35, -3.2], 0.002, { fov: 50 }) },
+    { f: 1143, s: (f) => D_(f, 1143, [-2.0, 0.9, 8.8], [-0.2, 1.6, -3.0], 0.0016, { fov: 50, roll: 0.03 }) },
+    { f: 1160, dur: 36, s: (f) => D_(f, 1160, [-0.7, 1.6, 10.2], [0.0, 2.35, -3.4], 0.002, { fov: 50 }) },
   ],
   10: [
-    { f: 931, s: (f) => D_(f, 931, [-0.6, 2.2, 8.6], [0.1, 2.35, -3.2], 0.002, { fov: 50, roll: 0.03 }) },
-    { f: 971, cut: true, s: (f) => D_(f, 971, [-0.7, 3.2, 11.2], [-0.1, 1.6, -2], 0.0014, { fov: 50 }) },                  // "gelombang"
-    { f: 1005, cut: true, s: (f) => D_(f, 1005, [-0.6, 1.7, 5.4], [-1.05, 1.2, 1.0], 0.0016, { fov: 42, roll: -0.04 }, 0.006) }, // "HP kamu sisa satu"
+    { f: 1218, s: (f) => D_(f, 1218, [0.0, 2.2, 6.6], [0.9, 3.2, -3.4], 0.002, { fov: 50, roll: -0.03 }) },
+    { f: 1290, cut: true, s: (f) => D_(f, 1290, [-1.7, 1.7, 9.4], [-0.1, 1.75, -1.6], 0.0016, { fov: 50, roll: 0.02 }) },  // "semua damage"
+    { f: 1322, dur: 14, s: (f) => D_(f, 1322, [-2.0, 1.4, 7.8], [-1.0, 1.35, -0.6], 0.0016, { fov: 50, roll: -0.05 }) },    // "dipantulin"
   ],
   11: [
-    { f: 1056, s: (f) => D_(f, 1056, [-0.9, 1.6, 6.6], [-1.6, 1.25, 0.5], 0.002, { fov: 42, roll: 0.02 }) },
-    { f: 1077, dur: 24, s: (f) => D_(f, 1077, [-1.5, 1.5, 6.2], [-1.65, 1.25, 0.5], 0.002, { fov: 42, roll: -0.02 }) },
+    { f: 1356, s: (f) => D_(f, 1356, [-1.0, 1.7, 9.6], [-0.1, 1.95, -2.4], 0.0018, { fov: 50 }) },
+    { f: 1412, cut: true, s: (f) => D_(f, 1412, [-1.1, 1.6, 5.4], [-1.25, 1.45, 0.7], 0.0014, { fov: 42, roll: 0.03 }, 0.005) }, // "Escape"
   ],
-  12: [
-    { f: 1122, s: (f) => D_(f, 1122, [-3.2, 4.2, 13.5], [0.2, 2.2, -6], 0.0016, { fov: 50, roll: 0.02 }) },
-    { f: 1146, dur: 34, s: (f) => D_(f, 1146, [-0.9, 1.8, 10.8], [0.2, 2.45, -4], 0.002, { fov: 50 }) },
-  ],
+  12: [{ f: 1475, s: (f) => D_(f, 1475, [-1.0, 1.8, 9.6], [-0.1, 1.95, -2.0], 0.002, { fov: 50, roll: -0.02 }) }],
   13: [
-    { f: 1196, s: (f) => D_(f, 1196, [-0.7, 2.6, 9.6], [-0.05, 2.5, -2], 0.002, { fov: 48, roll: -0.02 }) },
-    { f: 1245, dur: 18, s: (f) => D_(f, 1245, [-0.6, 1.9, 10.2], [0.25, 2.45, -4], 0.0018, { fov: 50, roll: 0.02 }) },     // "kebal"
+    { f: 1542, s: (f) => D_(f, 1542, [2.6, 0.9, 6.6], [0.8, 2.2, -3.2], 0.002, { fov: 50, roll: -0.03 }) },
+    { f: 1560, dur: 32, s: (f) => D_(f, 1560, [-0.4, 1.6, 10.2], [-0.05, 2.35, -3.2], 0.002, { fov: 50 }) },
   ],
   14: [
-    { f: 1282, s: (f) => D_(f, 1282, [-1.0, 1.5, 8.6], [-0.2, 1.6, -0.6], 0.002, { fov: 48, roll: 0.03 }) },
-    { f: 1322, dur: 16, s: (f) => D_(f, 1322, [-1.4, 1.7, 8.6], [-0.5, 2.35, -2.6], 0.002, { fov: 48, roll: -0.03 }) },
+    { f: 1605, s: (f) => D_(f, 1605, [-0.6, 2.2, 9.0], [0.1, 2.35, -3.2], 0.0018, { fov: 50, roll: 0.03 }) },
+    { f: 1662, cut: true, s: (f) => D_(f, 1662, [-0.7, 3.2, 11.2], [-0.1, 1.7, -2], 0.0014, { fov: 50 }) },                  // "gelombang"
+    { f: 1699, cut: true, s: (f) => D_(f, 1699, [-0.6, 1.7, 5.6], [-1.0, 1.25, 1.0], 0.0016, { fov: 42, roll: -0.04 }, 0.006) }, // "HP kamu sisa satu"
   ],
-  15: [{ f: 1355, s: (f) => D_(f, 1355, [-1.2, 1.7, 7.8], [-0.35, 1.5, -0.4], 0.0022, { fov: 48, roll: 0.02 }) }],
+  15: [
+    { f: 1737, s: (f) => D_(f, 1737, [-1.6, 1.6, 6.4], [-1.45, 1.6, 0.8], 0.0014, { fov: 44, roll: 0.02 }) },
+    { f: 1836, cut: true, s: (f) => D_(f, 1836, [-0.9, 2.3, 10.6], [-0.1, 2.05, -2], 0.0018, { fov: 50, roll: -0.02 }) },      // "biar gelombangnya"
+  ],
   16: [
-    { f: 1427, s: (f) => D_(f, 1427, [0, 1.9, 9.0], [0, 2.28, -1.2], 0.0009, { fov: 48 }) },
-    { f: 1515, cut: true, s: (f) => D_(f, 1515, [0.3, 2.1, 7.6], [0, 2.05, -1.2], 0.002, { fov: 48, roll: 0.03 }, 0.005) },
+    { f: 1895, s: (f) => D_(f, 1895, [-1.3, 1.6, 7.4], [-0.9, 1.75, 0], 0.0016, { fov: 46, roll: 0.02 }) },
+    { f: 1924, dur: 34, s: (f) => D_(f, 1924, [-0.5, 1.9, 10.4], [0.0, 2.4, -3.2], 0.0016, { fov: 50 }) },                     // "darahnya sisa 30 persen"
+    { f: 2000, dur: 16, s: (f) => D_(f, 2000, [-0.2, 1.8, 8.6], [0.4, 2.7, -3.2], 0.002, { fov: 50, roll: -0.03 }) },          // "ngamuk"
   ],
   17: [
-    { f: 1565, s: (f) => D_(f, 1565, [0.1, 1.7, 7.5], [-0.62, 2.05, 0.1], 0.002, { fov: 42, roll: -0.02 }) },
-    { f: 1621, cut: true, s: (f) => D_(f, 1621, [0.5, 1.7, 8.9], [-0.05, 1.7, 0], 0.0018, { fov: 42, roll: 0.02 }) },   // "damage ke semua monster"
+    { f: 2035, s: (f) => D_(f, 2035, [-3.2, 4.2, 13.5], [0.2, 2.2, -6], 0.0016, { fov: 50, roll: 0.02 }) },
+    { f: 2052, dur: 34, s: (f) => D_(f, 2052, [-0.9, 1.8, 10.8], [0.2, 2.45, -4], 0.002, { fov: 50 }) },
   ],
   18: [
-    { f: 1683, s: (f) => D_(f, 1683, [-3.0, 1.2, 9.4], [0, 3.6, -7.5], 0.002, { fov: 52, roll: 0.03 }) },
-    { f: 1697, dur: 34, s: (f) => D_(f, 1697, [0, 1.9, 11.6], [0, 3.1, -7.5], 0.002, { fov: 52 }) },
+    { f: 2102, s: (f) => D_(f, 2102, [-0.8, 1.9, 9.8], [0.0, 2.2, -3], 0.0018, { fov: 50, roll: 0.02 }) },
+    { f: 2174, dur: 16, s: (f) => D_(f, 2174, [-1.4, 1.5, 7.6], [-0.5, 1.8, -1], 0.0018, { fov: 48, roll: -0.03 }) },            // "mati sekali tembak"
   ],
   19: [
-    { f: 1750, s: (f) => D_(f, 1750, [-1.0, 1.9, 10.4], [-1.7, 2.7, -5.6], 0.0016, { fov: 50, roll: -0.03 }) },
-    { f: 1784, dur: 18, s: (f) => D_(f, 1784, [0.6, 1.9, 10.4], [1.7, 2.7, -5.6], 0.0016, { fov: 50, roll: 0.03 }) },
-    { f: 1818, dur: 14, s: (f) => D_(f, 1818, [0, 1.8, 10.8], [0, 3.1, -7.5], 0.002, { fov: 52 }) },
+    { f: 2214, s: (f) => D_(f, 2214, [-0.7, 2.6, 9.6], [-0.05, 2.5, -2], 0.0018, { fov: 48, roll: -0.02 }) },
+    { f: 2258, dur: 18, s: (f) => D_(f, 2258, [-0.6, 1.9, 10.2], [0.25, 2.45, -4], 0.0018, { fov: 50, roll: 0.02 }) },     // "kebal"
   ],
-  20: [{ f: 1853, s: (f) => D_(f, 1853, [0, 2.0, 11.2], [0, 2.7, -6], 0.002, { fov: 54, roll: -0.02 }) }],
-  21: [
-    { f: 1907, s: (f) => D_(f, 1907, [-0.4, 1.7, 7.2], [-0.05, 1.7, -0.6], 0.0016, { fov: 44 }) },
-    { f: 1938, cut: true, s: (f) => D_(f, 1938, [0.2, 1.2, 5.6], [0.25, 1.75, -1.0], 0.002, { fov: 44, roll: 0.03 }, 0.005) },
+  20: [
+    { f: 2292, s: (f) => D_(f, 2292, [-1.0, 1.5, 8.6], [-0.2, 1.6, -0.6], 0.0018, { fov: 48, roll: 0.03 }) },
+    { f: 2336, dur: 16, s: (f) => D_(f, 2336, [-1.4, 1.7, 8.6], [-0.5, 2.35, -2.6], 0.0018, { fov: 48, roll: -0.03 }) },    // "baru Attack Drone"
+    { f: 2374, dur: 14, s: (f) => D_(f, 2374, [-0.8, 1.8, 9.8], [0.3, 2.45, -4], 0.002, { fov: 50, roll: 0.02 }) },          // "bosnya"
   ],
+  21: [{ f: 2412, s: (f) => D_(f, 2412, [-1.2, 1.7, 7.8], [-0.35, 1.5, -0.4], 0.002, { fov: 48, roll: 0.02 }) }],
   22: [
-    { f: 1991, s: (f) => D_(f, 1991, [-0.3, 1.5, 5.6], [0, 1.5, 0.4], 0.0012, { fov: 42, roll: -0.02 }) },
-    { f: 2046, dur: 24, s: (f) => D_(f, 2046, [0.2, 1.5, 7.2], [0, 1.9, 0.4], 0.0012, { fov: 44, roll: 0.015 }) },
+    { f: 2490, s: (f) => D_(f, 2490, [-0.1, 1.9, 10.2], [0.4, 2.9, -4.4], 0.002, { fov: 50, roll: -0.02 }) },
+    { f: 2530, dur: 16, s: (f) => D_(f, 2530, [-0.2, 2.6, 11.4], [0.1, 2.3, -2], 0.0014, { fov: 50, roll: 0.02 }) },           // "laser raksasa"
+    { f: 2584, dur: 24, s: (f) => D_(f, 2584, [0, 2.1, 10.0], [0, 1.95, -0.8], 0.001, { fov: 48 }) },                          // "dibagi ke semua"
   ],
   23: [
-    { f: 2170, s: (f) => D_(f, 2170, [0, 1.7, 10.2], [0, 1.45, -0.5], 0.0016, { fov: 46 }) },
-    { f: 2208, dur: 14, s: (f) => D_(f, 2208, [-1.7, 1.5, 4.2], [-1.92, 1.35, -0.7], 0.0018, { fov: 42, roll: 0.02 }) },
-    { f: 2236, dur: 13, s: (f) => D_(f, 2236, [-0.5, 1.5, 5.2], [-0.6, 1.35, 0.3], 0.0018, { fov: 42, roll: -0.02 }) },
-    { f: 2260, dur: 13, s: (f) => D_(f, 2260, [0.6, 1.5, 5.2], [0.65, 1.35, 0.3], 0.0018, { fov: 42, roll: 0.02 }) },
-    { f: 2282, dur: 14, s: (f) => D_(f, 2282, [1.8, 1.5, 4.2], [1.95, 1.35, -0.7], 0.0018, { fov: 42, roll: -0.02 }) },
-    { f: 2308, dur: 16, s: (f) => D_(f, 2308, [0, 1.7, 9.8], [0, 1.4, -0.4], 0.002, { fov: 46 }) },
+    { f: 2709, s: (f) => D_(f, 2709, [0, 1.9, 9.0], [0, 2.28, -1.2], 0.0009, { fov: 48 }) },
+    { f: 2800, cut: true, s: (f) => D_(f, 2800, [0.3, 2.1, 7.8], [0, 2.05, -1.2], 0.002, { fov: 48, roll: 0.03 }, 0.005) },
   ],
   24: [
-    { f: 2327, s: (f) => D_(f, 2327, [0.9, 1.7, 7.8], [0.6, 2.0, 0], 0.0018, { fov: 46, roll: 0.02 }) },
-    { f: 2380, cut: true, s: (f) => D_(f, 2380, [0.35, 0.95, 5.4], [0.1, 1.6, 0.2], 0.0022, { fov: 44, roll: -0.03 }, 0.006) }, // "makin sakit"
+    { f: 2847, s: (f) => D_(f, 2847, [0.1, 1.7, 7.7], [-0.62, 2.05, 0.1], 0.0018, { fov: 42, roll: -0.02 }) },
+    { f: 2912, cut: true, s: (f) => D_(f, 2912, [0.5, 1.8, 9.6], [0.1, 1.75, -0.2], 0.0016, { fov: 42, roll: 0.02 }) },   // "ke semua monster"
+    { f: 2952, dur: 14, s: (f) => D_(f, 2952, [-0.6, 1.6, 5.4], [-0.95, 1.6, 0.2], 0.0018, { fov: 42, roll: -0.03 }) },     // "Gila, kan?!"
   ],
-  25: [{ f: 2423, s: (f) => D_(f, 2423, [0, 2.4, 14.4], [0, 3.35, -2], 0.0022, { fov: 48 }) }],
-  26: [{ f: 2523, s: (f) => D_(f, 2523, [0.0, 1.5, 6.0], [0, 1.9, 0.9], 0.002, { fov: 46, roll: 0.02 }) }],
+  25: [
+    { f: 2982, s: (f) => D_(f, 2982, [0, 1.5, 10.4], [0, 1.85, 0.8], 0.002, { fov: 50, roll: 0.02 }) },
+    { f: 3064, dur: 34, s: (f) => D_(f, 3064, [0, 1.9, 11.8], [0, 3.1, -7.5], 0.002, { fov: 52 }) },                            // "Ultra Tyndarius"
+  ],
+  26: [
+    { f: 3125, s: (f) => D_(f, 3125, [0, 2.0, 11.0], [0, 2.9, -7.0], 0.0014, { fov: 52, roll: -0.02 }) },
+    { f: 3192, dur: 30, s: (f) => D_(f, 3192, [-0.1, 1.8, 10.8], [-0.1, 3.0, -7.0], 0.001, { fov: 54, roll: 0.02 }) },         // "makin lama orb-nya hidup"
+  ],
+  27: [{ f: 3308, s: (f) => D_(f, 3308, [0, 1.6, 10.4], [0, 2.1, 1.0], 0.0016, { fov: 50 }, 0.003) }],
+  28: [
+    { f: 3368, s: (f) => D_(f, 3368, [-0.5, 1.7, 8.4], [-0.1, 2.0, -0.5], 0.0016, { fov: 50, roll: 0.02 }) },
+    { f: 3404, dur: 20, s: (f) => D_(f, 3404, [0.3, 1.8, 10.6], [0, 3.0, -7.5], 0.002, { fov: 52, roll: -0.02 }) },              // "taunt Tyndarius"
+  ],
+  29: [{ f: 3456, s: (f) => D_(f, 3456, [-0.7, 1.9, 9.8], [-1.75, 2.6, -5.6], 0.0018, { fov: 50, roll: -0.03 }) }],
+  30: [
+    { f: 3536, s: (f) => D_(f, 3536, [0.7, 1.9, 9.8], [1.75, 2.6, -5.6], 0.0018, { fov: 50, roll: 0.03 }) },
+    { f: 3606, cut: true, s: (f) => D_(f, 3606, [0.6, 1.5, 6.4], [0.75, 1.8, 0.9], 0.0014, { fov: 46, roll: -0.02 }) },         // "Di sini, Chaos Avenger"
+    { f: 3672, dur: 24, s: (f) => D_(f, 3672, [0.5, 1.9, 9.4], [1.6, 2.6, -5.6], 0.0018, { fov: 50, roll: 0.03 }) },            // "taunt bawaan"
+  ],
+  31: [
+    { f: 3722, s: (f) => D_(f, 3722, [-0.1, 1.5, 6.6], [0.0, 1.8, 1.2], 0.0012, { fov: 44, roll: 0.02 }) },
+    { f: 3780, dur: 22, s: (f) => D_(f, 3780, [0, 1.9, 10.4], [0, 2.4, -3.0], 0.002, { fov: 52, roll: -0.01 }) },               // "Cukup buff tim"
+  ],
+  32: [
+    { f: 3849, s: (f) => D_(f, 3849, [0, 1.9, 11.0], [0, 2.9, -7], 0.0014, { fov: 52 }) },
+    { f: 3876, dur: 14, s: (f) => D_(f, 3876, [-0.4, 1.9, 10.8], [-0.7, 2.8, -6], 0.0014, { fov: 51, roll: -0.03 }) },
+    { f: 3902, dur: 14, s: (f) => D_(f, 3902, [0.4, 1.9, 10.8], [0.7, 2.8, -6], 0.0014, { fov: 51, roll: 0.03 }) },
+    { f: 3926, dur: 12, s: (f) => D_(f, 3926, [0, 1.8, 10.8], [0, 3.1, -7.5], 0.002, { fov: 52 }) },
+  ],
+  33: [{ f: 3960, s: (f) => D_(f, 3960, [0.3, 2.0, 11.0], [0, 2.9, -6.5], 0.0018, { fov: 53, roll: 0.02 }) }],
+  34: [
+    { f: 4038, s: (f) => D_(f, 4038, [0, 2.0, 11.4], [0, 2.8, -6], 0.0006, { fov: 54, roll: -0.02 }) },
+    { f: 4122, dur: 22, s: (f) => D_(f, 4122, [0, 1.8, 9.8], [0, 2.8, -6], 0.0016, { fov: 54, roll: 0.02 }) },                 // "munculnya juga barengan"
+  ],
+  35: [{ f: 4170, s: (f) => D_(f, 4170, [-0.4, 1.9, 11.4], [0, 3.0, -7], 0.0018, { fov: 52, roll: 0.02 }) }],
+  36: [
+    { f: 4258, s: (f) => D_(f, 4258, [-0.4, 1.7, 7.4], [-0.05, 1.7, -0.6], 0.0016, { fov: 44 }) },
+    { f: 4306, cut: true, s: (f) => D_(f, 4306, [0.2, 1.2, 5.8], [0.25, 1.75, -1.0], 0.002, { fov: 44, roll: 0.03 }, 0.005) },
+  ],
+  37: [
+    { f: 4361, s: (f) => D_(f, 4361, [-0.3, 1.5, 5.8], [0, 1.5, 0.4], 0.0012, { fov: 42, roll: -0.02 }) },
+    { f: 4432, dur: 24, s: (f) => D_(f, 4432, [0.2, 1.5, 7.4], [0, 1.9, 0.4], 0.0011, { fov: 44, roll: 0.015 }) },
+  ],
+  38: [
+    { f: 4573, s: (f) => D_(f, 4573, [0.2, 1.7, 9.8], [0.05, 1.9, 0], 0.0016, { fov: 48, roll: 0.015 }) },
+    { f: 4662, cut: true, s: (f) => D_(f, 4662, [0.35, 0.95, 5.8], [0.1, 1.65, 0.2], 0.002, { fov: 44, roll: -0.03 }, 0.006) }, // "Dan akun kamu"
+  ],
+  39: [{ f: 4754, s: (f) => D_(f, 4754, [0, 2.4, 14.4], [0, 3.35, -2], 0.002, { fov: 48 }) }],
+  40: [{ f: 4857, s: (f) => D_(f, 4857, [0.0, 1.5, 6.0], [0, 1.9, 0.9], 0.002, { fov: 46, roll: 0.02 }) }],
 };
 
 // ---------------- guncangan ----------------
-const KICKS: [number, number][] = [[0.42, 0.35], [1.22, 0.35], [1.95, 0.35], [8.42, 0.8], [19.5, 0.8], [23.55, 0.5], [24.4, 1.1], [29.72, 0.8], [32.62, 1.1], [33.9, 1.0],
-  [38.65, 0.8], [41.8, 0.6], [43.72, 1.0], [44.6, 1.0], [46.9, 0.6], [50.5, 1.0], [54.55, 0.9], [56.85, 1.0], [59.1, 1.0], [60.25, 1.0], [61.1, 0.9], [62.85, 1.1], [64.6, 0.8], [67.3, 0.6], [79.95, 0.7]];
+const KICKS: [number, number][] = [[0.45, 0.35], [1.3, 0.35], [2.1, 0.35], [2.56, 0.35], [6.34, 0.5], [8.7, 0.8], [17.46, 0.8], [20.04, 0.7], [22.22, 0.8], [30.9, 0.3], [35.7, 0.5], [39.3, 0.8], [43.6, 0.5], [44.3, 1.1],
+  [50.0, 0.5], [50.4, 0.5], [50.8, 0.5], [52.44, 0.8], [55.72, 1.1], [56.98, 1.0], [60.3, 0.6], [62.24, 0.7], [67.2, 1.1], [69.08, 0.8], [73.18, 1.1], [75.62, 0.6], [77.5, 1.0], [78.82, 1.0], [79.5, 0.6], [79.92, 0.6], [82.06, 0.6],
+  [84.84, 1.2], [85.3, 0.6], [85.75, 0.5], [93.33, 1.0], [97.5, 0.9], [103.2, 1.0], [114.0, 0.7], [116.66, 0.6], [118.72, 0.6], [120.93, 0.8], [123.12, 0.8], [127.32, 0.5], [129.5, 1.0], [130.4, 1.0], [131.28, 0.8], [131.62, 0.6],
+  [136.72, 1.1], [137.7, 0.7], [139.4, 0.5], [139.9, 0.5], [140.3, 0.6], [140.78, 1.2], [143.55, 0.8], [146.2, 0.6], [157.18, 0.7], [161.32, 0.8]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) { const n = Math.floor((t - t0) * FPS + 1e-6); if (n >= 0 && n < 7) a += g * (n % 2 ? -1 : 1) * (1 - n / 7) ** 1.5; }
@@ -256,8 +327,9 @@ export const CUTS = Object.entries(CAMS).flatMap(([id, ks]) => [SHOTS[+id - 1].a
 // ---------------- lensa ----------------
 export type Dof = { f: number; cInf: number; focus?: V3 };
 const DOF: Dof[] = [ // latarnya lukisan map: blur dibuat tipis supaya tetap terbaca
-  { f: 0, cInf: 2.5 }, { f: 47, cInf: 3 }, { f: 76, cInf: 7, focus: [-1, 1.4, 0.2] }, { f: 131, cInf: 0 }, { f: 301, cInf: 0 }, { f: 459, cInf: 2.5 }, { f: 499, cInf: 6, focus: [-1, 1.3, 0.2] },
-  { f: 564, cInf: 0 }, { f: 806, cInf: 6, focus: [-1.4, 1.4, 0.7] }, { f: 832, cInf: 0 }, { f: 1005, cInf: 7, focus: [-1.0, 1.3, 1.0] }, { f: 1056, cInf: 5, focus: [-1.6, 1.3, 0.5] },
-  { f: 1122, cInf: 0 }, { f: 1427, cInf: 2 }, { f: 1565, cInf: 3 }, { f: 1683, cInf: 0 }, { f: 1907, cInf: 2.5 }, { f: 2170, cInf: 3 }, { f: 2327, cInf: 2.5 }, { f: 2423, cInf: 0 }, { f: 2523, cInf: 3, focus: [0, 1.4, 0.9] },
+  { f: 0, cInf: 2.5 }, { f: 66, cInf: 3 }, { f: 98, cInf: 7, focus: [-1, 1.4, 0.2] }, { f: 139, cInf: 0 }, { f: 429, cInf: 2.5, focus: [0.7, 1.4, 0.4] }, { f: 516, cInf: 2 }, { f: 575, cInf: 0 }, { f: 669, cInf: 5, focus: [-0.95, 1.4, 1.0] },
+  { f: 725, cInf: 2.5, focus: [0, 1.4, 0] }, { f: 814, cInf: 3 }, { f: 1143, cInf: 0 }, { f: 1412, cInf: 6, focus: [-1.4, 1.4, 0.7] }, { f: 1475, cInf: 0 }, { f: 1699, cInf: 7, focus: [-1.0, 1.3, 1.0] }, { f: 1737, cInf: 3, focus: [-1.5, 1.4, 0.9] },
+  { f: 1836, cInf: 0 }, { f: 2709, cInf: 2 }, { f: 2847, cInf: 3 }, { f: 2982, cInf: 0 }, { f: 3606, cInf: 3, focus: [0.75, 1.4, 1.2] }, { f: 3672, cInf: 0 }, { f: 3722, cInf: 3, focus: [-0.4, 1.4, 1.4] }, { f: 3780, cInf: 0 },
+  { f: 4258, cInf: 2.5 }, { f: 4573, cInf: 2.5 }, { f: 4754, cInf: 0 }, { f: 4857, cInf: 3, focus: [0, 1.4, 0.9] },
 ];
 export const dofAt = (f: number) => { let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++; return DOF[i]; };

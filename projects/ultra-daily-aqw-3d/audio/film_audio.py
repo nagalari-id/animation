@@ -10,7 +10,7 @@ import instruments as I
 import sfx_gen as X
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
-FPS, TOTAL = 30, 2548
+FPS, TOTAL = 30, 4889
 DUR = TOTAL / FPS; N = ns(DUR); F = I.m2f
 R0 = rng(1951)
 R = lambda: rng(int(R0.integers(1 << 30)))
@@ -73,28 +73,44 @@ def pukul(t, c, d=1.4, g=1.0):  # akor besar
 TEMA = [(0, 1, 76), (1, .5, 74), (1.5, .5, 72), (2, 1, 74), (3, 1, 79), (4, 1.5, 76), (5.5, .5, 74), (6, 1, 72), (7, 1, 74), (8, 1, 76), (9, .5, 77), (9.5, .5, 79), (10, 1, 81), (11, 1, 79), (12, 1.5, 76), (13.5, .5, 74), (14, 2, 72),
         (16, 1, 81), (17, .5, 79), (17.5, .5, 76), (18, 1, 79), (19, 1, 84), (20, 1.5, 83), (21.5, .5, 79), (22, 2, 76)]
 TEGANG = [(0, .75, 69), (1, .5, 72), (1.5, .5, 71), (2, 1.5, 69), (4, .75, 65), (5, .5, 69), (5.5, .5, 67), (6, 1.5, 65), (8, .75, 67), (9, .5, 71), (9.5, .5, 69), (10, 1.5, 67), (12, 1, 68), (13, 1, 71), (14, 2, 76), (16, .75, 69), (17, .5, 72), (17.5, .5, 76), (18, 2, 74), (20, 1, 72), (21, 1, 71), (22, 2, 69)]
+RENCANA = [(0, 1.5, 69), (1.5, .5, 72), (2, 2, 76), (4, 1.5, 77), (5.5, .5, 76), (6, 2, 72), (8, 1.5, 79), (9.5, .5, 76), (10, 2, 72), (12, 1.5, 74), (13.5, .5, 71), (14, 2, 67),
+           (16, 1, 69), (17, 1, 76), (18, 1.5, 81), (19.5, .5, 79), (20, 1.5, 77), (21.5, .5, 76), (22, 2, 72), (24, 1, 76), (25, 1, 79), (26, 2, 84), (28, 1.5, 83), (29.5, .5, 79)]
+geser = lambda M, n: [(b, d, m + n) for b, d, m in M]
 # ---------------- susunan musik ----------------
-bagian(0.0, 2.5, ["C"], drum=0.8, arp=0.45, chord="", crash=0)                                    # santai di kota
-mus("pad", I.pad([F(57), F(60), F(63)], 1.4, 0.3, R(), att=0.1, rel=0.3), 3.05)                    # "segitu-segitu aja": datar
-for k, m in enumerate([64, 62, 60]): mus("mel", I.pluck(F(m - 12), 0.7, R(), dur=0.6, bright=0.3), 3.2 + k * 0.28)
-bagian(4.42, 8.3, ["Am", "F"], drum=0.0, arp=0.4, bas=0.7, chord="pad", crash=0.3); gulung(6.7, 8.35)
-pukul(8.42, "C", 1.3); bagian(8.42, 15.25, ["C", "G", "Am", "F"], drum=0.9, arp=0.5, chord="pad", mel=TEMA, melv=0.34, crash=0)
-bagian(15.3, 18.7, ["F", "G"], drum=1.0, arp=0.6, chord="pad", mel=[(0, 1, 77), (1, 1, 79), (2, 1, 81), (3, 1, 84), (4, 1, 83), (5, 1, 79), (6, 1.4, 84)], melv=0.32, crash=0.4)
-bagian(18.8, 25.5, ["Am", "F", "G", "E"], drum=1.0, arp=0.35, chord="stab", mel=TEGANG, mk="horn", melv=0.5)
-bagian(25.6, 28.55, ["Dm", "E"], drum=0.55, arp=0.4, bas=0.6, chord="pad", half=True, crash=0.3)
-bagian(28.7, 33.8, ["Dm", "Bb", "E"], drum=1.0, arp=0.3, chord="brass", half=True); mus("brass", I.brass(F(40), 1.5, 0.9, R(), kind="tuba", fall=-2.0), 33.86)
-bagian(35.2, 37.45, ["F", "G"], drum=0.4, arp=0.5, bas=0.5, chord="pad", arpk="glock", crash=0.25)
-bagian(37.55, 45.15, ["Am", "Em", "F", "E"], drum=0.95, arp=0.45, chord="pad", arpk="glock", mel=[(b, d, m + 12) for b, d, m in TEGANG], melv=0.26)
-bagian(45.2, 47.7, ["Dm", "E"], drum=0.8, arp=0.3, chord="stab", crash=0.4)
-bagian(47.85, 50.35, ["F", "G"], drum=0.0, arp=0.6, bas=0.6, chord="pad", arpk="glock", crash=0.2); gulung(49.3, 50.45, 0.8)
-pukul(50.5, "C", 1.5); bagian(50.5, 56.0, ["C", "G", "F"], drum=1.0, arp=0.55, chord="brass", mel=TEMA, melv=0.38, crash=0)
-bagian(56.15, 61.75, ["Am", "F", "E"], drum=1.15, arp=0.3, chord="stab", mel=[(b, d, m - 12) for b, d, m in TEGANG], mk="horn", melv=0.6, crash=0.7)
-bagian(61.83, 62.8, ["E"], drum=0.6, arp=0.4, chord="pad", crash=0); mus("brass", I.brass(F(40), 0.6, 0.9, R(), kind="tuba", fall=-1.5), 62.86)
-gulung(63.62, 64.55, 0.7); pukul(64.6, "F", 1.2); bagian(64.6, 72.4, ["F", "G", "C", "Am"], drum=1.0, arp=0.55, chord="pad", mel=[(b, d, m) for b, d, m in TEMA], melv=0.34, crash=0)
-bagian(72.5, 77.5, ["C", "F", "G"], drum=0.85, arp=0.35, chord="brass", mel=[(2.8, .8, 76), (4.9, .8, 79), (6.6, .8, 81), (8.75, 1.4, 84)], mk="horn", melv=0.5, crash=0.4)
-bagian(77.6, 80.75, ["F", "G"], drum=1.0, arp=0.6, chord="pad", mel=[(0, 1, 72), (1, 1, 76), (2, 1, 79), (3, 1, 81), (4, 1, 83), (5, 1.6, 86)], melv=0.32, crash=0.35)
-bagian(80.83, 83.5, ["Am", "E"], drum=0.6, arp=0.5, chord="pad", crash=0.2); pukul(84.12, "C", 0.75, 0.9)
-cues += [(0, "musik kota"), (8.42, "judul"), (18.8, "Ezrajal"), (28.7, "Warden"), (37.55, "Engineer"), (50.5, "Apotheosis"), (56.15, "Tyndarius"), (64.6, "Pyromancer"), (72.5, "tim"), (84.12, "penutup")]
+bagian(0.0, 3.2, ["C", "F"], drum=0.8, arp=0.45, chord="", crash=0)                                # santai di kota
+mus("pad", I.pad([F(57), F(60), F(63)], 1.4, 0.3, R(), att=0.1, rel=0.3), 3.3)                      # "segitu-segitu aja": datar
+for k, m in enumerate([64, 62, 60]): mus("mel", I.pluck(F(m - 12), 0.7, R(), dur=0.6, bright=0.3), 3.5 + k * 0.3)
+bagian(4.62, 8.6, ["Am", "F"], drum=0.0, arp=0.4, bas=0.7, chord="pad", crash=0.3); gulung(7.2, 8.62)
+pukul(8.7, "C", 1.3); bagian(8.7, 14.25, ["C", "G", "Am"], drum=0.9, arp=0.5, chord="pad", mel=TEMA, melv=0.34, crash=0)
+bagian(14.3, 17.38, ["Am", "G"], drum=0.4, arp=0.5, bas=0.6, chord="pad", arpk="glock", crash=0.2); gulung(16.5, 17.4, 0.6)
+pukul(17.46, "F", 1.1); bagian(17.46, 19.1, ["F"], drum=0.9, arp=0.5, chord="pad", crash=0)
+bagian(19.15, 24.1, ["Am", "F", "E"], drum=0.95, arp=0.35, chord="stab", mel=TEGANG, mk="horn", melv=0.45)
+bagian(24.15, 27.3, ["F", "G"], drum=0.45, arp=0.6, bas=0.55, chord="pad", arpk="glock", half=True, crash=0.25)
+bagian(27.35, 38.05, ["C", "F", "G", "C", "F", "G"], drum=0.85, arp=0.4, chord="brass", mel=[(5.0, 1.2, 76), (9.7, 1.2, 79), (13.4, 1.2, 81), (18.3, 1.0, 84), (20.7, 1.8, 86)], mk="horn", melv=0.5, crash=0.4)
+bagian(38.1, 49.1, ["Am", "F", "G", "E", "Am", "E"], drum=1.0, arp=0.35, chord="stab", mel=TEGANG, mk="horn", melv=0.5)
+bagian(49.15, 51.5, ["F", "G"], drum=1.0, arp=0.55, chord="pad", mel=[(0, 1, 77), (1, 1, 79), (2, 1, 81), (3, 1.6, 84)], melv=0.32, crash=0.4)
+bagian(51.55, 56.9, ["Dm", "Bb", "E"], drum=1.0, arp=0.3, chord="brass", half=True); mus("brass", I.brass(F(40), 1.0, 0.9, R(), kind="tuba", fall=-2.0), 56.98)
+bagian(57.9, 63.1, ["F", "G", "Am"], drum=0.95, arp=0.5, chord="pad", mel=[(0, 1.5, 72), (1.5, .5, 74), (2, 2, 76), (4, 1.5, 79), (5.5, .5, 77), (6, 2, 74), (8, 1, 76), (9, 1, 79), (10, 1.4, 81)], mk="horn", melv=0.42, crash=0.4)
+bagian(63.15, 67.1, ["Dm", "E"], drum=0.9, arp=0.4, chord="stab", crash=0.35); gulung(66.2, 67.15, 0.6); pukul(67.2, "E", 0.7)
+bagian(68.0, 80.35, ["Am", "Em", "F", "E", "Am", "F", "E"], drum=0.95, arp=0.45, chord="pad", arpk="glock", mel=geser(TEGANG, 12), melv=0.26)
+bagian(80.4, 82.95, ["Dm", "E"], drum=0.8, arp=0.3, chord="stab", crash=0.4)
+bagian(83.0, 84.8, ["Am"], drum=0.6, arp=0.4, chord="pad", half=True, crash=0.3); gulung(84.0, 84.8, 0.6); pukul(84.86, "E", 1.2); bagian(84.86, 86.4, ["E"], drum=0.9, arp=0.0, chord="", half=True, crash=0)
+bagian(86.45, 90.4, ["F", "G", "C"], drum=0.8, arp=0.55, chord="pad", mel=[(0, 1.5, 77), (1.5, .5, 79), (2, 2, 81), (4, 1.5, 79), (5.5, .5, 81), (6, 1.6, 84)], melv=0.3, crash=0.4)
+bagian(90.45, 93.2, ["F", "G"], drum=0.0, arp=0.6, bas=0.6, chord="pad", arpk="glock", crash=0.2); gulung(92.2, 93.28, 0.8)
+pukul(93.33, "C", 1.5); bagian(93.33, 99.3, ["C", "G", "Am", "F"], drum=1.0, arp=0.55, chord="brass", mel=TEMA, melv=0.38, crash=0)
+bagian(99.4, 102.35, ["Am", "E"], drum=0.8, arp=0.4, chord="pad", half=True, crash=0.4)
+bagian(102.45, 110.2, ["Am", "F", "G", "E", "Am"], drum=1.12, arp=0.3, chord="stab", mel=geser(TEGANG, -12), mk="horn", melv=0.6, crash=0.7)
+bagian(110.25, 123.98, ["Am", "F", "C", "G"], drum=0.9, arp=0.45, chord="pad", mel=RENCANA, mk="horn", melv=0.42, crash=0.4)
+bagian(124.05, 128.25, ["F", "G", "Am"], drum=0.6, arp=0.55, bas=0.7, chord="pad", arpk="glock", crash=0.3)
+bagian(128.3, 131.9, ["Am", "F"], drum=1.15, arp=0.35, chord="stab", mel=[(0, .75, 57), (1, .5, 60), (1.5, .5, 64), (2, 2, 62), (4, .75, 60), (5, .5, 65), (5.5, .5, 64), (6, 1.4, 69)], mk="horn", melv=0.6, crash=0.6)
+bagian(131.95, 134.5, ["Dm", "E"], drum=0.6, arp=0.45, chord="pad", half=True, crash=0.3)
+bagian(134.6, 136.66, ["Am"], drum=0.7, arp=0.4, chord="stab", crash=0.3); mus("brass", I.brass(F(40), 0.9, 0.9, R(), kind="tuba", fall=-2.0), 136.72); bagian(137.6, 138.95, ["E"], drum=0.8, arp=0.3, chord="stab", crash=0.5)
+bagian(139.0, 140.7, ["F"], drum=1.1, arp=0.5, chord="stab", crash=0.5); gulung(139.75, 140.72, 0.8); pukul(140.78, "C", 1.2, 1.1); bagian(140.78, 142.05, ["C"], drum=0.9, arp=0.6, chord="pad", crash=0)
+bagian(142.1, 143.45, ["G"], drum=0.0, arp=0.6, bas=0.5, chord="pad", arpk="glock", crash=0.2); gulung(142.6, 143.5, 0.7)
+pukul(143.55, "F", 1.2); bagian(143.55, 152.5, ["F", "G", "C", "Am", "F"], drum=1.0, arp=0.55, chord="pad", mel=TEMA[:-9] + [(16, 1, 81), (17, 1, 84), (18, 1.6, 86)], melv=0.34, crash=0)
+bagian(152.6, 157.1, ["F", "G", "Am"], drum=0.9, arp=0.55, chord="pad", mel=[(0, 1, 72), (1, 1, 76), (2, 1, 79), (3, 1, 81), (4, 1, 83), (5, 1.6, 86), (7.5, .5, 84), (8, 1.6, 88)], melv=0.32, crash=0.35)
+pukul(157.18, "C", 1.1); bagian(158.45, 161.25, ["Am", "E"], drum=0.6, arp=0.5, chord="pad", crash=0.2); pukul(162.0, "C", 0.75, 0.9)
+cues += [(0, "musik kota"), (8.7, "judul"), (17.46, "Scroll of Enrage"), (27.35, "tim"), (38.1, "Ezrajal"), (51.55, "Warden"), (68.0, "Engineer"), (93.33, "Apotheosis"), (102.45, "Tyndarius"), (110.25, "bagi tugas"), (143.55, "Pyromancer"), (152.6, "tim kompak"), (162.0, "penutup")]
 
 # ---------------- efek suara ----------------
 def pop_(f0=420, f1=980, d=0.13): t = tt(d); return fades(np.sin(2 * np.pi * np.cumsum(f0 + (f1 - f0) * np.minimum(1, t / (d * 0.5))) / SR) * np.exp(-t / (d * 0.35)), 0.001, 0.02)
@@ -114,58 +130,97 @@ def swing(t, g=0.8, p=0.0): sfx("ayun", X.whoosh(0.26, R(), peak=0.55, f_lo=700,
 def boom(t, g=1.0, d=1.3): sfx("ledak", ledak(d), t, 0.0, g)
 def ui(t, g=0.5, hi=1.0): sfx("ui", pop_(420 * hi, 980 * hi), t, 0.0, g)
 
-for h in (0.42, 1.22, 1.95): swing(h, 1.8, -0.1); sfx("pukul", kayu(), h, 0.25, 2.2); sfx("pukul", kick(0.8), h, 0.1, 0.9); ui(h + 0.03, 0.6, 1.3)
-for i, h in enumerate((2.62, 2.98, 3.32)): ui(h, 0.8, 1.0 - 0.14 * i)
-for i, h in enumerate((4.5, 5.1, 5.7, 6.24)): sfx("whoosh", X.whoosh(0.4, R(), peak=0.7, tail=0.1), h - 0.3, (-0.5, 0.5, -0.4, 0.4)[i], 0.6); sfx("ledak", ledak(0.7, 0.7), h, (-0.5, 0.5, -0.4, 0.4)[i], 0.5 + 0.08 * i)
-sfx("raung", raung(1.0, 70), 6.3, 0.4, 0.5)
-sfx("whoosh", naik(0.9), 7.52, 0.0, 0.6); boom(8.42, 1.1, 1.6); kilau(8.5)
-ui(10.5, 0.6); ui(11.46, 0.6, 1.15)
-for i in range(7): sfx("ui", pop_(700 + 60 * i, 1300 + 90 * i, 0.09), 11.75 + i * 0.075, -0.4 + i * 0.13, 0.4)
-for i in range(14): sfx("jam", X.clink(R(), f0=2400 if i % 2 else 1900, dur=0.05), 11.5 + i * 0.1, 0.0, 0.35)
-for h in (13.14, 14.02): sfx("jam", I.glock(F(64), 0.9, R(), dur=2.0), h, 0.0, 0.7); sfx("jam", I.glock(F(71), 0.6, R(), dur=1.6), h, 0.1, 0.4)
-rr = R()
-for i in range(12): sfx("kaki", X.stroll_step(rr), 15.32 + i * 0.11, -0.2 if i % 2 else 0.3, 0.7)
-ui(17.12, 0.6, 1.4); kilau(17.16, (91, 96), 0.07, 0.6)
+def robek(d=0.5): t = tt(d); return fades(0.9 * hp(R().standard_normal(len(t)), 1800) * np.exp(-t / 0.09) * (0.5 + 0.5 * signal.square(2 * np.pi * 46 * t)) + np.sin(2 * np.pi * np.cumsum(260 + 700 * np.exp(-t / 0.05)) / SR) * np.exp(-t / 0.16), 0.0005, 0.1)
+def lafal(t, p=0.0, g=1.0): sfx("zap", naik(0.5, 260, 1300), t - 0.52, p, 0.4 * g); sfx("lafal", robek(), t, p, 1.0 * g); sfx("ledak", ledak(0.7, 0.7), t, p, 0.55 * g); sfx("lafal", I.glock(F(69), 0.8, R(), dur=1.2), t + 0.02, p, 0.5 * g); sfx("lafal", I.glock(F(76), 0.7, R(), dur=1.2), t + 0.09, p, 0.45 * g); sfx("pelindung", dengung(0.9, 175), t + 0.05, p, 0.3 * g)
+def hit(t, p=0.2, g=1.0, d=0.8): swing(t, d * g, p); sfx("pukul", dentang(), t, p, 0.75 * g)
+def gema(t, p=0.0, g=1.0): sfx("whoosh", X.whoosh(1.4, R(), peak=0.3, f_lo=120, f_hi=1500, width=1.1), t - 0.02, p, 1.3 * g)
+fire = lambda d: bp(R().standard_normal(ns(d)), 250, 1800, 1) * (0.6 + 0.4 * np.abs(lp(R().standard_normal(ns(d)), 9, 1) * 30).clip(0, 1.6))
+def api(t, d, g=0.2): sfx("api", fades(fire(d), min(0.4, d / 4), min(0.5, d / 4)), t, 0.0, g)
+
+for h in (0.45, 1.3, 2.1, 2.56): swing(h, 1.8, -0.1); sfx("pukul", kayu(), h, 0.25, 2.2); sfx("pukul", kick(0.8), h, 0.1, 0.9); ui(h + 0.03, 0.6, 1.3)
+for i, h in enumerate((3.4, 3.72, 4.02)): ui(h, 0.8, 1.0 - 0.14 * i)
+for i, h in enumerate((4.9, 5.4, 5.88, 6.34)): sfx("whoosh", X.whoosh(0.4, R(), peak=0.7, tail=0.1), h - 0.3, (-0.5, 0.5, -0.4, 0.4)[i], 0.6); sfx("ledak", ledak(0.7, 0.7), h, (-0.5, 0.5, -0.4, 0.4)[i], 0.5 + 0.08 * i)
+sfx("raung", raung(1.0, 70), 6.42, 0.4, 0.5); sfx("whoosh", naik(0.9), 7.8, 0.0, 0.6); boom(8.7, 1.1, 1.6); boom(9.05, 0.7, 1.0); kilau(9.1)
+ui(10.12, 0.6)
+for i in range(7): sfx("ui", pop_(700 + 60 * i, 1300 + 90 * i, 0.09), 10.5 + i * 0.075, -0.4 + i * 0.13, 0.4)
+for i in range(16): sfx("jam", X.clink(R(), f0=2400 if i % 2 else 1900, dur=0.05), 10.7 + i * 0.092, 0.0, 0.35)
+for h in (12.16, 13.04): sfx("jam", I.glock(F(64), 0.9, R(), dur=2.0), h, 0.0, 0.7); sfx("jam", I.glock(F(71), 0.6, R(), dur=1.6), h, 0.1, 0.4)
+# Scroll of Enrage, taunt, spellcraft
+ui(16.38, 0.6, 1.1); sfx("zap", naik(0.85, 260, 2200), 16.6, 0.0, 0.7); boom(17.46, 0.9, 1.4); sfx("lafal", robek(), 17.46, 0.0, 0.8); kilau(17.55, (76, 81, 84, 88, 93), 0.06, 0.7)
+lafal(20.04, -0.2, 1.2); ui(20.02, 0.6, 0.8); sfx("raung", raung(0.8, 55), 20.3, 0.3, 0.9); sfx("whoosh", X.whoosh(0.5, R(), peak=0.8, f_lo=200, f_hi=1800), 21.76, 0.2, 0.9); swing(22.22, 1.0); sfx("pukul", dentang(), 22.22, 0.0, 0.8); sfx("ledak", ledak(0.8, 0.8), 22.22, 0.0, 0.7); ui(23.3, 0.7, 1.1)
+for i in range(3): sfx("jam", X.clink(R(), f0=2300 if i % 2 else 1900, dur=0.06), 23.4 + i * 0.27, 0.0, 0.5)
+sfx("whoosh", X.whoosh(0.6, R(), peak=0.4, f_lo=300, f_hi=2400), 24.1, 0.2, 0.6); ui(25.06, 0.6, 1.1); ui(26.08, 0.6, 1.25); kilau(26.12, (79, 83, 86), 0.06, 0.5); sfx("lafal", robek(0.35), 26.66, 0.0, 0.5); kilau(26.7, (84, 88, 91, 96), 0.05, 0.6)
+# tim
+for i in range(4): ui(28.02 + i * 0.16, 0.45, 0.9 + 0.12 * i)
+for i, h in enumerate((29.6, 31.74, 33.44, 35.66)): sfx("whoosh", X.whoosh(0.35, R(), peak=0.7, tail=0.1), h - 0.3, 0.0, 0.6); sfx("ledak", ledak(0.6, 0.6), h, 0.0, 0.5); kilau(h, ((84, 88), (79, 86), (72, 75), (76, 83))[i], 0.07, 0.4)
+kilau(30.88, (76, 79, 83, 88, 91), 0.05, 0.6); kilau(32.7, (72, 76, 79, 84, 88), 0.05, 0.6); lafal(34.52, 0.0, 0.8); hit(35.7, 0.0, 0.9); hit(37.3, 0.0, 0.9); ui(36.7, 0.6, 0.9)
 # Ezrajal
-sfx("whoosh", X.whoosh(1.0, R(), peak=0.7, f_lo=200, f_hi=1600), 18.6, 0.3, 0.9); boom(19.5, 1.0); sfx("raung", raung(1.1, 96), 19.62, 0.3, 0.5)
-for h in (20.6, 21.5): sfx("whoosh", X.whoosh(0.6, R(), peak=0.5, f_lo=150, f_hi=700), h, 0.3, 0.5)
-sfx("pelindung", dengung(2.9, 233), 22.42, 0.2, 0.55); sfx("pelindung", pantul(0.5)[::-1].copy(), 22.2, 0.2, 0.4); ui(22.52, 0.6, 0.8)
-swing(23.55, 1.0); sfx("pukul", dentang(), 23.55, 0.2, 0.9); sfx("zap", pantul(), 24.0, 0.1, 0.8); boom(24.4, 1.1); sfx("suara", X.oof(R()), 24.45, -0.3, 1.0); sfx("pukul", kayu(), 24.86, -0.3, 0.7); kilau(24.95, (88, 91, 88, 91), 0.11, 0.35, -0.3)
-sfx("zap", naik(1.1, 160, 900), 25.9, 0.2, 0.7); ui(26.92, 0.8, 0.7); sfx("pelindung", dengung(1.5, 233), 26.6, 0.2, 0.45); sfx("zap", pantul(0.5), 28.0, 0.2, 0.45); swing(28.6, 0.8); sfx("pukul", dentang(), 28.6, 0.2, 0.8)
+sfx("whoosh", X.whoosh(1.0, R(), peak=0.7, f_lo=200, f_hi=1600), 38.4, 0.3, 0.9); boom(39.3, 1.0); sfx("raung", raung(1.1, 96), 39.42, 0.3, 0.5)
+sfx("pelindung", pantul(0.5)[::-1].copy(), 40.75, 0.2, 0.4); sfx("pelindung", dengung(3.9, 233), 41.04, 0.2, 0.55); ui(41.04, 0.7, 0.8); ui(42.44, 0.5, 1.1)
+for i in range(5): sfx("jam", X.clink(R(), f0=2300 if i % 2 else 1900, dur=0.06), 42.5 + i * 0.27, 0.0, 0.4)
+swing(43.6, 1.0); sfx("pukul", dentang(), 43.6, 0.2, 0.9); sfx("zap", pantul(), 43.93, 0.1, 0.8); boom(44.3, 1.1); sfx("suara", X.oof(R()), 44.35, -0.3, 1.0); sfx("pukul", kayu(), 44.74, -0.3, 0.7); kilau(44.82, (88, 91, 88), 0.11, 0.35, -0.3)
+swing(45.45, 0.7); sfx("zap", naik(1.4, 160, 900), 45.75, 0.2, 0.8); sfx("ui", kayu(0.2), 47.14, 0.0, 1.6); ui(47.16, 0.8, 0.7); sfx("whoosh", X.whoosh(0.35, R(), peak=0.4, tail=0.1), 47.14, -0.2, 0.7); sfx("pelindung", dengung(2.2, 233), 47.5, 0.2, 0.5); ui(48.16, 0.7, 0.8)
+sfx("zap", pantul(0.5), 49.3, 0.2, 0.5); ui(49.62, 0.6, 1.25)
+for h, p in ((50.0, 0.1), (50.4, -0.1), (50.8, 0.2), (51.1, 0.0)): hit(h, p, 0.95)
 # Warden
-sfx("whoosh", X.whoosh(1.0, R(), peak=0.6, f_lo=150, f_hi=1200), 28.75, 0.4, 0.9); sfx("raung", raung(1.35, 48), 29.68, 0.2, 1.3); boom(29.72, 0.7)
-for h in (31.25, 31.62, 31.98): swing(h, 0.8); sfx("pukul", dentang(), h, 0.2, 0.75)
-sfx("zap", naik(0.55, 120, 700), 32.08, 0.2, 0.9); boom(32.62, 1.3, 1.8); sfx("whoosh", X.whoosh(1.4, R(), peak=0.3, f_lo=120, f_hi=1500, width=1.1), 32.6, 0.0, 1.3)
-boom(33.86, 1.0); sfx("suara", X.oof(R()), 33.92, -0.2, 1.0); kilau(34.3, (88, 91, 88, 91), 0.11, 0.35, -0.2)
-for i in range(6): sfx("jam", kick(0.7), 34.45 + i * 0.26, 0.0, 0.5 if i % 2 == 0 else 0.3)   # detak jantung
-kilau(35.95, (72, 76, 79, 84, 88, 91, 96), 0.06, 0.8, -0.2); sfx("pelindung", dengung(1.4, 330), 35.95, -0.2, 0.4); ui(36.3, 0.5, 1.2)
+sfx("whoosh", X.whoosh(1.0, R(), peak=0.6, f_lo=150, f_hi=1200), 51.5, 0.4, 0.9); sfx("raung", raung(1.2, 48), 52.4, 0.2, 1.3); boom(52.44, 0.7)
+for h in (53.75, 54.1, 54.46): hit(h, 0.2, 1.0)
+ui(54.5, 0.7, 0.8); sfx("zap", naik(0.7, 120, 700), 55.02, 0.2, 0.9); boom(55.72, 1.3, 1.8); gema(55.72)
+boom(56.98, 1.0); sfx("suara", X.oof(R()), 57.03, -0.2, 1.0); kilau(57.4, (88, 91, 88), 0.11, 0.35, -0.2)
+for h in (58.75, 59.4, 62.75): hit(h, 0.1, 0.75)
+lafal(60.3, -0.3, 1.2); sfx("raung", raung(0.7, 52), 60.55, 0.3, 0.8); boom(61.7, 0.8, 1.2); gema(61.7, 0.0, 0.8); boom(62.24, 0.8, 1.0); sfx("pelindung", dengung(1.0, 247), 61.5, -0.3, 0.5); kilau(62.7, (79, 84, 88), 0.06, 0.5)
+for h, p in ((63.6, 0.1), (64.2, 0.3), (64.8, 0.0), (65.24, 0.2)): hit(h, p, 0.85)
+ui(65.28, 0.8, 0.8); sfx("zap", naik(0.9, 120, 800), 66.25, 0.2, 0.6); sfx("raung", raung(1.0, 44), 67.14, 0.2, 1.6); boom(67.2, 1.2, 1.4); lafal(67.62, -0.3, 0.8)
 # Engineer
-sfx("whoosh", X.whoosh(1.1, R(), peak=0.7, f_lo=200, f_hi=1800), 37.55, 0.4, 0.9); boom(38.63, 0.95); 
-for h, p in ((38.9, 0.1), (39.15, -0.4)): sfx("zap", pop_(300, 1500, 0.22), h, p, 0.6)
-sfx("pelindung", dengung(4.3, 330), 40.35, 0.1, 0.35); ui(41.78, 0.7, 0.9); swing(42.05, 0.8); sfx("pukul", dentang(), 42.05, 0.2, 0.8); sfx("zap", pantul(0.3), 42.08, 0.2, 0.5)
-ui(42.84, 0.5); swing(43.18, 0.8); sfx("pukul", dentang(), 43.18, 0.0, 0.7); swing(43.7, 0.8); boom(43.72, 1.1); ui(44.1, 0.5, 1.15); swing(44.6, 0.9, -0.3); boom(44.62, 1.2)
-sfx("zap", pop_(300, 1500, 0.22), 45.2, 0.1, 0.6); sfx("zap", naik(0.5, 200, 1100), 46.35, 0.1, 0.6); sfx("pelindung", dengung(1.0, 247), 46.75, 0.1, 0.6); ui(46.84, 0.7, 0.8)
+sfx("whoosh", X.whoosh(1.1, R(), peak=0.7, f_lo=200, f_hi=1800), 68.0, 0.4, 0.9); boom(69.08, 0.95)
+for h, p in ((69.3, 0.1), (69.5, -0.4)): sfx("zap", pop_(300, 1500, 0.22), h, p, 0.6)
+rr = R()
+for i in range(9): sfx("kaki", X.stroll_step(rr), 70.28 + i * 0.16, -0.3 + 0.04 * i, 0.9)
+ui(71.36, 0.8, 0.7); sfx("zap", naik(0.65, 300, 2400), 72.5, 0.2, 0.9); sfx("zap", pantul(0.5), 73.12, 0.0, 1.0); boom(73.18, 1.2, 1.5); sfx("suara", X.oof(R()), 73.24, -0.1, 0.9)
+ui(74.0, 0.5, 1.1); ui(74.2, 0.5, 1.2); sfx("pelindung", dengung(2.0, 330), 74.5, 0.1, 0.4); hit(75.6, 0.2, 0.9); sfx("zap", pantul(0.3), 75.64, 0.2, 0.5); ui(75.62, 0.7, 0.9)
+ui(76.52, 0.5); hit(77.05, 0.0, 0.9); swing(77.48, 0.8); boom(77.5, 1.1); ui(78.14, 0.5, 1.15); swing(78.8, 0.9, -0.3); boom(78.82, 1.2); ui(79.42, 0.5, 1.3); hit(79.5, 0.2, 1.1); hit(79.92, 0.2, 1.1); boom(79.93, 0.6)
+sfx("zap", pop_(300, 1500, 0.22), 80.42, 0.1, 0.6); sfx("zap", naik(0.55, 200, 1100), 81.45, 0.1, 0.6); sfx("pelindung", dengung(0.95, 247), 82.0, 0.1, 0.6); ui(82.06, 0.7, 0.8)
+ui(83.2, 0.6, 1.0); sfx("zap", naik(1.45, 120, 1500), 83.35, 0.2, 1.0); boom(84.84, 1.4, 2.0); sfx("zap", fades(hp(lp(signal.sawtooth(2 * np.pi * 92 * tt(2.3)) + 0.7 * R().standard_normal(ns(2.3)), 2600, 1), 70, 1), 0.02, 0.5), 84.84, 0.0, 0.55); boom(85.3, 0.7); boom(85.75, 0.6)
+sfx("zap", pantul(0.5), 86.48, 0.0, 0.8)
+for i in range(4): ui(86.6 + i * 0.05, 0.4, 1.1 + 0.1 * i); ui(88.4 + i * 0.14, 0.45, 1.0 + 0.12 * i)
+kilau(89.54, (79, 84, 88, 91), 0.06, 0.6)
 # insignia -> Apotheosis
-for h, p, m in ((48.32, -0.5, 79), (48.75, 0.0, 83), (49.2, 0.5, 86)): sfx("kilau", I.glock(F(m), 0.8, R(), dur=1.2), h, p, 0.9); ui(h, 0.4, 1.2)
-sfx("zap", naik(1.0, 300, 2600), 49.5, 0.0, 0.9); boom(50.5, 1.2, 1.8); kilau(50.58, (84, 88, 91, 96, 100, 103), 0.06, 0.8)
-kilau(52.3, (79, 84, 88), 0.06, 0.5); ui(53.1, 0.8, 1.1); swing(54.5, 1.1); sfx("pukul", dentang(), 54.55, 0.3, 0.9); boom(54.55, 1.0); sfx("pukul", X.wood_crack(R()), 54.57, 0.3, 0.8); sfx("pukul", kayu(), 55.3, 0.4, 0.7)
+for h, p, m in ((91.0, -0.5, 79), (91.5, 0.0, 83), (91.98, 0.5, 86)): sfx("kilau", I.glock(F(m), 0.8, R(), dur=1.2), h, p, 0.9); ui(h, 0.4, 1.2)
+sfx("zap", naik(1.0, 300, 2600), 92.32, 0.0, 0.9); boom(93.33, 1.2, 1.8); kilau(93.41, (84, 88, 91, 96, 100, 103), 0.06, 0.8)
+kilau(95.1, (79, 84, 88), 0.06, 0.5); ui(95.72, 0.8, 1.1); swing(97.45, 1.1); sfx("pukul", dentang(), 97.5, 0.3, 0.9)
+for i, h in enumerate((97.5, 97.56, 97.6)): boom(h, 0.8); sfx("pukul", X.wood_crack(R()), h + 0.02, 0.2 * i, 0.7); sfx("pukul", kayu(), 98.2 + 0.12 * i, 0.4 - 0.3 * i, 0.6)
+ui(98.52, 0.7, 1.2); kilau(98.56, (84, 88, 91), 0.06, 0.5)
 # Tyndarius
-sfx("ledak", lp(R().standard_normal(ns(1.4)), 180, 2) * np.sin(np.linspace(0, np.pi, ns(1.4))), 56.0, 0.0, 2.0); boom(56.8, 1.1); sfx("raung", raung(1.5, 42), 56.85, 0.0, 1.4)
-fire = lambda d: bp(R().standard_normal(ns(d)), 250, 1800, 1) * (0.6 + 0.4 * np.abs(lp(R().standard_normal(ns(d)), 9, 1) * 30).clip(0, 1.6)); sfx("api", fades(fire(7.2), 0.4, 0.5), 56.3, 0.0, 0.22)
-for h, k, p in ((58.8, 59.12, -0.5), (59.96, 60.28, 0.5)): swing(h, 1.0, p * 0.4); sfx("whoosh", X.whoosh(0.4, R(), peak=0.8, f_lo=500, f_hi=3000), h, p, 0.7); sfx("ledak", ledak(1.2), k, p, 1.1)
-for h in (58.68, 59.62, 60.72): ui(h, 0.5, 1.1)
-swing(61.05, 1.0); boom(61.1, 1.1); swing(61.4, 1.0); boom(61.45, 1.2); sfx("raung", raung(0.7, 50), 61.2, 0.0, 0.7)
-ui(62.02, 0.7, 0.7); sfx("ledak", ledak(1.4), 62.86, -0.5, 1.1); sfx("ledak", ledak(1.4), 62.88, 0.5, 1.1); sfx("raung", raung(0.8, 40), 62.92, 0.0, 1.3)
+for i in range(4): sfx("whoosh", X.whoosh(0.4, R(), peak=0.5, tail=0.1), 99.4 + i * 0.12, -0.5 + 0.33 * i, 0.5); sfx("kaki", kayu(0.2), 99.87 + i * 0.12, -0.5 + 0.33 * i, 0.8)
+ui(101.4, 0.7, 1.1); sfx("ledak", lp(R().standard_normal(ns(1.4)), 180, 2) * np.sin(np.linspace(0, np.pi, ns(1.4))), 102.3, 0.0, 2.0); boom(103.2, 1.2); sfx("raung", raung(1.5, 42), 103.25, 0.0, 1.4); api(102.6, 38.5, 0.16)
+for h, p in ((105.22, -0.5), (105.52, 0.5)): sfx("whoosh", X.whoosh(0.4, R(), peak=0.6, f_lo=300, f_hi=2000), h - 0.2, p, 0.7); sfx("ledak", ledak(0.9, 0.8), h, p, 0.8)
+sfx("zap", naik(1.6, 90, 500), 106.5, 0.0, 0.7); sfx("raung", raung(0.7, 46), 107.95, 0.0, 1.0); sfx("raung", raung(0.8, 40), 109.05, 0.0, 1.3); boom(109.06, 0.8)
+ui(110.45, 0.6, 0.9)
+for i in range(4): ui(111.24 + i * 0.08, 0.45, 0.95 + 0.12 * i); sfx("ayun", X.whoosh(0.26, R(), peak=0.5, f_lo=700, f_hi=3600, tail=0.1), 111.15 + i * 0.08, -0.5 + 0.33 * i, 0.4)
+for h in (112.38, 115.34, 117.98, 124.18): ui(h, 0.7, 1.15)
+sfx("whoosh", X.whoosh(0.45, R(), peak=0.5, tail=0.1), 112.85, 0.0, 0.8); lafal(113.98, 0.0, 1.2); sfx("raung", raung(1.0, 44), 114.2, 0.0, 1.2); lafal(116.66, -0.4, 1.1); lafal(118.72, 0.4, 1.1)
+sfx("zap", naik(0.5, 260, 1800), 120.42, 0.1, 0.6); boom(120.93, 1.0, 1.4); kilau(121.0, (76, 79, 84, 88), 0.06, 0.6); swing(123.1, 1.1, 0.3); boom(123.12, 1.0, 1.2); sfx("lafal", robek(), 123.12, 0.3, 0.8); ui(122.7, 0.6)
+sfx("ui", pop_(700, 260, 0.18), 125.04, 0.2, 1.0); kilau(126.34, (72, 76, 79, 84, 88, 91), 0.05, 0.8); sfx("pelindung", dengung(1.2, 294), 126.36, 0.0, 0.35); swing(127.05, 0.9); boom(127.32, 1.0)
+for h, k, p in ((129.2, 129.5, -0.5), (130.1, 130.4, 0.5), (139.1, 139.4, -0.5), (139.6, 139.9, 0.5)): swing(h, 1.0, p * 0.4); sfx("whoosh", X.whoosh(0.4, R(), peak=0.8, f_lo=500, f_hi=3000), h, p, 0.7); sfx("ledak", ledak(1.2), k, p, 1.1)
+for h in (129.4, 130.3, 131.22, 139.2, 139.6, 140.0): ui(h, 0.5, 1.1)
+swing(131.0, 1.0); boom(131.28, 1.1); swing(131.4, 1.0); boom(131.62, 1.2); sfx("raung", raung(0.7, 50), 131.4, 0.0, 0.7)
+sfx("zap", naik(0.7, 150, 900), 132.05, 0.0, 0.7); sfx("ledak", ledak(1.0), 132.72, -0.5, 0.9); sfx("ledak", ledak(1.0), 132.84, 0.5, 0.9); ui(133.52, 0.7, 1.1)
+for i in range(4): sfx("jam", X.clink(R(), f0=2300 if i % 2 else 1900, dur=0.06), 133.6 + i * 0.25, 0.0, 0.5)
+ui(135.42, 0.8, 0.7); sfx("zap", naik(1.1, 160, 1000), 135.6, 0.0, 0.6); sfx("ledak", ledak(1.4), 136.72, -0.5, 1.1); sfx("ledak", ledak(1.4), 136.74, 0.5, 1.1); sfx("ui", pop_(700, 260, 0.18), 136.86, 0.0, 0.9); sfx("ledak", ledak(1.1), 137.7, -0.5, 1.0); sfx("ledak", ledak(1.1), 137.72, 0.5, 1.0); sfx("raung", raung(1.1, 40), 137.76, 0.0, 1.5)
+boom(140.3, 1.0); boom(140.55, 1.0); sfx("raung", raung(1.3, 38), 140.76, 0.0, 1.5)
+for i in range(7): boom(140.78 + i * 0.13, 1.2 - 0.08 * i, 1.4)
+kilau(141.2, (84, 88, 91, 96), 0.06, 0.6)
 # hadiah, tim, penutup
-sfx("zap", naik(0.95, 220, 2000), 63.65, 0.2, 0.7); boom(64.6, 1.0); kilau(64.68, (79, 84, 88, 91, 96), 0.06, 0.7); sfx("api", fades(fire(2.0), 0.1, 0.6), 64.6, 0.2, 0.2)
-ui(67.28, 0.8, 1.1); kilau(67.32, (84, 91), 0.07, 0.5); ui(68.78, 0.7)
-for i, h in enumerate((69.58, 70.14, 70.77, 71.26)): sfx("koin", I.glock(F(88 + 3 * i), 0.8, R(), dur=0.7), h, -0.3 + 0.2 * i, 0.7); sfx("koin", I.glock(F(93 + 3 * i), 0.8, R(), dur=0.9), h + 0.07, -0.3 + 0.2 * i, 0.7); ui(h, 0.4, 1.3)
-for i in range(16): sfx("koin", X.clink(R(), f0=3000 + 900 * R().random(), dur=0.09), 69.7 + i * 0.16 + 0.05 * R().random(), R().uniform(-0.7, 0.7), 0.3)
-for i, h in enumerate((73.74, 74.7, 75.46, 76.44)): sfx("whoosh", X.whoosh(0.35, R(), peak=0.7, tail=0.1), h - 0.3, 0.0, 0.6); sfx("ledak", ledak(0.6, 0.6), h, 0.0, 0.5); kilau(h, ((84, 88), (79, 86), (72, 75), (84, 91))[i], 0.07, 0.4)
-ui(77.76, 0.7, 1.1); sfx("zap", naik(0.5, 300, 1500), 79.42, 0.0, 0.6); boom(79.93, 1.0); sfx("api", fades(fire(0.95), 0.05, 0.3), 79.93, 0.0, 0.25)
-for i in range(4): ui(82.28 + i * 0.1, 0.5, 0.9 + 0.12 * i)
-sfx("raung", raung(0.8, 55), 83.0, 0.0, 0.9); boom(83.55, 1.2); sfx("suara", X.oof(R()), 83.62, -0.4, 0.7); sfx("suara", X.oof(R()), 83.7, 0.4, 0.7)
-ui(84.12, 0.9, 1.1); kilau(84.2, (84, 88, 91), 0.06, 0.6)
+sfx("zap", naik(1.1, 220, 2000), 142.42, 0.2, 0.7); boom(143.55, 1.0); kilau(143.63, (79, 84, 88, 91, 96), 0.06, 0.7); api(143.55, 2.2, 0.2)
+ui(146.18, 0.8, 1.1); kilau(146.22, (84, 91), 0.07, 0.5); ui(148.4, 0.7)
+for i, h in enumerate((149.36, 149.99, 150.61, 151.28)): sfx("koin", I.glock(F(88 + 3 * i), 0.8, R(), dur=0.7), h, -0.3 + 0.2 * i, 0.7); sfx("koin", I.glock(F(93 + 3 * i), 0.8, R(), dur=0.9), h + 0.07, -0.3 + 0.2 * i, 0.7); ui(h, 0.4, 1.3)
+for i in range(18): sfx("koin", X.clink(R(), f0=3000 + 900 * R().random(), dur=0.09), 149.5 + i * 0.16 + 0.05 * R().random(), R().uniform(-0.7, 0.7), 0.3)
+ui(153.32, 0.7, 1.1); kilau(153.4, (76, 79, 84, 88), 0.05, 0.6); ui(154.78, 0.7, 1.2)
+for i in range(6): sfx("jam", X.clink(R(), f0=2300 if i % 2 else 1900, dur=0.05), 154.85 + i * 0.13, 0.2, 0.35)
+sfx("zap", naik(0.5, 300, 1500), 156.67, 0.0, 0.6); boom(157.18, 1.0); api(157.18, 1.2, 0.25)
+for i in range(4): ui(158.82 + i * 0.12, 0.5, 0.9 + 0.12 * i)
+sfx("raung", raung(0.8, 55), 160.35, 0.0, 0.9); boom(161.32, 1.2); sfx("suara", X.oof(R()), 161.38, -0.4, 0.7); sfx("suara", X.oof(R()), 161.46, 0.4, 0.7)
+ui(162.0, 0.9, 1.1); kilau(162.08, (84, 88, 91), 0.06, 0.6)
 
 # ---------------- mix ----------------
 v, sr = read_wav(os.path.join(ROOT, "voice", "voice.wav")); v = v.mean(0)
@@ -182,13 +237,14 @@ BAL = {"bas": 0.9, "perc": 0.8, "arp": 0.75, "pad": 0.8, "brass": 0.8, "mel": 0.
 music = sum(BAL[n] * x for n, x in T.items()); music = music + 0.18 * convolve_st(music.mean(0), make_ir(1.3, 5, pre=0.016, hf=1.4))[:, :N]
 music = hp(music, 35, 2)
 # ratakan kenyaringan antar bagian (bagian tenang sengaja sedikit lebih pelan), pindah gain halus 60 ms
-SEC = [(0.0, 0), (4.42, -2), (8.42, 0), (15.3, 0), (18.8, 0), (25.6, -2), (28.7, 0), (35.2, -2), (37.55, 0), (45.2, 0), (47.85, -1), (50.5, 1), (56.15, 0.5), (61.83, 0), (64.6, 0), (72.5, 0), (77.6, 0), (80.83, -1), (DUR, 0)]
+SEC = [(0.0, 0), (4.62, -2), (8.7, 0), (14.3, -1), (17.46, 0), (19.15, 0), (24.15, -1), (27.35, 0), (38.1, 0), (49.15, 0), (51.55, 0), (57.9, 0), (63.15, 0), (68.0, 0), (80.4, 0), (83.0, 0), (86.45, -0.5), (90.45, -1), (93.33, 1), (99.4, -1), (102.45, 0.5), (110.25, 0), (124.05, -0.5), (128.3, 0.5), (131.95, -1), (134.6, 0), (139.0, 0.5), (142.1, -1), (143.55, 0), (152.6, 0), (158.45, -1), (DUR, 0)]
 L0 = integrated(music); gn = np.ones(N)
 for (a_, rel), (b_, _) in zip(SEC, SEC[1:]): gn[ns(a_):ns(b_)] = dbg(float(np.clip(L0 + rel - integrated(music[:, ns(a_):ns(b_)]), -7, 9)))
 kk = ns(0.06); music *= np.convolve(np.pad(gn, kk, mode="edge"), np.ones(kk) / kk, mode="same")[kk:-kk][None, :]
 music *= dbg(Lv - 8.0 - integrated(music)); music *= dbg(-3.0 * duck)[None, :]
 bus = sum(S.values()); bus = bus + 0.12 * convolve_st(bus.mean(0), make_ir(0.9, 9, pre=0.01, hf=1.2))[:, :N]; bus = hp(bus, 30, 2); bus *= dbg(Lv - 13.0 - integrated(bus))
+AKHIR = dbg(-14.5 - Lv); voice, music, bus = voice * AKHIR, music * AKHIR, bus * AKHIR  # satu gain tetap untuk seluruh film, VO tetap satu nada
 mix = limiter(voice + music + bus); fi, fo = ns(0.01), ns(0.12); mix[:, :fi] *= np.linspace(0, 1, fi); mix[:, -fo:] *= np.linspace(1, 0, fo)
 for n, x in (("mix", mix), ("stem_voice", voice), ("stem_music", music), ("stem_sfx", bus)): write_wav(os.path.join(OUT, n + ".wav"), x)
-rep = {"voice_LUFS": round(Lv, 2), "music_LUFS": round(integrated(music), 2), "sfx_LUFS": round(integrated(bus), 2), "mix_LUFS": round(integrated(mix), 2), "mix_dBTP": round(float(true_peak(mix)), 2), "detik": N / SR}
+rep = {"voice_LUFS": round(integrated(voice), 2), "music_LUFS": round(integrated(music), 2), "sfx_LUFS": round(integrated(bus), 2), "mix_LUFS": round(integrated(mix), 2), "mix_dBTP": round(float(true_peak(mix)), 2), "detik": N / SR}
 json.dump(rep, open(os.path.join(OUT, "laporan.json"), "w"), indent=1); print(rep)

@@ -5,10 +5,10 @@ import { staticFile } from "remotion";
 import { NOINK } from "./ink";
 import { Pen } from "./toon";
 
-export const NAMA = ["ezrajal", "warden", "engineer", "tyndarius", "orb", "pyromancer", "apotheosis", "frogzard", "pulau1", "pulau2",
-  ...["default_sword", "loo_polearm", "blod_axe", "loyal_blade"].map((n) => `senjata/${n}`),
-  ...["kota", "jam", "papan", "inn", "ezrajal", "warden", "engineer", "lava", "ladang"].map((n) => `peta/${n}`),
-  ...["loo", "ap", "lr", "pyro", "warrior"].flatMap((k) => ["badan", "lengan", "kaki"].map((b) => `kelas/${k}_${b}`))];
+export const NAMA = ["ezrajal", "warden", "engineer", "tyndarius", "orb", "pyromancer", "apotheosis", "frogzard", "pulau1", "pulau2", "neveya", "enrage",
+  ...["default_sword", "loo_polearm", "blod_axe", "loyal_blade", "overfiend", "cav_greatsword"].map((n) => `senjata/${n}`),
+  ...["kota", "jam", "papan", "inn", "spell", "ezrajal", "warden", "engineer", "lava", "ladang"].map((n) => `peta/${n}`),
+  ...["loo", "ap", "lr", "pyro", "warrior", "vhl", "cav"].flatMap((k) => ["badan", "lengan", "kaki"].map((b) => `kelas/${k}_${b}`))];
 export const IMG: Record<string, THREE.Texture> = {};
 export const ASP: Record<string, number> = {};
 export const muatAset = async () => {
