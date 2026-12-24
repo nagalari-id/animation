@@ -1,0 +1,6 @@
+node_modules
+tmp/
+out/
+audio/out/
+__pycache__/
+scripts/_*.mjs

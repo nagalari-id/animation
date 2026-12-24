@@ -1,0 +1,486 @@
+// Tokoh kartu 2D di dunia 3D + semua efek per shot: stage(id, t, cam) mengatur siapa berdiri di mana, senjata, boss, efek.
+import * as THREE from "three";
+import { Pen, bodyFront, bodySide, INK, SKINS, fxShadow, fxContact, Outfit, Expr, FrontOpts, SideOpts, Gear } from "./toon";
+import { FPS, SHOTS, V3, smooth, clamp01, lin, pop, easeOut, HERO_T, DUMMY, EZ, HERO_A, WD, HERO_W, HEAL_W, EN, HERO_S, DRONE_D, DRONE_A, TY, ORB_L, ORB_R, HERO_L, BOSS4, APO, PYRO, HERO_V, TEAM, H4Z } from "./story";
+import { NOINK } from "./ink";
+import { cardShade, blobMaterial, CARD_K } from "./cardshade";
+import { Spr, ASP } from "./sprites";
+import { Dyn } from "./sets";
+
+// ---------------- canvas pool ----------------
+type Entry = { cv: HTMLCanvasElement; tex: THREE.CanvasTexture; w: number; h: number };
+export type Req = { key: string; w: number; h: number; k: number; draw: (p: Pen) => void; tex?: THREE.CanvasTexture };
+const makeEntry = (w: number, h: number): Entry => {
+  const cv = document.createElement("canvas");
+  cv.width = w; cv.height = h;
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  return { cv, tex, w, h };
+};
+export class Pool {
+  private live = new Map<string, Entry>();
+  private free: Entry[] = [];
+  private reqs: Req[] = [];
+  req(key: string, w: number, h: number, k: number, draw: (p: Pen) => void) {
+    const r: Req = { key: `${w}x${h}|${key}`, w, h, k, draw };
+    this.reqs.push(r);
+    return r;
+  }
+  flush() {
+    const want = new Map<string, Req[]>();
+    for (const r of this.reqs) { const l = want.get(r.key); if (l) l.push(r); else want.set(r.key, [r]); }
+    for (const [key, e] of this.live) if (!want.has(key)) { this.live.delete(key); this.free.push(e); }
+    for (const [key, rs] of want) {
+      let e = this.live.get(key);
+      if (!e) {
+        const r = rs[0], i = this.free.findIndex((x) => x.w === r.w && x.h === r.h);
+        e = i >= 0 ? this.free.splice(i, 1)[0] : makeEntry(r.w, r.h);
+        const g = e.cv.getContext("2d")!;
+        g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, e.w, e.h); g.setTransform(r.k, 0, 0, r.k, 0, 0);
+        r.draw(new Pen(g));
+        e.tex.needsUpdate = true;
+        this.live.set(key, e);
+      }
+      for (const r of rs) r.tex = e.tex;
+    }
+    this.reqs = [];
+  }
+}
+
+// ---------------- sprite meshes ----------------
+const blank = (() => { const c = document.createElement("canvas"); c.width = c.height = 2; return new THREE.CanvasTexture(c); })();
+export const SU = 0.00216; // metres per design unit: 1000 units = 2.16 m
+const BODY = (() => { const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();
+const CARD = new THREE.PlaneGeometry(1, 1);
+const ROOTS = new Set<THREE.Object3D>();
+export class Actor {
+  mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; dmat: THREE.MeshDepthMaterial; r: Req | null = null;
+  constructor(parent: THREE.Object3D, geo: THREE.BufferGeometry = BODY) {
+    this.mat = cardShade(new THREE.MeshLambertMaterial({ map: blank, alphaTest: 0.5, side: THREE.DoubleSide }));
+    this.mat.alphaToCoverage = false;
+    this.dmat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: blank, alphaTest: 0.5, side: THREE.DoubleSide });
+    this.mesh = new THREE.Mesh(geo, this.mat);
+    this.mesh.customDepthMaterial = this.dmat;
+    this.mesh.onBeforeRender = (r) => { const rt = r.getRenderTarget(); CARD_K.uPx.value = rt ? Math.min(rt.width, rt.height) / 1080 : Math.min(r.domElement.width, r.domElement.height) / 1080; };
+    this.mesh.castShadow = false; this.mesh.receiveShadow = true; this.mesh.visible = false;
+    this.mesh.rotation.order = "YXZ"; this.mesh.renderOrder = 1; this.mesh.layers.set(NOINK);
+    parent.add(this.mesh);
+    ROOTS.add(parent);
+  }
+  bind() { const t = this.r?.tex; if (t) { this.mat.map = t; this.dmat.map = t; } }
+}
+export class Fx {
+  mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; soft: THREE.MeshBasicMaterial; blob: THREE.MeshBasicMaterial; r: Req | null = null;
+  constructor(parent: THREE.Object3D) {
+    this.mat = new THREE.MeshBasicMaterial({ map: blank, alphaTest: 0.5, side: THREE.DoubleSide });
+    this.mat.alphaToCoverage = false;
+    this.soft = new THREE.MeshBasicMaterial({ map: blank, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+    this.blob = blobMaterial(blank);
+    this.mesh = new THREE.Mesh(CARD, this.mat);
+    this.mesh.visible = false; this.mesh.layers.set(NOINK);
+    parent.add(this.mesh);
+  }
+  use(soft: boolean) { this.mesh.material = soft ? this.soft : this.mat; }
+  bind() {
+    const t = this.r?.tex;
+    if (!t) return;
+    if (this.r!.key.includes("|blob|")) {
+      if (t.generateMipmaps) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; }
+      this.blob.map = t; this.mesh.material = this.blob; this.mesh.renderOrder = 0.5;
+    }
+    else { this.mat.map = t; this.soft.map = t; this.mesh.renderOrder = 0; }
+  }
+}
+
+// ---------------- placements ----------------
+export type Place = {
+  key: string; draw: (p: Pen) => void; x: number; y: number; z: number;
+  scale?: number; mirror?: boolean; yaw?: number; roll?: number; size?: [number, number, number];
+};
+export type FxPlace = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; rot?: number; soft?: boolean };
+export type CamInfo = { pos: THREE.Vector3; right: THREE.Vector3; fwd: THREE.Vector3; sun?: THREE.Vector3 };
+export type Bola = { x: number; y: number; z: number; rx: number; ry: number; col: [number, number, number]; a: number };
+export type Sinar = { a: V3; b: V3; w: number; col: [number, number, number] };
+export type Stage = { places: Place[]; fx: FxPlace[]; spr: Spr[]; bola: Bola[]; sinar: Sinar[]; dyn: Dyn };
+
+const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+const q = (v: number, n = 120) => Math.round(v * n) / n;
+const tier = (d: number): [number, number, number] =>
+  d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : d < 45 ? [240, 400, 0.4] : [150, 250, 0.25];
+
+// ---------------- light ----------------
+const SUN = new THREE.Vector3(0.5, 0.75, -0.4).normalize();
+const tmp = new THREE.Vector3();
+const LNAME = "day" as const;
+const sunOf = (root: THREE.Object3D) => {
+  let s: THREE.DirectionalLight | null = null;
+  root.traverse((o) => { if (!s && o instanceof THREE.DirectionalLight && o.castShadow) s = o; });
+  return s as THREE.DirectionalLight | null;
+};
+const findSun = (cam: CamInfo, out: THREE.Vector3) => {
+  if (cam.sun) return out.copy(cam.sun).normalize();
+  let best: THREE.DirectionalLight | null = null, err = Infinity;
+  for (const r of ROOTS) {
+    if (!r.parent) continue;
+    const s = sunOf(r);
+    if (!s) continue;
+    const d = tmp.copy(s.target.position).sub(cam.pos), e = Math.abs(d.dot(cam.right)) / (d.length() || 1);
+    if (e < err) { err = e; best = s; }
+  }
+  return best ? out.copy(best.position).sub(best.target.position).normalize() : out;
+};
+const light2D = (cam: CamInfo, mirror: boolean) => {
+  const sx = SUN.dot(cam.right) * (mirror ? -1 : 1), sy = -SUN.y;
+  return Math.round(Math.atan2(sy, sx) / (Math.PI / 4)) * (Math.PI / 4);
+};
+const viewOf = (cam: CamInfo, x: number, z: number, dx: number, dz: number) => {
+  const tx = cam.pos.x - x, tz = cam.pos.z - z, tl = Math.hypot(tx, tz) || 1;
+  const c = (tx * dx + tz * dz) / tl;
+  return { side: Math.abs(c) < 0.57, mirror: dx * cam.right.x + dz * cam.right.z < 0, fs: Math.round(Math.sqrt(Math.max(0, 1 - c * c)) * 20) / 20 };
+};
+
+// ---------------- life ----------------
+const LEAD = 2 / FPS;
+const LID = [0.5, 1, 1, 0.5];
+const lidAt = (t: number, i: number) => {
+  const f = Math.round(t * FPS);
+  let s = Math.round(-60 * hh(i, 9));
+  for (let n = 0; s <= f && n < 400; n++) {
+    const k = f - s;
+    if (k >= 0 && k < 4) return LID[k];
+    s += Math.round(15 + 54 * hh(i * 31 + n, 13));
+  }
+  return 0;
+};
+const fkey = (o: object) => JSON.stringify(o, (_k, v) => (typeof v === "number" ? q(v) : v));
+/** the expression in force at time t from a cue list [[time, expr], ...] (changes land LEAD before the word) */
+const cue = <T,>(t: number, list: [number, T][]): T => { let e = list[0][1]; for (const [ts, x] of list) if (t >= ts - LEAD) e = x; return e; };
+
+type Who = { i: number; o: Outfit; okey: string };
+const person = (cam: CamInfo, who: Who, x: number, y: number, z: number, view: { side: boolean; mirror: boolean }, fo: FrontOpts, so: SideOpts, scale = 1, roll = 0): Place => {
+  const d = cam.pos.distanceTo(tmp.set(x, y + 1.2, z)) / scale;
+  const [w, h, k] = tier(d);
+  const mirror = view.side && view.mirror, light = light2D(cam, mirror), seed = (who.i * 5 + 3) % 7 + 1;
+  const f2: FrontOpts = { ...fo, light, seed }, s2: SideOpts = { ...so, light, seed };
+  const key = view.side ? `S|${who.okey}|${fkey(s2)}` : `F|${who.okey}|${fkey(f2)}`;
+  return { key, x, y, z, scale, mirror, roll, draw: (p) => (view.side ? bodySide(p, who.o, s2) : bodyFront(p, who.o, f2)), size: [w, h, k] };
+};
+const front = { side: false, mirror: false };
+
+const CONTACT: { day: [number, number, number] } = { day: [0.2, 0.21, 0.33] };
+const TAIL: [number, number, number] = [0.42, 0.44, 0.62];
+const toSrgb = (v: number) => { const c = clamp01(v); return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055; };
+const hexOf = (c: [number, number, number], k: number) => "#" + c.map((v) => Math.round(255 * toSrgb(1 - (1 - v) * k)).toString(16).padStart(2, "0")).join("");
+const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1, tail = true) => {
+  const hl = Math.hypot(SUN.x, SUN.z) || 1, ox = -SUN.x / hl, oz = -SUN.z / hl, rot = Math.atan2(-ox, -oz);
+  if (LNAME === "day" && tail) {
+    const el = Math.asin(Math.min(0.99, Math.max(0.1, SUN.y)));
+    const len = Math.min(2.4, Math.max(0.5, 1.6 / Math.tan(el))) * sc, h = len + 0.55 * sc, c = 0.3 * h;
+    const tc = hexOf(TAIL, k);
+    out.fx.push({ key: `blob|shadow|${tc}`, cw: 128, ch: 256, draw: (p) => fxShadow(p, tc), x: x + ox * c, y: y + 0.018, z: z + oz * c, w: 0.72 * sc, h, flat: true, rot });
+  }
+  const cc = hexOf(CONTACT[LNAME], k);
+  out.fx.push({ key: `blob|contact|${cc}`, cw: 128, ch: 128, draw: (p) => fxContact(p, cc), x: x + ox * 0.03 * sc, y: y + 0.022, z: z + oz * 0.03 * sc, w: 0.52 * sc, h: 0.4 * sc, flat: true, rot });
+};
+
+// ---------------- kostum ----------------
+const u_ = (k: Gear, x: number, y: number): [number, number] => [k.cx + x * k.u, k.hc + y * k.u];
+/** rambut runcing gaya game: tepi atas bergerigi, poni menutup dahi */
+const rambut = (col: string, tua: string) => (p: Pen, k: Gear) => {
+  const f = k.facing * 4, L = ([[-52, 14], [-66, 4], [-57, -8], [-76, -24], [-58, -34], [-70, -58], [-44, -56], [-42, -84], [-18, -66], [-2, -94], [14, -67], [40, -86], [42, -57], [68, -60], [57, -35], [76, -26], [57, -9], [66, 4], [52, 14],
+    [46, -10], [38, -2], [30, -26], [17 + f, -9], [6 + f, -31], [-7 + f, -10], [-17, -30], [-28, -4], [-39, -24], [-46, -2]] as [number, number][]).map(([x, y]) => u_(k, x, y));
+  p.shadedFill(L, col, tua, -0.7, 60 * k.u, 0.4); p.poly(L, null, 4.4 * k.u);
+  for (const [a, b, c, d] of [[-34, -54, -30, -34], [-8, -66, -4, -42], [22, -62, 18, -40], [46, -44, 40, -26]]) p.stroke([u_(k, a, b), u_(k, c, d)], 2.4 * k.u, tua);
+};
+const HERO: Outfit = { jacket: "#3b4060", pants: "#2b2d3a", boots: "#6a4630", jubah: "#b3242e", bahu: "#d9a93e", skin: SKINS[0],
+  dada: (p, k) => { p.band([[k.tcx - 0.9 * k.a, k.bot - 0.24 * k.HH], [k.tcx + 0.9 * k.a, k.bot - 0.24 * k.HH]], "#7a4a2c", 0.1 * k.HH, 1.8 * k.u); p.ell(k.tcx, k.bot - 0.24 * k.HH, 7 * k.u, 6 * k.u, "#e8c45a", 2 * k.u); },
+  kepala: rambut("#dfe4ee", "#97a1b8") };
+/** kostum setelah dapat armor: merah-emas dengan api kecil di bahu */
+const PYROMAN: Outfit = { ...HERO, jacket: "#a3252b", pants: "#4a1216", boots: "#8a3a1e", jubah: "#6d1117", bahu: "#e8b23c",
+  dada: (p, k) => { p.band([[k.tcx, k.chin + 0.02 * k.HH], [k.tcx, k.bot - 0.05 * k.HH]], "#e8b23c", 3 * k.u, 1.4 * k.u); p.band([[k.tcx - 0.9 * k.a, k.bot - 0.26 * k.HH], [k.tcx + 0.9 * k.a, k.bot - 0.26 * k.HH]], "#3a1a14", 0.1 * k.HH, 1.8 * k.u);
+    p.poly([[k.tcx, k.chin + 0.12 * k.HH], [k.tcx + 6 * k.u, k.chin + 0.22 * k.HH], [k.tcx, k.chin + 0.34 * k.HH], [k.tcx - 6 * k.u, k.chin + 0.22 * k.HH]], "#ff7a1e", 2 * k.u); } };
+const HEALER: Outfit = { jacket: "#eef7ee", pants: "#5a7a68", boots: "#6a4630", hat: "bonnet", hatCol: "#3fa873", cap: "#e8c45a", dress: "#dff0e2", jubah: "#2f8a5c", skin: SKINS[0],
+  dada: (p, k) => { p.poly([[k.tcx, k.chin + 0.16 * k.HH], [k.tcx + 7 * k.u, k.chin + 0.28 * k.HH], [k.tcx, k.chin + 0.4 * k.HH], [k.tcx - 7 * k.u, k.chin + 0.28 * k.HH]], "#45d08a", 2.2 * k.u); } };
+const LOO: Outfit = { jacket: "#f1f3fa", pants: "#c9a23c", boots: "#d9a93e", jubah: "#3e6fc4", bahu: "#e2b544", sash: "#e2b544", skin: SKINS[0],
+  belakang: (p, k) => { p.ell(k.cx, k.crown - 6 * k.u, 34 * k.u, 10 * k.u, null, 9 * k.u); const g = p.g; g.strokeStyle = "#ffe27a"; g.lineWidth = 5.5 * k.u; g.beginPath(); g.ellipse(k.cx, k.crown - 6 * k.u, 34 * k.u, 10 * k.u, 0, 0, 7); g.stroke(); },
+  kepala: rambut("#f3dc9a", "#c79f52"),
+  dada: (p, k) => { p.poly([[k.tcx - 9 * k.u, k.chin + 0.1 * k.HH], [k.tcx + 9 * k.u, k.chin + 0.1 * k.HH], [k.tcx + 6 * k.u, k.bot - 0.4 * k.HH], [k.tcx - 6 * k.u, k.bot - 0.4 * k.HH]], "#3e6fc4", 2 * k.u); } };
+const AP: Outfit = { jacket: "#cfd6e2", pants: "#7f8aa0", boots: "#d9a93e", jubah: "#2f56a8", bahu: "#e8bc48", build: "stout", skin: SKINS[1],
+  dada: (p, k) => { p.band([[k.tcx, k.chin + 0.1 * k.HH], [k.tcx, k.bot - 0.12 * k.HH]], "#e8bc48", 6 * k.u, 1.6 * k.u); p.band([[k.tcx - 0.55 * k.a, k.chin + 0.36 * k.HH], [k.tcx + 0.55 * k.a, k.chin + 0.36 * k.HH]], "#e8bc48", 6 * k.u, 1.6 * k.u); },
+  kepala: (p, k) => { p.poly([u_(k, -8, -56), u_(k, -20, -88), u_(k, 14, -96), u_(k, 34, -72), u_(k, 10, -56)], "#3e6fc4", 3 * k.u);
+    p.poly([u_(k, -53, 4), u_(k, -53, -26), u_(k, -34, -54), u_(k, 0, -63), u_(k, 34, -54), u_(k, 53, -26), u_(k, 53, 4), u_(k, 42, -14), u_(k, 8, -20), u_(k, 0, -8), u_(k, -8, -20), u_(k, -42, -14)], "#e8bc48", 3.6 * k.u); p.stroke([u_(k, 0, -60), u_(k, 0, -24)], 2.4 * k.u, "#a87a20"); } };
+const LR: Outfit = { jacket: "#2d2340", pants: "#1d1830", boots: "#15121f", jubah: "#5a2f96", bahu: "#7c4fd0", skin: "#cfd6cf",
+  belakang: (p, k) => p.poly([u_(k, -56, 46), u_(k, -62, -10), u_(k, -44, -56), u_(k, 0, -76), u_(k, 44, -56), u_(k, 62, -10), u_(k, 56, 46)], "#3a2560", 4 * k.u),
+  dada: (p, k) => { for (const y of [0.18, 0.34, 0.5]) p.stroke([[k.tcx - 0.5 * k.a, k.chin + y * k.HH], [k.tcx, k.chin + (y + 0.07) * k.HH], [k.tcx + 0.5 * k.a, k.chin + y * k.HH]], 3 * k.u, "#a77cf0"); },
+  kepala: (p, k) => { for (const s of [-1, 1]) p.poly([u_(k, s * 30, -48), u_(k, s * 62, -74), u_(k, s * 58, -104), u_(k, s * 46, -78), u_(k, s * 14, -60)], "#d8d2e6", 3 * k.u);
+    p.poly([u_(k, -54, 10), u_(k, -56, -24), u_(k, -32, -56), u_(k, 0, -64), u_(k, 32, -56), u_(k, 56, -24), u_(k, 54, 10), u_(k, 40, -22), u_(k, 0, -36), u_(k, -40, -22)], "#4a2f80", 3.4 * k.u); } };
+
+// ---------------- lukisan efek ----------------
+type G2 = CanvasRenderingContext2D;
+const PUTIH = "#dfe3ee"; // putih penuh terkena bloom dan jadi kabur
+const teks = (s: string, col: string, px = 150, stroke = "#1d1016"): Spr["cv"] => {
+  const w = Math.ceil(px * (0.62 * s.length + 0.8)), h = Math.ceil(px * 1.5);
+  return [w, h, (_p, g) => { g.font = `400 ${px}px Lilita`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = stroke; g.lineWidth = px * 0.3; g.strokeText(s, w / 2, h / 2); g.fillStyle = col; g.fillText(s, w / 2, h / 2); }];
+};
+const lembut = (g: G2, x: number, y: number, r: number, s: [number, string][]) => { const k = g.createRadialGradient(x, y, 0, x, y, r); s.forEach(([a, c]) => k.addColorStop(a, c)); g.fillStyle = k; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
+const cvCahaya = (c: string): Spr["cv"] => [256, 256, (_p, g) => lembut(g, 128, 128, 128, Array.from({ length: 17 }, (_, i): [number, string] => [i / 16, c + Math.round(255 * Math.pow(1 - i / 16, 1.7) * (1 - i / 16 * 0.2)).toString(16).padStart(2, "0")]))];
+const cvSabet = (c1: string, c2: string): Spr["cv"] => [512, 512, (_p, g) => { // sabit: busur luar dikurangi lingkaran yang digeser
+  const m = -0.8, h = 1.42; for (const [d, c, R, a] of [[0.5, c1, 240, 0.85], [0.3, c2, 232, 1], [0.13, "#ffffff", 226, 1]] as const) {
+    const cx = 256 - d * R * Math.cos(m), cy = 256 - d * R * Math.sin(m), r2 = Math.hypot(R * Math.cos(h) + d * R, R * Math.sin(h)), h2 = Math.atan2(R * Math.sin(h), R * Math.cos(h) + d * R);
+    g.globalAlpha = a; g.fillStyle = c; g.beginPath(); g.arc(256, 256, R, m - h, m + h); g.arc(cx, cy, r2, m + h2, m - h2, true); g.closePath(); g.fill(); } }];
+const cvLedak = (c1: string, c2: string): Spr["cv"] => [512, 512, (p, g) => { lembut(g, 256, 256, 256, [[0, c1 + "ff"], [0.35, c2 + "99"], [0.6, c2 + "3c"], [0.82, c2 + "10"], [1, c2 + "00"]]); for (const [n, r, c] of [[14, 236, c2], [14, 178, c1], [10, 108, "#ffffff"]] as const) { const q: [number, number][] = []; for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2 + n, d = i % 2 ? r * 0.55 : r * (0.8 + 0.2 * hh(i, n)); q.push([256 + d * Math.cos(a), 256 + d * Math.sin(a)]); } p.poly(q, c, 0); } }];
+const cvCincin = (c: string): Spr["cv"] => [512, 512, (_p, g) => { for (const [r, w, a] of [[236, 26, 1], [205, 10, 0.7], [176, 5, 0.5]]) { g.globalAlpha = a; g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(256, 256, r, 0, 7); g.stroke(); } }];
+const cvRune = (c: string): Spr["cv"] => [512, 512, (_p, g) => { g.strokeStyle = c; g.translate(256, 256); for (const [r, w] of [[244, 7], [206, 4], [120, 5]]) { g.lineWidth = w; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); } g.lineWidth = 6; for (const o of [0, Math.PI / 3]) { g.beginPath(); for (let i = 0; i < 4; i++) { const a = o + (i * 2 * Math.PI) / 3; if (i) g.lineTo(204 * Math.cos(a), 204 * Math.sin(a)); else g.moveTo(204 * Math.cos(a), 204 * Math.sin(a)); } g.stroke(); } for (let i = 0; i < 24; i++) { const a = (i / 24) * 6.283; g.beginPath(); g.moveTo(212 * Math.cos(a), 212 * Math.sin(a)); g.lineTo(236 * Math.cos(a), 236 * Math.sin(a)); g.stroke(); } }];
+const cvSinar = (c: string): Spr["cv"] => [512, 512, (_p, g) => { g.translate(256, 256); for (let i = 0; i < 14; i++) { const a = (i / 14) * 6.283, w = 0.05 + 0.06 * hh(i, 4), L = 200 + 56 * hh(i, 8), k = g.createLinearGradient(0, 0, L * Math.cos(a), L * Math.sin(a)); k.addColorStop(0, c + "dd"); k.addColorStop(1, c + "00"); g.fillStyle = k; g.beginPath(); g.moveTo(0, 0); g.lineTo(L * Math.cos(a - w), L * Math.sin(a - w)); g.lineTo(L * Math.cos(a + w), L * Math.sin(a + w)); g.fill(); } }];
+const cvTambah: Spr["cv"] = [128, 128, (p) => p.poly([[48, 14], [80, 14], [80, 48], [114, 48], [114, 80], [80, 80], [80, 114], [48, 114], [48, 80], [14, 80], [14, 48], [48, 48]], "#5dea8f", 9)];
+const cvKoin: Spr["cv"] = [128, 128, (p) => { p.ell(64, 64, 54, 54, "#f5c33b", 8); p.ell(64, 64, 38, 38, "#ffe07a", 5); p.poly([[64, 38], [72, 56], [90, 58], [76, 70], [80, 88], [64, 78], [48, 88], [52, 70], [38, 58], [56, 56]], "#e0a324", 0); }];
+const cvBohlam: Spr["cv"] = [256, 300, (p, g) => { lembut(g, 128, 120, 128, [[0, "#fff3a8ff"], [0.5, "#ffe05a66"], [1, "#ffe05a00"]]); p.ell(128, 116, 62, 62, "#ffe35a", 9); p.poly([[100, 168], [156, 168], [152, 214], [104, 214]], "#c9ccd2", 8); p.stroke([[104, 184], [152, 184]], 5); p.stroke([[104, 200], [152, 200]], 5); p.stroke([[108, 118], [120, 138], [128, 112], [136, 138], [148, 118]], 6, "#a8641e"); }];
+const cvBintang: Spr["cv"] = [128, 128, (p) => { const q: [number, number][] = []; for (let k = 0; k < 10; k++) { const r = k % 2 ? 24 : 56, a = (k * 36 - 90) * Math.PI / 180; q.push([64 + r * Math.cos(a), 64 + r * Math.sin(a)]); } p.poly(q, "#ffd84a", 8); }];
+const cvAsap: Spr["cv"] = [256, 256, (p) => { for (let i = 0; i < 7; i++) { const a = (i / 7) * 6.283; p.ell(128 + 58 * Math.cos(a), 132 + 48 * Math.sin(a), 48, 42, "#f3ece4", 0); } p.ell(128, 128, 70, 60, "#ffffff", 0); }];
+const cvBara: Spr["cv"] = [64, 64, (_p, g) => lembut(g, 32, 32, 32, [[0, "#fff2b0ff"], [0.35, "#ffa02aee"], [1, "#ff4a0a00"]])];
+const nomor = (n: number, c: string): Spr["cv"] => [220, 220, (p, g) => { p.ell(110, 110, 92, 92, c, 14); g.font = "400 140px Lilita"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 16; g.lineJoin = "round"; g.strokeStyle = INK; g.strokeText(String(n), 110, 118); g.fillStyle = PUTIH; g.fillText(String(n), 110, 118); }];
+/** medali insignia: potongan gambar boss di dalam bingkai emas */
+const medali = (img: HTMLImageElement, sx: number, sy: number, s: number, dasar: string): Spr["cv"] => [400, 400, (p, g) => {
+  const q: [number, number][] = []; for (let i = 0; i < 32; i++) { const a = (i / 32) * 6.283, r = i % 2 ? 176 : 192; q.push([200 + r * Math.cos(a), 200 + r * Math.sin(a)]); }
+  p.poly(q, "#e2b03c", 12); p.ell(200, 200, 160, 160, "#fbe08a", 6); g.save(); g.beginPath(); g.arc(200, 200, 146, 0, 7); g.clip(); g.fillStyle = dasar; g.fillRect(0, 0, 400, 400); g.drawImage(img, sx, sy, s, s, 54, 54, 292, 292); g.restore(); p.ell(200, 200, 146, 146, null, 9);
+}];
+// senjata lukis (tegak, ujung di atas); titik pegang di py
+const PEDANG: Spr["cv"] = [140, 620, (p) => { p.poly([[70, 10], [98, 60], [92, 430], [48, 430], [42, 60]], "#cfd6e0", 9); p.stroke([[70, 50], [70, 410]], 6, "#8e98a8"); p.poly([[14, 430], [126, 430], [126, 462], [14, 462]], "#b8842e", 9); p.poly([[56, 462], [84, 462], [82, 570], [58, 570]], "#6a4028", 8); p.ell(70, 588, 22, 20, "#b8842e", 8); }];
+const SUCI: Spr["cv"] = [160, 640, (p) => { p.poly([[80, 8], [116, 70], [106, 430], [54, 430], [44, 70]], "#f4f7ff", 9); p.poly([[80, 40], [92, 80], [88, 420], [72, 420], [68, 80]], "#ffe27a", 0); p.poly([[8, 418], [80, 440], [152, 418], [144, 466], [80, 480], [16, 466]], "#e8bc48", 9); p.poly([[66, 474], [94, 474], [92, 584], [68, 584]], "#2f56a8", 8); p.ell(80, 604, 22, 20, "#e8bc48", 8); }];
+const GELAP: Spr["cv"] = [220, 640, (p) => { p.poly([[110, 6], [150, 90], [132, 140], [168, 200], [138, 250], [150, 430], [70, 430], [82, 250], [52, 200], [88, 140], [70, 90]], "#3a2560", 9); p.stroke([[110, 50], [110, 410]], 9, "#b98cff"); p.poly([[20, 410], [110, 440], [200, 410], [176, 470], [44, 470]], "#d8d2e6", 9); p.poly([[96, 470], [124, 470], [122, 590], [98, 590]], "#241a33", 8); p.ell(110, 606, 20, 18, "#b98cff", 8); }];
+const tongkat = (c: string, m: string): Spr["cv"] => [220, 820, (p, g) => { p.band([[110, 230], [110, 800]], "#a8733c", 22, 8, "round"); lembut(g, 110, 110, 108, [[0, c + "cc"], [1, c + "00"]]); p.poly([[34, 150], [58, 60], [70, 150], [110, 210], [150, 150], [162, 60], [186, 150], [150, 236], [70, 236]], m, 9); p.poly([[110, 34], [146, 100], [110, 176], [74, 100]], c, 9); p.poly([[110, 54], [124, 98], [110, 110], [96, 98]], "#ffffff", 0); }];
+const TAMENG: Spr["cv"] = [360, 440, (p) => { p.poly([[180, 14], [340, 60], [330, 250], [180, 424], [30, 250], [20, 60]], "#e8bc48", 13); p.poly([[180, 52], [302, 86], [294, 238], [180, 372], [66, 238], [58, 86]], "#2f56a8", 8); p.poly([[158, 96], [202, 96], [202, 160], [262, 160], [262, 204], [202, 204], [202, 316], [158, 316], [158, 204], [98, 204], [98, 160], [158, 160]], "#fbe08a", 7); }];
+
+// ---------------- pembantu panggung ----------------
+type Senjata = "pedang" | "apo" | "suci" | "gelap" | "sembuh" | "tertib" | null;
+const SJ: Record<Exclude<Senjata, null>, { cv?: Spr["cv"]; img?: string; w: number; h: number; px: number; py: number; rot: number }> = {
+  pedang: { cv: PEDANG, w: 0.31, h: 1.37, px: 0.5, py: 0.16, rot: 0 }, suci: { cv: SUCI, w: 0.38, h: 1.52, px: 0.5, py: 0.16, rot: 0 }, gelap: { cv: GELAP, w: 0.53, h: 1.54, px: 0.5, py: 0.16, rot: 0 },
+  sembuh: { cv: tongkat("#45e08a", "#e8c45a"), w: 0.55, h: 2.05, px: 0.5, py: 0.42, rot: 0 }, tertib: { cv: tongkat("#7ab8ff", "#f3dc9a"), w: 0.55, h: 2.05, px: 0.5, py: 0.42, rot: 0 },
+  apo: { img: "apotheosis", w: 1.95, h: 1.95 / 1.62, px: 0.25, py: 0.7, rot: 1.85 }, // gambar aslinya mendatar, ujung di kanan-bawah
+};
+const hcv = document.createElement("canvas"); hcv.width = hcv.height = 4;
+const hpen = new Pen(hcv.getContext("2d")!);
+/** ayunan senjata: 0 = diangkat ke belakang, 1 = selesai menebas; diam di 0.42 */
+const tebas = (t: number, hits: number[], diam = 0.42) => {
+  let k = diam;
+  for (const h of hits) { const d = t - h; if (d > -0.34 && d < 0.5) k = d < -0.1 ? diam * (1 - smooth((d + 0.34) / 0.2)) : d < 0.02 ? smooth((d + 0.1) / 0.12) : d < 0.16 ? 1 : 1 + (diam - 1) * smooth((d - 0.16) / 0.3); }
+  return Math.round(k * 40) / 40;
+};
+type HO = { o?: Outfit; ok?: string; expr?: Expr; arms?: FrontOpts["arms"]; k?: number; sj?: Senjata; mode?: FrontOpts["mode"]; phase?: number; tilt?: number; headTilt?: number; facing?: -1 | 0 | 1; look?: number; hop?: number; sc?: number; i?: number; wave?: number; ang?: number; tangan?: 0 | 1; angin?: number; noBlob?: boolean; balik?: boolean };
+/** satu tokoh + bayangan + senjata yang menempel di tangannya */
+const orang = (out: Stage, cam: CamInfo, t: number, pos: V3, h: HO = {}) => {
+  const i = h.i ?? 1, o = h.o ?? HERO, ok = h.ok ?? "hero", sc = h.sc ?? 1, y = pos[1] + (h.hop ?? 0), sj = h.sj ?? null, ayun = h.k !== undefined;
+  const fo: FrontOpts = { mode: h.mode ?? "stand", phase: h.phase ?? 0, expr: h.expr ?? "neutral", arms: ayun ? undefined : h.arms, prop: ayun ? ["senjata", h.k!] : null, tilt: (h.tilt ?? 0) + 1.2 * Math.sin(t * 2.4 + i), headTilt: h.headTilt ?? 0, facing: h.facing ?? 0, look: h.look ?? h.facing ?? 0,
+    wave: h.wave, blink: lidAt(t, i), angin: q(h.angin ?? 0.35 * Math.sin(t * 2.6 + i), 12) };
+  fo.tilt = q(fo.tilt!, 5);
+  const pl = person(cam, { i, o, okey: ok }, pos[0], y, pos[2], front, fo, {}, sc); if (h.balik) pl.mirror = !pl.mirror; out.places.push(pl);
+  if (!h.noBlob) blob(out, pos[0], pos[1], pos[2], sc, (h.hop ?? 0) > 0.05 ? Math.max(0.2, 1 - (h.hop ?? 0)) : 1);
+  if (sj) {
+    hpen.rot = null; bodyFront(hpen, o, { ...fo, light: 0, seed: (i * 5 + 3) % 7 + 1 });
+    const hd = hpen.hands[h.tangan ?? 1], W = SJ[sj], s1 = h.balik ? -1 : 1, dx = s1 * (hd[0] - 300) * SU * sc, dy = (975 - hd[1]) * SU * sc;
+    const dk = sj === "apo" ? -0.07 : 0.1; // senjata besar digambar di belakang kartu supaya wajah tidak tertutup
+    const ang = h.ang ?? (ayun ? -0.2 + 2.2 * h.k! : 0.3);
+    out.spr.push({ id: "sj" + sj, cv: W.cv, img: W.img, x: pos[0] + cam.right.x * dx - cam.fwd.x * dk, y: y + dy, z: pos[2] + cam.right.z * dx - cam.fwd.z * dk, w: W.w * sc, h: W.h * sc, px: W.px, py: W.py, rot: s1 * (W.rot - ang), mirror: h.balik, order: 4 });
+  }
+};
+type BO = { sc?: number; a?: number; flash?: [number, number, number, number]; tint?: [number, number, number]; dx?: number; dy?: number; rot?: number; amp?: number; bay?: number };
+const BH: Record<string, [number, number, number, number]> = { ezrajal: [6.1, 1, 0.45, 0.02], warden: [5.4, 2, 0.5, 0.1], engineer: [6.0, 3, 0.45, 0.02], tyndarius: [9.0, 4, 0.5, 0.03], orb: [2.1, 4, 0.5, 0.45], pyromancer: [2.75, 0, 0.45, 0.02] };
+/** boss dari gambar game: mengapung/bernapas, sayap mengepak, bisa kilat saat kena pukul */
+const boss = (out: Stage, n: string, p: V3, t: number, o: BO = {}, h0?: number) => {
+  const [H, wp, px, py] = BH[n], sc = o.sc ?? 1, h = (h0 ?? H) * sc, melayang = n === "tyndarius" || n === "pyromancer" ? 0 : 0.13 * Math.sin(t * 1.9 + p[0]);
+  out.spr.push({ id: n, img: n, x: p[0] + (o.dx ?? 0), y: p[1] + melayang + (o.dy ?? 0), z: p[2], w: h * ASP[n], h, px, py, rot: o.rot ?? 0, warp: wp, amp: o.amp ?? 1, t, alpha: o.a, flash: o.flash, tint: o.tint });
+  if (o.bay !== 0 && n !== "orb") out.fx.push({ key: `blob|contact|${hexOf(CONTACT.day, 0.8)}`, cw: 128, ch: 128, draw: (q2) => fxContact(q2, hexOf(CONTACT.day, 0.8)), x: p[0], y: (o.bay ?? 0) + 0.02, z: p[2], w: h * 0.62, h: h * 0.24, flat: true });
+};
+/** angka damage gaya game: melompat naik lalu memudar */
+const angka = (out: Stage, t: number, t0: number, s: string, x: number, y: number, z: number, col = "#ffffff", h = 0.62, dur = 0.9) => {
+  if (col === "#ffffff") col = PUTIH;
+  const u = (t - t0) / dur; if (u < 0 || u > 1) return;
+  const cv = teks(s, col), sc = pop(t, t0, 0.22); out.spr.push({ id: `tx|${s}|${col}`, cv, x, y: y + 0.65 * easeOut(u), z, w: h * (cv![0] / cv![1]) * sc, h: h * sc, alpha: 1 - smooth((u - 0.65) / 0.35), front: true });
+};
+const ledak = (out: Stage, t: number, t0: number, x: number, y: number, z: number, s = 2, c1 = "#fff2a8", c2 = "#ff9a2a") => {
+  const u = (t - t0) / 0.45; if (u < 0 || u > 1) return; const e = easeOut(u);
+  out.spr.push({ id: `led|${c1}${c2}`, cv: cvLedak(c1, c2), x, y, z, w: s * (0.35 + 0.9 * e), h: s * (0.35 + 0.9 * e), rot: u * 0.5 + x, alpha: 1 - smooth((u - 0.35) / 0.65), front: true, order: 19 });
+  for (let i = 0; i < 9; i++) { const a = i * 0.7 + x, d = s * 0.75 * e * (0.6 + 0.5 * hh(i, 5)); out.spr.push({ id: "bara", cv: cvBara, x: x + d * Math.cos(a), y: y + d * Math.sin(a) - 0.7 * u * u, z, w: 0.34 * (1 - u) + 0.05, h: 0.34 * (1 - u) + 0.05, add: true, glow: 1.3, front: true }); }
+};
+const sabet = (out: Stage, t: number, t0: number, x: number, y: number, z: number, s = 2, rot = 0, c1 = "#ffd24a", c2 = "#fff3b8", mir = false) => {
+  const u = (t - t0 + 0.05) / 0.24; if (u < 0 || u > 1) return;
+  out.spr.push({ id: `sab|${c1}${c2}`, cv: cvSabet(c1, c2), x, y, z, w: s * (0.8 + 0.35 * u), h: s * (0.8 + 0.35 * u), rot: rot + (0.9 - 1.5 * easeOut(u)) * (mir ? -1 : 1), mirror: mir, alpha: 1 - smooth((u - 0.5) / 0.5), front: true, order: 18 });
+};
+const cahaya = (out: Stage, x: number, y: number, z: number, s: number, c: string, a = 1, o = 2) => out.spr.push({ id: "ch|" + c, cv: cvCahaya(c), x, y, z, w: s, h: s, add: true, alpha: a, order: o });
+const pusing = (out: Stage, t: number, x: number, y: number, z: number) => { for (let i = 0; i < 4; i++) { const a = t * 5 + i * 1.571; out.spr.push({ id: "bint", cv: cvBintang, x: x + 0.44 * Math.cos(a), y: y + 0.09 * Math.sin(a), z: z + 0.12 + 0.02 * Math.sin(a), w: 0.2, h: 0.2, front: true }); } };
+const label = (out: Stage, s: string, x: number, y: number, z: number, h = 0.42, col = "#ff4a3a", a = 1) => { const cv = teks(s, PUTIH, 110, "#1d1016"); out.spr.push({ id: `tx|${s}|${col}|L`, cv, x, y, z, w: h * (cv![0] / cv![1]) * a, h: h * a, alpha: clamp01(a), front: true }); };
+const lencana = (out: Stage, n: number, x: number, y: number, z: number, s: number, c = "#d8322c") => out.spr.push({ id: `no${n}${c}`, cv: nomor(n, c), x, y, z, w: s, h: s, front: true, order: 21 });
+const kena = (t: number, hits: number[]): [number, number, number, number] => { let a = 0; for (const h of hits) if (t >= h && t < h + 0.16) a = Math.max(a, 0.42 * (1 - (t - h) / 0.16)); return [1, 1, 1, a]; };
+const guncang = (t: number, hits: number[], k = 0.12) => { let a = 0; for (const h of hits) if (t >= h && t < h + 0.4) a += k * Math.sin((t - h) * 60) * (1 - (t - h) / 0.4); return a; };
+/** kubah pelindung + lingkaran sihir di lantai */
+const kubah = (out: Stage, t: number, x: number, y: number, z: number, rx: number, ry: number, c: [number, number, number], hex: string, a: number, lantai = 0) => {
+  if (a <= 0.01) return; out.bola.push({ x, y, z, rx: rx * (1 + 0.02 * Math.sin(t * 9)), ry: ry * (1 + 0.02 * Math.sin(t * 9)), col: c, a });
+  out.spr.push({ id: "rune" + hex, cv: cvRune(hex), x, y: lantai + 0.06, z, w: rx * 2.5, h: rx * 2.5, flat: true, rot: t * 0.9, add: true, alpha: a, glow: 1.4, order: 2 });
+};
+const empat = (out: Stage, t: number, muncul: number[], marah = 0) => {
+  BOSS4.forEach((b, i) => { const s = pop(t, muncul[i], 0.32); if (s <= 0) return; boss(out, b.n, b.p, t + i, { sc: s, bay: 0.0 + b.p[1] - 0.12, dx: marah * 0.05 * Math.sin(t * 31 + i * 2) }, b.h);
+    cahaya(out, b.p[0], b.p[1] + b.h * 0.5, b.p[2] - 0.4, b.h * 1.5, ["#ffe9a8", "#c9a2ff", "#9fd4ff", "#ff7a2a"][i], 0.4 * s);
+    const u = (t - muncul[i]) / 0.5; if (u > 0 && u < 1) for (let k = 0; k < 5; k++) { const a = k * 1.26; out.spr.push({ id: "asap", cv: cvAsap, x: b.p[0] + (0.7 + u) * Math.cos(a), y: b.p[1] + 0.3 + 0.5 * Math.abs(Math.sin(a)), z: b.p[2] + 0.5, w: 1.1 * (1 - 0.3 * u), h: 1.0 * (1 - 0.3 * u), alpha: 0.8 * (1 - u) }); } });
+  out.dyn.tiang4 = true;
+};
+const debu = (out: Stage, t: number, n: number, c: Spr["cv"], id: string, box: [number, number, number, number, number], v: number, s: number, add = true) => { for (let i = 0; i < n; i++) { const [x0, x1, y0, y1, z] = box, H = y1 - y0, y = y0 + ((hh(i, 2) * H + t * v * (0.6 + 0.8 * hh(i, 3))) % H + H) % H; out.spr.push({ id, cv: c, x: x0 + (x1 - x0) * hh(i, 1) + 0.25 * Math.sin(t * 1.6 + i), y, z: z + 3 * (hh(i, 6) - 0.5), w: s * (0.5 + hh(i, 4)), h: s * (0.5 + hh(i, 4)), add, alpha: Math.sin(Math.PI * clamp01((y - y0) / H)), rot: i, order: 7 }); } };
+const lompat = (t: number, t0: number, d: number, h: number) => { const u = (t - t0) / d; return u > 0 && u < 1 ? 4 * h * u * (1 - u) : 0; };
+const kejut = (t: number, c: [number, Expr][]) => cue<Expr>(t, c);
+
+// ---------------- adegan ----------------
+const S: Record<number, (t: number, cam: CamInfo, out: Stage) => void> = {
+  1: (t, cam, out) => {
+    const H = [0.42, 1.22, 1.95];
+    orang(out, cam, t, HERO_T, t < 2.5 ? { sj: "pedang", k: tebas(t, H), facing: 1, expr: kejut(t, [[0, "stern"], [1.62, "neutral"]]), tilt: 4, hop: Math.max(...H.map((h) => lompat(t, h - 0.3, 0.34, 0.22))) }
+      : { sj: "pedang", expr: kejut(t, [[0, "neutral"], [3.28, "nervous"]]), arms: t > 3.2 ? "shrug" : undefined, ang: t > 3.2 ? 1.9 : 2.7, headTilt: t > 3.2 ? 6 : 0 });
+    H.forEach((h, i) => { sabet(out, t, h, DUMMY[0] - 0.3, 1.25, 0.5, 1.7, -0.3, "#8fd0ff", "#e4f4ff"); angka(out, t, h, "100", DUMMY[0] + 0.05 + (i - 1) * 0.1, 1.75, 0.5, "#ffffff", t > 1.5 ? 0.42 : 0.6, 0.75); });
+    if (t > 2.5) [2.62, 2.98, 3.32].forEach((h, i) => angka(out, t, h, "100", HERO_T[0] - 0.45 + i * 0.45, 2.02 + (i % 2) * 0.12, 0.6, "#ffffff", 0.34, 1.3));
+    let g = 0; for (const h of H) if (t > h) g += 0.2 * Math.exp(-5 * (t - h)) * Math.cos(11 * (t - h)); out.dyn.dummy = { goyang: g, potong: 0 }; out.dyn.jam = 10;
+  },
+  2: (t, cam, out) => { empat(out, t, [4.5, 5.1, 5.7, 6.24]); orang(out, cam, t, [0, 0, H4Z], { sj: "pedang", expr: kejut(t, [[0, "neutral"], [4.5, "nervous"], [6.2, "shock"]]), arms: t > 6.2 ? "up" : undefined, ang: t > 6.2 ? 0.2 : 2.7, look: 0 }); debu(out, t, 14, cvBara, "bara", [-3, 3, 0, 8, 0], 0.5, 0.14); },
+  3: (t, cam, out) => { empat(out, t, [0, 0, 0, 0], t > 8.4 ? 1 : 0); cahaya(out, 0, 4.4, -6, 16, "#ffd24a", 0.5 * pop(t, 8.4)); orang(out, cam, t, [0, 0, H4Z], { sj: "pedang", expr: kejut(t, [[0, "shock"], [8.44, "stern"]]), k: t > 8.4 ? 0.3 : undefined, ang: 2.7 }); },
+  4: (t, cam, out) => {
+    out.dyn.jam = lin([[0, 2], [11.5, 2], [12.9, 23], [13.7, 23], [14.05, 24]], t); out.dyn.dummy = { goyang: 0, potong: 0 };
+    orang(out, cam, t, [-0.95, 0, -0.2], { sj: "pedang", expr: kejut(t, [[0, "neutral"], [11.0, "grin"]]), facing: 1, ang: 2.7 });
+    orang(out, cam, t, [0.12, 0, 0.5], { o: HEALER, ok: "heal", i: 7, sj: "sembuh", expr: "smile", arms: t > 10.7 ? undefined : "point", facing: -1, ang: 0.05, look: -1 });
+  },
+  5: (t, cam, out) => {
+    out.dyn.jam = 0; out.dyn.dummy = { goyang: 0, potong: 0 };
+    if (t < 16.62) { const u = t - 15.3; for (const [k, x] of [[0, -0.95], [1, -0.05]] as const) { const z = -4.6 + u * 5.2 - k * 1.1, ph = q((t * 2.6 + k * 0.4) % 1, 40); orang(out, cam, t, [x, 0, z], k ? { o: HEALER, ok: "heal", i: 7, sj: "sembuh", mode: "march", phase: ph, expr: "grin", ang: 0.4, angin: 1 } : { sj: "pedang", mode: "march", phase: ph, expr: "stern", ang: 2.3, angin: 1 }); if (t > 15.5) out.spr.push({ id: "asap", cv: cvAsap, x, y: 0.2, z: z - 0.8 - (t * 3 % 0.6), w: 0.7, h: 0.45, alpha: 0.5 }); } }
+    else { orang(out, cam, t, HERO_T, { sj: "pedang", expr: kejut(t, [[0, "neutral"], [17.1, "grin"]]), arms: t > 17.1 ? "fist" : undefined, wave: q(Math.sin(t * 9), 8), ang: t > 17.1 ? 0.15 : 2.7 }); const s = pop(t, 17.12); if (s) out.spr.push({ id: "bohlam", cv: cvBohlam, x: HERO_T[0] - 0.3, y: 2.36 + 0.03 * Math.sin(t * 5), z: 0.4, w: 0.4 * s, h: 0.47 * s, front: true }); }
+  },
+  6: (t, cam, out) => {
+    const e = easeOut((t - 18.7) / 0.75); boss(out, "ezrajal", EZ, t, { dy: 6 * (1 - e), amp: 1.5 - 0.5 * e }); cahaya(out, EZ[0], 3.6, EZ[2] - 0.8, 9, "#ffeab0", 0.55 * e);
+    ledak(out, t, 19.5, EZ[0], 0.5, EZ[2] + 0.4, 4.5, "#fffbe0", "#ffd86a"); orang(out, cam, t, HERO_A, { sj: "pedang", facing: 1, expr: kejut(t, [[0, "neutral"], [19.4, "shock"], [20.3, "stern"]]), k: 0.42 }); debu(out, t, 12, cvBara, "bara", [-2, 4, 0, 7, -2], 0.7, 0.13);
+  },
+  7: (t, cam, out) => {
+    const H = [23.55], mental = clamp01((t - 24.4) / 0.42), on = smooth((t - 22.45) / 0.25);
+    boss(out, "ezrajal", EZ, t, { flash: kena(t, H), dx: guncang(t, H, 0.05), amp: 1 + on * 0.5 }); cahaya(out, EZ[0], 3.4, EZ[2] - 0.8, 9, "#ffeab0", 0.5); kubah(out, t, EZ[0], 3.0, EZ[2], 2.9, 3.5, [1.5, 0.95, 0.25], "#ffc53a", on);
+    H.forEach((h) => { sabet(out, t, h, -0.2, 2.0, -0.6, 2.4, -0.2, "#8fd0ff", "#e4f4ff"); angka(out, t, h, "100", 0.7, 3.4, -0.8, "#ffffff", 0.6, 0.7); });
+    if (t > 24.05) { const u = clamp01((t - 24.05) / 0.35); out.spr.push({ id: "pantul", cv: cvCahaya("#ff5a2a"), x: 0.5 - 2.0 * u, y: 2.4 - 1.0 * u, z: -1.4 + 2.6 * u, w: 1.7, h: 1.7, add: true, glow: 1.6, alpha: t < 24.46 ? 1 : 0 }); }
+    ledak(out, t, 24.4, HERO_A[0] + 0.2, 1.4, HERO_A[2] + 0.3, 2.8, "#fff2a8", "#ff4a2a"); angka(out, t, 24.42, "-100", HERO_A[0] + 0.2, 1.75, 1.3, "#ff3a2a", 0.85, 1.05);
+    if (t < 24.4) orang(out, cam, t, [HERO_A[0] + 0.55 * smooth((t - 23.3) / 0.2) * (1 - smooth((t - 23.75) / 0.3)), 0, HERO_A[2] - 0.9 * smooth((t - 23.3) / 0.2) * (1 - smooth((t - 23.75) / 0.3))], { sj: "pedang", facing: 1, k: tebas(t, H), expr: kejut(t, [[0, "nervous"], [23.2, "stern"], [23.95, "shock"]]), hop: lompat(t, 23.28, 0.4, 0.5) });
+    else { const p: V3 = [HERO_A[0] - 0.55 * easeOut(mental), 0, HERO_A[2] + 0.5 * mental]; orang(out, cam, t, p, mental < 1 ? { mode: "fall", expr: "shock", tilt: -22 * mental, hop: lompat(t, 24.4, 0.42, 1.0) } : { mode: "sit", expr: "dazed" }); if (mental >= 1) { pusing(out, t, p[0], 1.62, p[2]); out.spr.push({ id: "sjpedang", cv: PEDANG, x: p[0] + 0.75, y: 0.08, z: p[2] + 0.3, w: 0.31, h: 1.37, rot: 1.45, order: 4 }); } }
+  },
+  8: (t, cam, out) => {
+    const siap = smooth((t - 25.85) / 0.7), hil = smooth((t - 27.95) / 0.5), on = smooth((t - 26.6) / 0.25) * (1 - hil), H = [28.6];
+    boss(out, "ezrajal", EZ, t, { amp: 1 + siap * (1 - hil) * 0.8, dx: siap * (1 - hil) * 0.04 * Math.sin(t * 45), flash: t > 28.5 ? kena(t, H) : [1, 0.85, 0.4, 0.28 * siap * (1 - hil) * (0.6 + 0.4 * Math.sin(t * 18))] });
+    cahaya(out, EZ[0], 3.4, EZ[2] - 0.8, 9 + 2 * siap, "#ffeab0", 0.5 + 0.3 * siap * (1 - hil)); kubah(out, t, EZ[0], 3.0, EZ[2], 2.9, 3.5, [1.5, 0.95, 0.25], "#ffc53a", on);
+    if (t < 27.1) for (let i = 0; i < 16; i++) { const u = ((t * 1.5 + hh(i, 1)) % 1), a = i * 0.9, d = 3.8 * (1 - u); out.spr.push({ id: "bara", cv: cvBara, x: EZ[0] + d * Math.cos(a), y: 3.1 + d * Math.sin(a), z: EZ[2] + 0.5, w: 0.34, h: 0.34, add: true, glow: 1.4, alpha: siap * u, order: 7 }); }
+    orang(out, cam, t, HERO_A, t < 26.86 ? { sj: "pedang", facing: 1, k: 0.18, expr: "stern" } : t < 28.25 ? { sj: "pedang", arms: "up", facing: 0, look: 1, ang: 0.15, expr: kejut(t, [[0, "stern"], [27.6, "whistle"]]) } : { sj: "pedang", facing: 1, k: tebas(t, H), expr: "grin", hop: lompat(t, 28.32, 0.34, 0.4) });
+  },
+  9: (t, cam, out) => {
+    const e = easeOut((t - 28.7) / 0.9); boss(out, "warden", WD, t, { sc: 0.4 + 0.6 * e, dy: 1.6 * (1 - e), dx: 2.4 * (1 - e) + guncang(t, [29.7], 0.1), amp: 1.5, rot: -0.12 * Math.sin(clamp01((t - 29.6) / 0.6) * Math.PI) }); cahaya(out, WD[0], 3.6, WD[2] - 0.8, 9, "#b98cff", 0.5 * e);
+    if (t > 29.7) for (let i = 0; i < 3; i++) { const u = (t - 29.7 - i * 0.13) / 0.6; if (u > 0 && u < 1) out.spr.push({ id: "cin#e7b8ff", cv: cvCincin("#e7b8ff"), x: WD[0] - 1.6, y: 4.1, z: WD[2] + 0.4, w: 0.6 + 4 * u, h: 0.6 + 4 * u, add: true, alpha: 1 - u, order: 7 }); }
+    orang(out, cam, t, HERO_W, { sj: "pedang", facing: 1, expr: kejut(t, [[0, "neutral"], [29.7, "shock"], [30.6, "nervous"]]), k: 0.42 });
+  },
+  10: (t, cam, out) => {
+    const H = [31.25, 31.62, 31.98], g0 = 32.62, siap = smooth((t - 32.1) / 0.45) * (1 - smooth((t - 32.65) / 0.2)), kn = 33.86;
+    boss(out, "warden", WD, t, { sc: 1 + 0.07 * siap, flash: t < 32.1 ? kena(t, H) : [0.75, 0.45, 1, 0.2 * siap], dx: guncang(t, [...H, g0], 0.1), amp: 1.3 + siap }); cahaya(out, WD[0], 3.6, WD[2] - 0.8, 9 + 3 * siap, "#b98cff", 0.5 + 0.5 * siap);
+    H.forEach((h, i) => { sabet(out, t, h, 0.3 + i * 0.25, 2.6 + (i % 2) * 0.7, -1.0, 2.2, i, "#8fd0ff", "#e4f4ff"); angka(out, t, h, "100", 0.4 + i * 0.35, 3.8, -0.8, "#ffffff", 0.55, 0.6); });
+    for (let i = 0; i < 4; i++) { const u = (t - g0 - i * 0.15) / 0.95; if (u > 0 && u < 1) { out.spr.push({ id: "cin#d7a2ff", cv: cvCincin("#d7a2ff"), x: WD[0], y: 0.08 + i * 0.02, z: WD[2], w: 26 * easeOut(u), h: 26 * easeOut(u), flat: true, add: true, glow: 1.25, alpha: 0.8 * (1 - u * u), order: 2.5 }); if (!i) { const r = 12 * easeOut(u); out.bola.push({ x: WD[0], y: 1.2, z: WD[2], rx: r, ry: r * 0.55, col: [0.62, 0.3, 0.95], a: 0.55 * (1 - u) }); } } }
+    ledak(out, t, kn, HERO_W[0] + 0.2, 1.3, HERO_W[2] + 0.3, 2.6, "#fbe3ff", "#b05aff"); angka(out, t, kn + 0.02, "HP 1", HERO_W[0], 2.0, 1.6, "#ff3a2a", 0.62, 1.3);
+    const j = clamp01((t - kn) / 0.35);
+    orang(out, cam, t, [HERO_W[0] - 0.2 * j, 0, HERO_W[2]], t < kn ? { sj: "pedang", facing: 1, k: tebas(t, H), expr: kejut(t, [[0, "stern"], [32.3, "nervous"], [32.7, "shock"]]), hop: Math.max(0, ...H.map((h) => lompat(t, h - 0.3, 0.34, 0.4))) } : { mode: j < 1 ? "fall" : "sit", expr: j < 1 ? "shock" : "dazed", hop: lompat(t, kn, 0.35, 0.6) });
+    if (j >= 1) pusing(out, t, HERO_W[0] - 0.2, 1.62, HERO_W[2]);
+    orang(out, cam, t, HEAL_W, { o: HEALER, ok: "heal", i: 7, sj: "sembuh", facing: 1, expr: kejut(t, [[0, "neutral"], [32.6, "shock"], [34.4, "nervous"]]), ang: 0.05 });
+  },
+  11: (t, cam, out) => {
+    const h0 = 35.95, on = smooth((t - h0) / 0.3), H: V3 = [HERO_W[0] - 0.2, 0, HERO_W[2]]; boss(out, "warden", WD, t, {});
+    orang(out, cam, t, HEAL_W, { o: HEALER, ok: "heal", i: 7, sj: "sembuh", facing: 1, arms: t > 35.7 ? "fist" : undefined, wave: 0, expr: kejut(t, [[0, "stern"], [36.3, "grin"]]), ang: t > 35.7 ? 0.1 : 0.05, hop: lompat(t, 35.72, 0.3, 0.2) });
+    cahaya(out, HEAL_W[0] + 0.55, 2.6, HEAL_W[2] + 0.4, 1.8 + 0.3 * Math.sin(t * 12), "#6dffa8", on); cahaya(out, H[0], 1.1, H[2] - 0.2, 3.6, "#6dffa8", 0.75 * on);
+    if (on > 0) { out.spr.push({ id: "rune#6dffa8", cv: cvRune("#6dffa8"), x: H[0], y: 0.06, z: H[2], w: 2.6 * on, h: 2.6 * on, flat: true, rot: t, add: true, glow: 1.5, order: 2 }); for (let i = 0; i < 9; i++) { const u = (t * 0.9 + hh(i, 1)) % 1; out.spr.push({ id: "plus", cv: cvTambah, x: H[0] + 1.3 * (hh(i, 2) - 0.5), y: 0.3 + 2.0 * u, z: H[2] + 0.4 * (hh(i, 3) - 0.3), w: 0.26, h: 0.26, alpha: on * Math.sin(u * Math.PI), front: true }); } }
+    const bg = t > 36.3; orang(out, cam, t, H, bg ? { sj: "pedang", facing: -1, expr: kejut(t, [[0, "relief_open"], [36.8, "grin"]]), k: t > 36.78 ? 0.25 : 0.42, hop: lompat(t, 36.3, 0.32, 0.35) } : { mode: "sit", expr: kejut(t, [[0, "dazed"], [36.0, "relief"]]) }); if (!bg) pusing(out, t, H[0], 1.62, H[2]);
+  },
+  12: (t, cam, out) => {
+    const e = easeOut((t - 37.5) / 1.0); boss(out, "engineer", EN, t, { dy: 4 * (1 - e) }); cahaya(out, EN[0], 3.6, EN[2] - 0.8, 9, "#9fd4ff", 0.5 * e); ledak(out, t, 38.62, EN[0], 0.4, EN[2] + 0.4, 4, "#ffffff", "#9fd4ff");
+    out.dyn.droneD = { s: pop(t, 38.9), panas: 0 }; out.dyn.droneA = { s: pop(t, 39.15), panas: 0 }; orang(out, cam, t, HERO_S, { sj: "pedang", facing: 1, expr: kejut(t, [[0, "neutral"], [38.7, "shock"], [39.4, "nervous"]]), k: 0.42 });
+  },
+  13: (t, cam, out) => {
+    const s = smooth((t - 40.3) / 0.4), on = smooth((t - 40.9) / 0.4), H = [42.05]; boss(out, "engineer", EN, t, {}); cahaya(out, EN[0], 3.6, EN[2] - 0.8, 9, "#9fd4ff", 0.5);
+    out.dyn.droneD = { s: 1 + 0.12 * Math.sin(clamp01((t - 40.15) / 0.4) * Math.PI), panas: 0 }; out.dyn.droneA = { s: 1 + 0.12 * Math.sin(clamp01((t - 40.35) / 0.4) * Math.PI), panas: 0 };
+    label(out, "Defense Drone", DRONE_D[0], DRONE_D[1] + 1.25, DRONE_D[2], 0.4, "#ff4a3a", pop(t, 40.15)); label(out, "Attack Drone", DRONE_A[0], DRONE_A[1] + 1.4, DRONE_A[2], 0.48, "#ff4a3a", pop(t, 40.35));
+    for (const p of [DRONE_D, DRONE_A]) { const b: V3 = [EN[0] - 0.4, 3.2, EN[2]]; out.sinar.push({ a: [p[0], p[1] + 0.2, p[2]], b: [p[0] + (b[0] - p[0]) * s, p[1] + 0.2 + (b[1] - p[1] - 0.2) * s, p[2] + (b[2] - p[2]) * s], w: s * (0.09 + 0.03 * Math.sin(t * 25)), col: [0.7, 1.5, 2.2] }); }
+    kubah(out, t, EN[0], 3.0, EN[2], 2.8, 3.5, [0.4, 1.05, 1.6], "#8fdcff", on); sabet(out, t, 42.05, 0.1, 2.0, -1.4, 2.2, 0, "#8fd0ff", "#e4f4ff"); angka(out, t, 42.06, "0", 0.3, 3.0, -1.0, "#d6dbe4", 0.95, 0.85);
+    orang(out, cam, t, HERO_S, { sj: "pedang", facing: 1, k: tebas(t, H), expr: kejut(t, [[0, "nervous"], [41.7, "stern"], [42.15, "shock"]]), hop: lompat(t, 41.75, 0.34, 0.4) });
+  },
+  14: (t, cam, out) => {
+    const k1 = 43.72, k2 = 44.62, H1 = [43.18, 43.7], H2 = [44.6]; boss(out, "engineer", EN, t, { flash: t > k2 ? kena(t, [k2]) : undefined, dx: guncang(t, [k2], 0.1) }); cahaya(out, EN[0], 3.6, EN[2] - 0.8, 9, "#9fd4ff", 0.5);
+    const a1 = t < k1, a2 = t < k2; out.dyn.droneD = a1 ? { s: 1 + guncang(t, H1, 0.12), panas: t > 43.18 ? 0.6 : 0 } : null; out.dyn.droneA = a2 ? { s: 1, panas: t > 44.3 ? 0.6 : 0 } : null;
+    for (const [p, on] of [[DRONE_D, a1], [DRONE_A, a2]] as const) if (on) out.sinar.push({ a: [p[0], p[1] + 0.2, p[2]], b: [EN[0] - 0.4, 3.2, EN[2]], w: 0.09, col: [0.7, 1.5, 2.2] });
+    kubah(out, t, EN[0], 3.0, EN[2], 2.8, 3.5, [0.4, 1.05, 1.6], "#8fdcff", a2 ? (a1 ? 1 : 0.65) : 1 - smooth((t - k2) / 0.2));
+    if (a1) { label(out, "Defense Drone", DRONE_D[0], DRONE_D[1] + 1.25, DRONE_D[2], 0.4); lencana(out, 1, DRONE_D[0] - 0.95, DRONE_D[1] + 0.2, DRONE_D[2] + 0.3, 0.62 * pop(t, 42.8)); } if (a2) { label(out, "Attack Drone", DRONE_A[0], DRONE_A[1] + 1.4, DRONE_A[2], 0.48); lencana(out, 2, DRONE_A[0] - 1.15, DRONE_A[1] + 0.2, DRONE_A[2] + 0.3, 0.8 * pop(t, 44.1), "#2f6fd0"); }
+    H1.forEach((h) => sabet(out, t, h, DRONE_D[0] - 0.2, 2.2, 0.0, 2.0, 0.2, "#8fd0ff", "#e4f4ff")); H2.forEach((h) => sabet(out, t, h, DRONE_A[0], 3.6, -2.6, 2.4, 0.4, "#8fd0ff", "#e4f4ff"));
+    ledak(out, t, k1, DRONE_D[0], DRONE_D[1] + 0.2, DRONE_D[2] + 0.3, 3.6, "#e8fbff", "#6fc6ff"); ledak(out, t, k2, DRONE_A[0], DRONE_A[1] + 0.2, DRONE_A[2] + 0.3, 4.4, "#ffe8fb", "#f08ae0");
+    const j = smooth((t - 44.22) / 0.36), kb = smooth((t - 44.72) / 0.36), m = smooth((t - 42.95) / 0.2) * (1 - smooth((t - 43.95) / 0.25));
+    orang(out, cam, t, [HERO_S[0] + 1.35 * m + 0.4 * j, 0, HERO_S[2] - 1.0 * m - 2.6 * j * (1 - kb)], { sj: "pedang", facing: 1, k: tebas(t, [...H1, ...H2]), expr: "stern", hop: lompat(t, 42.92, 0.28, 0.35) + lompat(t, 43.42, 0.3, 0.45) + 1.9 * j * (1 - kb) });
+  },
+  15: (t, cam, out) => {
+    const on = smooth((t - 46.75) / 0.25), md = smooth((t - 46.4) / 0.4); boss(out, "engineer", EN, t, {}); cahaya(out, EN[0], 3.6, EN[2] - 0.8, 9, "#9fd4ff", 0.5);
+    out.dyn.droneD = { s: pop(t, 45.2) * (1 + 0.03 * md * Math.sin(t * 40)), panas: md }; out.dyn.droneA = { s: pop(t, 45.2), panas: 0 }; label(out, "Defense Drone", DRONE_D[0], DRONE_D[1] + 1.32, DRONE_D[2], 0.42, "#ff4a3a", pop(t, 45.5));
+    kubah(out, t, DRONE_D[0], DRONE_D[1] + 0.1, DRONE_D[2], 1.35, 1.35, [1.6, 0.5, 0.2], "#ff8a3a", on); orang(out, cam, t, [HERO_S[0] + 0.55 - 0.45 * on, 0, HERO_S[2] - 0.5], { sj: "pedang", facing: 1, ...(t < 46.75 ? { k: 0.12 } : { arms: "up" as const, ang: -0.35 }), expr: kejut(t, [[0, "stern"], [46.4, "nervous"], [46.85, "shock"]]), hop: lompat(t, 46.8, 0.26, 0.2) });
+  },
+  16: (t, cam, out) => {
+    const M = [{ n: "ezrajal", t0: 48.32, c: [60, 250, 560], b: "#6a4a86" }, { n: "warden", t0: 48.75, c: [180, 330, 470], b: "#5a3a86" }, { n: "engineer", t0: 49.2, c: [170, 130, 330], b: "#4a86c8" }] as const, g = smooth((t - 50.1) / 0.38), lahir = 50.5;
+    if (t < lahir + 0.05) M.forEach((m, i) => { const s = pop(t, m.t0, 0.3); if (s <= 0) return; const x = APO[0] + (i - 1) * 1.55 * (1 - g), y = APO[1] + 0.55 * (1 - g) + 0.07 * Math.sin(t * 2.6 + i) + 0.9 * Math.sin(Math.PI * g) * (i - 1); cahaya(out, x, y, APO[2] - 0.2, 2.4, "#ffe08a", 0.7 * s); out.spr.push({ id: "med" + m.n, cv: medali(IMGEL(m.n), m.c[0], m.c[1], m.c[2], m.b), x, y, z: APO[2] + 0.1 * i, w: 1.35 * s * (1 - 0.4 * g), h: 1.35 * s * (1 - 0.4 * g), rot: 0.06 * Math.sin(t * 3 + i) }); if (t < 50) label(out, ["Ezrajal", "Warden", "Engineer"][i], x, y - 0.95, APO[2] + 0.5, 0.36, "#ffffff", s); });
+    cahaya(out, APO[0], APO[1], APO[2] - 0.6, 4 + 5 * g, "#fff0b0", 0.35 + 0.6 * g); ledak(out, t, lahir, APO[0], APO[1], APO[2] + 0.5, 6.5, "#ffffff", "#ffd24a");
+    if (t >= lahir) { const s = pop(t, lahir, 0.35); out.spr.push({ id: "sinar", cv: cvSinar("#ffe28a"), x: APO[0], y: APO[1], z: APO[2] - 0.8, w: 8.5, h: 8.5, rot: t * 0.35, add: true, alpha: 0.85, order: 1.5 }); out.spr.push({ id: "apo", img: "apotheosis", x: APO[0] + 0.15, y: APO[1] - 0.25 + 0.09 * Math.sin(t * 2), z: APO[2], w: 4.1 * s, h: 4.1 * s / ASP.apotheosis, rot: 0.8 + 0.05 * Math.sin(t * 1.4) }); debu(out, t, 20, cvBara, "bara", [-2, 2, 0.4, 5.4, -0.8], 0.7, 0.2); }
+    orang(out, cam, t, [-0.85, 0, 0.3], { sj: "pedang", facing: 1, expr: kejut(t, [[0, "smile"], [50.45, "shock"], [51.3, "grin"]]), arms: t > 50.45 && t < 51.3 ? "up" : undefined, ang: 2.7 });
+  },
+  17: (t, cam, out) => {
+    out.dyn.jam = 0; const H = [54.55]; const P = t < 54.03 ? HERO_T : ([HERO_T[0] + 0.0, 0, HERO_T[2]] as V3); const u = clamp01((t - 54.55) / 0.8);
+    out.dyn.dummy = { goyang: t > 54.55 ? 0.5 * Math.exp(-4 * (t - 54.55)) * Math.cos(10 * (t - 54.55)) : 0, potong: u };
+    if (t < 54.03) { cahaya(out, P[0] + 0.55, 2.5, 0, 4.4, "#ffe28a", 0.6 + 0.1 * Math.sin(t * 8), 1.5); out.spr.push({ id: "sinar", cv: cvSinar("#ffe28a"), x: P[0] + 0.5, y: 2.6, z: -0.4, w: 5, h: 5, rot: t * 0.5, add: true, alpha: 0.7, order: 1.4 }); orang(out, cam, t, P, { sj: "apo", arms: "fist", wave: 0, ang: 0.25 + 0.05 * Math.sin(t * 3), expr: "grin", hop: lompat(t, 53.15, 0.3, 0.25) }); debu(out, t, 12, cvBara, "bara", [-2, 1, 0.5, 4, 0], 0.7, 0.16); }
+    else { orang(out, cam, t, P, { sj: "apo", facing: 1, k: tebas(t, H, 0.3), expr: kejut(t, [[0, "stern"], [54.75, "grin"]]), tilt: 5, hop: lompat(t, 54.2, 0.36, 0.5) }); sabet(out, t, 54.55, DUMMY[0] - 0.2, 1.3, 0.6, 3.0, -0.3, "#ffb52a", "#fff0a0"); ledak(out, t, 54.55, DUMMY[0], 1.2, 0.5, 3.2); angka(out, t, 54.57, "151", DUMMY[0], 1.0, 0.8, "#ffd63a", 1.05, 1.5); }
+  },
+  18: (t, cam, out) => {
+    const e = easeOut((t - 56.05) / 0.9); boss(out, "tyndarius", TY, t, { dy: -7 * (1 - e), dx: guncang(t, [56.85], 0.12), bay: 0 }); cahaya(out, 0, 5, TY[2] - 1.2, 17, "#ff8a2a", 0.5 * e); for (const [p, a] of [[ORB_L, 57.2], [ORB_R, 57.4]] as const) { boss(out, "orb", p, t + p[0], { sc: pop(t, a) }); cahaya(out, p[0], p[1], p[2] - 0.2, 4.2, "#ffb03a", 0.7 * pop(t, a)); }
+    if (t < 57) for (let i = 0; i < 12; i++) { const u = clamp01((t - 56.0 - hh(i, 1) * 0.3) / 0.8), a = (hh(i, 2) - 0.5) * 7; if (u > 0 && u < 1) out.spr.push({ id: "bara", cv: cvBara, x: a, y: 5 * Math.sin(u * 2.4) * (0.5 + hh(i, 3)), z: TY[2] + 1.2, w: 0.9 * (1 - u), h: 0.9 * (1 - u), add: true, glow: 1.5, order: 7 }); }
+    orang(out, cam, t, HERO_L, { sj: "apo", facing: 1, k: 0.3, expr: kejut(t, [[0, "nervous"], [56.85, "shock"], [57.7, "stern"]]) }); debu(out, t, 26, cvBara, "bara", [-6, 6, -1, 9, -3], 1.1, 0.24);
+  },
+  19: (t, cam, out) => {
+    const kL = 59.12, kR = 60.28, kB = [61.1, 61.45]; boss(out, "tyndarius", TY, t, { flash: kena(t, kB), dx: guncang(t, kB, 0.18), rot: t > 61.1 ? 0.03 * Math.sin((t - 61.1) * 9) : 0, bay: 0 }); cahaya(out, 0, 5, TY[2] - 1.2, 17, "#ff8a2a", 0.5);
+    ([[ORB_L, kL, 1, 58.72], [ORB_R, kR, 2, 59.62]] as const).forEach(([p, k, n, a]) => { if (t < k) { boss(out, "orb", p, t + p[0], { flash: t > k - 0.3 ? [1, 1, 0.8, 0.4 * Math.abs(Math.sin(t * 25))] : undefined }); cahaya(out, p[0], p[1], p[2] - 0.2, 4.2, "#ffb03a", 0.7); lencana(out, n, p[0], p[1] + 1.55, p[2] + 0.3, 0.95 * pop(t, a), n === 1 ? "#d8322c" : "#2f6fd0"); } ledak(out, t, k, p[0], p[1], p[2] + 0.5, 5.5, "#fff6c0", "#ff8a1e");
+      const u = (t - (k - 0.34)) / 0.34; if (u > 0 && u < 1) out.spr.push({ id: "sab|#ffd24a#fff3b8", cv: cvSabet("#ffd24a", "#fff3b8"), x: HERO_L[0] + (p[0] - HERO_L[0]) * u, y: 1.6 + (p[1] - 1.6) * u, z: HERO_L[2] + (p[2] - HERO_L[2]) * u, w: 1.9, h: 1.9, rot: p[0] < 0 ? 1.6 : -0.2, mirror: p[0] < 0, glow: 1.2, order: 18 }); });
+    if (t > 60.7) lencana(out, 3, 0, 8.4, TY[2] + 0.4, 1.5 * pop(t, 60.72), "#e0a020"); kB.forEach((k, i) => { ledak(out, t, k, (i - 0.5) * 1.6, 4.4 + i, TY[2] + 0.8, 5.5, "#ffffff", "#ffd24a"); angka(out, t, k, "151", (i - 0.5) * 2.2, 5.6 + i, TY[2] + 1.5, "#ffd63a", 1.25, 0.8); });
+    const fc: -1 | 1 = t < 59.45 ? -1 : 1, H = [kL - 0.3, kR - 0.3, 60.85, 61.2]; orang(out, cam, t, [HERO_L[0] + 0.9 * smooth((t - 59.4) / 0.5) , 0, HERO_L[2]], { sj: "apo", facing: 1, balik: fc < 0, k: tebas(t, H, 0.3), expr: kejut(t, [[0, "stern"], [61.3, "grin"]]), hop: Math.max(0, ...H.map((h) => lompat(t, h - 0.24, 0.36, 0.45))) }); debu(out, t, 22, cvBara, "bara", [-6, 6, -1, 9, -3], 1.1, 0.24);
+  },
+  20: (t, cam, out) => {
+    const k = 62.86, am = smooth((t - k) / 0.2), pr = smooth((t - 62.2) / 0.3); boss(out, "tyndarius", TY, t, { sc: 1 + 0.12 * am, flash: [1, 0.25, 0.08, 0.42 * am * (0.7 + 0.3 * Math.sin(t * 30))], dx: am * 0.12 * Math.sin(t * 50), amp: 1 + 1.6 * am, bay: 0 }); cahaya(out, 0, 5, TY[2] - 1.2, 17 + 6 * am, am > 0.5 ? "#ff3a1a" : "#ff8a2a", 0.5 + 0.4 * am);
+    for (const p of [ORB_L, ORB_R]) { if (t < k) { boss(out, "orb", p, t + p[0], { sc: 1 + 0.12 * pr * Math.abs(Math.sin(t * 14)), flash: [1, 1, 0.8, 0.5 * pr * Math.abs(Math.sin(t * 14))] }); cahaya(out, p[0], p[1], p[2] - 0.2, 4.2 + 2 * pr, "#ffb03a", 0.7); } ledak(out, t, k, p[0], p[1], p[2] + 0.5, 6, "#fff6c0", "#ff5a1e"); }
+    orang(out, cam, t, [HERO_L[0] + 0.9, 0, HERO_L[2]], { sj: t < k ? "apo" : null, expr: kejut(t, [[0, "neutral"], [62.2, "nervous"], [62.86, "shock"]]), arms: t > 62.0 ? "up" : undefined, ang: 0.4, hop: lompat(t, 62.86, 0.3, 0.3) }); debu(out, t, 26, cvBara, "bara", [-6, 6, -1, 9, -3], 1.3, 0.26);
+  },
+  21: (t, cam, out) => {
+    out.dyn.alas = true; const L = 64.6, s = t >= L ? pop(t, L, 0.3) : 0; cahaya(out, PYRO[0], 1.8, PYRO[2] - 0.5, 4.6, "#ff9a3a", t < L ? 0.35 + 0.65 * smooth((t - 63.7) / 0.9) : 0.75); if (t < L) for (let i = 0; i < 14; i++) { const u = (t * 1.3 + hh(i, 1)) % 1, a = t * 4 + i, r = 0.8 * (1 - u); out.spr.push({ id: "bara", cv: cvBara, x: PYRO[0] + r * Math.cos(a), y: 0.4 + 2.8 * u, z: PYRO[2] + r * Math.sin(a), w: 0.4, h: 0.4, add: true, glow: 1.4, order: 7 }); }
+    ledak(out, t, L, PYRO[0], 1.7, PYRO[2] + 0.4, 5, "#fff2c0", "#ff7a1e"); if (s) { boss(out, "pyromancer", PYRO, t, { sc: s, bay: 0.29 }); out.spr.push({ id: "sinarO", cv: cvSinar("#ff9a4a"), x: PYRO[0], y: 1.8, z: PYRO[2] - 0.7, w: 6, h: 6, rot: t * 0.35, add: true, alpha: 0.8, order: 1.5 }); debu(out, t, 18, cvBara, "bara", [-0.6, 2.1, 0.3, 3.8, -0.6], 1.0, 0.22); }
+    if (t < L + 0.05) orang(out, cam, t, HERO_V, { sj: "apo", facing: 1, expr: kejut(t, [[0, "smile"], [64.6, "shock"], [65.4, "grin"]]), k: 0.3, hop: lompat(t, 65.4, 0.3, 0.2) });
+  },
+  22: (t, cam, out) => {
+    const g = t > 69.5, P: V3 = [-0.35, 0, 0.4]; cahaya(out, P[0], 1.3, 0, 4.8, "#ff9a3a", 0.75 + 0.1 * Math.sin(t * 9), 1.5); out.spr.push({ id: "sinarO", cv: cvSinar("#ff9a4a"), x: P[0], y: 1.5, z: -0.5, w: 7, h: 7, rot: t * 0.3, add: true, alpha: 0.6, order: 1.4 });
+    orang(out, cam, t, P, { o: PYROMAN, ok: "pyro", sj: "apo", ...(t < 68.3 ? { arms: "fist" as const, wave: 0, ang: 0.25 } : { arms: "cheer" as const, wave: q(Math.sin(t * 8), 8), ang: 0.3 }), expr: kejut(t, [[0, "stern"], [67.2, "grin"], [69.5, "laugh"]]), hop: g ? 0.16 * Math.abs(Math.sin(t * 6)) : lompat(t, 67.25, 0.3, 0.3) });
+    debu(out, t, 16, cvBara, "bara", [-1.8, 1.2, 0, 4, 0.2], 1.2, 0.22); if (g) for (let i = 0; i < 22; i++) { const u = ((t - 69.5) * 0.75 + hh(i, 1)) % 1, st = 69.5 + hh(i, 1) * 0.6; if (t > st) out.spr.push({ id: "koin", cv: cvKoin, x: -2.4 + 4.8 * hh(i, 2), y: 5.2 - 5.2 * u, z: -1.2 + 2.0 * hh(i, 3), w: 0.3 * Math.abs(Math.cos(t * 5 + i)) + 0.03, h: 0.3 }); }
+  },
+  23: (t, cam, out) => {
+    const C: [Outfit, string, Senjata, number, Expr, string][] = [[LOO, "loo", "tertib", 73.76, "smile", "#8fc0ff"], [AP, "ap", "suci", 74.72, "stern", "#ffe28a"], [LR, "lr", "gelap", 75.5, "stern", "#b98cff"], [HERO, "hero", "apo", 76.48, "grin", "#ffb052"]];
+    C.forEach(([o, ok, sj, t0, ex, c], i) => { const p = TEAM[i], a = smooth((t - t0 + 0.1) / 0.25); cahaya(out, p[0], 1.2, p[2] - 0.35, 3.6, c, 0.25 + 0.6 * a, 1.5); out.spr.push({ id: "rune" + c, cv: cvRune(c), x: p[0], y: 0.05, z: p[2], w: 1.9, h: 1.9, flat: true, rot: t * 0.8, add: true, alpha: a, glow: 1.3, order: 2 });
+      orang(out, cam, t, p, { o, ok, i: 20 + i, sj, expr: a > 0.5 ? (i === 3 ? "grin" : i === 0 ? "grin" : ex) : ex, ...(i === 0 ? { ang: 0.08, arms: a > 0.1 ? ("fist" as const) : undefined, wave: 0 } : { k: a > 0.1 ? 0.24 : 0.42 }), facing: i < 2 ? 1 : i === 2 ? -1 : -1, look: 0, hop: lompat(t, t0 - 0.06, 0.32, 0.3) });
+      if (i === 1) { const dx = -0.5; out.spr.push({ id: "tameng", cv: TAMENG, x: p[0] + dx, y: 0.82 + lompat(t, t0 - 0.06, 0.32, 0.3), z: p[2] + 0.12, w: 0.72, h: 0.88, rot: 0.08, order: 5 }); } });
+  },
+  24: (t, cam, out) => {
+    out.dyn.jam = lin([[77.6, 0], [79.2, 0.25]], t); out.dyn.dummy = { goyang: 0, potong: 0 }; const s = t > 79.9, P: V3 = [-0.55, 0, 0.2]; if (s) { const a = pop(t, 79.92); cahaya(out, P[0], 1.3, -0.3, 6 * a, "#ff9a3a", 0.9, 1.5); out.spr.push({ id: "sinarO", cv: cvSinar("#ff9a4a"), x: P[0], y: 1.6, z: -0.8, w: 8 * a, h: 8 * a, rot: t * 0.5, add: true, alpha: 0.8, order: 1.4 }); debu(out, t, 18, cvBara, "bara", [-2, 1, 0, 4, 0], 1.6, 0.24); }
+    orang(out, cam, t, P, { o: PYROMAN, ok: "pyro", sj: "apo", ...(s ? { arms: "fist" as const, wave: 0, ang: 0.25 } : { k: 0.16 }), expr: kejut(t, [[0, "smile"], [79.4, "grin"], [79.95, "stern"]]), hop: lompat(t, 79.86, 0.32, 0.4) }); if (!s) orang(out, cam, t, [0.4, 0, 0.0], { o: HEALER, ok: "heal", i: 7, sj: "sembuh", facing: -1, expr: "smile", ang: 0.05 });
+  },
+  25: (t, cam, out) => {
+    empat(out, t, [0, 0, 0, 0], t > 83.0 ? 1 : 0); BOSS4.forEach((b, i) => { const s = pop(t, 82.28 + i * 0.1), y = i < 2 ? 4.55 : b.p[1] + b.h + 0.42, z = b.p[2] + (i < 2 ? -0.4 : 0.5); label(out, ["Ezrajal", "Warden", "Engineer", "Tyndarius"][i], b.p[0] + 0.25, y, z, 0.62, "#ffffff", s); lencana(out, i + 1, b.p[0] - 1.12, y, z, 0.66 * s); }); const w = t > 83.55, C: [Outfit, string, Senjata][] = [[LOO, "loo", "tertib"], [PYROMAN, "pyro", "apo"], [LR, "lr", "gelap"]]; C.forEach(([o, ok, sj], i) => { const p: V3 = [-1.3 + i * 1.3, 0, H4Z + (i === 1 ? 0.4 : 0)], k = 83.55 + i * 0.07, j = t > k; orang(out, cam, t, p, { o, ok, i: 20 + i, sj: j ? null : sj, mode: j ? (t < k + 0.3 ? "fall" : "sit") : "stand", expr: j ? "dazed" : kejut(t, [[0, "stern"], [82.3, "nervous"]]), ang: [0.08, 0.15, 2.6][i], ...(i === 1 && !j ? { k: 0.16 } : {}), hop: lompat(t, k, 0.3, 0.5) }); if (t > k + 0.3) pusing(out, t + i, p[0], 1.62, p[2]); }); if (w) ledak(out, t, 83.55, 0, 1.2, H4Z + 0.7, 5, "#fff2a8", "#ff4a2a"); debu(out, t, 14, cvBara, "bara", [-3, 3, 0, 8, 0], 0.5, 0.14);
+  },
+  26: (t, cam, out) => { empat(out, t, [0, 0, 0, 0]); orang(out, cam, t, [0, 0, 1.6], { o: PYROMAN, ok: "pyro", expr: "grin", arms: "point", facing: 1, look: 0, hop: lompat(t, 84.16, 0.3, 0.25) }); },
+};
+let IMGEL: (n: string) => HTMLImageElement = () => { throw new Error("aset belum dimuat"); };
+export const pasangGambar = (f: (n: string) => HTMLImageElement) => { IMGEL = f; };
+
+/** semua yang bergerak di shot `id` pada detik t */
+export const stage = (id: number, t: number, cam: CamInfo): Stage => {
+  const out: Stage = { places: [], fx: [], spr: [], bola: [], sinar: [], dyn: {} };
+  findSun(cam, SUN); S[id]?.(t, cam, out); return out;
+};
+export { SHOTS };
