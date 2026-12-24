@@ -27,7 +27,8 @@ const lukisan = (n: Place3): { g: THREE.Group; tick: (t: number) => void } => {
         c *= 1.0 + uDenyut * m * (sin(uT * 2.3 + p.x * 0.021 + p.y * 0.034) + 0.6 * sin(uT * 5.1 + p.x * 0.05));
         c *= 1.0 - 0.7 * smoothstep(20.0, 260.0, -60.0 - p.y);
         gl_FragColor = vec4(untone(c), 1.0); }` });
-  const g = new THREE.Group(), lt = new THREE.Mesh(new THREE.PlaneGeometry(120, 40).rotateX(-Math.PI / 2).translate(0, 0, p.zb + 20), mat), ly = new THREE.Mesh(new THREE.PlaneGeometry(160, 70).translate(0, 35, p.zb), mat);
+  // dipecah jadi petak kecil: dua segitiga raksasa membuat latar loncat satu frame di posisi kamera tertentu (frame 870)
+  const g = new THREE.Group(), lt = new THREE.Mesh(new THREE.PlaneGeometry(120, 40, 40, 13).rotateX(-Math.PI / 2).translate(0, 0, p.zb + 20), mat), ly = new THREE.Mesh(new THREE.PlaneGeometry(160, 70, 53, 23).translate(0, 35, p.zb), mat);
   for (const m of [lt, ly]) { m.renderOrder = -2; m.frustumCulled = false; g.add(m); }
   return { g: noink(g), tick: (t) => { mat.uniforms.uT.value = t; } };
 };
