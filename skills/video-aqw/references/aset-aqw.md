@@ -51,5 +51,6 @@ Pilih tangkapan layar ruangannya (959×494) di halaman tempat itu, bukan gambar 
 **Boss di arenanya sendiri** (dipakai di video farming gold untuk 7 Ultra mingguan): user mau tiap Ultra tampil di arenanya, bukan di kartu.
 - Boss berdiri: `const { p, m } = lantai(tempat, px, py)` memberi titik lantai 3D dan meter per piksel map; tinggi boss = piksel map x `m`, jadi ukurannya sama dengan di game.
 - Boss duduk di singgasana: `titik(tempat, px, py)` menempelkannya tepat di singgasana lukisan.
+- Sisa kecil di map yang sudah jadi: isi `tambal` (kotak langit/lantai) atau `halus` (langit kotak-kotak) di `aset/<nama>.json`, lalu `gambar.py tambal <nama>` (beberapa detik, tidak perlu mengulang map).
 - Map gelap: tambah `terang: 1.45` di `PETA`; boss gelap: `tint: [2.3, 2.4, 2.6]`. Kaki boss harus di atas garis subtitle (turunkan `look` kamera).
 

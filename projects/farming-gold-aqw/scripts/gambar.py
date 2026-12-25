@@ -181,7 +181,21 @@ def peta(n):
         for y0, s0, s1 in ((0, 0, TOP), (HH - 512, 512 - BOT - c.get("bawah", 22), 512)): q0, q1 = max(0, x - a), min(512, x + 320 - a); k = np.zeros((512, 512), np.uint8); k[s0:s1, q0:] = 1; r = lama(C[y0:y0 + 512, a:a + 512], k); C[y0 + s0:y0 + s1, a + q0:a + q1] = r[s0:s1, q0:q1]
     o = perbesar(C.clip(0, 255)); os.makedirs(os.path.join(PUB, "peta"), exist_ok=True); Image.fromarray(o).resize((W * 3, HH * 3), Image.LANCZOS).save(os.path.join(PUB, "peta", n + ".webp"), "WEBP", quality=90, method=6); Image.fromarray(o).resize((W, HH)).save(os.path.join(AK, "out", f"potong_{n}.jpg")); print("lihat", os.path.join(AK, "out", f"potong_{n}.jpg"), "| tambahkan nama ini ke tempat.ts")
 
+    tambal(n)
+
+def tambal(n):
+    """bersihkan sisa kecil di map yang sudah jadi (tanpa menghapus tokoh ulang): "tambal":[[x0,y0,x1,y1],...] di aset/<n>.json, koordinat 959 x 494. Tiap baris diisi halus dari warna di kiri dan kanan kotaknya, cocok untuk langit, dinding, dan lantai bergaris datar. "halus":[[x0,y0,x1,y1,r],...] = langit tebakan yang kotak-kotak dihaluskan"""
+    from PIL import Image; import cv2
+    c = spek(n); T = c.get("tambal", []); Hs = c.get("halus", []); f = os.path.join(PUB, "peta", n + ".webp")
+    if not T and not Hs: return
+    a = np.array(Image.open(f).convert("RGB")).astype(np.float32)
+    for x0, y0, x1, y1 in T:
+        X0, X1, Y0, Y1 = x0 * 3, x1 * 3, (y0 + 60) * 3, (y1 + 60) * 3; L, R = a[Y0:Y1, X0 - 9:X0].mean(1), a[Y0:Y1, X1:X1 + 9].mean(1); u = np.linspace(0, 1, X1 - X0)[None, :, None]; a[Y0:Y1, X0:X1] = L[:, None] * (1 - u) + R[:, None] * u
+    for x0, y0, x1, y1, r in Hs:
+        m = np.zeros(a.shape[:2], np.float32); m[max(0, (y0 + 60) * 3):(y1 + 60) * 3, x0 * 3:x1 * 3] = 1; m = cv2.GaussianBlur(m, (0, 0), 24, borderType=cv2.BORDER_REPLICATE)[..., None]; h = cv2.GaussianBlur(a, (0, 0), r); h += np.random.default_rng(1).normal(0, 1.1, a.shape[:2])[..., None]; a = a * (1 - m) + h * m  # sedikit bintik supaya gradasinya tidak bergaris
+    Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(f, "WEBP", quality=92, method=6); print("ditambal", len(T), "dihaluskan", len(Hs))
+
 if __name__ == "__main__":
-    F = dict(cari=cari, wiki=wiki, unduh=unduh, besar=besar, kisi=kisi, boss=boss, senjata=senjata, armor=armor, map=peta, ikon=ikon)
+    F = dict(tambal=tambal, cari=cari, wiki=wiki, unduh=unduh, besar=besar, kisi=kisi, boss=boss, senjata=senjata, armor=armor, map=peta, ikon=ikon)
     if len(sys.argv) < 3 or sys.argv[1] not in F: sys.exit(__doc__)
     F[sys.argv[1]](*sys.argv[2:])
