@@ -1,7 +1,7 @@
 // Pratinjau sepotong film dengan suaranya, tanpa menyentuh potongan final.
-//   node scripts/pratinjau.mjs <frame awal> <frame akhir> <keluaran.mp4> [skala 0.667] [suara audio/out/mix.wav]
+//   node scripts/pratinjau.mjs <frame awal> <frame akhir> <keluaran.mp4> [skala 0.6666667 = 720x1280] [suara audio/out/mix.wav]
 import { renderMedia, selectComposition } from "@remotion/renderer"; import { execFileSync, spawn } from "node:child_process"; import fs from "node:fs"; import path from "node:path"; import { OPSI, PEKERJA, bundel } from "./umum.mjs";
-const [f0, f1, out, skala = "0.667", suara = "audio/out/mix.wav"] = process.argv.slice(2), a = +f0, b = +f1, inputProps = { post: { msaa: 0, dpr: 1 } };
+const [f0, f1, out, skala = "0.6666666666666666", suara = "audio/out/mix.wav"] = process.argv.slice(2), a = +f0, b = +f1, inputProps = { post: { msaa: 0, dpr: 1 } };
 if (process.env.ANAK) { const serveUrl = process.env.SERVE, composition = await selectComposition({ id: "Film", serveUrl, inputProps, ...OPSI }); await renderMedia({ composition, serveUrl, inputProps, codec: "h264", crf: 17, x264Preset: "veryfast", jpegQuality: 92, scale: +skala, frameRange: [a, b], outputLocation: out, muted: true, concurrency: 1, logLevel: "error", ...OPSI }); process.exit(0); }
 const SERVE = await bundel("bundle_pratinjau"), n = PEKERJA, d = path.resolve("tmp/pratinjau"), per = Math.ceil((b - a + 1) / n); fs.mkdirSync(d, { recursive: true });
 const B = await Promise.all(Array.from({ length: n }, (_, i) => new Promise((ok, no) => { const o = path.join(d, `b${i}.mp4`), p = spawn(process.execPath, [process.argv[1], a + i * per, Math.min(b, a + (i + 1) * per - 1), o, skala], { env: { ...process.env, SERVE, ANAK: "1" }, stdio: ["ignore", "ignore", "inherit"] }); p.on("exit", (c) => (c ? no(new Error("bagian " + i)) : ok(o))); })));
