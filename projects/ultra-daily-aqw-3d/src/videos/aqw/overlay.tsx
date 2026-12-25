@@ -121,7 +121,7 @@ export const Overlay: React.FC = () => {
       <Muncul t={t} a={17.46} b={19.12} y={190} getar={16}><Besar s="SCROLL OF" px={120} g={["#fff0d8", "#ff9a5a"]} /><Besar s="ENRAGE" px={190} g={MERAH} /></Muncul>
       <Muncul t={t} a={20.0} b={21.7} y={210} getar={26}><Besar s="TAUNT!" px={240} g={MERAH} st={0.13} /></Muncul>
       <Muncul t={t} a={21.76} b={23.28} y={165}><Besar s="BOSS NYERANG" px={100} /><Besar s="KAMU DOANG" px={128} g={MERAH} /></Muncul>
-      <Muncul t={t} a={23.3} b={24.14} y={110} getar={12}><Hitung v={1 - (t - 23.3) / 5} n={Math.max(1, 6 - Math.floor((t - 23.34) * 3))} px={200} /><div style={{ marginTop: 6 }}><Besar s="6 DETIK" px={120} g={EMAS} /></div></Muncul>
+      <Muncul t={t} a={23.3} b={24.14} y={110} getar={12}><Hitung v={1 - (t - 23.3) / 5} n={Math.min(6, Math.max(1, 6 - Math.floor((t - 23.34) * 3)))} px={200} /><div style={{ marginTop: 6 }}><Besar s="6 DETIK" px={120} g={EMAS} /></div></Muncul>
       <Muncul t={t} a={24.3} b={26.02} y={215}><Besar s="BIKIN SCROLL" px={132} g={EMAS} /><div style={{ transform: `scale(${pop(t, 25.04)})` }}><Pil st={{ marginTop: 14 }} px={62}><span style={{ color: "#8fe3ff" }}>/join </span>spellcraft</Pil></div></Muncul>
       <Muncul t={t} a={26.04} b={27.2} y={235} getar={10}><Besar s="ZEALOUS INK" px={150} g={EMAS} /></Muncul>
       <Muncul t={t} a={28.18} b={29.45} y={225}><Besar s="TIM DASAR" px={150} g={EMAS} /><div style={{ marginTop: 4 }}><Besar s="4 ORANG" px={130} /></div></Muncul>
@@ -129,7 +129,7 @@ export const Overlay: React.FC = () => {
       <Muncul t={t} a={35.24} b={36.34} y={215} getar={16}><Besar s="1 DPS" px={210} g={["#ffe2b8", "#ff7a2a"]} /></Muncul>
       <Boss t={t} a={39.3} b={40.55} n={1} nama="ULTRA EZRAJAL" map="ultraezrajal" />
       <Muncul t={t} a={41.04} b={42.4} y={215} getar={30}><Besar s="COUNTER" px={168} g={MERAH} /><div style={{ marginTop: -8 }}><Besar s="ATTACK!" px={168} g={MERAH} /></div></Muncul>
-      <Muncul t={t} a={42.44} b={44.2} y={215}><Hitung v={1 - (t - 42.44) / 2} n={Math.max(1, 6 - Math.floor((t - 42.5) * 3))} c="#ffb52a" px={210} /><div style={{ marginTop: 6 }}><Besar s="6 DETIK" px={110} g={EMAS} /></div></Muncul>
+      <Muncul t={t} a={42.44} b={44.2} y={215}><Hitung v={1 - (t - 42.44) / 2} n={Math.min(6, Math.max(1, 6 - Math.floor((t - 42.5) * 3)))} c="#ffb52a" px={210} /><div style={{ marginTop: 6 }}><Besar s="6 DETIK" px={110} g={EMAS} /></div></Muncul>
       <Muncul t={t} a={44.24} b={45.15} y={250} getar={30}><Besar s="DIPANTULIN!" px={150} g={EMAS} /></Muncul>
       <Muncul t={t} a={45.82} b={47.02} y={240} getar={14}><Besar s="ANCANG-ANCANG!" px={112} g={EMAS} /></Muncul>
       <Muncul t={t} a={47.02} b={48.1} y={205}><Tombol s="ESC" tekan={smooth((t - 47.12) / 0.07) * (1 - smooth((t - 47.62) / 0.15))} /></Muncul>

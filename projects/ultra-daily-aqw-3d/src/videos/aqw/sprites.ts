@@ -72,12 +72,12 @@ export const UNTONE = /* glsl */ `vec3 untone(vec3 c){ // kebalikan tone map Neu
   return c;
 }`;
 const FRAG = /* glsl */ `
-uniform sampler2D map; uniform float uAlpha, uGlow, uAdd, uLantai; uniform vec3 uTint; uniform vec4 uFlash; varying vec2 vUv; varying float vY;
+uniform sampler2D map; uniform float uAlpha, uGlow, uAdd, uLantai, uKaki; uniform vec3 uTint; uniform vec4 uFlash; varying vec2 vUv; varying float vY;
 ${UNTONE}
 void main(){
   vec4 t = texture2D(map, vUv); float a = t.a * uAlpha; if (uAdd < 0.5 && a < 0.008) discard;
   if (uLantai > 0.5) a *= smoothstep(0.0, 1.3, vY); // cahaya memudar sebelum menyentuh lantai, tidak terpotong garis lurus
-  vec3 c = mix(t.rgb, uFlash.rgb, uFlash.a) * uTint;
+  vec3 c = mix(t.rgb, uFlash.rgb, uFlash.a * mix(1.0, smoothstep(0.17, 0.36, vUv.y), uKaki)) * uTint; // gundukan lahar di kaki Tyndarius bagian dari lantai, tidak ikut berkilat
   if (uAdd > 0.5) gl_FragColor = vec4(c * uGlow * a, 1.0); else gl_FragColor = vec4(untone(c) * uGlow, a);
 }`;
 const GEO = new THREE.PlaneGeometry(1, 1, 22, 22);
@@ -86,7 +86,7 @@ export class SprMesh {
   constructor(parent: THREE.Object3D) {
     this.mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: true, side: THREE.DoubleSide, fog: false,
       uniforms: { map: { value: null }, uPiv: { value: new THREE.Vector2() }, uSize: { value: new THREE.Vector2(1, 1) }, uWarp: { value: 0 }, uAmp: { value: 1 }, uT: { value: 0 }, uMir: { value: 1 },
-        uAlpha: { value: 1 }, uGlow: { value: 1 }, uAdd: { value: 0 }, uLantai: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uFlash: { value: new THREE.Vector4() } } });
+        uAlpha: { value: 1 }, uGlow: { value: 1 }, uAdd: { value: 0 }, uLantai: { value: 0 }, uKaki: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uFlash: { value: new THREE.Vector4() } } });
     this.mesh = new THREE.Mesh(GEO, this.mat); this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.layers.set(NOINK); parent.add(this.mesh);
   }
   set(s: Spr, cam: THREE.PerspectiveCamera, i: number) {
@@ -94,7 +94,7 @@ export class SprMesh {
     m.visible = al > 0.01 && s.w > 1e-3; if (!m.visible) return;
     U.map.value = texOf(s); U.uPiv.value.set(s.px ?? 0.5, s.py ?? 0.5); U.uSize.value.set(s.w, s.h); U.uWarp.value = s.warp ?? 0; U.uAmp.value = s.amp ?? 1; U.uT.value = s.t ?? 0;
     U.uMir.value = s.mirror ? -1 : 1; U.uAlpha.value = al; U.uGlow.value = s.glow ?? 1; U.uAdd.value = s.add ? 1 : 0; U.uLantai.value = s.add && !s.flat && !s.front && s.h > 2.5 ? 1 : 0;
-    U.uTint.value.set(...(s.tint ?? [1, 1, 1])); U.uFlash.value.set(...(s.flash ?? [0, 0, 0, 0]));
+    U.uTint.value.set(...(s.tint ?? [1, 1, 1])); U.uFlash.value.set(...(s.flash ?? [0, 0, 0, 0])); U.uKaki.value = s.img === "tyndarius" ? 1 : 0;
     this.mat.blending = s.add ? THREE.AdditiveBlending : THREE.NormalBlending; this.mat.depthWrite = !s.add && !s.flat && al > 0.98; this.mat.depthFunc = s.front ? THREE.AlwaysDepth : THREE.LessEqualDepth; // yang di depan tetap menulis kedalaman supaya garis tinta tidak menembusnya
     m.position.set(s.x, s.y, s.z);
     if (s.flat) m.rotation.set(-Math.PI / 2, 0, s.rot ?? 0); else { m.quaternion.copy(cam.quaternion); m.rotateZ(s.rot ?? 0); }
