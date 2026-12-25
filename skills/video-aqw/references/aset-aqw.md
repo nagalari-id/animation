@@ -42,7 +42,7 @@ daftarKelas("arch", { armor: "archmage", senjata: "tongkat", kain: true, rambut:
 `gambar.py boss <nama>` memotong otomatis. Hasil kurang bersih: buat `aset/<nama>.json` dengan `poli` (batas luar) atau `buang`. Daftarkan: `daftarBoss("<nama>", tinggi, gerak)`; gerak 0 diam, 1 sayap, 2 kabut, 3 mesin, 4 api.
 
 ## Map
-Pilih tangkapan layar ruangannya (959×494) di halaman tempat itu, bukan gambar peta dunia. Pembesarannya 2–5 menit per gambar, jalankan di latar belakang; hasilnya disimpan, jadi mengubah kotak `buang` sesudahnya cepat. Tulis `aset/<nama>.json`:
+Pilih tangkapan layar ruangannya (959×494) di halaman tempat itu, bukan gambar peta dunia. Sekali jalan ±2–4 menit (hapus tokoh, lalu perbesar), jadi jalankan di latar belakang dan kumpulkan semua kotak `buang` dulu lewat `kisi`: setiap ulangan mengulang dari awal. Tulis `aset/<nama>.json`:
 ```json
 {"src":[{"gambar":"map1","buang":[[0,0,190,84],[[x,y],[x,y],[x,y]]]}, {"gambar":"map2","buang":[...]}], "cermin":[[560,262,959,494]], "sumbu":969}
 ```
