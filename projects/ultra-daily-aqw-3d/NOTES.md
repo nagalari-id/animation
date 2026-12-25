@@ -64,6 +64,6 @@
 - **Tangan putus**: `scripts/potong_ulang.py` membulatkan ujung lengan/paha 7 armor dan menyambungnya dengan kain sampai titik sendi di dalam pelindung bahu (`kelas.json` ikut berubah). Kartu tokoh dilebarkan 600 -> 800 satuan supaya lengan terentang tidak terpotong tepi kartu.
 - **Infernal Flame Pyromancer**: di screenshot asli lengan + kaki belakangnya siluet hitam dan ikut terbuang. Sekarang lengan belakang = cermin lengan depan yang digelapkan, kaki belakang diwarnai, pelindung bahu dan api di kedua bahu kembali.
 - **Exalted Apotheosis** dipotong ulang: gagang ulir hitam-putih, separuh bawah cincin, bulu gelap, dan ornamen bawah tidak hilang lagi. Titik genggam tepat di gagang.
-- **Senjata di dalam genggaman**: `orang()` menggambar badan -> senjata -> lengan depan + kepala (`FrontOpts.lapis`). Pose diam: pedang tegak supaya tidak keluar layar (shot 1, 4, 5, 7, 11, 23, 37, 38).
+- **Senjata di dalam genggaman**: `orang()` menggambar badan -> senjata -> lengan depan + kepala (`FrontOpts.lapis`), semua sejajar (`yaw` sama) supaya senjata tidak menembus rambut. Pose diam: pedang tegak supaya tidak keluar layar (shot 1, 4, 5, 7, 11, 23, 37, 38).
 - **Suara**: lagu pilihan user di `audio/in/lagu.wav` (tidak ikut repo, lagu berhak cipta) menggantikan musik sintesis; tanpa file itu skrip kembali ke musik sintesis. Musik ~17 LU dan SFX ~18 LU di bawah VO (v3: ~10,6 dan ~13). Bagian lagu yang sepi diangkat halus, paling banyak 6 dB. VO tidak diubah.
-- Render: `scripts/final.sh tmp/final4 tmp/bundle_v4 3`.
+- Render: `scripts/final.sh tmp/final4b tmp/bundle_v4 3`.

@@ -26,7 +26,7 @@ export const muatAset = async () => {
 export type Spr = {
   id: string; img?: string; cv?: [number, number, (p: Pen, g: CanvasRenderingContext2D) => void];
   x: number; y: number; z: number; w: number; h: number; px?: number; py?: number; rot?: number; alpha?: number; tint?: [number, number, number];
-  add?: boolean; warp?: number; amp?: number; t?: number; flat?: boolean; mirror?: boolean; flash?: [number, number, number, number]; glow?: number; front?: boolean; order?: number;
+  add?: boolean; warp?: number; amp?: number; t?: number; flat?: boolean; /** sejajar kartu tokoh (bukan sejajar layar), supaya tidak menembusnya */ yaw?: number; mirror?: boolean; flash?: [number, number, number, number]; glow?: number; front?: boolean; order?: number;
 };
 
 const tex = new Map<string, THREE.CanvasTexture>();
@@ -97,7 +97,7 @@ export class SprMesh {
     U.uTint.value.set(...(s.tint ?? [1, 1, 1])); U.uFlash.value.set(...(s.flash ?? [0, 0, 0, 0])); U.uKaki.value = s.img === "tyndarius" ? 1 : 0;
     this.mat.blending = s.add ? THREE.AdditiveBlending : THREE.NormalBlending; this.mat.depthWrite = !s.add && !s.flat && al > 0.98; this.mat.depthFunc = s.front ? THREE.AlwaysDepth : THREE.LessEqualDepth; // yang di depan tetap menulis kedalaman supaya garis tinta tidak menembusnya
     m.position.set(s.x, s.y, s.z);
-    if (s.flat) m.rotation.set(-Math.PI / 2, 0, s.rot ?? 0); else { m.quaternion.copy(cam.quaternion); m.rotateZ(s.rot ?? 0); }
+    if (s.flat) m.rotation.set(-Math.PI / 2, 0, s.rot ?? 0); else { if (s.yaw !== undefined) m.rotation.set(0, s.yaw, 0); else m.quaternion.copy(cam.quaternion); m.rotateZ(s.rot ?? 0); }
     m.renderOrder = (s.order ?? (s.front ? 20 : s.add ? 6 : 3)) + i * 1e-4;
   }
 }

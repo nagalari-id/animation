@@ -299,7 +299,9 @@ const orang = (out: Stage, cam: CamInfo, t: number, pos: V3, h: HO = {}) => {
     wave: h.wave, blink: lidAt(t, i), angin: q(h.angin ?? 0.35 * Math.sin(t * 2.6 + i), 12) };
   fo.tilt = q(fo.tilt!, 5); const arm = !!o.armor; if (arm) { fo.prop = null; fo.arms = undefined; fo.facing = h.facing || 1; fo.look = h.look ?? 1; const n = h.naik ?? (ayun ? [lengan(h.k!), 14] : h.arms ? GAYA[h.arms] ?? [12, 10] : [12, 10]), g = 1.5 * Math.sin(t * 2.4 + i); fo.naik = [q(n[0] + g, 1), q(n[1] + g, 1)]; }
   // dengan senjata: badan di belakang, senjata di tengah, lengan depan + kepala di depan, jadi gagangnya benar-benar digenggam
-  const kartu = (lapis: FrontOpts["lapis"], d: number) => { const pl = person(cam, { i, o, okey: ok }, pos[0] - cam.fwd.x * d, y, pos[2] - cam.fwd.z * d, front, lapis ? { ...fo, lapis } : fo, {}, sc); if (h.balik) pl.mirror = !pl.mirror; out.places.push(pl); };
+  // semua lapisan sejajar (yaw sama) dan cuma digeser ke arah kamera, jadi senjata tidak pernah menembus rambut
+  const yaw = Math.atan2(cam.pos.x - pos[0], cam.pos.z - pos[2]), nx = Math.sin(yaw), nz = Math.cos(yaw);
+  const kartu = (lapis: FrontOpts["lapis"], d: number) => { const pl = person(cam, { i, o, okey: ok }, pos[0] + nx * d, y, pos[2] + nz * d, front, lapis ? { ...fo, lapis } : fo, {}, sc); pl.yaw = yaw; if (h.balik) pl.mirror = !pl.mirror; out.places.push(pl); };
   if (sj && arm) { kartu("bawah", 0); kartu("atas", 0.08); } else kartu(undefined, 0);
   if (!h.noBlob) blob(out, pos[0], pos[1], pos[2], sc, (h.hop ?? 0) > 0.05 ? Math.max(0.2, 1 - (h.hop ?? 0)) : 1);
   if (sj) {
@@ -307,7 +309,7 @@ const orang = (out: Stage, cam: CamInfo, t: number, pos: V3, h: HO = {}) => {
     const hd = hpen.hands[h.tangan ?? (arm ? 0 : 1)], W = SJ[sj], s1 = h.balik ? -1 : 1, dx = s1 * (hd[0] - 300) * SU * sc, dy = (975 - hd[1]) * SU * sc;
     const dk = arm ? 0.04 : -0.07;
     const ang = h.ang ?? (ayun ? arah(h.k!) : -1.85);
-    out.spr.push({ id: "sj" + sj, img: W.img, x: pos[0] + cam.right.x * dx - cam.fwd.x * dk, y: y + dy, z: pos[2] + cam.right.z * dx - cam.fwd.z * dk, w: W.w * sc, h: W.h * sc, px: W.px, py: W.py, rot: s1 * (W.rot - ang), mirror: h.balik, order: 4 });
+    out.spr.push({ id: "sj" + sj, img: W.img, x: pos[0] + nz * dx + nx * dk, y: y + dy, z: pos[2] - nx * dx + nz * dk, yaw, w: W.w * sc, h: W.h * sc, px: W.px, py: W.py, rot: s1 * (W.rot - ang), mirror: h.balik, order: 4 });
   }
 };
 type BO = { sc?: number; a?: number; flash?: [number, number, number, number]; tint?: [number, number, number]; dx?: number; dy?: number; rot?: number; amp?: number; bay?: number };
