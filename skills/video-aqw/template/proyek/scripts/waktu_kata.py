@@ -1,6 +1,7 @@
 """Waktu tiap kata VO -> voice/words.json (dan TOTAL di src/film/story.ts mengikuti panjang VO).
   python scripts/waktu_kata.py                          dari voice/voice.wav + voice/naskah.txt (transkrip, dicocokkan ke naskah, ditempel ke jeda)
   python scripts/waktu_kata.py --rencana                belum ada VO: waktu perkiraan dari naskah.txt, untuk pratinjau gambar
+  python scripts/waktu_kata.py --rapat                  tempelkan lagi awal kata ke bunyinya (setelah --ubah atau words.json lama)
   python scripts/waktu_kata.py --ubah "ultra#2=8.70" "daily=9.05"    betulkan awal kata ke-n (dalam detik), sisanya menyesuaikan
 Nama sulit (Tyndarius, Apotheosis, ...) otomatis diberikan ke pengenal suara dari naskah. Model: env WHISPER (bawaan small; medium lebih teliti tetapi unduhannya 1,5 GB)."""
 import difflib, json, os, re, subprocess, sys
@@ -17,6 +18,19 @@ def tulis(w, dur=None):
         s = open(STORY, encoding="utf-8").read(); T = int(np.ceil(dur * 30)) + 1; b = re.sub(r"export const TOTAL = \d+", f"export const TOTAL = {T}", s, count=1); open(STORY, "w", encoding="utf-8").write(b); print("TOTAL =", T, "frame =", round(T / 30, 2), "detik")
     print(" ".join(f"{x['w']}@{x['s']:.2f}" for x in w))
 def suku(k): return max(1, len(re.findall(r"[aiueo]+", k.lower())) if not k.isupper() or len(k) > 5 else len(re.sub(r"\W", "", k))) if not re.search(r"\d", k) else 2 * len(re.sub(r"\D", "", k)) + 1
+def rapat(w, x):
+    """Awal kalimat sering tercatat 0,1-0,45 detik sebelum bunyinya (pengenal suara mulai di jeda): awal kata dipindah ke bunyi yang bertahan, kata berikutnya berbagi menurut suku kata."""
+    L = 20 * np.log10(np.sqrt(np.convolve(x ** 2, np.ones(320) / 320, "same")[::160]) + 1e-6); geser = []
+    for i in range(len(w) - 1):
+        k, n = w[i], w[i + 1]; a, b = int(k["s"] * 100), int(k["e"] * 100); q = L[a:b + 60]
+        if len(q) < 8: continue
+        v = q > max(q.max() - 20, -52); on = next((j for j in range(len(v) - 7) if v[j:j + 7].sum() >= 5), 0)
+        if on < 8 or a + on > n["e"] * 100: continue
+        s = k["s"] + on / 100 - .03; geser.append(f"{k['w']} {k['s']:.2f}->{s:.2f}"); k["s"] = s; p, r = suku(k["w"]), suku(n["w"])
+        if i: w[i - 1]["e"] = min(w[i - 1]["e"], s)
+        if n["s"] - s < .1 * p and n["s"] - k["e"] < .08 and k["w"][-1] not in ".!?,": n["s"] = s + (n["e"] - s) * p / (p + r); k["e"] = n["s"]
+        k["e"] = max(k["e"], s + .08)
+    return geser
 kata = open(NAS, encoding="utf-8").read().split()
 if "--rencana" in sys.argv: # 5,2 suku kata per detik = tempo santai yang disetujui; jeda di tanda baca
     t, w = 0.15, []
@@ -33,6 +47,7 @@ if "--ubah" in sys.argv:
     tulis(w); sys.exit()
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", WAV, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout; x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768; dur = len(x) / 16000
 if dur > 600: sys.exit("VO lebih dari 10 menit: minta user membaginya jadi beberapa video")
+if "--rapat" in sys.argv: w = json.load(open(OUT, encoding="utf-8")); print("DITEMPEL ke bunyi:", rapat(w, x) or "tidak ada"); tulis(w, dur); sys.exit()
 from faster_whisper import WhisperModel
 nama = sorted({re.sub(r"[^\w'-]", "", k) for i, k in enumerate(kata) if k[:1].isupper() and i and kata[i - 1][-1] not in ".!?"}); P = "AdventureQuest Worlds. " + ", ".join(nama)[:600]; tr = []
 def dengar(alat, tipe): seg, _ = WhisperModel(os.environ.get("WHISPER", "small"), device=alat, compute_type=tipe).transcribe(x, language="id", word_timestamps=True, beam_size=5, vad_filter=False, initial_prompt=P); return [dict(w=q.word.strip(), s=q.start, e=q.end) for s in seg for q in s.words]
@@ -57,5 +72,5 @@ for a, b in J: # pengenal suara sering memulai kata di tengah jeda: awal kata di
         if abs(w[i]["s"] - b) > 0.25: geser.append(f"{w[i]['w']} {w[i]['s']:.2f}->{b:.2f}")
         w[i]["s"] = b
         if i and w[i - 1]["e"] > a + .02 and a > w[i - 1]["s"] + .05: w[i - 1]["e"] = a
-tulis(w, dur); print("\nBEDA naskah | terdengar | detik (cek: VO melewatkan/menambah kata, atau hanya beda ejaan):"); print("\n".join(map(str, beda)) or "tidak ada"); print("\nDIGESER JAUH ke jeda (cek beberapa):", geser or "tidak ada")
+rp = rapat(w, x); tulis(w, dur); print("\nDITEMPEL ke bunyi:", rp or "tidak ada"); print("\nBEDA naskah | terdengar | detik (cek: VO melewatkan/menambah kata, atau hanya beda ejaan):"); print("\n".join(map(str, beda)) or "tidak ada"); print("\nDIGESER JAUH ke jeda (cek beberapa):", geser or "tidak ada")
 sunyi = [w[i]["w"] for i in range(len(w)) if any(a <= w[i]["s"] and w[i]["e"] <= b for a, b in J)]; print("KATA YANG JATUH DI BAGIAN SUNYI (pasti salah, betulkan dengan --ubah):", sunyi or "tidak ada")
