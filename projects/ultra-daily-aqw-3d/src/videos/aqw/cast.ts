@@ -436,7 +436,7 @@ const S: Record<number, (t: number, cam: CamInfo, out: Stage) => void> = {
   1: (t, cam, out) => {
     const H = [0.45, 1.3, 2.1, 2.56], dk = t >= 98 / FPS;
     main(out, cam, t, "hero", HERO_T, !dk ? { k: tebas(t, H), expr: kejut(t, [[0, "stern"], [2.3, "neutral"]]), tilt: 4, hop: Math.max(...H.map((h) => lompat(t, h - 0.3, 0.34, 0.22))) }
-      : { expr: kejut(t, [[0, "neutral"], [3.98, "nervous"]]), arms: t > 3.95 ? "shrug" : undefined, ang: t > 3.95 ? -0.3 : -0.08, headTilt: t > 3.95 ? 6 : 0, facing: 0 });
+      : { expr: kejut(t, [[0, "neutral"], [3.98, "nervous"]]), naik: [nk(t, 3.88, 12, 52), nk(t, 3.88, 10, 46)], ang: nk(t, 3.88, -0.08, -0.3), headTilt: nk(t, 3.88, 0, 6), facing: 0 });
     H.forEach((h, i) => { sabet(out, t, h, FROG[0] - 0.3, 1.25, 0.5, 1.7, -0.3, "#8fd0ff", "#e4f4ff"); angka(out, t, h, "100", FROG[0] + 0.05 + (i - 1) * 0.1, 2.15, 0.5, "#ffffff", 0.55, 0.75); });
     if (dk) [3.4, 3.72, 4.02].forEach((h, i) => angka(out, t, h, "100", HERO_T[0] - 0.38 + i * 0.44, 2.12 + (i % 2) * 0.1, 0.5, "#ffffff", 0.3, 1.4, 0.16));
     kodok(out, t, FROG, H);
@@ -650,7 +650,7 @@ const S: Record<number, (t: number, cam: CamInfo, out: Stage) => void> = {
   36: (t, cam, out) => {
     const L = 143.54, s = t >= L ? pop(t, L, 0.3) : 0; cahaya(out, PYRO[0], 1.8, PYRO[2] - 0.5, 4.6, "#ff9a3a", t < L ? 0.35 + 0.65 * smooth((t - 142.4) / 1.1) : 0.75); if (t < L) for (let i = 0; i < 14; i++) { const u = (t * 1.3 + hh(i, 1)) % 1, a = t * 4 + i, r = 0.8 * (1 - u); out.spr.push({ id: "bara", cv: cvBara, x: PYRO[0] + r * Math.cos(a), y: 0.4 + 2.8 * u, z: PYRO[2] + r * Math.sin(a), w: 0.4, h: 0.4, add: true, glow: 1.4, order: 7 }); }
     ledak(out, t, L, PYRO[0], 1.7, PYRO[2] + 0.4, 5, "#fff2c0", "#ff7a1e"); if (s) { boss(out, "pyromancer", PYRO, t, { sc: s, bay: 0.0001 }); out.spr.push({ id: "sinarO", cv: cvSinar("#ff9a4a"), x: PYRO[0], y: 1.8, z: PYRO[2] - 0.7, w: 6, h: 6, rot: t * 0.35, add: true, alpha: 0.4, order: 1.5 }); debu(out, t, 18, cvBara, "bara", [-0.6, 2.1, 0.3, 3.8, -0.6], 1.0, 0.22); }
-    if (t < L + 0.05) main(out, cam, t, "cav", HERO_V, { expr: kejut(t, [[0, "smile"], [L, "shock"]]) });
+    if (t < L + 0.05) main(out, cam, t, "cav", HERO_V, { ang: 0.12, expr: kejut(t, [[0, "smile"], [L, "shock"]]) });
   },
   37: (t, cam, out) => {
     const g = t > 149.3, P: V3 = [0.05, 0, 0.4], a = 146.18, b = 148.4; cahaya(out, P[0], 1.3, 0, 4.8, "#ff9a3a", 0.45 + 0.1 * Math.sin(t * 9), 1.5); out.spr.push({ id: "sinarO", cv: cvSinar("#ff9a4a"), x: P[0], y: 1.5, z: -0.5, w: 7, h: 7, rot: t * 0.3, add: true, alpha: 0.3, order: 1.4 });
