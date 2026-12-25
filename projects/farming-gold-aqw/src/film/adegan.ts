@@ -65,6 +65,12 @@ const S: Adegan = {
     barang(out, t, KJ.cape, { img: "cape_awe", id: "cape_awe" }, -1.18, 1.85, -0.2, 2.0, "#ff6a5a"); barang(out, t, KJ.beast, { img: "beast_depan", id: "beast_depan" }, 0.98, 1.62, -0.2, 2.1, "#4aa8ff"); bara(out, t, 8);
     main(out, cam, t, "loo", [-0.05, 0, 0.7], { expr: kejut(t, [[0, "neutral"], [KJ.cape, "smile"], [KJ.beast, "grin"]]), balik: t < KJ.beast - 0.1 });
   },
+  59: (t, cam, out) => { // ambilnya di Seven Circles War; di kata "legioner" pemain berubah jadi legioner (armor Legion Revenant)
+    const k = KJ.legi, P: V3 = [-1.0, 0, 0.5]; barang(out, t, KJ.ambilB, { img: "beast_depan", id: "beast_depan" }, 0.95, 1.72, -0.2, 2.2, "#4aa8ff"); bara(out, t, 8); cahaya(out, P[0], 1.4, P[2] - 0.5, 5, "#4aa8ff", 0.65 * smooth((t - k) / 0.15));
+    if (t < k) main(out, cam, t, "hero", P, { sj: null, expr: kejut(t, [[0, "grin"], [s("tapi", 2), "nervous"]]), naik: [t < s("tapi", 2) ? nk(t, KJ.ambilB, 16, 66) : nk(t, s("tapi", 2), 66, 18), 12] });
+    else main(out, cam, t, "lr", P, { k: SIAP, expr: kejut(t, [[0, "stern"], [k + 0.45, "grin"]]), hop: lompat(t, k, 0.36, 0.25) });
+    ledak(out, t, k, P[0], 1.2, P[2] + 0.4, 3.4, "#e8f6ff", "#3a8aff"); gelang(out, t, k, P[0], P[2], "#4aa8ff", 6);
+  },
   7: (t, cam, out) => { // putar Wheel of Doom
     const k = KJ.roda, v = t < k ? 0.12 * (t - k) : 21 * easeOut((t - k) / 2.6); roda(out, t, v); debu(out, t, 14, cvBara, "bara", [-2.5, 2.5, 0.3, 5, -1.5], 0.7, 0.16); gelang(out, t, k, 0, 0.2, "#ff6a4a", 6);
     main(out, cam, t, "hero", [-1.35, 0, 0.7], { sj: null, expr: kejut(t, [[0, "nervous"], [k, "stern"], [k + 0.4, "shock"]]), naik: [t < k ? nk(t, k - 0.35, 18, 150) : nk(t, k, 150, 46, 0.14), 12], hop: lompat(t, k - 0.06, 0.3, 0.14) });
@@ -89,9 +95,9 @@ const S: Adegan = {
   // ================= #6 Seven Circles War =================
   12: (t, cam, out) => { const k = KJ.r6; datang(out, "wrathguard", [1.3, 0, -0.6], t, k, { balik: true, sc: 0.95 }); ledak(out, t, k, 1.2, 0.4, 0.2, 3.6, "#e8fbff", "#3fa8ff"); cahaya(out, 1.2, 1.8, -1.6, 7, "#4fd0d8", 0.5);
     main(out, cam, t, "hero", [-1.35, 0, 0.7], { k: SIAP, expr: kejut(t, [[0, "neutral"], [k, "shock"], [k + 0.9, "stern"]]) }); main(out, cam, t, "loo", [-2.0, 0, -0.8], { expr: kejut(t, [[0, "neutral"], [k, "nervous"]]) }); bara(out, t, 8); },
-  13: (t, cam, out) => { const k = KJ.buku, b = s("circles", 2), o = smooth((t - b) / 0.15); barang(out, t, k, { cv: cvQuest("CERITA|SEVEN|CIRCLES", "TAMATIN", "#1f7f88"), id: "qCerita" }, 0.7, 1.75, -0.1, 1.7, "#6adfe8", 0.05);
+  13: (t, cam, out) => { const k = KJ.buku, b = s("circles", 3), o = smooth((t - b) / 0.15); barang(out, t, k, { cv: cvQuest("CERITA|SEVEN|CIRCLES", "TAMATIN", "#1f7f88"), id: "qCerita" }, 0.7, 1.75, -0.1, 1.7, "#6adfe8", 0.05);
     const g = pop(t, k + 0.3, 0.26) * (1 - o); if (g > 0.01) tempel(out, { cv: cvGembok, id: "gembok" }, 1.2, 1.15, 0.35, 0.75 * g, 0.1 * Math.sin(t * 9) * (t < k + 0.8 ? 1 : 0), 1, true, 19); ledak(out, t, b + 0.05, 1.2, 1.15, 0.4, 1.8, "#e8ffe0", "#6fe07a");
-    main(out, cam, t, "hero", [-1.0, 0, 0.5], { sj: null, expr: kejut(t, [[0, "grin"], [s("tapi", 2), "nervous"], [b, "smile"]]), naik: [nk(t, k, 16, 62), 12], hop: lompat(t, s("gratis", 2), 0.3, 0.14) }); },
+    main(out, cam, t, "hero", [-1.0, 0, 0.5], { sj: null, expr: kejut(t, [[0, "grin"], [s("tapi", 3), "nervous"], [b, "smile"]]), naik: [nk(t, k, 16, 62), 12], hop: lompat(t, s("gratis", 2), 0.3, 0.14) }); },
   14: (t, cam, out) => { const H = KJ.h6, m = KJ.medali, b = s("baru"), P: V3 = [-1.3, 0, 0.6]; if (t < b - 0.05) { mon(out, "wrathguard", [1.3, 0, -0.6], t, { balik: true, ...nps(t, 0, 0.95), ...sakit(t, H) }); }
     if (t < b - 0.05) { serang(out, cam, t, "cav", P, [1.0, 1.5, -0.4], H, { c: ["#a06aff", "#efe2ff"] }); terbang(out, t, m, 14, [1.0, 1.5, 0.2], [P[0] + 0.25, 1.05, P[2]], 0.09, 0.55, MEDAL, "medal", 0.5); terbang(out, t, m + 0.05, 10, [1.1, 1.8, 0.2], [P[0] + 0.25, 1.1, P[2]], 0.12, 0.55, MEGA, "mega", 0.5); }
     else { const k = KJ.setor6, u = smooth((t - k) / 0.35); for (let i = 0; i < 9; i++) { const a = -0.8 + i * 0.2; tempel(out, { cv: i % 2 ? MEGA : MEDAL, id: i % 2 ? "mega" : "medal" }, -0.05 + 0.62 * Math.sin(a) + 1.9 * u * (0.6 + 0.4 * hh(i, 2)), 1.75 + 0.36 * Math.cos(a) + 0.7 * Math.sin(u * 3.14), 0.7 + 0.01 * i, 0.62, -a * 0.6 + u * 3, 1 - smooth((u - 0.8) / 0.2), true, 17 + i * 0.05); }
@@ -167,9 +173,9 @@ const S: Adegan = {
   40: (t, cam, out) => { const j = KJ.jumatR; out.dyn.jam = lin([[0, 2], [KJ.minggu, 2], [j, 26]], t); main(out, cam, t, "hero", [-1.9, 0, 0.1], { sj: null, expr: kejut(t, [[0, "neutral"], [KJ.minggu, "smile"], [j, "laugh"]]), naik: [nk(t, KJ.minggu, 16, 66), 12], hop: lompat(t, j, 0.32, 0.2) }); main(out, cam, t, "loo", [-0.7, 0, 0.4], { balik: true, expr: kejut(t, [[0, "neutral"], [j, "grin"]]) }); },
   // tujuh Ultra mingguan, masing-masing berdiri di arenanya sendiri (peta u*)
   41: (t, cam, out) => { const k = KJ.drago; cahaya(out, ...titik("udrago", 479, 190), 6.5, "#ff3a2a", 0.35 + 0.4 * smooth((t - k) / 0.2)); duduk(out, t, "udrago", "udrago", 479, 281, 156, k, "#ff5a4a"); bara(out, t, 10); terbang(out, t, s("200"), 14, [0.3, 1.7, -1.5], [-1.35, 0.95, 0.7], 0.06, 0.5); main(out, cam, t, "ap", [-1.35, 0, 0.7], { k: SIAP, expr: kejut(t, [[0, "stern"], [k, "shock"], [k + 0.7, "stern"]]) }); },
-  42: (t, cam, out) => { const k = KJ.dage; ultra(out, t, "udage", "udage", 552, 304, 162, k, "#5fa8ff", "#3a78ff", [2.3, 2.4, 2.6]); bara(out, t, 6); },
-  43: (t, cam, out) => { const k = KJ.nulgath; ultra(out, t, "unulgath", "nulgath", 625, 398, 270, k, "#ff5a3a", "#ff4a2a"); bara(out, t, 12); },
-  44: (t, cam, out) => { const k = KJ.drakath, u = KJ.limaratus; ultra(out, t, "udrakath", "udrakath", 645, 345, 203, k, "#b45aff", "#a03aff", [1.3, 1.3, 1.35]); sembur(out, t, u, 0, 1.9, 0.6, 30, 1.5); },
+  42: (t, cam, out) => { const k = KJ.dage; ultra(out, t, "udage", "udage", 552, 304, 162, k, "#5fa8ff", "#3a78ff", [2.3, 2.4, 2.6]); sembur(out, t, KJ.limaratus[0], 0, 1.9, 0.6, 24, 1.4); bara(out, t, 6); },
+  43: (t, cam, out) => { const k = KJ.nulgath; ultra(out, t, "unulgath", "nulgath", 625, 398, 270, k, "#ff5a3a", "#ff4a2a"); sembur(out, t, KJ.limaratus[1], 0, 1.9, 0.6, 24, 1.4); bara(out, t, 12); },
+  44: (t, cam, out) => { const k = KJ.drakath, u = KJ.limaratus[2]; ultra(out, t, "udrakath", "udrakath", 645, 345, 203, k, "#b45aff", "#a03aff", [1.3, 1.3, 1.35]); sembur(out, t, u, 0, 1.9, 0.6, 30, 1.5); },
   45: (t, cam, out) => { const k = KJ.gramiel; duduk(out, t, "ugramiel", "gramiel", 482, 318, 262, k, "#ffe9a8"); terbang(out, t, s("750"), 18, [0.5, 1.8, -0.6], [-1.4, 0.95, 0.7], 0.05, 0.5); main(out, cam, t, "loo", [-1.2, 0, 0.7], { expr: kejut(t, [[0, "neutral"], [k, "shock"], [k + 0.8, "stern"]]) }); },
   46: (t, cam, out) => { const k = KJ.darkon; ultra(out, t, "udarkon", "darkon", 545, 425, 190, k, "#ff4a3a", "#ff3a2a"); sembur(out, t, s("1"), 0.4, 1.8, 0.4, 28, 1.4); bara(out, t, 10); main(out, cam, t, "lr", [-1.45, 0, 0.8], { k: SIAP, expr: kejut(t, [[0, "stern"], [k, "shock"], [s("1"), "grin"]]) }); },
   47: (t, cam, out) => { // Speaker raksasa memenuhi separuh atas layar, pemain kecil di bawahnya; tepi atas sayapnya (terpotong di gambar game) selalu di luar bingkai

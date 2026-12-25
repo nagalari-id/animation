@@ -66,7 +66,7 @@ export type ShotDef = { id: number; a: number; b: number; light: Light; place: P
 export type Dof = { f: number; cInf: number; focus?: V3 };
 export type Cerita = { TOTAL: number; D: [number, Place3][]; XFADE: Record<number, number>; CAMS: Record<number, Key[]>; KICKS: [number, number][]; DOF: Dof[] };
 export const rakit = ({ TOTAL, D, XFADE, CAMS, KICKS, DOF }: Cerita) => {
-  const SHOTS: ShotDef[] = D.map(([a, place], i) => ({ id: i + 1, a, b: D[i + 1]?.[0] ?? TOTAL, place, light: LIGHT_OF[place] }));
+  const SHOTS: ShotDef[] = D.map(([a, place], i) => ({ id: i + 1, a, b: Math.min(TOTAL, ...D.map(([x]) => x).filter((x) => x > a)), place, light: LIGHT_OF[place] }));
   const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
   const layersAt = (f: number): { id: number; alpha: number }[] => {
     for (const s of SHOTS) { const x = XFADE[s.id]; if (x && f >= s.a - x / 2 && f < s.a + x / 2) return [{ id: s.id - 1, alpha: 1 }, { id: s.id, alpha: (f - (s.a - x / 2) + 1) / (x + 1) }]; }

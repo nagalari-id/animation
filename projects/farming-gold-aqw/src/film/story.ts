@@ -4,7 +4,7 @@ import { D_, rakit, saat, fr, Dof, Key, V3 } from "./gerak";
 import type { Place3 } from "./tempat";
 export * from "./gerak"; export * from "./tempat";
 
-export const TOTAL = 8677; // panjang film dalam frame, ditulis otomatis oleh scripts/tempo.py
+export const TOTAL = 9656; // panjang film dalam frame, ditulis otomatis oleh scripts/tempo.py
 const s = saat, a_ = (k: string, n = 1) => fr(k, n, -0.09); // awal shot: 2-3 frame sebelum katanya
 const D: [number, Place3][] = [
   [0, "kota"],                       // 1 satu quest, 52 juta gold
@@ -50,7 +50,7 @@ const D: [number, Place3][] = [
   [a_("ultra", 2), "udrago"],        // 41 Drago, tiap Ultra mingguan di arenanya sendiri
   [a_("ultra", 3), "udage"],         // 42 Dage
   [a_("ultra", 4), "unulgath"],      // 43 Nulgath
-  [a_("sama", 6), "udrakath"],       // 44 Champion Drakath, masing-masing 500 ribu
+  [a_("champion"), "udrakath"],      // 44 Champion Drakath
   [a_("ultra", 5), "ugramiel"],      // 45 Gramiel
   [a_("ultra", 6), "udarkon"],       // 46 Darkon
   [a_("dan", 5), "uspeaker"],        // 47 Speaker
@@ -58,13 +58,14 @@ const D: [number, Place3][] = [
   [a_("nah"), "museum"],             // 49 Awescension, Trissa
   [a_("ada", 4), "museum"],          // 50 delapan quest
   [a_("pakai", 4), "museum"],        // 51 52 juta
-  [a_("tapi", 4), "spell"],          // 52 syaratnya berat
+  [a_("tapi", 5), "spell"],          // 52 syaratnya berat
   [a_("cuma", 3), "museum"],         // 53 cuma sekali
   [a_("terakhir", 2), "kota"],       // 54 maksimal 100 juta
   [a_("triknya"), "kota"],           // 55 triknya
-  [a_("jadi", 7), "circles"],        // 56 pemain gratis
+  [a_("jadi", 8), "circles"],        // 56 pemain gratis
   [a_("kalau", 4), "evilwar"],       // 57 member
   [a_("gold", 23), "kota"],          // 58 tulis di komentar
+  [a_("ambilnya"), "circles"],       // 59 sisipan antara 6 dan 7: ambil Head of the Legion Beast, harus jadi legioner (rakit() mengurutkan menurut waktu, nomor lain tidak bergeser)
 ];
 export const XFADE: Record<number, number> = { 5: 8, 10: 10, 12: 10, 16: 10, 19: 10, 22: 10, 26: 10, 30: 12, 37: 12, 49: 12, 54: 10, 56: 10 };
 
@@ -72,10 +73,10 @@ export const XFADE: Record<number, number> = { 5: 8, 10: 10, 12: 10, 16: 10, 19:
 const rata = (a: number, b: number, n: number) => Array.from({ length: n }, (_, i) => +(a + ((b - a) * i) / Math.max(1, n - 1)).toFixed(3));
 export const KJ = {
   koin52: s("52"), siluet: s("cuma", 1, 0.02), setor: s("setor") + 0.02, kartu7: rata(s("7"), s("tercepat") + 0.1, 7), boost: s("boostnya") - 0.02,
-  dobel: s("double"), kali2: s("dua", 1) - 0.02, cape: s("cape"), beast: s("head"), p25: s("25"), p30: s("30"),
-  roda: s("putar"), tukar: s("jadi", 1), dua2: s("dikali", 2), lima: s("5"), gabung: s("digabung"),
+  dobel: s("double"), kali2: s("dua", 1) - 0.02, cape: s("cape"), beast: s("head"), p25: s("25"), p30: s("30"), ambilB: s("ambilnya"), legi: s("legioner"),
+  roda: s("putar"), tukar: s("jadi", 2), dua2: s("dikali", 2), lima: s("5"), gabung: s("digabung"),
   r7: s("battleground"), h7: rata(s("tiap", 2), s("monster") + 0.75, 5), koin7: s("10", 2) + 0.15,
-  r6: s("seven"), buku: s("tamatin"), h6: rata(s("lawan") + 0.35, s("sampai") + 0.1, 6), medali: s("kumpulin"), setor6: s("setor", 2), koin6: s("810"),
+  r6: s("seven", 2), buku: s("tamatin"), h6: rata(s("lawan") + 0.35, s("sampai") + 0.1, 6), medali: s("kumpulin"), setor6: s("setor", 2), koin6: s("810"),
   r5: s("honor"), quest5: [s("honor", 2) - 0.04, s("battleground", 2) - 0.04], h5: rata(s("10", 3) + 0.1, s("dapat") + 0.1, 5), koin5: s("30", 2),
   r4: s("lich"), gembok: s("khusus", 2) + 0.1, jumat: s("friday"), h4: rata(s("kumpulin", 2) + 0.3, s("sampai", 2) + 0.55, 6), setor4: s("setor", 3),
   r3: s("archmage"), sendiri: s("jangan") - 0.02, charge: s("charge"), lemah: s("melemah"), h3: rata(s("serang") + 0.12, s("habishabisan") + 0.8, 7), binding: s("elemental"), jual: s("jual") + 0.1,
@@ -84,9 +85,9 @@ export const KJ = {
   h1: rata(s("terus", 2) + 0.55, s("dage") + 0.05, 5), rune: s("runenya"), setor1: s("setor", 4), satu: s("100"), tigabelas: s("13", 2), juta13: s("13", 3), juta67: s("67"),
   supplies: s("supplies"), voucher: s("voucher"), jualV: s("jual", 2), koinV: s("250"),
   ultra: s("ultra"), harian: [s("ezrajal"), s("warden"), s("engineer"), s("tyndarius")], koinH: s("250", 2), sejuta: s("sejuta"), minggu: s("mingguan"), jumatR: s("jumat"),
-  drago: s("drago"), dage: s("dage", 2), nulgath: s("nulgath", 3), drakath: s("champion"), limaratus: s("500", 2), gramiel: s("gramiel"), darkon: s("darkon"), speaker: s("speaker"), dua2jt: s("2"), semua: s("semuanya"), duabelas: s("12"), enam4: s("64"),
+  drago: s("drago"), dage: s("dage", 2), nulgath: s("nulgath", 3), drakath: s("champion"), limaratus: [s("500", 2), s("500", 3), s("500", 4)], gramiel: s("gramiel"), darkon: s("darkon"), speaker: s("speaker"), dua2jt: s("2"), semua: s("semuanya"), duabelas: s("12"), enam4: s("64"),
   buka: s("awescension"), q8: s("8"), q7: s("7", 2), q10: s("10", 5), boost52: s("52", 2), syarat: s("berat"), lv100: s("level", 3), adk: s("arch"), awe: s("armor"), dra: s("original"),
-  sekali: s("sekali", 2), jangan: s("jangan", 2), lengkap: s("lengkap"), mentok: s("mentok"), max100: s("100", 3), hampir: s("hampir", 2), setorB: s("setor", 5), tembus: s("tembus", 2), seven3: s("seven", 3), ultraH: s("ultra", 8), gas: s("gas"), tanya: s("berapa"), komen: s("tulis"),
+  sekali: s("sekali", 2), jangan: s("jangan", 2), lengkap: s("lengkap"), mentok: s("mentok"), max100: s("100", 3), hampir: s("hampir", 2), setorB: s("setor", 5), tembus: s("tembus", 2), seven3: s("seven", 4), ultraH: s("ultra", 8), gas: s("gas"), tanya: s("berapa"), komen: s("tulis"),
 };
 /** kilat putih 4 frame: momen besar saja */
 export const FLASHES = [KJ.koin52, KJ.lima, KJ.koin6, KJ.r1, KJ.juta67, KJ.enam4, KJ.boost52, KJ.tembus].map((v) => Math.round(v * 30));
@@ -108,6 +109,7 @@ const CAMS: Record<number, Key[]> = {
   4: [k_(A(4), [-0.4, 1.75, 6.4], [-0.15, 1.75, 0.2], { roll: 0.03, laju: 0.003, h: 0.005 })],
   5: [k_(A(5), [0.3, 1.9, 9.6], [0, 1.9, 0], { roll: -0.015 }), k_(F(s("munculnya")), [-0.5, 1.8, 8.4], [0, 1.85, 0], { dur: 22, roll: 0.02 }), k_(F(s("gold", 4)), [0, 1.9, 8.0], [0, 2.0, 0], { cut: true, roll: -0.02, laju: 0.0026 })],
   6: [k_(A(6), [0.2, 1.9, 9.2], [0, 1.85, 0], {}), k_(F(KJ.cape), [-0.7, 1.8, 7.2], [-0.45, 1.8, 0], { dur: 18, roll: -0.025 }), k_(F(KJ.beast), [0.7, 1.8, 7.2], [0.5, 1.8, 0], { dur: 18, roll: 0.025 })],
+  59: [k_(A(59), [0.3, 1.9, 9.8], [0, 1.85, 0], { roll: 0.02 }), k_(F(s("harus")), [-0.35, 1.8, 7.8], [-0.25, 1.75, 0], { dur: 18, roll: -0.025 })],
   7: [k_(A(7), [-0.3, 1.9, 9.8], [0.1, 2.1, -1], { roll: 0.02 }), k_(F(KJ.roda), [0.35, 2.4, 6.6], [0.45, 2.65, -2.6], { dur: 20, roll: -0.04, laju: 0.0026 })],
   8: [k_(A(8), [0.2, 1.9, 9.0], [0, 1.95, -0.2], { roll: -0.015 }), k_(F(KJ.dua2), [-0.2, 1.8, 7.2], [0.05, 2.0, 0], { cut: true, roll: 0.03, laju: 0.003, h: 0.005 })],
   9: [k_(A(9), [0, 1.9, 9.4], [0, 1.8, 0], { roll: 0.02 }), k_(F(KJ.lima), [0, 2.1, 11.4], [0, 2.2, 0], { dur: 14, roll: -0.02, laju: 0.0024, h: 0.004 })],
@@ -123,7 +125,7 @@ const CAMS: Record<number, Key[]> = {
   19: [k_(A(19), [0.6, 2.7, 7.8], [-0.7, 1.55, 0], { roll: -0.03 }), k_(F(KJ.r4), [0, 1.95, 11.0], [0.1, 1.9, 0], { dur: 16, laju: 0.0018 })],
   20: [k_(A(20), [-0.2, 1.85, 8.8], [0, 1.75, 0], { roll: 0.02 }), k_(F(s("pemain")), [0.4, 1.75, 7.8], [0.05, 1.7, 0], { dur: 18, roll: -0.02 }), k_(F(KJ.jumat), [-0.2, 1.85, 9.4], [0, 1.8, 0], { dur: 14, roll: 0.02 })],
   21: [LEBAR(21, 0.3, 0.02), k_(F(s("500")), [-0.3, 1.75, 8.8], [-0.1, 1.75, 0], { dur: 18, roll: -0.02 }), k_(F(KJ.setor4), [0, 2.0, 10.2], [0, 1.95, 0], { cut: true, laju: 0.0026 })],
-  22: [k_(A(22), [-2.0, 1.2, 8.6], [-0.3, 1.8, -1], { roll: 0.03 }), k_(F(KJ.r3), [0, 1.95, 11.0], [0.1, 1.9, 0], { dur: 16 }), k_(F(s("tapi", 3)), [-0.3, 1.8, 9.2], [0, 1.85, 0], { dur: 20, roll: -0.02 })],
+  22: [k_(A(22), [-2.0, 1.2, 8.6], [-0.3, 1.8, -1], { roll: 0.03 }), k_(F(KJ.r3), [0, 1.95, 11.0], [0.1, 1.9, 0], { dur: 16 }), k_(F(s("tapi", 4)), [-0.3, 1.8, 9.2], [0, 1.85, 0], { dur: 20, roll: -0.02 })],
   23: [k_(A(23), [-0.9, 1.2, 8.8], [0.1, 1.9, -0.4], { roll: 0.03 }), k_(F(KJ.sendiri), [0, 1.9, 10.4], [0, 1.75, 0], { cut: true, roll: -0.015 })],
   24: [k_(A(24), [0.1, 1.9, 10.2], [0.1, 1.9, 0], { roll: -0.02 }), k_(F(KJ.lemah), [0.5, 2.0, 8.0], [0.6, 2.2, -0.5], { dur: 14, roll: 0.03 }), k_(F(s("situ")), [-0.3, 1.9, 10.4], [0.05, 1.8, 0], { cut: true, laju: 0.002, h: 0.005 })],
   25: [k_(A(25), [0.1, 1.9, 9.4], [0, 1.85, 0], { roll: 0.015 }), k_(F(KJ.binding), [0.1, 1.9, 8.0], [0.1, 1.95, 0], { dur: 16, roll: -0.025 }), k_(F(KJ.jual), [0, 1.8, 8.8], [-0.1, 1.75, 0], { dur: 16, roll: 0.02 })],
@@ -145,7 +147,7 @@ const CAMS: Record<number, Key[]> = {
   41: [k_(A(41), [0.1, 1.95, 10.2], [0, 2.35, 0], { roll: 0.02, laju: 0.0022 })],
   42: [k_(A(42), [0.2, 1.9, 9.8], [0, 1.25, 0], { roll: -0.02, laju: 0.003 })],
   43: [k_(A(43), [-0.2, 1.7, 10.2], [0, 1.6, 0], { roll: 0.02, laju: 0.003 })],
-  44: [k_(A(44), [0.1, 1.9, 10.4], [0, 1.45, 0], { roll: -0.015, laju: 0.0022 }), k_(F(KJ.limaratus), [0, 2.0, 11.0], [0, 1.6, 0], { dur: 14, laju: 0.002 })],
+  44: [k_(A(44), [0.1, 1.9, 10.4], [0, 1.45, 0], { roll: -0.015, laju: 0.0022 }), k_(F(KJ.limaratus[2]), [0, 2.0, 11.0], [0, 1.6, 0], { dur: 14, laju: 0.002 })],
   45: [k_(A(45), [-0.1, 1.95, 10.4], [0, 1.85, 0], { roll: -0.02, laju: 0.0022 })],
   46: [k_(A(46), [0.1, 1.95, 10.4], [0, 1.6, 0], { roll: 0.02, laju: 0.0022 })],
   47: [k_(A(47), [0, 1.6, 15.4], [0, 3.3, 0], { roll: -0.02, laju: 0.002 }), k_(F(KJ.speaker), [0, 1.7, 17.0], [0, 3.95, -0.5], { dur: 14, laju: 0.0002, h: 0.004 })],
@@ -153,7 +155,7 @@ const CAMS: Record<number, Key[]> = {
   49: [k_(A(49), [0.3, 1.8, 9.0], [0.1, 1.65, 0], { roll: -0.02 }), k_(F(KJ.buka), [0.5, 1.7, 6.4], [0.75, 1.55, -0.2], { cut: true, roll: 0.03, laju: 0.0024, h: 0.005 }), k_(F(s("museum")), [0.1, 1.85, 9.2], [0.1, 1.7, 0], { dur: 20, roll: -0.01 })],
   50: [k_(A(50), [0, 1.9, 9.6], [0, 1.95, 0], { roll: 0.015 }), k_(F(KJ.q7), [-0.1, 1.9, 8.8], [0, 1.95, 0], { dur: 18, roll: -0.02 })],
   51: [k_(A(51), [0, 1.8, 9.4], [0, 1.75, 0], { roll: 0.02, laju: 0.003 }), k_(F(KJ.boost52), [0, 2.2, 11.8], [0, 2.3, 0], { dur: 10, laju: 0.0024, h: 0.006 })],
-  52: [k_(A(52), [-0.4, 1.75, 7.6], [-0.2, 1.65, 0.2], { roll: -0.02 }), k_(F(s("harus")), [0.1, 1.85, 9.4], [0, 1.75, 0], { dur: 22 }), k_(F(KJ.adk), [0, 1.85, 10.0], [0, 1.75, 0], { cut: true, laju: 0.0018 })],
+  52: [k_(A(52), [-0.4, 1.75, 7.6], [-0.2, 1.65, 0.2], { roll: -0.02 }), k_(F(s("harus", 2)), [0.1, 1.85, 9.4], [0, 1.75, 0], { dur: 22 }), k_(F(KJ.adk), [0, 1.85, 10.0], [0, 1.75, 0], { cut: true, laju: 0.0018 })],
   53: [k_(A(53), [0.2, 1.8, 8.6], [0, 1.75, 0], { roll: 0.02 }), k_(F(KJ.jangan), [-0.6, 1.7, 6.6], [-0.5, 1.6, 0.4], { cut: true, roll: -0.03, laju: 0.0024 })],
   54: [k_(A(54), [-0.6, 1.7, 7.0], [-0.4, 1.6, 0.4], { roll: 0.02 }), k_(F(s("gold", 21)), [0, 1.95, 10.0], [0, 1.85, 0], { cut: true, roll: -0.015 })],
   55: [k_(A(55), [0.3, 1.75, 7.4], [-0.1, 1.65, 0.3], { roll: -0.02 }), k_(F(s("pas", 3)), [0, 1.9, 9.6], [0, 1.85, 0], { dur: 22 }), k_(F(KJ.tembus), [0, 2.2, 11.6], [0, 2.3, 0], { dur: 10, laju: 0.0024, h: 0.006 })],
@@ -164,15 +166,15 @@ const CAMS: Record<number, Key[]> = {
 
 // ---------------- guncangan kamera: [detik, kuat] ----------------
 const P_ = (H: number[], g: number): [number, number][] => H.map((h) => [h, g]);
-const KICKS: [number, number][] = ([[KJ.koin52, 1.1], [KJ.setor, 0.6], ...P_(KJ.kartu7, 0.25), [KJ.boost, 0.6], [KJ.dobel, 0.6], [KJ.kali2, 0.9], [KJ.cape, 0.6], [KJ.beast, 0.6], [KJ.dua2, 0.9], [KJ.lima, 1.2],
+const KICKS: [number, number][] = ([[KJ.koin52, 1.1], [KJ.setor, 0.6], ...P_(KJ.kartu7, 0.25), [KJ.boost, 0.6], [KJ.dobel, 0.6], [KJ.kali2, 0.9], [KJ.cape, 0.6], [KJ.beast, 0.6], [KJ.legi, 0.9], [KJ.dua2, 0.9], [KJ.lima, 1.2],
   [KJ.r7, 1], ...P_(KJ.h7, 0.5), [KJ.r6, 1], ...P_(KJ.h6, 0.5), [KJ.koin6, 1.2], [KJ.r5, 1], ...P_(KJ.quest5, 0.5), ...P_(KJ.h5, 0.5), [KJ.koin5, 0.8], [KJ.r4, 1], [KJ.jumat, 0.6], ...P_(KJ.h4, 0.5), [KJ.setor4, 0.8],
   [KJ.r3, 1], [KJ.lemah, 0.8], ...P_(KJ.h3, 0.55), [KJ.binding, 0.5], [KJ.jual, 0.5], [KJ.r2, 1], [KJ.binky, 1], [KJ.stun, 1], [KJ.counter, 0.7], [KJ.questA, 0.5], [KJ.matiA, 0.8], [KJ.questB, 0.6],
   [KJ.r1, 1.4], [KJ.juta3, 0.9], [KJ.crag, 0.8], [KJ.kontrak, 0.8], ...P_(KJ.h1, 0.55), [KJ.rune, 0.6], [KJ.satu, 0.5], [KJ.juta13, 0.9], [KJ.juta67, 1.3], [KJ.voucher, 0.6], [KJ.koinV, 0.8],
-  [KJ.ultra, 1], ...P_(KJ.harian, 0.7), [KJ.sejuta, 0.9], [KJ.jumatR, 0.6], [KJ.drago, 0.8], [KJ.dage, 0.6], [KJ.nulgath, 0.6], [KJ.drakath, 0.6], [KJ.limaratus, 0.6], [KJ.gramiel, 0.8], [KJ.darkon, 0.9], [KJ.speaker, 1.2], [KJ.dua2jt, 0.8], [KJ.duabelas, 0.7], [KJ.enam4, 1.3],
+  [KJ.ultra, 1], ...P_(KJ.harian, 0.7), [KJ.sejuta, 0.9], [KJ.jumatR, 0.6], [KJ.drago, 0.8], [KJ.dage, 0.6], [KJ.nulgath, 0.6], [KJ.drakath, 0.6], ...P_(KJ.limaratus, 0.5), [KJ.gramiel, 0.8], [KJ.darkon, 0.9], [KJ.speaker, 1.2], [KJ.dua2jt, 0.8], [KJ.duabelas, 0.7], [KJ.enam4, 1.3],
   [KJ.buka, 1.2], [KJ.q7, 0.6], [KJ.q10, 0.8], [KJ.boost52, 1.5], [KJ.syarat, 0.8], [KJ.adk, 0.5], [KJ.awe, 0.5], [KJ.dra, 0.5], [KJ.jangan, 0.6], [KJ.mentok, 0.9], [KJ.max100, 0.8], [KJ.setorB, 0.6], [KJ.tembus, 1.4], [KJ.gas, 0.8], [KJ.komen, 0.8]] as [number, number][]).sort((x, y) => x[0] - y[0]);
 
 // ---------------- lensa: latar sedikit kabur supaya tokoh menonjol, tajam saat map diperkenalkan ----------------
-const DOF: Dof[] = D.map(([f], i) => ({ f, cInf: [3, 7, 10, 12, 16, 19, 22, 26, 30, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48].includes(i + 1) ? 0 : 2.2 }));
+const DOF: Dof[] = D.map(([f], i) => ({ f, cInf: [3, 7, 10, 12, 16, 19, 22, 26, 30, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48].includes(i + 1) ? 0 : 2.2 })).sort((x, y) => x.f - y.f);
 
 export const { SHOTS, shotAt, layersAt, kickAt, camAt, CUTS, dofAt } = rakit({ TOTAL, D, XFADE, CAMS, KICKS, DOF });
 /** untuk node scripts/cek_cerita.mjs <frame>: posisi tokoh utama di layar */

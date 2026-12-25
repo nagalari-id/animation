@@ -47,6 +47,10 @@ Taruh VO di `voice/voice.wav` (ubah dulu dengan ffmpeg kalau mp3) dan naskah yan
 ### 3. Waktu kata
 `python scripts/waktu_kata.py` → `voice/words.json` + TOTAL. Baca daftar BEDA dan KATA SUNYI yang dicetaknya, betulkan dengan `--ubah "kata#n=detik"`. Semua gerak, potongan kamera, teks, dan bunyi menempel ke kata lewat `saat("kata", ke)` dan `fr("kata", ke)`, jadi salah di sini berarti salah di semua tempat. Belum ada VO: `--rencana` memberi waktu perkiraan untuk pratinjau.
 
+Setelah itu periksa dengan mata: `python scripts/lihat_suara.py out/suara.png 0-6 6-12 ...` menggambar suara VO dengan garis di awal tiap kata. Pengenal suara biasanya 0,1 sampai 0,25 detik terlalu awal dan sering salah di kata sesudah angka ("ribu", "juta") atau di dekat tawa dan tarikan napas. Betulkan di `voice/betul.json` (`{"kata#n": detik di VO asli}`), terutama kata yang memicu kejadian besar.
+
+Tempo: user suka santai dan VO tidak pernah dipercepat. Salin VO ke `voice/vo_asli.wav` dan keluaran waktu_kata ke `voice/words_asli.json`, lalu `python scripts/tempo.py` meratakan jeda dan memperlambat kalimat yang terburu-buru (paling banyak 16%). Hasilnya `voice.wav`, `words.json`, dan TOTAL yang baru. Tambahkan suku kata nama baru ke `SUKU` di dalamnya.
+
 ### 4. Gambar AQW → `references/aset-aqw.md`
 Daftar dulu class, senjata, boss, dan map yang disebut naskah, cocokkan dengan yang sudah tersedia. Yang belum ada dicari dan dipotong dengan `scripts/gambar.py`.
 

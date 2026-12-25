@@ -53,6 +53,8 @@ export const Overlay: React.FC = () => {
       <J t={t} a={s("gold", 4)} b={B(5)} s1="GOLD" p1={150} s2="×2" p2={260} g2={EMAS} a2={K.kali2} y={165} getar={22} />
       <Muncul t={t} a={K.cape} b={K.beast - 0.1} y={190} getar={12}><Besar s="CAPE OF AWE" px={128} g={MERAH} /><div style={ikut(t, K.p25)}><Besar s="+25%" px={190} g={EMAS} /></div></Muncul>
       <Muncul t={t} a={K.beast} b={B(6)} y={190} getar={12}><Besar s="HEAD OF THE" px={104} g={BIRU} /><Besar s="LEGION BEAST" px={122} g={BIRU} /><div style={ikut(t, K.p30)}><Besar s="+30%" px={210} g={EMAS} /></div></Muncul>
+      <Muncul t={t} a={K.ambilB} b={s("harus") - 0.1} y={180} getar={12}><Besar s="AMBILNYA DI" px={92} /><Besar s="SEVEN CIRCLES WAR" px={104} g={BIRU} /><Pil px={46} st={{ marginTop: 12 }}><span style={{ color: "#8fe3ff" }}>/join </span>sevencircleswar</Pil></Muncul>
+      <J t={t} a={s("harus")} b={B(59)} s1="HARUS JADI" p1={124} s2="LEGIONER DULU!" p2={128} g2={MERAH} a2={K.legi - 0.03} y={205} getar={16} />
       <Muncul t={t} a={s("doom")} b={K.roda - 0.1} y={215} getar={12}><Besar s="DOOM" px={150} g={MERAH} /><Besar s="GOLD BOOST" px={140} g={EMAS} /></Muncul>
       <Muncul t={t} a={K.roda} b={B(7)} y={165} getar={12}><Besar s="PUTAR" px={110} /><Besar s="WHEEL OF DOOM" px={122} g={MERAH} /><Pil px={46} st={{ marginTop: 10 }}><span style={{ color: "#8fe3ff" }}>/join </span>doom</Pil></Muncul>
       <Muncul t={t} a={s("xp")} b={K.dua2 - 0.1} y={225}><div style={{ display: "flex", alignItems: "center", gap: 26 }}><Besar s="XP" px={150} g={BIRU} /><div style={ikut(t, K.tukar)}><Besar s="→" px={130} /></div><div style={ikut(t, K.tukar + 0.06)}><Besar s="GOLD" px={170} g={EMAS} /></div></div></Muncul>
@@ -140,8 +142,7 @@ export const Overlay: React.FC = () => {
       <Muncul t={t} a={s("resetnya")} b={B(40)} y={215}><Minggu t={t} judul="RESET TIAP JUMAT" g={EMAS} on={(i) => (i === 4 ? pop(t, K.jumatR) : 0)} /></Muncul>
       {([["ULTRA DRAGO", K.drago, 41, "200", 200000], ["ULTRA GRAMIEL", K.gramiel, 45, "750", 750000], ["ULTRA DARKON", K.darkon, 46, "1", 1000000], ["ULTRA SPEAKER", K.speaker, 47, "2", 2000000]] as [string, number, number, string, number][]).map(([n, a, id, w, v]) => <Muncul key={n} t={t} a={a - 0.12} b={B(id)} y={id === 47 ? 1008 : 170} getar={16}><Besar s={n} px={128} g={HANGAT} />{t > s(w) - 0.05 && <Gold t={t} a={s(w)} v={v} px={v > 999999 ? 152 : 180} />}</Muncul>)}
       <J t={t} a={s("dan", 5)} b={s("ultra", 7) - 0.1} s1="PALING GEDE..." p1={132} g1={EMAS} y={225} getar={8} />
-      {([["ULTRA DAGE", s("ultra", 3), B(42) + 0.04], ["ULTRA NULGATH", s("ultra", 4), B(43) + 0.04], ["CHAMPION DRAKATH", K.drakath, s("masingmasing", 2) - 0.12]] as [string, number, number][]).map(([n, a, b]) => <Muncul key={n} t={t} a={a - 0.06} b={b} y={215} getar={14} dur={0.2}><Besar s={n} px={Math.min(170, 1700 / n.length)} g={HANGAT} /></Muncul>)}
-      <Muncul t={t} a={s("masingmasing", 2)} b={B(44)} y={178}><Besar s="MASING-MASING" px={104} />{t > K.limaratus - 0.05 && <Gold t={t} a={K.limaratus} v={500000} px={170} />}</Muncul>
+      {([["ULTRA DAGE", s("ultra", 3), 42, 0], ["ULTRA NULGATH", s("ultra", 4), 43, 1], ["CHAMPION DRAKATH", K.drakath, 44, 2]] as [string, number, number, number][]).map(([n, a, id, i]) => <Muncul key={n} t={t} a={a - 0.06} b={B(id)} y={170} getar={14} dur={0.2}><Besar s={n} px={Math.min(136, 1700 / n.length)} g={HANGAT} />{t > K.limaratus[i] - 0.05 && <Gold t={t} a={K.limaratus[i]} v={500000} px={180} />}</Muncul>)}
       <J t={t} a={K.semua} b={K.duabelas - 0.1} s1="SEMUANYA BERES" p1={120} y={215} getar={8} />
       <Muncul t={t} a={K.duabelas} b={s("pakai", 3) - 0.1} y={165} getar={24}><Besar s="12 JUTA+" px={210} g={EMAS} /><div style={ikut(t, s("seminggu"))}><Besar s="SEMINGGU!" px={134} g={HANGAT} /></div></Muncul>
       <Muncul t={t} a={s("pakai", 3)} b={K.enam4 - 0.08} y={235} getar={8}><Tag bg={MERAHP} px={92}>BOOST PENUH</Tag></Muncul>
@@ -160,7 +161,7 @@ export const Overlay: React.FC = () => {
       <J t={t} a={K.adk} b={K.awe - 0.06} s1="ARCH" p1={130} g1={MERAH} s2="DOOMKNIGHT" p2={138} g2={MERAH} getar={10} />
       <J t={t} a={K.awe} b={K.dra - 0.06} s1="ARMOR" p1={130} g1={EMAS} s2="OF AWE" p2={140} g2={EMAS} getar={10} />
       <J t={t} a={K.dra} b={B(52)} s1="ORIGINAL" p1={124} g1={UNGUG} s2="DRAKATH ARMOR" p2={116} g2={UNGUG} getar={10} />
-      <J t={t} a={s("cuma", 3)} b={s("jadi", 6) - 0.1} s1="CUMA BISA" p1={136} s2="SEKALI!" p2={200} g2={MERAH} a2={K.sekali} y={190} />
+      <J t={t} a={s("cuma", 3)} b={s("jadi", 7) - 0.1} s1="CUMA BISA" p1={136} s2="SEKALI!" p2={200} g2={MERAH} a2={K.sekali} y={190} />
       <J t={t} a={K.jangan} b={s("sebelum") - 0.08} s1="JANGAN" p1={180} g1={MERAH} s2="DISETOR DULU!" p2={126} a2={s("disetor")} getar={22} y={195} />
       <J t={t} a={s("sebelum")} b={B(53)} s1="BOOST LENGKAP" p1={126} g1={EMAS} s2="DULU!" p2={150} g2={EMAS} a2={K.lengkap} getar={10} />
       {/* ---------- 100 juta ---------- */}

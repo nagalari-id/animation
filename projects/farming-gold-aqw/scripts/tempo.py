@@ -8,7 +8,7 @@ AK = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".
 SANTAI = 5.7        # suku kata per detik yang masih enak didengar; kalimat yang lebih cepat diperlambat ke sini
 MAKS = 1.16         # paling banyak dipanjangkan 16%
 JEDA = {"koma": (0.22, 0.38), "titik": (0.47, 0.65), "baris": (0.64, 0.85), "bagian": (1.02, 1.20), "lain": (0.0, 0.36)}  # (paling pendek, paling panjang) detik
-SUKU = dict(quest=1, gold=1, boost=1, double=2, item=2, cape=1, of=1, awe=1, goddess=2, war=1, doom=1, wheel=1, xp=2, battleground=3, e=1, level=2, seven=2, circles=2, map=1, wrath=1, guard=1, honor=2, hall=1, member=2, lich=1, event=2, friday=2, the=1, archmage=2, charge=1, elemental=4, binding=2, vault=1, stun=1, counter=2, attack=2, second=2, errand=2, leery=2, contract=2, pet=1, crag=1, bamboozle=3, ac=2, diamond=2, nulgath=2, dark=1, makai=2, sigil=2, undead=2, legend=2, evil=2, dage=1, rune=1, supplies=3, to=1, spin=1, chance=1, voucher=2, grinding=2, ultra=2, warden=2, engineer=3, reset=2, drago=2, champion=3, speaker=2, awescention=3, trissa=2, arch=1, doomknight=2, armor=2, original=4, aqw=3, worst=1, nightmare=2, yulgars=2, darkons=2, gas=1, friday13th=5)
+SUKU = dict(quest=1, gold=1, boost=1, double=2, item=2, cape=1, of=1, awe=1, goddess=2, war=1, doom=1, wheel=1, xp=2, battleground=3, e=1, level=2, seven=2, circles=2, map=1, wrath=1, guard=1, honor=2, hall=1, member=2, lich=1, event=2, friday=2, the=1, archmage=2, charge=1, elemental=4, binding=2, vault=1, stun=1, counter=2, attack=2, second=2, errand=2, leery=2, contract=2, pet=1, crag=1, bamboozle=3, ac=2, diamond=2, nulgath=2, dark=1, makai=2, sigil=2, undead=2, legend=2, evil=2, dage=1, rune=1, supplies=3, to=1, spin=1, chance=1, voucher=2, grinding=2, ultra=2, warden=2, engineer=3, reset=2, drago=2, champion=3, speaker=2, awescension=3, head=1, legion=2, beast=1, legioner=3, trissa=2, arch=1, doomknight=2, armor=2, original=4, aqw=3, worst=1, nightmare=2, yulgars=2, darkons=2, gas=1, friday13th=5)
 SAT = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan"]
 def bilang(n):
     if n < 10: return SAT[n]
@@ -98,6 +98,11 @@ if __name__ == "__main__":
     akhir = {} # jeda setelah pulau i -> jenis
     for i in range(len(w) - 1):
         if w[i + 1]["p"] != w[i]["p"]: akhir[w[i]["p"]] = jenis[i]
+    # jeda baru tiap celah; pulau tanpa kata di antaranya (napas, tawa, kaget) ikut dihitung supaya jeda totalnya tidak jadi dua kali lipat
+    celah = {i: P[i + 1][0] - P[i][1] for i in range(len(P) - 1)}; baru = dict(celah); pw = sorted({q["p"] for q in w})
+    for i, j in zip(pw, pw[1:]):
+        lo, hi = JEDA[akhir[i]]; D = sum(P[k][1] - P[k][0] for k in range(i + 1, j)); G = sum(celah[k] for k in range(i, j)); mau = float(np.clip(G, max(min(lo, .3), lo - D), max(min(hi, .36), hi - D / 2)))
+        for k in range(i, j): baru[k] = celah[k] * mau / G
     rng = np.random.default_rng(7); peta, out, T = [], [], 0.0; tepi = .045 # sisakan ekor/awal suara asli di tepi jeda
     def tambah(y, t0, t1): # potongan [t0,t1] VO asli -> posisi sekarang
         global T
@@ -112,10 +117,11 @@ if __name__ == "__main__":
         if i + 1 < len(P): y[-n:] *= np.linspace(1, 0, n)
         tambah(y, a0, b0)
         if i + 1 < len(P):
-            g = P[i + 1][0] - b; lo, hi = JEDA[akhir.get(i, "lain")] if i in akhir else (0, 9); mau = float(np.clip(g, lo, hi)) if i in akhir else g; tot.append((akhir.get(i, "-"), g, mau))
+            g = P[i + 1][0] - b; mau = baru[i]; tot.append((akhir.get(i, "-"), g, mau))
             n = max(0, int((mau - (b0 - b) - (P[i + 1][0] - max((b + P[i + 1][0]) / 2, P[i + 1][0] - tepi))) * sr)); lama = P[i + 1][0]
             if n: z = rng.standard_normal(n) * 10 ** (-80 / 20); peta.append((b0, max(b0, P[i + 1][0] - tepi), T, T + n / sr)); out.append(z); T += n / sr
-    y = np.concatenate(out); W.write(os.path.join(V, "voice.wav"), sr, (np.clip(y, -1, 1) * 32767).astype(np.int16))
+    y = np.concatenate(out); y *= min(1.0, 10 ** (-1.5 / 20) / np.abs(y).max()) # satu gain tetap, supaya puncak hasil pelambatan tidak terpotong
+    W.write(os.path.join(V, "voice.wav"), sr, (np.clip(y, -1, 1) * 32767).astype(np.int16))
     A = np.array([p[0] for p in peta] + [peta[-1][1]]); Bt = np.array([p[2] for p in peta] + [peta[-1][3]]); ke = lambda t: float(np.interp(t, A, Bt))
     kel = [{"w": q["w"], "s": round(ke(q["s"]), 3), "e": round(ke(q["e"]), 3)} for q in w]
     for i in range(1, len(kel)): kel[i]["s"] = max(kel[i]["s"], round(kel[i - 1]["s"] + .05, 3)); kel[i - 1]["e"] = min(kel[i - 1]["e"], kel[i]["s"])
