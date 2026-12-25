@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf8"><style>
+@font-face{font-family:Chango;src:url(chango.woff2)}@font-face{font-family:Shrikhand;src:url(shrikhand.woff2)}@font-face{font-family:Bagel;src:url(bagel.woff2)}@font-face{font-family:Lilita;src:url(lilita.woff2)}
+body{margin:0;background:transparent}svg{display:block}</style><div id="r"></div><script>
+const Q=new URLSearchParams(location.search), mode=Q.get("m")||"foto", font=Q.get("f")||"Chango", INK="#1d0f22";
+const ray=(n,R,cx,cy)=>Array.from({length:n},(_,i)=>{const a=(i/n)*2*Math.PI-Math.PI/2,w=Math.PI/n*.52,p=k=>`${cx+R*Math.cos(a+k*w)},${cy+R*Math.sin(a+k*w)}`;return `<polygon points="${cx},${cy} ${p(-1)} ${p(1)}"/>`}).join("");
+// rambut runcing maskot (titik dalam satuan kepala, digambar sendiri untuk film)
+const H=[[-52,14],[-66,4],[-57,-8],[-76,-24],[-58,-34],[-70,-58],[-44,-56],[-42,-84],[-18,-66],[-2,-94],[14,-67],[40,-86],[42,-57],[68,-60],[57,-35],[76,-26],[57,-9],[66,4],[52,14],[46,-10],[38,-2],[30,-26],[21,-9],[10,-31],[-3,-10],[-17,-30],[-28,-4],[-39,-24],[-46,-2]];
+const pts=L=>L.map(p=>p.join(",")).join(" ");
+const star=(cx,cy,R,r,rot=-90)=>Array.from({length:10},(_,i)=>{const a=(rot+i*36)*Math.PI/180,q=i%2?r:R;return [cx+q*Math.cos(a),cy+q*Math.sin(a)]});
+const kepala=(x,y,s,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" stroke-linejoin="round" stroke-linecap="round">
+ <g><path d="M-62 -14 C-66 -108 66 -108 62 -14" fill="none" stroke="${INK}" stroke-width="21"/><path d="M-62 -14 C-66 -108 66 -108 62 -14" fill="none" stroke="#ff4fa0" stroke-width="12"/><path d="M-50 -66 C-34 -88 -10 -92 6 -91" fill="none" stroke="#ffb3d8" stroke-width="3.4"/></g>
+ <ellipse cx="0" cy="2" rx="51" ry="55" fill="#fbe3c8" stroke="${INK}" stroke-width="6.5"/><path d="M-48 20 C-40 52 -18 57 0 57 C24 57 44 44 49 14 C40 38 20 46 0 45 C-22 45 -40 36 -48 20Z" fill="#eec39c"/>
+ <polygon points="${pts(H)}" fill="#f4f6fc" stroke="${INK}" stroke-width="6.5"/>
+ <g stroke="#a9b2c9" stroke-width="3.2" fill="none"><path d="M-34 -54L-30 -34M-8 -66L-4 -42M22 -62L18 -40M46 -44L40 -26"/></g>
+ <g stroke="${INK}" stroke-width="6"><path d="M-6 6 Q0 2 6 6" fill="none" stroke-width="7"/><polygon points="${pts(star(-23,7,25,12.5,-96))}" fill="url(#kaca)"/><polygon points="${pts(star(23,7,25,12.5,-84))}" fill="url(#kaca)"/></g>
+ <g stroke="#fff" stroke-width="4" opacity=".95"><path d="M-31 5L-24 -3M16 6L23 -3"/></g>
+ <path d="M-15 32 Q2 48 20 29 Q17 48 1 48 Q-11 47 -15 32Z" fill="#8c1f2f" stroke="${INK}" stroke-width="5"/><path d="M-11 34 Q3 43 17 32 L15 37 Q2 45 -9 38Z" fill="#fff"/>
+ ${[-1,1].map(k=>`<g transform="translate(${k*62} 6)"><rect x="-13" y="-25" width="26" height="50" rx="12" fill="#ff4fa0" stroke="${INK}" stroke-width="6.5"/><rect x="${k>0?1:-8}" y="-15" width="7" height="30" rx="3.5" fill="#ffd23c"/></g>`).join("")}
+</g>`;
+const pedang=(x,y,s,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s}) translate(0 52)" stroke="${INK}" stroke-width="7" stroke-linejoin="round">
+ <polygon points="-12,-20 -15,-176 0,-206 15,-176 12,-20" fill="#cfe9ff"/><polygon points="0,-20 0,-206 15,-176 12,-20" fill="#7fb7ea" stroke="none"/><path d="M0 -26V-180" stroke="#4f86c4" stroke-width="3.5"/><polygon points="-12,-20 -15,-176 0,-206 15,-176 12,-20" fill="none"/>
+ <path d="M-44 -30 Q0 -12 44 -30 L40 -8 Q0 6 -40 -8Z" fill="#ffc52e"/><rect x="-8" y="0" width="16" height="46" rx="5" fill="#8c3fd1"/><circle cx="0" cy="54" r="12" fill="#ffc52e"/><circle cx="0" cy="-16" r="6" fill="#ff4fa0" stroke-width="4"/></g>`;
+// tulisan bergelombang: tiap huruf naik turun dan miring sedikit
+const lebar=(s,px,sp)=>{const m=document.createElement("canvas").getContext("2d");m.font=`${px}px ${font}`;return [...s].reduce((a,c)=>a+m.measureText(c).width+sp,-sp)};
+const huruf=(s,cx,y,px,sp,amp,g,sw,rotk=1)=>{const m=document.createElement("canvas").getContext("2d");m.font=`${px}px ${font}`;const w=[...s].map(c=>m.measureText(c).width+sp),W=w.reduce((a,b)=>a+b,0)-sp;let x=cx-W/2;const G=[...s].map((c,i)=>{const mx=x+(w[i]-sp)/2;x+=w[i];const u=(mx-cx)/(W/2);return {c,mx,dy:amp*Math.cos(i*Math.PI)+u*u*-px*.10*rotk*-1*-1,r:(i%2?3.2:-3.2)+u*-4*rotk}});
+ const L=(a,dy=0)=>G.map(k=>`<text transform="translate(${k.mx} ${y+k.dy+dy}) rotate(${k.r})" text-anchor="middle" font-family="${font}" font-size="${px}" ${a}>${k.c}</text>`).join("");
+ return L(`fill="${INK}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"`,px*.075)+L(`fill="${INK}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"`)+L(`fill="url(#${g})"`)};
+const defs=`<defs><radialGradient id="bg" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#ff7a3c"/><stop offset=".55" stop-color="#e0317f"/><stop offset="1" stop-color="#5a1fa0"/></radialGradient><radialGradient id="sin" gradientUnits="userSpaceOnUse" cx="540" cy="450" r="600"><stop offset="0" stop-color="#ffe45c"/><stop offset=".6" stop-color="#ff9a3c" stop-opacity=".85"/><stop offset="1" stop-color="#ff5fb0" stop-opacity=".35"/></radialGradient>
+ <linearGradient id="kaca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2bff"/><stop offset="1" stop-color="#19c8ff"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="#ffffff"/><stop offset="1" stop-color="#9ff0ff"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#fff6a0"/><stop offset=".55" stop-color="#ffc52e"/><stop offset="1" stop-color="#ff7a1e"/></linearGradient><clipPath id="c"><circle cx="540" cy="540" r="510"/></clipPath></defs>`;
+document.fonts.load(`100px ${font}`).then(()=>{let o;
+ const tokoh=(y,s)=>pedang(540,y+18,2.72,-57)+pedang(540,y+18,2.72,57)+kepala(540,y,s,-4);
+ const k=font==="Shrikhand"?1.12:font==="Chango"?0.86:1.05;
+ const tulis=huruf("AQW",540,724,176*k,4,5,"g1",40,.6)+huruf("FUNKY",540,892,204*k,-2,7,"g2",46,.9);
+ if(mode==="foto") o=`<svg width="1080" height="1080" viewBox="0 0 1080 1080">${defs}<rect width="1080" height="1080" fill="#5a1fa0"/><circle cx="540" cy="540" r="534" fill="${INK}"/><g clip-path="url(#c)"><rect width="1080" height="1080" fill="url(#bg)"/><g fill="url(#sin)">${ray(14,900,540,450)}</g></g><circle cx="540" cy="540" r="512" fill="none" stroke="#ffc52e" stroke-width="16"/>${tokoh(388,2.62)}${tulis}</svg>`;
+ if(mode==="bening") o=`<svg width="1080" height="1080" viewBox="0 0 1080 1080">${defs}${tokoh(388,2.62)}${tulis}</svg>`;
+ if(mode==="tulisan"){const w1=lebar("AQW",186*k,4),w2=lebar("FUNKY",186*k,0),x1=372,x2=x1+w1+62,W=Math.ceil(x2+w2+44);o=`<svg width="${W}" height="400" viewBox="0 0 ${W} 400">${defs}${huruf("AQW",x1+w1/2,262,186*k,4,5,"g1",36,0)}${huruf("FUNKY",x2+w2/2,262,186*k,0,6,"g2",36,0)}${kepala(180,216,1.85,-4)}</svg>`}
+ document.getElementById("r").innerHTML=o; document.title="siap"});
+</script>

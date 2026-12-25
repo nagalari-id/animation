@@ -1,0 +1,56 @@
+// Tempat (lukisan map asli AQW) dan letak berdiri tokoh/boss bawaan. Map baru = satu nama di Place3 + satu baris di LIGHT_OF dan PETA.
+import type { V3 } from "./gerak";
+
+/** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn, spell = kelas Craft Magic (/spellcraft), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius */
+export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang";
+export type Light = "day" | "inn" | "hall" | "space" | "lava";
+export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava" };
+
+// ---------------- letak tokoh dan boss bawaan ----------------
+export const HERO_T: V3 = [-1.05, 0, 0.2], FROG: V3 = [0.8, 0, -0.1];
+export const EZ: V3 = [1.15, 0.75, -3.4], HERO_A: V3 = [-1.4, 0, 0.7];
+export const WD: V3 = [1.1, 1.0, -3.2], HERO_W: V3 = [-0.95, 0, 1.0], HEAL_W: V3 = [-2.15, 0, 0.1];
+export const EN: V3 = [1.55, 0.35, -4.4], HERO_S: V3 = [-1.55, 0, 1.1], DRONE_D: V3 = [0.25, 2.0, -0.7], DRONE_A: V3 = [-1.35, 3.1, -3.6];
+export const TY: V3 = [0, -0.35, -7.5], ORB_L: V3 = [-3.75, 3.7, -5.6], ORB_R: V3 = [3.75, 3.7, -5.6], HERO_L: V3 = [-0.9, 0, 1.2];
+export const BOSS4: { n: string; p: V3; h: number }[] = [
+  { n: "ezrajal", p: [-1.75, 0.55, -1.6], h: 4.1 }, { n: "warden", p: [1.85, 1.05, -1.4], h: 3.5 },
+  { n: "engineer", p: [-1.9, 4.35, -4.4], h: 4.6 }, { n: "tyndarius", p: [1.95, 4.2, -4.6], h: 4.7 },
+];
+/** pulau batu yang melayang di halaman Inn: letak = tengah permukaan atasnya; "depan" = digambar sebelum tokoh, di atas lantai */
+export const PULAU: { n: string; w: number; p: V3; cermin?: boolean; depan?: boolean }[] = [
+  { n: "pulau1", w: 3.9, p: [-1.75, 0.5, -1.7] }, { n: "pulau2", w: 3.3, p: [1.85, 1.0, -1.5] }, { n: "pulau1", w: 4.4, p: [-1.9, 4.3, -4.5], cermin: true }, { n: "pulau1", w: 4.4, p: [1.95, 4.15, -4.7] },
+  { n: "pulau1", w: 5.0, p: [0, 0.42, 0.9], cermin: true, depan: true },
+];
+/** kedalaman tokoh di depan empat boss */
+export const H4Z = 0.9, H4Y = 0.42;
+export const APO: V3 = [0, 2.75, -1.2], PYRO: V3 = [0.75, 0, -1.0], HERO_V: V3 = [-0.78, 0, 0.7];
+/** regu di arena (boss di kanan): Lord Of Order, ArchPaladin, Legion Revenant, DPS */
+export const REGU: V3[] = [[-1.35, 0, -1.9], [-2.5, 0, -1.3], [-1.72, 0, 0.6], [-0.5, 0, 1.1]];
+/** regu menghadang laser Engineer, dan regu di depan Tyndarius */
+export const BARIS: V3[] = [[-1.8, 0, -0.3], [-0.64, 0, 0.7], [0.6, 0, 0.7], [1.72, 0, -0.3]], API4: V3[] = [[-1.95, 0, 0.7], [-0.68, 0, 1.5], [0.62, 0, 1.5], [1.9, 0, 0.7]];
+export const NEV: V3 = [0.95, 0, -0.5], GUL: V3 = [0, 2.75, -1.2];
+export const TEAM: V3[] = [[-1.7, 0, -0.7], [-0.6, 0, 0.3], [0.6, 0, 0.3], [1.62, 0, -0.7]];
+
+
+// ---------------- proyeksi lukisan map (dipakai sets.ts) ----------------
+/** cx = kolom lukisan di tengah panggung, yb = baris tepi belakang lantai, zb = letak layar tegak, f = piksel per satuan sudut (kecil = lukisan lebih besar) */
+export type Peta = { cx: number; yb: number; zb: number; f: number; denyut?: number; getar?: number };
+export const MATA = { y: 1.8, z: 9 };
+export const PETA: Record<Place3, Peta> = {
+  kota: { cx: 500, yb: 360, zb: -5, f: 740 },
+  jam: { cx: 640, yb: 330, zb: -5, f: 640, denyut: 0.1 },
+  papan: { cx: 555, yb: 332, zb: -4.5, f: 650, denyut: 0.1 },
+  spell: { cx: 478, yb: 322, zb: -5, f: 740 },
+  inn: { cx: 510, yb: 292, zb: -20, f: 640 },
+  ezrajal: { cx: 480, yb: 262, zb: -8, f: 505 },
+  warden: { cx: 480, yb: 262, zb: -8, f: 505 },
+  engineer: { cx: 455, yb: 338, zb: -7, f: 600 },
+  lava: { cx: 390, yb: 290, zb: -15, f: 640, denyut: 0.16, getar: 1.1 },
+  ladang: { cx: 470, yb: 304, zb: -9, f: 740, denyut: 0.2, getar: 0.8 },
+};
+export const yh = (p: Peta) => p.yb - (MATA.y * p.f) / (MATA.z - p.zb);
+/** titik lukisan (px, py) di layar tegak -> posisi dunia */
+export const titik = (n: Place3, px: number, py: number): [number, number, number] => { const p = PETA[n], D = MATA.z - p.zb; return [((px - p.cx) * D) / p.f, MATA.y - ((py - yh(p)) * D) / p.f, p.zb]; };
+export const JAM: V3 = titik("jam", 728, 70.8);
+export const RJ = (51.5 * (MATA.z - PETA.jam.zb)) / PETA.jam.f;
+

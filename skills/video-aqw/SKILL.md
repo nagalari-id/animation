@@ -1,0 +1,78 @@
+---
+name: video-aqw
+description: Pembuat video TikTok/Reels/Shorts 9:16 tentang game AdventureQuest Worlds (AQW) untuk channel AQW Funky, bergaya stickman 3D dengan gambar asli AQW (armor class, senjata, boss, map dari AQW Wiki), subtitle per kata sinkron VO, lagu + efek suara, juga thumbnail dan logo channel. Sudah berisi mesin film jadi, 8 class, boss Ultra, 10 map, alat potong gambar wiki, dan contoh lengkap "Ultra Daily". Gunakan skill ini setiap kali user ingin video, naskah, VO, thumbnail, atau gambar tentang AQW/AdventureQuest Worlds, panduan boss/Ultra/farming/class/item/enhancement/event AQW, menyebut "AQW Funky", "video kayak Ultra Daily", "video AQW lagi", Ezrajal, Warden, Tyndarius, Legion Revenant, Void Highlord, Scroll of Enrage, atau melampirkan VO/lagu untuk konten AQW, meskipun tidak menyebut nama skill ini. Komunikasi dengan user memakai Bahasa Indonesia.
+---
+
+# Video AQW (channel AQW Funky)
+
+Bukti jadi: **Ultra Daily**, 163 detik, 40 shot, disetujui user. Semua polanya ada di `template/`: film baru cukup mengganti isi cerita, bukan mesinnya. `$S` = folder skill ini.
+
+## Selera user (hasil lima kali revisi, jangan diulang dari nol)
+- **Bicara Bahasa Indonesia santai, pendek, tanpa istilah teknis.** Kerjakan langsung, lapor di akhir. Tanya hanya kalau benar-benar buntu.
+- **Gambar harus asli AQW dan akurat.** Class yang disebut tampil dengan armor class itu, senjatanya cocok, map-nya map yang benar. Cari di AQW Wiki, jangan menggambar kira-kira. Ini keluhan paling sering di awal.
+- **Rambut tiap tokoh beda**, tangan tidak terputus dari bahu, senjata benar-benar digenggam, wajah tidak tertutup senjata atau teks.
+- **Tempo santai.** VO tidak pernah dipercepat, dipotong, atau diubah nadanya. Durasi video = durasi VO, agak panjang tidak apa-apa.
+- **VO paling penting.** Musik dan efek tidak boleh menimpa suara. Satu lagu saja; kalau mau lebih tegang, tambah lapisan drum dan dentuman, bukan lagu kedua.
+- **Isi harus berguna:** cara mengalahkannya, komposisi tim, item wajib, mekanik boss. Riset dulu, sebut hanya yang ada sumbernya.
+- Kata "wipe" diganti "mati". "Ultra Daily" berarti empat boss: Ezrajal, Warden, Engineer, Tyndarius.
+- Thumbnail menampilkan boss/isi utamanya secara utuh dan jelas.
+- Nama karakter dan nama pemain di screenshot user itu pribadi: jangan masuk gambar, teks, atau nama file.
+
+## Alur kerja
+
+User bisa mulai dari mana saja. Lihat bahan yang sudah ada, lalu masuk di langkah yang sesuai.
+
+### 1. Riset dan naskah → `references/naskah-dan-tts.md`
+Hanya topik: riset (AQW Wiki dulu, lalu panduan pemain), tulis naskah, kirim **versi TTS siap tempel** untuk Google AI Studio, lalu berhenti dan tunggu VO dari user. Skill ini tidak membuat suara. Fakta Ultra Daily yang sudah diriset ada di `references/fakta-ultra.md`; cek lagi kalau sudah lama, karena game berubah.
+
+### 2. Proyek
+```bash
+python3 $S/scripts/buat_proyek.py <folder>            # film pembuka 3 adegan, untuk diganti isinya
+python3 $S/scripts/buat_proyek.py <folder> --contoh   # Ultra Daily lengkap, untuk revisi atau lanjutan
+cd <folder> && npm install
+python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow opencv-python-headless onnxruntime faster-whisper
+```
+Taruh VO di `voice/voice.wav` (ubah dulu dengan ffmpeg kalau mp3) dan naskah yang dibaca di `voice/naskah.txt`. Hanya file ini yang diganti untuk film baru:
+
+| File | Isi |
+|---|---|
+| `src/film/story.ts` | urutan shot, tempat, kamera, guncangan, fokus |
+| `src/film/adegan.ts` | siapa berdiri di mana, berbuat apa, efek apa |
+| `src/film/teks.tsx` | teks di layar (subtitle otomatis) |
+| `src/film/sampul.tsx` | thumbnail |
+| `audio/acara.py` | efek suara, peta tegang-santai |
+
+`contoh/` di dalam proyek berisi lima file itu versi Ultra Daily: buka shot yang mirip lalu tiru.
+
+### 3. Waktu kata
+`python scripts/waktu_kata.py` → `voice/words.json` + TOTAL. Baca daftar BEDA dan KATA SUNYI yang dicetaknya, betulkan dengan `--ubah "kata#n=detik"`. Semua gerak, potongan kamera, teks, dan bunyi menempel ke kata lewat `saat("kata", ke)` dan `fr("kata", ke)`, jadi salah di sini berarti salah di semua tempat. Belum ada VO: `--rencana` memberi waktu perkiraan untuk pratinjau.
+
+### 4. Gambar AQW → `references/aset-aqw.md`
+Daftar dulu class, senjata, boss, dan map yang disebut naskah, cocokkan dengan yang sudah tersedia. Yang belum ada dicari dan dipotong dengan `scripts/gambar.py`.
+
+### 5. Adegan → `references/film.md`
+Isi story, adegan, teks. Lalu cek tanpa render: `node scripts/cek_cerita.mjs` dan `npx tsc --noEmit`.
+
+### 6. Lembar cek (ulangi sampai rapi) → `references/render-qa.md`
+`node scripts/lembar.mjs cek tiap 45`, buka semua `out/cek_*.jpg`, bandingkan dengan daftar periksa. Betulkan, lalu render ulang frame yang bermasalah saja. Jangan lompat ke render penuh sebelum lembar bersih: render penuh makan puluhan menit.
+
+### 7. Suara → `references/audio.md`
+Kalau user memberi lagu: `python ukur_lagu.py <lagu>` lalu `python film_audio.py` (di folder `audio/`). Hasilnya dua campuran: biasa dan **intens**. Cek dengan `python scripts/cek_suara.py`.
+
+### 8. Render penuh, periksa, kirim → `references/render-qa.md`
+```bash
+node scripts/final.mjs tmp/final out/<Nama>.mp4                                             # jalankan di latar belakang
+node scripts/final.mjs tmp/final out/<Nama>_intens.mp4 --suara audio/out/mix_intens.wav --gabung   # versi intens, tanpa render ulang
+python scripts/cek_video.py out/<Nama>.mp4
+```
+Kirim berkas `_kirim.mp4` (lebih ringan), laporkan singkat apa yang berubah dan apa yang belum pasti. Jangan bilang "sudah kudengar": suara diperiksa dengan angka, bukan telinga.
+
+### 9. Thumbnail
+Atur `src/film/sampul.tsx`, lalu `node scripts/sampul.mjs`. Lihat `out/sampul_cek.jpg` (penuh, potongan 3:4 di profil, ukuran kecil). Judul 3–5 kata di y 268–450, isi utama utuh di tengah, tidak ada teks di pojok kiri bawah. Tawarkan thumbnail bersama video tanpa menunggu diminta.
+
+## Identitas channel
+`public/merek/`: `tulisan.webp` (memanjang, untuk pojok video atau atas thumbnail), `logo.webp` (transparan), `foto.webp` (foto profil). Maskot: stickman berambut perak jabrik, kacamata bintang, headphone pink. Warna: emas #ffc52e, pink #e0317f, ungu #5a1fa0. Logo ini gambar sendiri, tanpa gambar milik game.
+
+## Batas
+- Gambar AQW milik Artix Entertainment: dipakai untuk konten penggemar milik user, bukan untuk dijual atau diklaim. Jangan membuat konten yang mengaku resmi.
+- Lagu pilihan user biasanya berhak cipta. Pakai sesuai permintaan, sebut sekali bahwa TikTok bisa membisukannya, dan jangan menyimpannya ke repo atau skill.
