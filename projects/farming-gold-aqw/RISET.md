@@ -49,3 +49,12 @@ Angka gold per menit berasal dari daftar grup user, bukan wiki. Di narasi tidak 
 Belum pasti: GPM adalah hitungan komunitas, bukan angka resmi. Arti "Leery (Diamonds)" 240K = termasuk waktu farming diamond (tafsiran). Lich War beda jauh antara grup dan AQW Hub; naskah memakai angka grup yang lebih kecil. Video YouTube hanya terbaca judul dan cuplikannya.
 
 Friday the 13th berikutnya: 13 Agustus 2027.
+
+## Aset yang sudah disiapkan (25 Des 2026)
+Semua dari gambar AQW Wiki, dibersihkan dan diperbesar. Terdaftar di `src/film/adegan.ts` (monster) dan `src/film/tempat.ts` (map).
+- Monster dan tokoh, `public/aqw/<nama>.webp`: icydragon, icelord (Battleground E / Honor Hall), wrathguard (Seven Circles War), noxus, noxusgiant (Lich War), prismata (ArchMage), binky (Doom Vault), undeadlegend (Evil War Dage), makai, crag, swindle (Leery), trissa (Awescension), nulgath, darkon, gramiel.
+- Kartu boss Ultra mingguan 3:4, `public/aqw/kartu/`: speaker, darkon, gramiel, dage, nulgath, drakath, drago. Dibuat `scripts/kartu.py`. Dipakai sebagai kartu karena boss gelap di latar gelap tidak rapi kalau dipotong.
+- Boost dan item: goldboost, xpboost, wheel, cape_awe, gow_m, adk_m, armor_awe_m, drakath_armor, awescended_m.
+- Map, `public/aqw/peta/`: arena, circles, lichwar, archmage, vault, evilwar, museum, wheelroom.
+- Boss Ultra harian (ezrajal, warden, engineer, tyndarius) sudah ada dari template.
+- Belum ada: gambar map Honor Hall, medali, Elemental Binding, Voucher, Diamond of Nulgath.
