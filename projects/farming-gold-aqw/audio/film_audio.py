@@ -1,11 +1,13 @@
 """Campuran akhir. Jalankan dari folder audio:  python film_audio.py
-Masuk: voice/voice.wav (VO, tidak pernah diubah kecuali satu gain tetap), acara.py, dan audio/in/lagu.wav kalau user memberi lagu.
+Masuk: voice/voice.wav (VO; keras tiap kalimat disamakan dulu oleh scripts/ratakan.py), acara.py, dan audio/in/lagu.wav kalau user memberi lagu.
 Keluar: out/mix.wav (lagu + efek) dan, kalau ada lagu, out/mix_intens.wav (ditambah drum dan dentuman), stem_*.wav, laporan.json."""
 from alat_suara import *
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
+import subprocess, sys
 import acara, intens
 
-v, sr = read_wav(os.path.join(ROOT, "voice", "voice.wav")); v = v.mean(0)
+RATA = os.path.join(ROOT, "voice", "voice_rata.wav"); subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ratakan.py"), os.path.join(ROOT, "voice", "voice.wav"), RATA], check=True)  # semua kalimat disamakan kerasnya; waktunya tidak bergeser
+v, sr = read_wav(RATA); v = v.mean(0)
 if sr != SR: g = np.gcd(sr, SR); v = signal.resample_poly(v, SR // g, sr // g)
 voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]; voice = st(voice); Lv = integrated(voice); puncak_vo = 20 * np.log10(np.abs(voice).max())
 def limiter(x, ceil_db=-2.6, look=0.003, rel=0.08):

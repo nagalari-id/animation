@@ -58,7 +58,8 @@ export const Overlay: React.FC = () => {
       <Muncul t={t} a={s("doom")} b={K.roda - 0.1} y={215} getar={12}><Besar s="DOOM" px={150} g={MERAH} /><Besar s="GOLD BOOST" px={140} g={EMAS} /></Muncul>
       <Muncul t={t} a={K.roda} b={B(7)} y={165} getar={12}><Besar s="PUTAR" px={110} /><Besar s="WHEEL OF DOOM" px={122} g={MERAH} /><Pil px={46} st={{ marginTop: 10 }}><span style={{ color: "#8fe3ff" }}>/join </span>doom</Pil></Muncul>
       <Muncul t={t} a={s("xp")} b={K.dua2 - 0.1} y={225}><div style={{ display: "flex", alignItems: "center", gap: 26 }}><Besar s="XP" px={150} g={BIRU} /><div style={ikut(t, K.tukar)}><Besar s="→" px={130} /></div><div style={ikut(t, K.tukar + 0.06)}><Besar s="GOLD" px={170} g={EMAS} /></div></div></Muncul>
-      <J t={t} a={K.dua2} b={B(8)} s1="×2" p1={270} g1={EMAS} s2="LAGI!" p2={150} a2={s("lagi")} y={165} getar={26} />
+      <Muncul t={t} a={s("tukar") + 0.05} b={K.dua2 - 0.1} y={415}><Tag bg={UNGU} px={56}>MEMBER: PUTAR TIAP HARI</Tag><div style={{ marginTop: 8, ...ikut(t, s("tukar") + 0.3) }}><Tag bg={HIJAU} px={56}>GRATIS: SEMINGGU SEKALI</Tag></div></Muncul>
+      <Muncul t={t} a={K.dua2} b={B(8)} y={165} getar={26}><Besar s="×2 LAGI!" px={190} g={EMAS} /><div style={{ marginTop: 6, ...ikut(t, K.dua2 + 0.2) }}><Tag bg={UNGU} px={56}>MEMBER: ADA JUGA DI RAGNAR</Tag></div><div style={{ marginTop: 8, ...ikut(t, K.dua2 + 0.35) }}><Pil px={46}><span style={{ color: "#8fe3ff" }}>/join </span>battleon</Pil></div></Muncul>
       <Muncul t={t} a={K.gabung} b={K.lima - 0.1} y={250}><div style={{ display: "flex", gap: 16, alignItems: "center" }}>{[["×2", K.gabung], ["×1,3", s("semua")], ["×2", s("gold", 7)]].map(([x, a], i) => <React.Fragment key={i}><div style={ikut(t, (a as number) + 0.04)}><Tag bg={["#e0a020", MERAHP, "#e0a020"][i]} px={92}>{x}</Tag></div></React.Fragment>)}</div></Muncul>
       <Muncul t={t} a={K.lima} b={B(9)} y={165} getar={34}><Besar s="5× LIPAT" px={200} g={EMAS} st={0.13} /><div style={ikut(t, s("lebih"))}><Besar s="LEBIH!" px={150} g={HANGAT} /></div></Muncul>
       {/* ---------- #7 ---------- */}
@@ -126,7 +127,7 @@ export const Overlay: React.FC = () => {
       <Muncul t={t} a={s("pakai", 2)} b={K.juta67 - 0.08} y={240} getar={8}><Tag bg={MERAHP} px={92}>BOOST PENUH</Tag></Muncul>
       <Muncul t={t} a={K.juta67} b={B(34)} y={190} getar={34}><Besar s="6,7 JUTA" px={230} g={EMAS} st={0.13} /><Besar s="GOLD!" px={150} g={HANGAT} /></Muncul>
       <Muncul t={t} a={s("diamondnya")} b={K.supplies - 0.1} y={235} getar={8}><Besar s="CARI DIAMOND" px={138} g={["#ffd0d6", "#e8364a"]} /></Muncul>
-      <Muncul t={t} a={K.supplies} b={B(35)} y={175} getar={10}><Tag bg={MERAHP} px={54}>QUEST</Tag><div style={{ marginTop: 8 }}><Besar s="SUPPLIES TO SPIN" px={108} g={EMAS} /></div><div style={ikut(t, s("wheel", 2) - 0.2)}><Besar s="THE WHEEL OF" px={100} g={EMAS} /><Besar s="CHANCE" px={112} g={EMAS} /></div></Muncul>
+      <Muncul t={t} a={K.supplies} b={B(35)} y={175} getar={10}><div style={{ display: "flex", gap: 14, alignItems: "center" }}><Tag bg={MERAHP} px={54}>QUEST</Tag><Pil px={46}><span style={{ color: "#8fe3ff" }}>/join </span>tercessuinotlim</Pil></div><div style={{ marginTop: 8 }}><Besar s="SUPPLIES TO SPIN" px={108} g={EMAS} /></div><div style={ikut(t, s("wheel", 2) - 0.2)}><Besar s="THE WHEEL OF CHANCE" px={86} g={EMAS} /></div></Muncul>
       <J t={t} a={K.voucher} b={K.jualV - 0.1} s1="VOUCHER" p1={160} g1={MERAH} s2="OF NULGATH" p2={124} g2={MERAH} />
       <J t={t} a={K.jualV} b={s("satu", 7) - 0.1} s1="JUAL AJA!" p1={180} g1={EMAS} y={225} />
       <Muncul t={t} a={s("satu", 7)} b={B(36)} y={215} getar={8}><Besar s="1 BIJI" px={120} />{t > K.koinV - 0.05 && <Gold t={t} a={K.koinV} v={250000} px={180} />}</Muncul>

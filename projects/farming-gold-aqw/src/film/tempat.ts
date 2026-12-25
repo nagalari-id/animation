@@ -3,10 +3,10 @@ import type { V3 } from "./gerak";
 
 /** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn, spell = kelas Craft Magic (/spellcraft), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius,
  * udrago ... uspeaker = arena Ultra mingguan (/ultradrago, /ultradage, /ultranulgath, /championdrakath, /ultragramiel, /ultradarkon, /ultraspeaker),
- * arena = /battlegrounde, circles = /sevencircleswar, vault = /doomvault, evilwar = /evilwardage, wheelroom = Wheel of Doom (/doom), sisanya sama dengan nama map-nya */
-export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang" | "arena" | "circles" | "lichwar" | "archmage" | "vault" | "evilwar" | "museum" | "wheelroom" | "udrago" | "udage" | "unulgath" | "udrakath" | "ugramiel" | "udarkon" | "uspeaker";
+ * arena = /battlegrounde, circles = /sevencircleswar, vault = /doomvault, evilwar = /evilwardage, wheelroom = Wheel of Doom (/doom), tercess = halaman Swindle Bilk di /tercessuinotlim, sisanya sama dengan nama map-nya */
+export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang" | "arena" | "circles" | "lichwar" | "archmage" | "vault" | "evilwar" | "museum" | "wheelroom" | "tercess" | "udrago" | "udage" | "unulgath" | "udrakath" | "ugramiel" | "udarkon" | "uspeaker";
 export type Light = "day" | "inn" | "hall" | "space" | "lava";
-export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava", arena: "hall", circles: "space", lichwar: "hall", archmage: "day", vault: "hall", evilwar: "hall", museum: "inn", wheelroom: "hall", udrago: "hall", udage: "hall", unulgath: "hall", udrakath: "space", ugramiel: "day", udarkon: "day", uspeaker: "space" };
+export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava", arena: "hall", circles: "space", lichwar: "hall", archmage: "day", vault: "hall", evilwar: "hall", museum: "inn", wheelroom: "hall", tercess: "hall", udrago: "hall", udage: "hall", unulgath: "hall", udrakath: "space", ugramiel: "day", udarkon: "day", uspeaker: "space" };
 
 // ---------------- letak tokoh dan boss bawaan ----------------
 export const HERO_T: V3 = [-1.05, 0, 0.2], FROG: V3 = [0.8, 0, -0.1];
@@ -57,6 +57,7 @@ export const PETA: Record<Place3, Peta> = {
   evilwar: { cx: 420, yb: 300, zb: -9, f: 660 },
   museum: { cx: 482, yb: 312, zb: -7, f: 620 },
   wheelroom: { cx: 485, yb: 300, zb: -7, f: 620 },
+  tercess: { cx: 690, yb: 300, zb: -7, f: 620 },
   udrago: { cx: 480, yb: 345, zb: -6, f: 640 },
   udage: { cx: 485, yb: 236, zb: -8, f: 680, terang: 1.45 },
   unulgath: { cx: 612, yb: 352, zb: -6, f: 700 },

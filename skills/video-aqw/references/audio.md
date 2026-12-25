@@ -10,7 +10,8 @@ Semua di folder `audio/`. `acara.py` = isi film ini; sisanya mesin umum.
 4. `python scripts/cek_suara.py` dari folder proyek.
 
 ## Angka yang disetujui user
-- VO satu gain tetap, akhir −14,5 LUFS, puncak ≤ −1,5 dBTP.
+- VO: keras tiap kalimat DISAMAKAN dulu (`scripts/ratakan.py`, otomatis dipanggil film_audio.py), lalu satu gain ke −14,5 LUFS, puncak ≤ −1,5 dBTP. Satu gain tetap saja tidak cukup: VO dari Gemini TTS beda antar kalimat sampai 11 dB dan akhir kalimat sering jatuh, dan user langsung mendengarnya ("kadang kecil kadang besar").
+- Cek dengan `python scripts/cek_rata.py voice/voice_rata.wav`: sebaran kalimat ≤ 0,5 dB, kalimat terjauh ≤ 1,5 dB, sebaran kata sekitar 1 dB. Jangan lebih rata dari itu, supaya tekanan kata tetap hidup.
 - Selama VO bicara, lagu ±21 LU dan efek ±23 LU di bawahnya. Pita 250 Hz–5 kHz diturunkan 10–12 dB, bas dan desis lebih sedikit, jadi tenaganya masih terasa.
 - Kata yang selisihnya di bawah 10 dB pada 1–4 kHz: paling banyak ±3%. Kata dengan nilai jauh di bawah nol biasanya salah waktu di `words.json`, periksa itu dulu.
 

@@ -41,8 +41,8 @@ const D: [number, Place3][] = [
   [a_("tukar", 2), "evilwar"],       // 32 resep kontrak
   [a_("terus", 2), "evilwar"],       // 33 Undead Legend
   [a_("satu", 6), "evilwar"],        // 34 1 kontrak -> 13 -> boost
-  [a_("diamondnya"), "wheelroom"],   // 35 Supplies to Spin the Wheel of Chance
-  [a_("kalau", 3), "wheelroom"],     // 36 Voucher of Nulgath
+  [a_("diamondnya"), "tercess"],     // 35 Supplies to Spin the Wheel of Chance
+  [a_("kalau", 3), "tercess"],       // 36 Voucher of Nulgath
   [a_("nggak"), "inn"],              // 37 nggak suka grinding? Ultra
   [a_("yang", 3), "inn"],            // 38 empat Ultra harian
   [a_("masingmasing"), "inn"],       // 39 sejuta tiap hari

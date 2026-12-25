@@ -122,7 +122,7 @@ for i in range(13): sfx("kertas", fades(hp(R().standard_normal(ns(0.07)), 2200) 
 boom(K["tumpuk13"], 0.6); sfx("raung", raung(1.0, 48), A[33] + 0.05, 0.3, 1.0); larik(K["h1"], 0.9); boom(K["h1"][-1], 0.8); kilau(K["rune"], (76, 83, 88, 91), 0.05, 0.7); swing(K["setor1"], 1.0, 0.3); cring(K["setor1"] + 0.3, 0.8)
 kaya(K["satu"], 0.6, 14)
 for i in range(12): sfx("kertas", kayu(0.08), K["tigabelas"] + i / 16, -0.3, 0.45)
-kaya(K["juta13"], 0.9, 28); kaya(K["juta67"], 1.3, 56); klik(K["supplies"], 2.2, 30, 0.45); kilau(s("chance"), (91, 96, 91), 0.07, 0.5, -0.3); koin(s("spin") + 0.2, 12, 0.25); kertas(K["voucher"], 1.1); boom(K["voucher"], 0.7); kilau(K["voucher"] + 0.03, (79, 84, 88), 0.06, 0.6); swing(K["jualV"] + 0.15, 0.9, 0.3); kaya(K["koinV"], 0.95, 30)
+kaya(K["juta13"], 0.9, 28); kaya(K["juta67"], 1.3, 56); klik(K["supplies"], 2.5, 24, 0.5); kilau(s("chance"), (91, 96, 91), 0.07, 0.5, -0.3); koin(s("spin") + 0.2, 12, 0.25); kertas(K["voucher"], 1.1); boom(K["voucher"], 0.7); kilau(K["voucher"] + 0.03, (79, 84, 88), 0.06, 0.6); swing(K["jualV"] + 0.15, 0.9, 0.3); kaya(K["koinV"], 0.95, 30)
 # ultra
 sfx("suara", X.oof(R()), s("grinding"), 0.0, 0.5)
 for i, f in enumerate((96, 48, 330, 42)): jeb(K["ultra"] + 0.08 * i, 0.55, (-0.5, 0.5, -0.4, 0.4)[i]); (sfx("pelindung", dengung(0.9, f), K["harian"][i], (-0.5, 0.5, -0.4, 0.4)[i], 0.6) if f > 200 else sfx("raung", raung(0.8, f), K["harian"][i], (-0.5, 0.5, -0.4, 0.4)[i], 1.0)); sfx("whoosh", X.whoosh(0.4, R(), peak=0.6, tail=0.1), K["harian"][i] - 0.22, 0.0, 0.6); cring(K["koinH"] + 0.16 * i, 0.5, 84 + 2 * i, (-0.5, 0.5, -0.4, 0.4)[i])

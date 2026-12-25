@@ -36,6 +36,12 @@ Angka gold per menit berasal dari daftar grup user, bukan wiki. Di narasi tidak 
 ## Cek ulang per tempat (AQW Wiki, 25 Des 2026)
 - Double Gold: 44 kali tercatat di Releases 2026, jadi hampir tiap minggu. Yang terakhir sampai Jumat 25 Des 2026.
 - Doom GOLD Boost: Wheel of Doom memberi Daily XP Boost, lalu ditukar 1:1 di Doom Merge (/doom). Member bisa dapat dua sehari: roda + Ragnar di /battleon (AQWG).
+- Sumber gold boost harian (halaman item di AQW Wiki, dicek ulang 25 Des 2026):
+  1. Wheel of Doom (/doom): tiap putar dapat Daily XP Boost! (1 hr), tukar 1:1 jadi Doom GOLD Boost! (1 hr) di Doom Merge (tombol di /doom atau NPC Swaggy). Member putar gratis tiap hari (level 8), pemain gratis seminggu sekali (level 5, pakai 3 Gear of Doom).
+  2. Quest 'Free Daily Boost' dari Ragnar di /battleon, sekali sehari, khusus member: pilih GOLD Boost! (60 Min).
+  3. Login 5 hari berturut-turut: 4 Daily Login Gold Boost! (20 min), untuk semua pemain. Sumber lain: hadiah Twig di /battleodium.
+  Semua ×2 dan tidak habis saat logout. Di video: 1 dan 2 ditulis sebagai teks layar di adegan Wheel of Doom.
+- Wheel of Chance (roda kayu) = layar Swindle Bilk di /tercessuinotlim, BEDA dengan Wheel of Doom.
 - Item gold: Cape of Awe 25% (gratis, toko Armor of Awe di /museum), ArchFiend DoomLord 25%, Head of the Legion Beast 30% (dipakai di video, permintaan user; juga XP, rep, dan class point), Goddess of War 30% (Ultra Speaker Merge, tidak disebut lagi). Armor Awescended baru bisa diambil SETELAH quest Awe-scention, jadi tidak bisa dipakai untuk menyetornya.
 - Head of the Legion Beast (helm): Seven Circles War Merge, NPC Virgil di /sevencircleswar. Penance x30, Indulgence x30 (quest Circles of Fate di /sevencircles), Legion Token x15.000, Beast Soul x15 (drop The Beast), Helms of the Seven Circles x1 (gabungan 6 helm, masing-masing 1.500 Legion Token). Total sekitar 24.000 Legion Token. Harus masuk Undead Legion dulu: armor Undead Warrior 1.200 AC. Bonusnya sama 30%, jadi semua hitungan total di naskah tetap.
 - Leery: Diamond Exchange hanya untuk pemilik pet Crag & Bamboozle (5.000 AC, dulu Legend only) dan harus tamat Dragonslayer Reward (/lair). Satu kontrak butuh satu Undead Legend Rune. 3000K hanya kalau kontrak sudah siap (Crag); 240K kalau termasuk mencari diamond.
