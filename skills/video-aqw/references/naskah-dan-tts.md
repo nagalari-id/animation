@@ -15,7 +15,7 @@
 | Hadiah | kenapa layak dikerjakan | 10–20 detik |
 | Penutup | satu pertanyaan ke penonton | 3–6 detik |
 
-Kalimat pendek, bahasa lisan ("nggak", "kamu", "bareng"), satu gagasan per kalimat. Tempo VO yang disetujui sekitar 2,3 kata per detik: 150 kata ≈ 65 detik. Istilah game tetap dalam bahasa aslinya (taunt, heal, drone).
+Kalimat pendek, bahasa lisan ("nggak", "kamu", "bareng"), satu gagasan per kalimat. Tempo VO yang disetujui sekitar 2,3 kata per detik: 150 kata ≈ 65 detik. Istilah game tetap dalam bahasa aslinya (taunt, heal, drone). Sebutan pemain ikut kebiasaan user: "member" (bukan Legend), "jadi legioner" (bukan masuk Undead Legion), "mati" (bukan wipe).
 
 ## Versi TTS (user memakai Gemini 3.8 Flash TTS di Google AI Studio)
 Beri user **dua kotak terpisah** siap salin:
