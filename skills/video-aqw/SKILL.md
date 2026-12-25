@@ -11,7 +11,8 @@ Bukti jadi: **Ultra Daily**, 163 detik, 40 shot, disetujui user. Semua polanya a
 - **Bicara Bahasa Indonesia santai, pendek, tanpa istilah teknis.** Kerjakan langsung, lapor di akhir. Tanya hanya kalau benar-benar buntu.
 - **Gambar harus asli AQW dan akurat.** Class yang disebut tampil dengan armor class itu, senjatanya cocok, map-nya map yang benar. Cari di AQW Wiki, jangan menggambar kira-kira. Ini keluhan paling sering di awal.
 - **Rambut tiap tokoh beda**, tangan tidak terputus dari bahu, senjata benar-benar digenggam, wajah tidak tertutup senjata atau teks.
-- **Tempo santai.** VO tidak pernah dipercepat, dipotong, atau diubah nadanya. Durasi video = durasi VO, agak panjang tidak apa-apa.
+- **Tempo ikut VO apa adanya.** Jangan jalankan `scripts/tempo.py` (menambah jeda dan memperlambat) kecuali user memintanya: di Farming Gold user protes hasilnya terlalu lambat. Gambar yang menyesuaikan suara, bukan sebaliknya.
+- **Naskah santai dibaca.** VO tidak pernah dipercepat, dipotong, atau diubah nadanya. Durasi video = durasi VO, agak panjang tidak apa-apa.
 - **VO paling penting.** Musik dan efek tidak boleh menimpa suara. Satu lagu saja; kalau mau lebih tegang, tambah lapisan drum dan dentuman, bukan lagu kedua.
 - **Isi harus berguna:** cara mengalahkannya, komposisi tim, item wajib, mekanik boss. Riset dulu, sebut hanya yang ada sumbernya.
 - Kata "wipe" diganti "mati". "Ultra Daily" berarti empat boss: Ezrajal, Warden, Engineer, Tyndarius.

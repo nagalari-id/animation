@@ -19,7 +19,7 @@ Kalimat pendek, bahasa lisan ("nggak", "kamu", "bareng"), satu gagasan per kalim
 
 ## Versi TTS (user memakai Gemini 3.8 Flash TTS di Google AI Studio)
 Beri user **dua kotak terpisah** siap salin:
-1. **Style instructions:** `excited and energetic, like a hyped gaming YouTuber, at an unhurried, clear pace`
+1. **Style instructions:** `excited and energetic, like a hyped gaming YouTuber, at a lively, natural pace. Keep the volume steady from start to finish and end every sentence at full strength.`
 2. **Teks:** naskah saja.
 
 Model ini membaca semua yang ada di kotak teks. Yang tidak dibaca hanya tag jeda dan bunyi seperti `<short pause>` dan `<long pause>`. Karena itu:
@@ -27,7 +27,7 @@ Model ini membaca semua yang ada di kotak teks. Yang tidak dibaca hanya tag jeda
 - jangan tulis emosi atau arahan di kotak teks (`<excited>`, `(semangat)`, `[teriak]` ikut dibaca atau diabaikan tidak menentu); taruh di style;
 - angka dieja ("tiga puluh persen"), singkatan dipisah ("A-Q-W"), garis miring dieja ("join spellcraft");
 - nama sulit boleh ditulis menurut bunyinya di versi TTS, sementara `naskah.txt` tetap ejaan aslinya;
-- `<short pause>` di koma penting, `<long pause>` di antar bagian. Itu yang membuat temponya santai.
+- `<short pause>` di antar bagian saja. `<long pause>` di tiap bagian ditambah `tempo.py` pernah membuat user protes suaranya terlalu lambat.
 
 Simpan dua berkas: `voice/naskah.txt` (ejaan untuk subtitle, kata per kata sama dengan yang dibaca) dan `voice/naskah_tts.txt`. Contoh nyata: `contoh/`.
 
