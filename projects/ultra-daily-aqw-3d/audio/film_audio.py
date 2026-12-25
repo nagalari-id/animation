@@ -252,11 +252,26 @@ if os.path.exists(LAGU):
     m_ = np.asarray(momentary(music)); w_ = 150; m_ = np.convolve(np.pad(np.maximum(m_, -70), w_, mode="edge"), np.ones(2 * w_ + 1) / (2 * w_ + 1), mode="valid")
     g_ = np.clip(np.median(m_) - 1.5 - m_, 0, 6); music *= dbg(np.interp(np.arange(N) / SR, np.arange(len(g_)) * 0.01, g_))[None, :]
     fo_ = ns(2.2); music[:, -fo_:] *= np.cos(np.linspace(0, np.pi / 2, fo_)) ** 1.2
-duck = uniform_filter1d(duck, ns(0.3))
-music *= dbg(Lv - 14.5 - integrated(music)); music *= dbg(-3.0 * duck)[None, :]
-bus = sum(S.values()); bus = bus + 0.12 * convolve_st(bus.mean(0), make_ir(0.9, 9, pre=0.01, hf=1.2))[:, :N]; bus = hp(bus, 30, 2); bus *= dbg(Lv - 18.0 - integrated(bus)); bus = limiter(bus, 20 * np.log10(np.abs(voice).max()) - 9.0)  # dentuman tidak boleh menyaingi suara
-AKHIR = dbg(-14.5 - Lv); voice, music, bus = voice * AKHIR, music * AKHIR, bus * AKHIR  # satu gain tetap untuk seluruh film, VO tetap satu nada
-mix = limiter(voice + music + bus); fi, fo = ns(0.01), ns(0.12); mix[:, :fi] *= np.linspace(0, 1, fi); mix[:, -fo:] *= np.linspace(1, 0, fo)
-for n, x in (("mix", mix), ("stem_voice", voice), ("stem_music", music), ("stem_sfx", bus)): write_wav(os.path.join(OUT, n + ".wav"), x)
-rep = {"voice_LUFS": round(integrated(voice), 2), "music_LUFS": round(integrated(music), 2), "sfx_LUFS": round(integrated(bus), 2), "mix_LUFS": round(integrated(mix), 2), "mix_dBTP": round(float(true_peak(mix)), 2), "detik": N / SR}
+# Versi 5: musik dan SFX dibagi 3 pita. Selama VO bicara, pita tempat suara manusia (250 Hz - 5 kHz) dikosongkan jauh lebih dalam daripada bas dan desis,
+# jadi suaranya tidak ketimpa tetapi tenaga musiknya tetap terasa. Jeda antar kata di bawah 0,35 detik dianggap masih bicara (musik tidak naik-turun gelisah).
+import sys
+import intens
+WD = json.load(open(os.path.join(ROOT, "voice", "words.json"), encoding="utf-8")); duck = np.zeros(N); akhir = -9.0
+for w in WD:
+    a_ = max(0, w["s"] - 0.10); a_ = akhir if a_ - akhir < 0.35 else a_; akhir = min(DUR, w["e"] + 0.12); duck[ns(max(0, a_)):ns(akhir)] = 1
+duck = uniform_filter1d(duck, ns(0.16))
+def sela(x, bas, tengah, atas):
+    """turunkan (dB) per pita selama VO bicara"""
+    lo = signal.sosfiltfilt(signal.butter(2, 250, "lowpass", fs=SR, output="sos"), x); hi = signal.sosfiltfilt(signal.butter(2, 5000, "highpass", fs=SR, output="sos"), x); mid = x - lo - hi
+    return lo * dbg(bas * duck)[None, :] + mid * dbg(tengah * duck)[None, :] + hi * dbg(atas * duck)[None, :]
+bus = sum(S.values()); bus = bus + 0.12 * convolve_st(bus.mean(0), make_ir(0.9, 9, pre=0.01, hf=1.2))[:, :N]; bus = hp(bus, 30, 2); bus *= dbg(Lv - 18.0 - integrated(bus)); bus = limiter(bus, 20 * np.log10(np.abs(voice).max()) - 10.0)
+bus = sela(bus, -2.0, -12.0, -8.0); music *= dbg(Lv - 15.5 - integrated(music)); AKHIR = dbg(-14.5 - Lv)  # satu gain tetap untuk seluruh film, VO tetap satu nada
+perang = intens.lapisan(N, music); perang *= dbg(Lv - 16.5 - integrated(perang)); perang = limiter(perang, 20 * np.log10(np.abs(voice).max()) - 9.0); fo_ = ns(0.5); perang[:, -fo_:] *= np.linspace(1, 0, fo_)
+fi, fo = ns(0.01), ns(0.12); rep = {}
+for nama, lagu_, lapis in (("mix", music, None), ("mix_intens", music * intens.tahan(N)[None, :], sela(perang, -1.5, -8.0, -3.0))):
+    m1 = sela(lagu_, -3.5, -10.0, -6.0); x_ = [voice * AKHIR, m1 * AKHIR, bus * AKHIR] + ([lapis * AKHIR] if lapis is not None else [])
+    mix = limiter(sum(x_)); mix[:, :fi] *= np.linspace(0, 1, fi); mix[:, -fo:] *= np.linspace(1, 0, fo); write_wav(os.path.join(OUT, nama + ".wav"), mix)
+    rep[nama] = {"musik_LUFS": round(float(integrated(x_[1])), 2), "mix_LUFS": round(float(integrated(mix)), 2), "mix_dBTP": round(float(true_peak(mix)), 2)}
+    for n, x in zip(("stem_voice", "stem_music", "stem_sfx", "stem_intens"), x_): write_wav(os.path.join(OUT, n + ("_i" if nama != "mix" and n == "stem_music" else "") + ".wav"), x)
+rep["lain"] = {"voice": round(float(integrated(voice * AKHIR)), 2), "sfx": round(float(integrated(bus * AKHIR)), 2), "intens": round(float(integrated(sela(perang, -1.5, -8.0, -3.0) * AKHIR)), 2)}
 json.dump(rep, open(os.path.join(OUT, "laporan.json"), "w"), indent=1); print(rep)

@@ -68,3 +68,8 @@
 - **Suara**: lagu pilihan user di `audio/in/lagu.wav` (tidak ikut repo, lagu berhak cipta) menggantikan musik sintesis; tanpa file itu skrip kembali ke musik sintesis. Musik ~17 LU dan SFX ~18 LU di bawah VO (v3: ~10,6 dan ~13). Bagian lagu yang sepi diangkat halus, paling banyak 6 dB. VO tidak diubah.
 - Render: `scripts/final.sh tmp/final4b tmp/bundle_v4 3`.
 - Hasil akhir v4: `out/UltraDaily_AQW_3D_v4.mp4` (4889 frame, 1080x1920), -14,6 LUFS, puncak -1,6 dBTP, 0 frame hitam/beku/berkedip. Potongan p00090 dan p04230 dirender ulang dengan `tmp/bundle_v4c`.
+
+## Versi 5: suara VO tidak ketimpa + pilihan musik intens (audio saja, gambar = v4)
+- Diukur per kata (`scripts/cek_kata.py`): di v4 sekitar 1 dari 7 kata bertabrakan dengan musik di 1-4 kHz. Sekarang musik dan SFX dibagi 3 pita; selama VO bicara pita 250 Hz - 5 kHz turun 10-12 dB. Kata < 10 dB tinggal 9 dari 370 (3 di antaranya cuma salah waktu di words.json).
+- `audio/intens.py`: drum perang, ketukan cepat, bas pendek, nada naik, dentuman. Dikunci ke lagu user (190 BPM, C# minor, pola 3-3-3-3-2-2). `ALUR` = ramai-sepinya tiap bagian, `PUNCAK`/`NAIK`/`JEDA` = momen besar.
+- `film_audio.py` menulis dua mix: `mix.wav` (lagu saja) dan `mix_intens.wav` (lagu + lapisan intens). Keluaran: `out/UltraDaily_AQW_3D_v5.mp4` dan `out/UltraDaily_AQW_3D_v5_intens.mp4`.
