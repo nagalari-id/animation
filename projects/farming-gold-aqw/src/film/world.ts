@@ -67,6 +67,7 @@ export class World {
       const k2 = p.scale ?? 1; if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(p.x, p.y + 1.1 * k2, p.z), 2.2))) continue;
       const a = (this.actors[ai] ??= new Actor(this.root)); ai++; const [w, h, k] = p.size ?? [300, 500, 0.5]; a.r = this.pool.req(p.key, w, h, k, p.draw); a.mesh.visible = true; a.mesh.position.set(p.x, p.y, p.z);
       a.mesh.rotation.set(0, p.yaw ?? Math.atan2(cam.position.x - p.x, cam.position.z - p.z), p.roll ?? 0); a.mesh.scale.set(p.mirror ? -k2 : k2, k2, k2); a.mesh.castShadow = false; used.push(a);
+      const tr = s.place === "inn"; if (a.mat.transparent !== tr) { a.mat.transparent = tr; a.mat.needsUpdate = true; } // pulau depan digambar tanpa uji kedalaman: tokoh harus menyusul sesudahnya supaya kakinya tidak tertutup
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = false;
     let fi = 0; const fused: Fx[] = [];
