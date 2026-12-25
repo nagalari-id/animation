@@ -47,3 +47,9 @@ Pilih tangkapan layar ruangannya (959×494) di halaman tempat itu, bukan gambar 
 {"src":[{"gambar":"map1","buang":[[0,0,190,84],[[x,y],[x,y],[x,y]]]}, {"gambar":"map2","buang":[...]}], "cermin":[[560,262,959,494]], "sumbu":969}
 ```
 `buang` = kotak atau poligon berisi tokoh, HUD, nama pemain (koordinat 959×494). Tangkapan kedua menambal lubang di tangkapan pertama; `cermin` mengambil sisi seberang untuk ruangan simetris; sisanya ditebak model. Periksa `out/potong_<nama>.jpg`: tidak boleh ada nama pemain atau bayangan tokoh. Lalu tambahkan nama di `Place3`, `LIGHT_OF`, dan `PETA` (`tempat.ts`): `cx` kolom tengah, `yb` baris tepi belakang lantai, `zb` jarak dinding, `f` skala; mulai dari map yang bentuknya mirip.
+
+**Boss di arenanya sendiri** (dipakai di video farming gold untuk 7 Ultra mingguan): user mau tiap Ultra tampil di arenanya, bukan di kartu.
+- Boss berdiri: `const { p, m } = lantai(tempat, px, py)` memberi titik lantai 3D dan meter per piksel map; tinggi boss = piksel map x `m`, jadi ukurannya sama dengan di game.
+- Boss duduk di singgasana: `titik(tempat, px, py)` menempelkannya tepat di singgasana lukisan.
+- Map gelap: tambah `terang: 1.45` di `PETA`; boss gelap: `tint: [2.3, 2.4, 2.6]`. Kaki boss harus di atas garis subtitle (turunkan `look` kamera).
+

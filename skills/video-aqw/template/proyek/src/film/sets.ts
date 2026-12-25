@@ -17,12 +17,12 @@ const noink = <T extends THREE.Object3D>(m: T) => { m.traverse((c) => c.layers.s
 // ---------------- proyeksi lukisan ----------------
 const lukisan = (n: Place3): { g: THREE.Group; tick: (t: number) => void } => {
   const p = PETA[n], tx = IMG[`peta/${n}`]; tx.wrapS = tx.wrapT = THREE.MirroredRepeatWrapping; tx.anisotropy = 8;
-  const mat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, fog: false, uniforms: { map: { value: tx }, uP: { value: new THREE.Vector4(p.cx, yh(p), p.f, MATA.y) }, uT: { value: 0 }, uDenyut: { value: p.denyut ?? 0 }, uGetar: { value: p.getar ?? 0 } },
+  const mat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, fog: false, uniforms: { map: { value: tx }, uP: { value: new THREE.Vector4(p.cx, yh(p), p.f, MATA.y) }, uT: { value: 0 }, uDenyut: { value: p.denyut ?? 0 }, uGetar: { value: p.getar ?? 0 }, uTerang: { value: 1 / (p.terang ?? 1) } },
     vertexShader: "varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
-    fragmentShader: `uniform sampler2D map; uniform vec4 uP; uniform float uT, uDenyut, uGetar; varying vec3 vW; ${UNTONE}
+    fragmentShader: `uniform sampler2D map; uniform vec4 uP; uniform float uT, uDenyut, uGetar, uTerang; varying vec3 vW; ${UNTONE}
       void main(){ float D = max(${MATA.z.toFixed(1)} - vW.z, 0.4); vec2 p = vec2(uP.x + uP.z * vW.x / D, uP.y + uP.z * (uP.w - vW.y) / D);
         p.x += uGetar * sin(p.y * 0.13 - uT * 4.0) * sin(p.y * 0.031 + uT * 1.7);
-        vec3 c = texture2D(map, vec2(p.x / 959.0, 1.0 - (p.y + 60.0) / 644.0)).rgb;
+        vec3 c = texture2D(map, vec2(p.x / 959.0, 1.0 - (p.y + 60.0) / 644.0)).rgb; if (uTerang < 0.999) c = pow(c, vec3(uTerang));
         float m = smoothstep(0.35, 0.9, c.r) * smoothstep(0.15, 0.55, c.r - c.b);
         c *= 1.0 + uDenyut * m * (sin(uT * 2.3 + p.x * 0.021 + p.y * 0.034) + 0.6 * sin(uT * 5.1 + p.x * 0.05));
         c *= 1.0 - 0.7 * smoothstep(20.0, 260.0, -60.0 - p.y);

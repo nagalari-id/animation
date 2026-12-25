@@ -34,7 +34,7 @@ export const TEAM: V3[] = [[-1.7, 0, -0.7], [-0.6, 0, 0.3], [0.6, 0, 0.3], [1.62
 
 // ---------------- proyeksi lukisan map (dipakai sets.ts) ----------------
 /** cx = kolom lukisan di tengah panggung, yb = baris tepi belakang lantai, zb = letak layar tegak, f = piksel per satuan sudut (kecil = lukisan lebih besar) */
-export type Peta = { cx: number; yb: number; zb: number; f: number; denyut?: number; getar?: number };
+export type Peta = { cx: number; yb: number; zb: number; f: number; denyut?: number; getar?: number; /** >1 = lukisan yang gelap diangkat sedikit supaya terbaca di HP */ terang?: number };
 export const MATA = { y: 1.8, z: 9 };
 export const PETA: Record<Place3, Peta> = {
   kota: { cx: 500, yb: 360, zb: -5, f: 740 },
@@ -51,6 +51,8 @@ export const PETA: Record<Place3, Peta> = {
 export const yh = (p: Peta) => p.yb - (MATA.y * p.f) / (MATA.z - p.zb);
 /** titik lukisan (px, py) di layar tegak -> posisi dunia */
 export const titik = (n: Place3, px: number, py: number): [number, number, number] => { const p = PETA[n], D = MATA.z - p.zb; return [((px - p.cx) * D) / p.f, MATA.y - ((py - yh(p)) * D) / p.f, p.zb]; };
+/** titik lantai lukisan (px, py) -> tempat berdiri di lantai 3D, plus meter per piksel lukisan di situ (untuk menyamakan ukuran boss dengan arenanya) */
+export const lantai = (n: Place3, px: number, py: number): { p: [number, number, number]; m: number } => { const p = PETA[n], D = (MATA.y * p.f) / (py - yh(p)); return { p: [((px - p.cx) * D) / p.f, 0, MATA.z - D], m: D / p.f }; };
 export const JAM: V3 = titik("jam", 728, 70.8);
 export const RJ = (51.5 * (MATA.z - PETA.jam.zb)) / PETA.jam.f;
 
