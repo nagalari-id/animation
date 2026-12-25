@@ -1,11 +1,12 @@
 # Suara film "Ultra Daily" AQW: musik orisinal per bagian + efek suara sintesis + VO asli (gain tidak diubah).
 # Semua waktu mengikuti src/videos/aqw/story.ts dan cast.ts. Sumber bunyi: dsp.py / instruments.py / sfx_gen.py.
-# Mix: musik ~8 LU di bawah VO dan turun 3 dB saat bicara, SFX ~13 LU di bawah VO, limiter -1.2 dBTP.
+# Versi 4: kalau audio/in/lagu.wav ada (lagu pilihan user, tidak ikut repo), lagu itu menggantikan musik sintesis.
+# Mix: musik ~17 LU di bawah VO (sudah termasuk turun 3 dB saat bicara), SFX ~19 LU di bawah VO, limiter -2 dB.
 import json, os
 import numpy as np
 from scipy import signal
-from scipy.ndimage import maximum_filter1d
-from dsp import SR, ns, rng, pan, place, fades, dbg, make_ir, convolve_st, integrated, true_peak, lp, hp, bp, st, read_wav, write_wav
+from scipy.ndimage import maximum_filter1d, uniform_filter1d
+from dsp import SR, ns, rng, pan, place, fades, dbg, make_ir, convolve_st, integrated, momentary, true_peak, lp, hp, bp, st, read_wav, write_wav
 import instruments as I
 import sfx_gen as X
 
@@ -81,6 +82,7 @@ bagian(0.0, 3.2, ["C", "F"], drum=0.8, arp=0.45, chord="", crash=0)             
 mus("pad", I.pad([F(57), F(60), F(63)], 1.4, 0.3, R(), att=0.1, rel=0.3), 3.3)                      # "segitu-segitu aja": datar
 for k, m in enumerate([64, 62, 60]): mus("mel", I.pluck(F(m - 12), 0.7, R(), dur=0.6, bright=0.3), 3.5 + k * 0.3)
 bagian(4.62, 8.6, ["Am", "F"], drum=0.0, arp=0.4, bas=0.7, chord="pad", crash=0.3); gulung(7.2, 8.62)
+if os.path.exists(os.path.join(HERE, "in", "lagu.wav")): bagian = gulung = pukul = mus = lambda *a, **k: None  # musik sintesis tidak dipakai, hemat waktu
 pukul(8.7, "C", 1.3); bagian(8.7, 14.25, ["C", "G", "Am"], drum=0.9, arp=0.5, chord="pad", mel=TEMA, melv=0.34, crash=0)
 bagian(14.3, 17.38, ["Am", "G"], drum=0.4, arp=0.5, bas=0.6, chord="pad", arpk="glock", crash=0.2); gulung(16.5, 17.4, 0.6)
 pukul(17.46, "F", 1.1); bagian(17.46, 19.1, ["F"], drum=0.9, arp=0.5, chord="pad", crash=0)
@@ -232,17 +234,27 @@ def limiter(x, ceil_db=-2.0, look=0.003, rel=0.08):
     return x * out
 duck = np.zeros(N)
 for w in json.load(open(os.path.join(ROOT, "voice", "words.json"), encoding="utf-8")): duck[ns(max(0, w["s"] - 0.08)):ns(min(DUR, w["e"] + 0.15))] = 1
-k = ns(0.12); duck = np.convolve(duck, np.ones(k) / k, mode="same")
+duck = uniform_filter1d(duck, ns(0.12))
 BAL = {"bas": 0.9, "perc": 0.8, "arp": 0.75, "pad": 0.8, "brass": 0.8, "mel": 0.9}
-music = sum(BAL[n] * x for n, x in T.items()); music = music + 0.18 * convolve_st(music.mean(0), make_ir(1.3, 5, pre=0.016, hf=1.4))[:, :N]
+music = sum((BAL[n] * x for n, x in T.items()), np.zeros((2, N))); music = music + 0.18 * convolve_st(music.mean(0), make_ir(1.3, 5, pre=0.016, hf=1.4))[:, :N]
 music = hp(music, 35, 2)
 # ratakan kenyaringan antar bagian (bagian tenang sengaja sedikit lebih pelan), pindah gain halus 60 ms
 SEC = [(0.0, 0), (4.62, -2), (8.7, 0), (14.3, -1), (17.46, 0), (19.15, 0), (24.15, -1), (27.35, 0), (38.1, 0), (49.15, 0), (51.55, 0), (57.9, 0), (63.15, 0), (68.0, 0), (80.4, 0), (83.0, 0), (86.45, -0.5), (90.45, -1), (93.33, 1), (99.4, -1), (102.45, 0.5), (110.25, 0), (124.05, -0.5), (128.3, 0.5), (131.95, -1), (134.6, 0), (139.0, 0.5), (142.1, -1), (143.55, 0), (152.6, 0), (158.45, -1), (DUR, 0)]
 L0 = integrated(music); gn = np.ones(N)
 for (a_, rel), (b_, _) in zip(SEC, SEC[1:]): gn[ns(a_):ns(b_)] = dbg(float(np.clip(L0 + rel - integrated(music[:, ns(a_):ns(b_)]), -7, 9)))
 kk = ns(0.06); music *= np.convolve(np.pad(gn, kk, mode="edge"), np.ones(kk) / kk, mode="same")[kk:-kk][None, :]
-music *= dbg(Lv - 8.0 - integrated(music)); music *= dbg(-3.0 * duck)[None, :]
-bus = sum(S.values()); bus = bus + 0.12 * convolve_st(bus.mean(0), make_ir(0.9, 9, pre=0.01, hf=1.2))[:, :N]; bus = hp(bus, 30, 2); bus *= dbg(Lv - 13.0 - integrated(bus))
+LAGU = os.path.join(HERE, "in", "lagu.wav")
+if os.path.exists(LAGU):
+    lg, ls = read_wav(LAGU); assert ls == SR, "ubah dulu ke %d Hz" % SR
+    d0 = int(np.argmax(np.abs(lg).max(0) > 0.01)); lg = lg[:, d0:d0 + N]; music = np.zeros((2, N)); music[:, :lg.shape[1]] = lg
+    music = hp(music, 40, 2); music = music - 0.30 * bp(music, 900, 3800, 1)  # beri ruang untuk suara VO
+    # bagian lagu yang memang sepi (mis. detik 15-18) diangkat halus, paling banyak 6 dB, supaya backsong tidak terasa hilang
+    m_ = np.asarray(momentary(music)); w_ = 150; m_ = np.convolve(np.pad(np.maximum(m_, -70), w_, mode="edge"), np.ones(2 * w_ + 1) / (2 * w_ + 1), mode="valid")
+    g_ = np.clip(np.median(m_) - 1.5 - m_, 0, 6); music *= dbg(np.interp(np.arange(N) / SR, np.arange(len(g_)) * 0.01, g_))[None, :]
+    fo_ = ns(2.2); music[:, -fo_:] *= np.cos(np.linspace(0, np.pi / 2, fo_)) ** 1.2
+duck = uniform_filter1d(duck, ns(0.3))
+music *= dbg(Lv - 14.5 - integrated(music)); music *= dbg(-3.0 * duck)[None, :]
+bus = sum(S.values()); bus = bus + 0.12 * convolve_st(bus.mean(0), make_ir(0.9, 9, pre=0.01, hf=1.2))[:, :N]; bus = hp(bus, 30, 2); bus *= dbg(Lv - 18.0 - integrated(bus)); bus = limiter(bus, 20 * np.log10(np.abs(voice).max()) - 9.0)  # dentuman tidak boleh menyaingi suara
 AKHIR = dbg(-14.5 - Lv); voice, music, bus = voice * AKHIR, music * AKHIR, bus * AKHIR  # satu gain tetap untuk seluruh film, VO tetap satu nada
 mix = limiter(voice + music + bus); fi, fo = ns(0.01), ns(0.12); mix[:, :fi] *= np.linspace(0, 1, fi); mix[:, -fo:] *= np.linspace(1, 0, fo)
 for n, x in (("mix", mix), ("stem_voice", voice), ("stem_music", music), ("stem_sfx", bus)): write_wav(os.path.join(OUT, n + ".wav"), x)

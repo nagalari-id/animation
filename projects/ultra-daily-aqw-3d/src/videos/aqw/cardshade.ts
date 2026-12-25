@@ -26,7 +26,7 @@ vec3 outgoingLight = diffuseColor.rgb * tintK;
   vec3 upV = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );
   float side = sign( sunV.x ) * smoothstep( 0.0, 0.35, abs( sunV.x ) );                     // saturates: even a near-frontal sun shades one side                                          // + = sun on screen right
   float head = smoothstep( 0.565, 0.6, vMapUv.y );                                        // head zone vs body
-  float hw = mix( 0.15, 0.2, head );
+  float hw = mix( 0.1125, 0.15, head );                                                    // kartu 800 x 1000 (dulu 600)
   float uu = clamp( ( vMapUv.x - 0.5 ) / hw, -1.0, 1.0 ) * sign( dFdx( vMapUv.x ) + 1e-7 ); // -1..1 screen left..right
   float t = uu * side;                                                                     // +1 = edge facing the sun
   float g = mix( uBodyGrad * uGradKB, min( uGrad * uGradK, 0.4 ), head );
@@ -46,8 +46,8 @@ vec3 outgoingLight = diffuseColor.rgb * tintK;
     vec2 duv = 2.0 * uPx * ( d2.x * dFdx( vMapUv ) + d2.y * dFdy( vMapUv ) );
     float edge = step( texture2D( map, vMapUv + duv ).a, 0.5 );
     vec2 dirU = normalize( duv + vec2( 1e-9 ) );
-    vec4 c1 = texture2D( map, vMapUv - dirU * vec2( 0.027, 0.016 ) );   // ~16 design units inward (past the ink line)
-    vec4 c2 = texture2D( map, vMapUv - dirU * vec2( 0.067, 0.04 ) );    // ~40 units inward: thick parts only
+    vec4 c1 = texture2D( map, vMapUv - dirU * vec2( 0.02, 0.016 ) );   // ~16 design units inward (past the ink line)
+    vec4 c2 = texture2D( map, vMapUv - dirU * vec2( 0.05, 0.04 ) );    // ~40 units inward: thick parts only
     float skin = step( 0.5, c1.a ) * step( 0.3, c1.r ) * step( c1.b + 0.12, c1.r ) * step( c1.g, c1.r + 0.02 );
     float torso = step( 0.27, vMapUv.y ) * step( vMapUv.y, 0.57 ) * step( 0.5, c1.a ) * step( 0.5, c2.a ) * step( 0.04, max( c1.r, max( c1.g, c1.b ) ) );
     float rim = warm * smoothstep( 0.1, 0.4, sl ) * edge * max( skin * head, torso ) * mix( 0.6, 1.0, sunVis );
@@ -73,7 +73,7 @@ export function cardShade(m: THREE.MeshLambertMaterial) {
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
       .replace("vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;", CARD);
   };
-  m.customProgramCacheKey = () => "card9";
+  m.customProgramCacheKey = () => "card10";
   return m;
 }
 

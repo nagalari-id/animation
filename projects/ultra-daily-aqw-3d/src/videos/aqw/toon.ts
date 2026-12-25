@@ -474,6 +474,8 @@ export type FrontOpts = {
   light?: number; facing?: -1 | 0 | 1; seed?: number; angin?: number;
   /** armor: sudut lengan depan & belakang (derajat; 0 = menggantung, 90 = mendatar ke luar, 180 = lurus ke atas) */
   naik?: [number, number];
+  /** armor: gambar sebagian saja, supaya senjata bisa diselipkan di antara badan (bawah) dan lengan depan + kepala (atas) */
+  lapis?: "bawah" | "atas";
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -487,7 +489,7 @@ const gelap = new Map<HTMLImageElement, HTMLCanvasElement>();
 const gelapkan = (im: HTMLImageElement) => { let c = gelap.get(im); if (!c) { c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const g = c.getContext("2d")!; g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-atop"; g.fillStyle = "rgba(16,10,30,.5)"; g.fillRect(0, 0, c.width, c.height); gelap.set(im, c); } return c; };
 /** tokoh berarmor asli: potongan gambar armor digerakkan di sendi bahu dan pinggul, kepala stickman di atasnya */
 const bodyArmor = (p: Pen, o: Outfit, opts: FrontOpts) => {
-  const { expr = "neutral", mode = "stand", look = 0, blink = false, tilt = 0, headTilt = 0, light = DEF_LIGHT, facing = 1, seed = 1, naik = [10, 10], phase = 0 } = opts, M = o.armor!, g = p.g;
+  const { expr = "neutral", mode = "stand", look = 0, blink = false, tilt = 0, headTilt = 0, light = DEF_LIGHT, facing = 1, seed = 1, naik = [10, 10], phase = 0 } = opts, M = o.armor!, g = p.g, bawah = opts.lapis !== "atas", atas = opts.lapis !== "bawah";
   const H = headBlob(seed, 118 * 0.8, facing), HH = 2 * H.b, W = 2 * H.a, u = W / 100, sole = 975, T = 776 - HH + 8, k = T / (M.sol - M.leher[1]);
   const X = (x: number) => 300 + (x - M.pusat) * k, Y = (y: number) => sole - (M.sol - y) * k, duduk = mode === "sit" ? 1 : mode === "fall" ? 0.55 : 0;
   const turun = duduk * (M.sol - M.pinggul[1]) * k * 0.36, jalan = mode === "march" ? 16 * Math.sin(2 * Math.PI * phase) : 0, pv: P2 = [300, Y(M.pinggul[1]) + turun], A = rad(tilt);
@@ -499,18 +501,18 @@ const bodyArmor = (p: Pen, o: Outfit, opts: FrontOpts) => {
     g.drawImage(ke ? gelapkan(im) : im, r[0] - sendi[0], r[1] - sendi[1], r[2], r[3]); g.restore();
   };
   g.save(); if (duduk) { g.beginPath(); g.rect(-60, -900, 720, 900 + sole + 14); g.clip(); }
-  bagian("lengan", M.bahu, naik[1], M.bahu2, 0.96);
+  if (bawah) bagian("lengan", M.bahu, naik[1], M.bahu2, 0.96);
   const lebar = 2 + duduk * 40, ky = 1 - 0.28 * duduk; // duduk: kaki memendek ke arah kamera
-  bagian("kaki", M.pinggul, lebar - 2 - jalan, [2 * M.pusat - M.pinggul[0] - 6, M.pinggul[1]], M.kaki2, false, ky); bagian("kaki", M.pinggul, lebar - 2 + jalan, null, 1, false, ky);
+  if (bawah) { bagian("kaki", M.pinggul, lebar - 2 - jalan, [2 * M.pusat - M.pinggul[0] - 6, M.pinggul[1]], M.kaki2, false, ky); bagian("kaki", M.pinggul, lebar - 2 + jalan, null, 1, false, ky); }
   // badan: bagian kain digambar per jalur supaya melambai
   const torso = (klip?: number[][]) => { const im = M.gambar("badan"), [bx, by, bw, bh] = M.badan, s = im.width / bw; g.save(); if (A) { g.translate(pv[0], pv[1]); g.rotate(A); g.translate(-pv[0], -pv[1]); }
     g.translate(0, turun); if (klip) { g.beginPath(); klip.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); g.clip(); }
     const y0 = M.kain ? Math.min(M.pinggul[1] - 20, by + bh) : by + bh; g.drawImage(im, 0, 0, im.width, (y0 - by) * s, X(bx), Y(by), bw * k, (y0 - by) * k);
     if (M.kain && !klip) { const n = 36, d = (by + bh - y0) / n, a = opts.angin ?? 0; for (let i = 0; i < n; i++) { const v = i / n, dx = a * 46 * Math.pow(v, 1.4) + 5 * a * Math.sin(v * 7); g.drawImage(im, 0, (y0 - by + i * d) * s, im.width, (d + 0.6) * s, X(bx) + dx, Y(y0 + i * d), bw * k, (d + 0.6) * k); } }
     g.restore(); };
-  torso(); bagian("lengan", M.bahu, naik[0], null); torso(M.pundak); g.restore();
+  if (bawah) torso(); if (atas) { bagian("lengan", M.bahu, naik[0], null); torso(M.pundak); } g.restore();
   const putar = (q: P2) => rotAbout(q, A, pv), tangan = (s: number[], n: number, m: number): P2 => { const v = rotPts([[(M.pegang[0] - M.bahu[0]) * k * m, (M.pegang[1] - M.bahu[1]) * k]], rad(n) * m, 0, 0)[0]; return putar([X(s[0]) + v[0], Y(s[1]) + turun + v[1]]); };
-  p.hands = [tangan(M.bahu, naik[0], 1), tangan(M.bahu2, naik[1], -1)];
+  p.hands = [tangan(M.bahu, naik[0], 1), tangan(M.bahu2, naik[1], -1)]; if (!atas) return;
   // kepala stickman
   const hx = X(M.leher[0]), chin = Y(M.leher[1]) + turun + 8, hc = chin - H.b, [cx, cy] = putar([hx, chin]), Ah = A + rad(headTilt), skin = o.skin ?? SKIN; p.rot = [Ah, hx, chin, cx - hx, cy - chin];
   const gear: Gear = { cx: hx, hc, crown: hc - H.b, chin, W, HH, u, tcx: hx, a: 60, bot: Y(M.pinggul[1]), facing };
