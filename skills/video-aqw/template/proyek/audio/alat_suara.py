@@ -11,6 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 FPS, TOTAL = 30, int(re.search(r"export const TOTAL = (\d+)", open(os.path.join(ROOT, "src", "film", "story.ts"), encoding="utf-8").read())[1])   # panjang film diambil dari story.ts
 DUR = TOTAL / FPS; N = ns(DUR); F = I.m2f
 KATA = json.load(open(os.path.join(ROOT, "voice", "words.json"), encoding="utf-8")); LAGU = os.path.join(HERE, "in", "lagu.wav"); ADA_LAGU = os.path.exists(LAGU)
+if ADA_LAGU and os.path.exists(os.path.join(HERE, "in", "lagu.json")):   # bunyi bernada (koin, kilau, lonceng) digeser ke nada terdekat di tangga nada lagu user supaya tidak sumbang
+    TANGGA = set(json.load(open(os.path.join(HERE, "in", "lagu.json")))["tangga"]); F = lambda m: I.m2f(next((m + d for d in (0, 1, -1, 2, -2) if (m + d) % 12 in TANGGA), m))
 R0 = rng(1951)
 R = lambda: rng(int(R0.integers(1 << 30)))
 T = {}; S = {}; MEMO = {}

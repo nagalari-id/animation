@@ -2,7 +2,7 @@
 
 Semua di folder `audio/`. `acara.py` = isi film ini; sisanya mesin umum.
 
-1. **Lagu dari user**: `python ukur_lagu.py <berkas>` membuat `in/lagu.wav` + `in/lagu.json` (ketukan, fase, aksen, tangga nada). Lagu lebih pendek dari film diulang otomatis di kelipatan ketukan. Tanpa lagu, musik sintesis di `acara.py` yang dipakai. Tawarkan ke user untuk memberi lagu; jangan mengunduh lagu sendiri.
+1. **Lagu dari user**: `python ukur_lagu.py <berkas>` membuat `in/lagu.wav` + `in/lagu.json` (ketukan, fase, aksen, tangga nada). Lagu lebih pendek dari film diulang otomatis di kelipatan ketukan. Tanpa lagu, musik sintesis di `acara.py` yang dipakai. Tawarkan ke user untuk memberi lagu; jangan mengunduh lagu sendiri. Bunyi bernada (koin, kilau, lonceng) otomatis digeser ke tangga nada lagunya.
 2. **acara.py**: efek suara per kejadian (`hit`, `swing`, `boom`, `kilau`, `ui`, `gema`, `lafal`, `api`, `sfx("raung", raung(...), t, pan, keras)`), waktunya `saat("kata")` yang sama dengan gambarnya. Jangan membunyikan semua gerakan: cukup yang terlihat jelas, sekitar 1–2 bunyi per detik.
    - `ALUR` = (detik, drum perang, ketukan cepat, bas) 0..1 mengikuti emosi cerita: penjelasan .3–.5, boss .8–1, momen sunyi 0.
    - `PUNCAK` dentuman besar, `NAIK` nada naik yang berakhir tepat di puncak, `JEDA` lagu menahan napas 0,2–1 detik sebelumnya. Paling banyak satu per 12–15 detik, kalau terlalu sering tidak terasa lagi.
@@ -19,4 +19,4 @@ Semua di folder `audio/`. `acara.py` = isi film ini; sisanya mesin umum.
 - "suaranya ketimpa": lihat kata mana di `cek_suara.py`; turunkan angka tengah di `sela(...)` 2–3 dB, dan efek yang jatuh tepat di kata itu.
 - "backsound terlalu besar": ubah −15.5 di `film_audio.py` jadi −18. "Kekecilan": −13.
 - "kurang intens/hambar": naikkan `ALUR` dan tambah `PUNCAK`, bukan volume lagu.
-- Gambar tidak berubah? Cukup `film_audio.py` lalu `final.mjs ... --gabung`, selesai dalam hitungan menit.
+- Gambar tidak berubah? Cukup `film_audio.py` lalu `final.mjs ... --gabung`, selesai dalam hitungan menit. Nama keluaran baru? Salin dulu `<lama>_kirim.mp4` jadi `<baru>_kirim.mp4`, supaya gambarnya tidak dikodekan ulang.
