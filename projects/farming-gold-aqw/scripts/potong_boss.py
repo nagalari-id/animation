@@ -1,4 +1,4 @@
-"""Potong empat boss Ultra weekly dari gambar wiki yang latarnya ramai (dipakai di arena asalnya sendiri): python scripts/potong_boss.py [drago dage drakath speaker]
+"""Potong tiga boss Ultra weekly dari gambar wiki yang latarnya ramai (dipakai di arena asalnya sendiri): python scripts/potong_boss.py [drago dage drakath]   (Speaker: rakit_speaker.py)
 Koordinat = piksel gambar wiki asli. Sisi belakang hitam pekat milik boss ikut terpotong utuh."""
 import os, sys, numpy as np, cv2
 from PIL import Image
@@ -23,12 +23,7 @@ def drakath(im):
     W = [(186,170),(200,150),(218,110),(244,75),(292,66),(300,78),(262,96),(336,98),(300,108),(365,132),(384,152),(400,134),(440,116),(524,102),(480,124),(560,134),(584,148),(600,178),(690,290),(702,332),(682,300),(620,262),(560,252),(545,270),(548,300),(592,368),(560,330),(485,330),(486,360),(500,440),(462,396),(432,365),(410,388),(376,420),(360,380),(328,394),(318,384),(312,350),(285,365),(278,330),(215,300),(212,220),(196,204)]
     sayap = isi(W, im.shape, 8) & (mx < 40) & (sel < 17); sayap = g.gumpal(cv2.morphologyEx(sayap.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0, 1500)
     return np.maximum(lembut(sayap, 1.8), lembut(isi([S, T], im.shape, 4), 2.0))
-def speaker(im):
-    mx, mn = im.max(-1), im.min(-1); r = im[..., 0] - np.maximum(im[..., 1], im[..., 2]); al = naik(r, 6, 70); B = [(0,0),(1014,0),(720,75),(850,215),(690,330),(560,215),(545,330),(500,250),(520,300),(530,360),(480,515),(370,390),(420,345),(500,350),(430,320),(410,260),(395,330),(350,215),(260,330),(130,215),(240,75)]
-    padat = isi(B, im.shape) & ((r > 16) | ((mx < 60) & (mx - mn < 40)) | ((mx - mn < 34) & (mx < 135))); padat = cv2.morphologyEx(padat.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); padat = cv2.morphologyEx(padat, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)) > 0
-    lub = ~padat; padat |= lub & ~g.gumpal(lub, 2500); pudar = (im[..., 1] + im[..., 2] > 1.0 * im[..., 0]) & (mx > 95); padat &= ~pudar  # sayapnya pejal; cahaya merah di sekelilingnya tetap tembus
-    return np.maximum(al, lembut(g.gumpal(padat, 1200), 1.6))
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["drago", "dage", "drakath", "speaker"]:
-        im = besar(n); al = np.clip(globals()[n](im), 0, 1); m = g.gumpal(al > 0.3, 1500 if n != "speaker" else 5000); m = cv2.dilate(m.astype(np.uint8), np.ones((9, 9), np.uint8)); rgb = im if n in ("drago", "dage") else g.pinggir(im, al)
-        k, _ = g.simpan("u" + n, rgb, al * m, 0.6, 2700 if n == "speaker" else 1700); print(n, "kotak di gambar asli", k)
+    for n in sys.argv[1:] or ["drago", "dage", "drakath"]:
+        im = besar(n); al = np.clip(globals()[n](im), 0, 1); m = g.gumpal(al > 0.3, 1500); m = cv2.dilate(m.astype(np.uint8), np.ones((9, 9), np.uint8)); rgb = im if n in ("drago", "dage") else g.pinggir(im, al)
+        k, _ = g.simpan("u" + n, rgb, al * m, 0.6, 1700); print(n, "kotak di gambar asli", k)

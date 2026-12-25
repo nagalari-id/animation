@@ -52,5 +52,7 @@ Pilih tangkapan layar ruangannya (959×494) di halaman tempat itu, bukan gambar 
 - Boss berdiri: `const { p, m } = lantai(tempat, px, py)` memberi titik lantai 3D dan meter per piksel map; tinggi boss = piksel map x `m`, jadi ukurannya sama dengan di game.
 - Boss duduk di singgasana: `titik(tempat, px, py)` menempelkannya tepat di singgasana lukisan.
 - Sisa kecil di map yang sudah jadi: isi `tambal` (kotak langit/lantai) atau `halus` (langit kotak-kotak) di `aset/<nama>.json`, lalu `gambar.py tambal <nama>` (beberapa detik, tidak perlu mengulang map).
+- Boss berlatar ramai (cahaya, sayap besar): jangan andalkan ambang warna, hasilnya bernoda. Jiplak garis hitam luarnya dari `gambar.py kisi` (titik tiap 5 sampai 10 piksel), gelapkan 5 piksel tepi, buang piksel tepi yang lebih biru/hijau daripada merah.
+- Boss kecil atau gelap di gambar arenanya: cari gambar tokoh yang sama di halaman NPC/monster lain (The First Speaker = Malgor), lalu rakit badan besar itu di depan sayap/ekor aslinya; sayap simetris cukup satu sisi yang paling utuh, sisi lain dicerminkan. Terangkan dengan gamma 0,5 sampai 0,65; merah murni (255,0,0) menjadi pink di film, pakai paling terang sekitar (210,26,18). Contoh lengkap: `scripts/rakit_speaker.py` di proyek farming-gold-aqw.
 - Map gelap: tambah `terang: 1.45` di `PETA`; boss gelap: `tint: [2.3, 2.4, 2.6]`. Kaki boss harus di atas garis subtitle (turunkan `look` kamera).
 
