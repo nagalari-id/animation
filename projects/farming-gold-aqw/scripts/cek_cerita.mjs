@@ -19,4 +19,5 @@ for (const s of S.SHOTS) {
 const kata = JSON.parse(fs.readFileSync("voice/words.json", "utf8")), akhir = kata.at(-1).e; if (S.TOTAL / 30 < akhir) masalah.push(`TOTAL ${S.TOTAL} lebih pendek dari VO (${akhir} s)`);
 const x = Object.fromEntries(Object.entries(S.XFADE).flatMap(([id, w]) => { const a = S.SHOTS[id - 1].a; return Array.from({ length: w + 1 }, (_, i) => [a - w / 2 + i, w]); }));
 fs.writeFileSync("out/shots.json", JSON.stringify({ cuts: [...S.CUTS, ...S.SHOTS.map((s) => s.a)], xfade: x, flash: S.FLASHES }));
+fs.writeFileSync("audio/kj.json", JSON.stringify({ KJ: S.KJ, SHOTS: S.SHOTS.map((s) => [s.id, +(s.a / 30).toFixed(3), +(s.b / 30).toFixed(3), s.place]) }));   // detik kejadian yang sama dipakai suara (audio/acara.py)
 console.log(S.SHOTS.map((s) => `${s.id}. ${(s.a / 30).toFixed(1)}-${(s.b / 30).toFixed(1)}s ${s.place}`).join("\n")); console.log(masalah.length ? "PERIKSA:\n- " + masalah.join("\n- ") : "tidak ada masalah"); console.log("out/shots.json ditulis");

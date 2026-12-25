@@ -8,7 +8,7 @@ import acara, intens
 v, sr = read_wav(os.path.join(ROOT, "voice", "voice.wav")); v = v.mean(0)
 if sr != SR: g = np.gcd(sr, SR); v = signal.resample_poly(v, SR // g, sr // g)
 voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]; voice = st(voice); Lv = integrated(voice); puncak_vo = 20 * np.log10(np.abs(voice).max())
-def limiter(x, ceil_db=-2.0, look=0.003, rel=0.08):
+def limiter(x, ceil_db=-2.6, look=0.003, rel=0.08):
     g = np.minimum(1.0, dbg(ceil_db) / np.maximum(maximum_filter1d(np.max(np.abs(x), axis=0), size=2 * ns(look) + 1, mode="nearest"), 1e-9)); a = float(np.exp(-1.0 / (rel * SR))); out = np.empty_like(g); cur = 1.0
     for i, q in enumerate(g.tolist()): cur = q if q < cur else q + (cur - q) * a; out[i] = cur
     return x * out
@@ -48,7 +48,7 @@ def sela(x, bas, tengah, atas):
     lo, hi = (signal.sosfiltfilt(q, x) for q in PITA); mid = x - lo - hi
     return lo * dbg(bas * duck)[None, :] + mid * dbg(tengah * duck)[None, :] + hi * dbg(atas * duck)[None, :]
 bus = sum(S.values(), np.zeros((2, N))); bus = bus + 0.12 * convolve_st(bus.mean(0), make_ir(0.9, 9, pre=0.01, hf=1.2))[:, :N]; bus = hp(bus, 30, 2)
-bus *= dbg(Lv - 18.0 - integrated(bus)); bus = sela(limiter(bus, puncak_vo - 10.0), -2.0, -12.0, -8.0)
+bus *= dbg(Lv - 18.0 - integrated(bus)); bus = sela(limiter(bus, puncak_vo - 10.0), -2.0, -14.5, -9.0)
 music *= dbg(Lv - 15.5 - integrated(music)); AKHIR = dbg(-14.5 - Lv)   # satu gain tetap untuk seluruh film: VO tetap satu nada
 versi = [("mix", music, None)]
 if POLA:

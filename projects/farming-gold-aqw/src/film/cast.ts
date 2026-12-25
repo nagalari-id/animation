@@ -226,6 +226,13 @@ export const PONI: Gaya = {
   depan: [[-52, 14, 1], [-60, -12], [-54, -42], [-28, -66], [6, -74], [36, -64], [56, -40], [62, -8], [58, 16], [50, 34, 1], [44, 18], [26, 11, 1], [18, -2], [-2, -12, 1], [-8, -16], [-30, -16, 1], [-38, -18], [-46, -4]],
   helai: [[-22, -52, 10, -34, 34, 10], [-4, -60, 30, -40, 48, 8], [-38, -46, -20, -34, 4, -18]],
 };
+// Chaos Avenger: disisir ke belakang, diikat tinggi seperti samurai
+export const SAMURAI: Gaya = {
+  belakang: [[2, -64], [-14, -92], [-46, -108], [-84, -96], [-108, -62], [-116, -18, 1], [-96, -46], [-92, -6, 1], [-76, -48], [-66, -24, 1], [-56, -58], [-30, -62]],
+  helaiB: [[-14, -76, -54, -92, -92, -58], [-20, -68, -56, -74, -78, -40]], ikat: [-6, -72, "#e2281c"],
+  depan: [[-52, 18, 1], [-61, -10], [-54, -42], [-30, -64], [0, -72], [30, -64], [54, -42], [61, -10], [52, 18, 1], [47, -10], [40, -30], [30, -14, 1], [22, -36], [6, -20, 1], [0, -40], [-14, -18, 1], [-22, -38], [-38, -24], [-46, -6]],
+  helai: [[-44, -22, -34, -48, -10, -62], [44, -26, 30, -48, 4, -62], [-18, -34, -10, -52, 0, -64]],
+};
 // armor asli dari AQW Wiki (Warrior untuk hero di awal, lalu Lord Of Order, ArchPaladin (0 AC), Legion Revenant, Infernal Flame Pyromancer), dipasang ke stickman
 export const armor = (n: keyof typeof KELAS, pundak: number[][], kain: boolean, celana?: [string, number]): Armor => ({ ...(KELAS[n] as unknown as Omit<Armor, "gambar" | "pundak">), pundak, kain, celana, gambar: (b) => IMGEL(`kelas/${n}_${b}`) });
 export const kelasOutfit = (a: Armor, skin: string, r: Outfit["kepala"] | Pick<Outfit, "kepala" | "belakang">): Outfit => ({ jacket: "#444", pants: "#444", boots: "#444", skin, ...(typeof r === "function" ? { kepala: r } : r), armor: a });
@@ -235,8 +242,8 @@ export const AP = kelasOutfit(armor("ap", [[0, 190], [0, 0], [150, 0], [150, 90]
 export const LR = kelasOutfit(armor("lr", [[50, 178], [60, 60], [184, 60], [172, 120], [176, 150], [158, 164], [146, 157], [122, 160], [96, 164]], true, ["#12141f", 54]), "#e6cdb6", potongan("#3d4a78", "#1b2140", PONI));
 export const PYROMAN = kelasOutfit(armor("pyro", [[100, 214], [100, 60], [250, 60], [275, 120], [262, 200], [250, 246], [218, 274], [196, 236], [180, 216], [150, 200], [122, 217]], true, ["#4d1212", 84]), SKINS[0], rambut("#dfe4ee", "#97a1b8"));
 
-export const VHL = kelasOutfit(armor("vhl", [[20, 40], [130, 50], [124, 100], [103, 118], [107, 150], [130, 196], [132, 228], [112, 262], [92, 249], [64, 256], [34, 258], [26, 225]], true), SKINS[0], rambut("#dfe4ee", "#97a1b8"));
-export const CAV = kelasOutfit(armor("cav", [[36, 40], [75, 40], [92, 92], [106, 58], [126, 84], [129, 110], [112, 150], [112, 178], [60, 190], [28, 176], [42, 120]], true), SKINS[0], rambut("#dfe4ee", "#97a1b8"));
+export const VHL = kelasOutfit(armor("vhl", [[20, 40], [130, 50], [124, 100], [103, 118], [107, 150], [130, 196], [132, 228], [112, 262], [92, 249], [64, 256], [34, 258], [26, 225]], true), SKINS[0], rambut("#4a3f4c", "#1e1822"));
+export const CAV = kelasOutfit(armor("cav", [[36, 40], [75, 40], [92, 92], [106, 58], [126, 84], [129, 110], [112, 150], [112, 178], [60, 190], [28, 176], [42, 120]], true), SKINS[0], potongan("#a98be0", "#5a3f9c", SAMURAI));
 
 // ---------------- lukisan efek ----------------
 export type G2 = CanvasRenderingContext2D;
