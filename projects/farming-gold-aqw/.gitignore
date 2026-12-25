@@ -6,3 +6,6 @@ __pycache__/
 *.wav
 *.mp3
 *.mp4
+# gambar mentah wiki (ada nama pemain lain) dan hasil perbesarannya
+aset/asli/
+aset/besar/

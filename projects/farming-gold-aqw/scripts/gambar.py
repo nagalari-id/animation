@@ -109,9 +109,16 @@ def lembar(n, F):
     for f in F: i = Image.open(os.path.join(PUB, f + ".webp")).convert("RGBA"); i.thumbnail((1480 // len(F), 880)); c.paste(i, (x, 10), i); x += i.width + 10
     p = os.path.join(AK, "out", f"potong_{n}.jpg"); c.save(p, quality=90); print("lihat", p)
 def catat(f, n, d): p = os.path.join(FILM, f); j = json.load(open(p)); j[n] = d; json.dump(j, open(p, "w")); print(f, n, d)
+def garis(im, P, isi=None):
+    """latar mirip warna bosnya: garis luar dibuat tangan (longgar 3-6 piksel), tepinya dirapikan dengan membandingkan warna dalam dan luar garis. isi = bagian yang pasti milik bosnya (tulang tipis, gigi, mata)"""
+    import cv2
+    H, W = im.shape[:2]; h, w = H // 2, W // 2; a = cv2.resize(im.clip(0, 255).astype(np.uint8), (w, h), interpolation=cv2.INTER_AREA)[..., ::-1].copy(); p = cv2.resize(poli(P, im.shape).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST); dal = cv2.erode(p, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))
+    m = np.where(dal > 0, cv2.GC_PR_FGD, cv2.GC_BGD).astype(np.uint8); m[(p > 0) & (dal == 0)] = cv2.GC_PR_BGD; m[cv2.resize(poli(isi, im.shape).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0 if isi else np.zeros((h, w), bool)] = cv2.GC_FGD; luar = cv2.dilate(p, np.ones((3, 3), np.uint8), iterations=60); ys, xs = np.where(luar > 0); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    q = m[y0:y1, x0:x1].copy(); cv2.grabCut(a[y0:y1, x0:x1].copy(), q, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK); o = np.zeros((h, w), np.uint8); o[y0:y1, x0:x1] = np.isin(q, (cv2.GC_FGD, cv2.GC_PR_FGD)); o = cv2.morphologyEx(o, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    return cv2.GaussianBlur(cv2.resize(o.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 1.6)
 def boss(n, ke=None):
-    im = baca(n); c = spek(n) if os.path.exists(os.path.join(AK, "aset", n + ".json")) else {}; al = im[..., 3] / 255 if im.shape[2] == 4 and not c.get("latar") else matte(im[..., :3]) if c.get("latar", "model") == "model" else tepi(~latar(im, c["latar"], c.get("batas")))
-    if "poli" in c: al = al * tepi(poli(c["poli"], im.shape))
+    im = baca(n); c = spek(n) if os.path.exists(os.path.join(AK, "aset", n + ".json")) else {}; al = im[..., 3] / 255 if im.shape[2] == 4 and not c.get("latar") else garis(im[..., :3], c["poli"], c.get("isi")) if c.get("latar") == "garis" else np.ones(im.shape[:2], np.float32) if c.get("latar") == "poli" else tepi((im[..., :3].min(-1) > 165) & (im[..., 2] >= im[..., 0] - 2)) if c.get("latar") == "terang" else matte(im[..., :3]) if c.get("latar", "model") == "model" else tepi(~latar(im, c["latar"], c.get("batas")))
+    if "poli" in c and c.get("latar") != "garis": al = al * tepi(poli(c["poli"], im.shape))
     if "buang" in c: al = al * (1 - tepi(poli(c["buang"], im.shape)))
     m = gumpal(al > 0.3, 1500); k, _ = simpan(ke or n, pinggir(im, al), al * m, 0.6, 1600); lembar(n, [ke or n]); print("kotak di gambar asli", k)
 def senjata(n):

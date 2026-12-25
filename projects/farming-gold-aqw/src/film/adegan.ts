@@ -1,7 +1,15 @@
 // Isi cerita: siapa berdiri di mana, berbuat apa, efek apa. S[id](t, cam, out), t = detik film.
 // Tambah class/senjata/boss baru di sini: daftarKelas(...), daftarSenjata(...), daftarBoss(...).
-import { Adegan, panggung, SIAP, tebas, sabet, angka, ledak, kodok, main, naikan, cvPlus, cvBara, debu, cahaya, kejut, lompat, nk } from "./cast";
+import { Adegan, daftarBoss, panggung, SIAP, tebas, sabet, angka, ledak, kodok, main, naikan, cvPlus, cvBara, debu, cahaya, kejut, lompat, nk } from "./cast";
 import { HERO_T, FROG, PUKUL, pop, saat, smooth, V3 } from "./story";
+
+// monster dan tokoh video farming gold: tinggi dalam meter, gerak 0 diam 1 sayap 2 kabut 3 mesin 4 api, titik tumpu, true = berdiri di tanah
+daftarBoss("icydragon", 3.6, 0, 0.5, 0.03, true); daftarBoss("icelord", 3.2, 0, 0.5, 0.02, true); daftarBoss("wrathguard", 3.0, 0, 0.35, 0.02, true);
+daftarBoss("noxus", 3.4, 2, 0.5, 0.02, true); daftarBoss("noxusgiant", 3.6, 0, 0.25, 0.1, true); daftarBoss("prismata", 3.2, 0, 0.5, 0.5); daftarBoss("binky", 3.0, 4, 0.55, 0.03, true);
+daftarBoss("undeadlegend", 3.8, 0, 0.7, 0.02, true); daftarBoss("makai", 2.4, 2, 0.5, 0.02, true); daftarBoss("crag", 1.9, 0, 0.5, 0.02, true); daftarBoss("swindle", 3.0, 0, 0.5, 0.02, true);
+daftarBoss("nulgath", 5.0, 0, 0.4, 0.02, true); daftarBoss("darkon", 3.2, 0, 0.7, 0.02, true); daftarBoss("gramiel", 5.0, 1, 0.5, 0.02, true); daftarBoss("trissa", 2.3, 0, 0.5, 0.02, true);
+daftarBoss("wheel", 3.4, 0, 0.5, 0.5);
+for (const n of ["goldboost", "xpboost"]) daftarBoss(n, 1.6, 0, 0.5, 0.5);
 
 const A: V3 = [-0.9, 0, 0.5], M: V3 = [0.95, 0, -0.1];
 const S: Adegan = {

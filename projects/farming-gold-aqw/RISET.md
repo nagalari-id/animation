@@ -33,6 +33,19 @@ Boost penuh = Double Gold event (x2) x item 30% (x1,3) x Doom GOLD Boost (x2) = 
 Hasil boost penuh: Leery 13 kontrak 1,3 jt = 6,76 jt; Ultra harian 1 jt = 5,2 jt; seminggu 12,45 jt = 64,74 jt; Awescended quest 7 = 36,4 jt, quest 8 = 52 jt. Boost hanya untuk gold dari monster dan quest, bukan jual item (Elemental Binding).
 Angka gold per menit berasal dari daftar grup user, bukan wiki. Di narasi tidak disebut "komunitas" (permintaan user).
 
+## Cek ulang per tempat (AQW Wiki, 25 Des 2026)
+- Double Gold: 44 kali tercatat di Releases 2026, jadi hampir tiap minggu. Yang terakhir sampai Jumat 25 Des 2026.
+- Doom GOLD Boost: Wheel of Doom memberi Daily XP Boost, lalu ditukar 1:1 di Doom Merge (/doom). Member bisa dapat dua sehari: roda + Ragnar di /battleon (AQWG).
+- Item gold: Cape of Awe 25% (gratis, toko Armor of Awe di /museum), ArchFiend DoomLord 25%, Goddess of War 30% (Ultra Speaker Merge). Armor Awescended baru bisa diambil SETELAH quest Awe-scention, jadi tidak bisa dipakai untuk menyetornya.
+- Leery: Diamond Exchange hanya untuk pemilik pet Crag & Bamboozle (5.000 AC, dulu Legend only) dan harus tamat Dragonslayer Reward (/lair). Satu kontrak butuh satu Undead Legend Rune. 3000K hanya kalau kontrak sudah siap (Crag); 240K kalau termasuk mencari diamond.
+- Supplies to Spin the Wheel of Chance: 1 Relic of Chaos per setor, level 10, juga ada di Swindle Bilk (tanpa pet). Voucher of Nulgath (non-mem) dijual 250.000, peluang 10% per setor; hanya bisa punya satu, jadi langsung jual. Cara ini nomor 2 di AQWG.
+- Honor Hall: quest Honor Hall 20.000 + quest Battleground E 10.000, monster yang sama: Frost Dragon, Glacial Horror, Ice Demon, Permafrost Pummeler.
+- Binky: Yulgar's Worst Nightmare 10.000 per kill (level 53) + Darkon's Second Errand 11.111 per 22 Ingredients? (Binky menjatuhkan 1-10). Counter Attack memantulkan semua serangan.
+- Prismata: saat charge, damage yang masuk +200% selama 10 detik.
+- Ultra: quest mingguan reset tiap Jumat 12:01 AM EST = Jumat 12.01 WIB (artix.com, Maret 2022; AQWG). Champion Drakath dan Nulgath level 80, Speaker level 90; Dage, Drago, Darkon, Gramiel harus tamat ceritanya.
+- Gold dari jual item (Elemental Binding, Voucher) tidak kena boost.
+- Istilah di narasi: "member", bukan "Legend" (permintaan user). "Undead Legend" tetap, itu nama monster.
+
 Belum pasti: GPM adalah hitungan komunitas, bukan angka resmi. Arti "Leery (Diamonds)" 240K = termasuk waktu farming diamond (tafsiran). Lich War beda jauh antara grup dan AQW Hub; naskah memakai angka grup yang lebih kecil. Video YouTube hanya terbaca judul dan cuplikannya.
 
 Friday the 13th berikutnya: 13 Agustus 2027.

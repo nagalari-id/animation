@@ -1,10 +1,11 @@
 // Tempat (lukisan map asli AQW) dan letak berdiri tokoh/boss bawaan. Map baru = satu nama di Place3 + satu baris di LIGHT_OF dan PETA.
 import type { V3 } from "./gerak";
 
-/** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn, spell = kelas Craft Magic (/spellcraft), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius */
-export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang";
+/** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn, spell = kelas Craft Magic (/spellcraft), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius,
+ * arena = /battlegrounde, circles = /sevencircleswar, vault = /doomvault, evilwar = /evilwardage, wheelroom = Wheel of Doom (/doom), sisanya sama dengan nama map-nya */
+export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang" | "arena" | "circles" | "lichwar" | "archmage" | "vault" | "evilwar" | "museum" | "wheelroom";
 export type Light = "day" | "inn" | "hall" | "space" | "lava";
-export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava" };
+export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava", arena: "hall", circles: "space", lichwar: "hall", archmage: "day", vault: "hall", evilwar: "hall", museum: "inn", wheelroom: "hall" };
 
 // ---------------- letak tokoh dan boss bawaan ----------------
 export const HERO_T: V3 = [-1.05, 0, 0.2], FROG: V3 = [0.8, 0, -0.1];
@@ -47,6 +48,14 @@ export const PETA: Record<Place3, Peta> = {
   engineer: { cx: 455, yb: 338, zb: -7, f: 600 },
   lava: { cx: 390, yb: 290, zb: -15, f: 640, denyut: 0.16, getar: 1.1 },
   ladang: { cx: 470, yb: 304, zb: -9, f: 740, denyut: 0.2, getar: 0.8 },
+  arena: { cx: 500, yb: 378, zb: -6, f: 700 },
+  circles: { cx: 470, yb: 304, zb: -9, f: 700 },
+  lichwar: { cx: 400, yb: 292, zb: -9, f: 660 },
+  archmage: { cx: 490, yb: 312, zb: -7, f: 660 },
+  vault: { cx: 475, yb: 306, zb: -7, f: 660 },
+  evilwar: { cx: 420, yb: 300, zb: -9, f: 660 },
+  museum: { cx: 482, yb: 312, zb: -7, f: 620 },
+  wheelroom: { cx: 485, yb: 300, zb: -7, f: 620 },
 };
 export const yh = (p: Peta) => p.yb - (MATA.y * p.f) / (MATA.z - p.zb);
 /** titik lukisan (px, py) di layar tegak -> posisi dunia */

@@ -4,7 +4,7 @@ import { D_, rakit, fr, Dof, Key } from "./gerak";
 import type { Place3 } from "./tempat";
 export * from "./gerak"; export * from "./tempat";
 
-export const TOTAL = 7489; // panjang film dalam frame, ditulis otomatis oleh scripts/waktu_kata.py
+export const TOTAL = 9113; // panjang film dalam frame, ditulis otomatis oleh scripts/waktu_kata.py
 /** awal shot: selalu 2-4 frame sebelum kata pertamanya */
 const B = fr("pakai", 1, -0.1), C = fr("kalau", 1, -0.1);
 const D: [number, Place3][] = [
