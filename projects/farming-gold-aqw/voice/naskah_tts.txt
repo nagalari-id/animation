@@ -4,7 +4,7 @@ Quest apa? <short pause> Aku kasih tau di akhir! Sekarang, ini dulu, tujuh tempa
 
 <short pause> Tapi, siapin boost-nya dulu!
 Pertama, event Double Gold, munculnya hampir tiap minggu. Gold dikali dua!
-Kedua, item boost. Cape of Awe, dua puluh lima persen. Head of the Legion Beast, tiga puluh persen! Ambilnya di Seven Circles War!
+Kedua, item boost. Cape of Awe, dua puluh lima persen. Head of the Legion Beast, tiga puluh persen! Ambilnya di Seven Circles War, tapi harus masuk Undead Legion dulu!
 Ketiga, Doom Gold Boost. Putar Wheel of Doom, tukar XP Boost-nya jadi Gold Boost. Dikali dua lagi!
 Digabung semua, gold kamu jadi lima kali lipat lebih!
 
@@ -45,7 +45,9 @@ Yang harian, ada empat! Ezrajal, Warden, Engineer, sama Tyndarius.
 Masing-masing dua ratus lima puluh ribu. Jadi, sejuta gold tiap hari!
 Yang mingguan, ada tujuh, dan reset-nya tiap Jumat!
 Ultra Drago, dua ratus ribu!
-Ultra Dage, Ultra Nulgath, sama Champion Drakath, masing-masing lima ratus ribu!
+Ultra Dage, lima ratus ribu!
+Ultra Nulgath, lima ratus ribu juga!
+Champion Drakath, sama, lima ratus ribu!
 Ultra Gramiel, tujuh ratus lima puluh ribu!
 Ultra Darkon, satu juta!
 Dan yang paling gede, Ultra Speaker, dua juta gold!

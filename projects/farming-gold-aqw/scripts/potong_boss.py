@@ -31,4 +31,4 @@ def speaker(im):
 if __name__ == "__main__":
     for n in sys.argv[1:] or ["drago", "dage", "drakath", "speaker"]:
         im = besar(n); al = np.clip(globals()[n](im), 0, 1); m = g.gumpal(al > 0.3, 1500 if n != "speaker" else 5000); m = cv2.dilate(m.astype(np.uint8), np.ones((9, 9), np.uint8)); rgb = im if n in ("drago", "dage") else g.pinggir(im, al)
-        k, _ = g.simpan("u" + n, rgb, al * m, 0.6, 1700); print(n, "kotak di gambar asli", k)
+        k, _ = g.simpan("u" + n, rgb, al * m, 0.6, 2700 if n == "speaker" else 1700); print(n, "kotak di gambar asli", k)
