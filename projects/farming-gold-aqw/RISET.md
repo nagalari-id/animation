@@ -12,9 +12,22 @@ Sumber: AQW Wiki (aqwwiki.wikidot.com), AQW Hub Gold Guide (cuplikan pencarian, 
 | Seven Circles War | 222K | 3.000-7.500 -> 180K-450K | Gratis; War Medal x5 = 3.500, Mega x3 = 6.000, tumpuk 300. 300/5x3.500 + 300/3x6.000 = 810.000. Harus tamat cerita /sevencircles (AQWG) |
 | Battleground E | 190K | 3.000-10.000 -> 180K-600K | Level 61+; 10 lawan = 10.000 gold; sekarang terbuka untuk semua |
 | Icestorm Under | 130K | 400-2.100 -> 24K-126K | "EI" = class Eternal Inversionist. Level 75+. Tidak masuk naskah |
-| Ultra (harian) | - | 750K tanpa boost, 3,9 juta boost penuh | Ezrajal, Warden, Engineer 250.000 per quest |
 
 Boost: Cape of Awe +25% gold. Server Sir Ver +10% permanen (log wiki). Double Gold tercatat di wiki: s.d. 23 Okt, 2, 4, 13, 23, 30 Nov, 7 dan 16 Des 2026. Boost hanya untuk gold dari quest dan monster, bukan hasil jual (AQWG).
+
+## Semua Ultra (gold per quest, tanpa boost, dari AQW Wiki)
+Harian: Ezrajal, Warden, Engineer (Sir Cole), Tyndarius (Galanoth) masing-masing 250.000 = 1.000.000 per hari.
+Mingguan: Speaker 2.000.000 (Vohu), Darkon 1.000.000 (La), Gramiel 750.000 (Lae), Dage 500.000 (Calamitus), Nulgath 500.000, Champion Drakath 500.000 (Hero), Drago 200.000 (Re) = 5.450.000 per minggu.
+Seminggu penuh: 7 x 1.000.000 + 5.450.000 = 12.450.000.
+
+## Quest Awescended (Trissa, /museum, 8 quest, masing-masing sekali)
+Quest 1-5: 10.000. Quest 6 Artifact Hunting: 500.000 (level 50). Quest 7 What Does Lore Have in Store?: 7.000.000 (level 75). Quest 8 Awe-scention: 10.000.000 (level 100; Original Drakath Armor, Armor of Awe, Helm of Awe, Sepulchure's Original Helm, Arch DoomKnight, Bin Jett's Salvaged Armor Part x50). Total 17.550.000. Membuka item Awescended (+30% gold).
+
+## Batas gold
+100.000.000 sejak Desember 2020 (Design Notes aq.com "First Frostval Gift: Gold Cap Increase", terbaca lewat pencarian; sama dengan catatan wiki). Bisa dilewati: gold hampir 100 juta lalu setor quest besar seperti Awe-scention, ada pemain yang sampai 130 juta lebih (wiki). Gold Voucher 500k: tumpuk 300, dijual lagi 125.000 (25%).
+
+## Rumus boost (wiki)
+Server x item x potion saling dikali, contoh 2 x 1,3 x 2 = 5,2 kali. Cocok dengan AQW Hub: 750K jadi 3,9 juta. Doom GOLD Boost = 2 kali, 1 jam, dari Wheel of Doom.
 
 Belum pasti: GPM adalah hitungan komunitas, bukan angka resmi. Arti "Leery (Diamonds)" 240K = termasuk waktu farming diamond (tafsiran). Lich War beda jauh antara grup dan AQW Hub; naskah memakai angka grup yang lebih kecil. Video YouTube hanya terbaca judul dan cuplikannya.
 
