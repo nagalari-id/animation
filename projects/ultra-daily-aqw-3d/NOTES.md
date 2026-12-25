@@ -48,6 +48,12 @@
 - Exalted Apotheosis: +51% damage ke semua monster. Infernal Flame Pyromancer: +35% damage, +25% gold/XP/rep/class points.
 - Tidak dikonfirmasi wiki (dari draf user): urutan drone, urutan orb kiri lalu kanan, durasi 10-15 menit.
 
+## Hasil akhir versi 3
+- `out/UltraDaily_AQW_3D_v3.mp4` (353 MB, crf 15) dan `out/UltraDaily_AQW_3D_v3_kirim.mp4` (untuk diunggah). 1080x1920, 30 fps, 4889 frame, 162,97 s.
+- Cek: `scripts/cek_frame.py` (0 kedip, 0 hitam, 0 beku). Lompatan f261 dan f3628 disengaja (kilat). Mix -14,5 LUFS / -1,6 dBTP.
+- Render ulang sebagian: pindahkan `p<frame>.mp4` yang berubah dari `tmp/final3`, lalu jalankan `scripts/final.sh` lagi dengan bundle baru.
+- Gundukan lahar di kaki Tyndarius tidak ikut berkilat saat dia dipukul (`uKaki` di `sprites.ts`).
+
 ## Hasil akhir (versi 2: map dan senjata asli AQW)
 - `out/UltraDaily_AQW_3D_v2.mp4` (169 MB, crf 15) dan `out/UltraDaily_AQW_3D_v2_kirim.mp4` (untuk diunggah). 1080x1920, 30 fps, 2548 frame, 84,93 s. Versi 1 tetap ada di `out/UltraDaily_AQW_3D.mp4`.
 - Cek: `scripts/cek_frame.py` (0 kedip, 0 hitam, 0 beku, sambungan mulus), `scripts/cek_blok.py` (kerusakan sebagian layar), mix -14,4 LUFS / -1,5 dBTP. Lompatan di f252 dan f949 disengaja (kilat judul, pukulan ke Warden).
