@@ -67,3 +67,4 @@
 - **Senjata di dalam genggaman**: `orang()` menggambar badan -> senjata -> lengan depan + kepala (`FrontOpts.lapis`), semua sejajar (`yaw` sama) supaya senjata tidak menembus rambut. Pose diam: pedang tegak supaya tidak keluar layar (shot 1, 4, 5, 7, 11, 23, 37, 38).
 - **Suara**: lagu pilihan user di `audio/in/lagu.wav` (tidak ikut repo, lagu berhak cipta) menggantikan musik sintesis; tanpa file itu skrip kembali ke musik sintesis. Musik ~17 LU dan SFX ~18 LU di bawah VO (v3: ~10,6 dan ~13). Bagian lagu yang sepi diangkat halus, paling banyak 6 dB. VO tidak diubah.
 - Render: `scripts/final.sh tmp/final4b tmp/bundle_v4 3`.
+- Hasil akhir v4: `out/UltraDaily_AQW_3D_v4.mp4` (4889 frame, 1080x1920), -14,6 LUFS, puncak -1,6 dBTP, 0 frame hitam/beku/berkedip. Potongan p00090 dan p04230 dirender ulang dengan `tmp/bundle_v4c`.
