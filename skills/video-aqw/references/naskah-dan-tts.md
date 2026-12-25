@@ -23,6 +23,7 @@ Beri user **dua kotak terpisah** siap salin:
 2. **Teks:** naskah saja.
 
 Model ini membaca semua yang ada di kotak teks. Yang tidak dibaca hanya tag jeda dan bunyi seperti `<short pause>` dan `<long pause>`. Karena itu:
+- ekspresi sesaat memakai tanda suara resmi 3.8 dalam kurung sudut, bahasa Inggris: `<laugh>`, `<gasp>`, `<sigh>`, `<breath>`, `<short pause>`, `<long pause>` (tabel di panduan prompt Gemini TTS, Google Cloud). Sekitar 15 sampai 20 untuk naskah 5 menit: gasp sebelum angka besar, laugh setelah candaan, sigh setelah kabar buruk; jangan taruh dua tanda berdampingan;
 - jangan tulis emosi atau arahan di kotak teks (`<excited>`, `(semangat)`, `[teriak]` ikut dibaca atau diabaikan tidak menentu); taruh di style;
 - angka dieja ("tiga puluh persen"), singkatan dipisah ("A-Q-W"), garis miring dieja ("join spellcraft");
 - nama sulit boleh ditulis menurut bunyinya di versi TTS, sementara `naskah.txt` tetap ejaan aslinya;
