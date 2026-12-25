@@ -72,7 +72,7 @@ python scripts/cek_video.py out/<Nama>.mp4
 Kirim berkas `_kirim.mp4` (lebih ringan), laporkan singkat apa yang berubah dan apa yang belum pasti. Jangan bilang "sudah kudengar": suara diperiksa dengan angka, bukan telinga.
 
 ### 9. Thumbnail
-Atur `src/film/sampul.tsx`, lalu `node scripts/sampul.mjs`. Lihat `out/sampul_cek.jpg` (penuh, potongan 3:4 di profil, ukuran kecil). Judul 3–5 kata di y 268–450, isi utama utuh di tengah, tidak ada teks di pojok kiri bawah. Tawarkan thumbnail bersama video tanpa menunggu diminta.
+Atur `src/film/sampul.tsx`, lalu `node scripts/sampul.mjs`. Lihat `out/sampul_cek.jpg` (penuh, potongan 3:4 di profil, ukuran kecil). Judul 3–5 kata di y 268–450, isi utama utuh di tengah, tidak ada teks di pojok kiri bawah. Perbesar ujung tangan dan tepi boss sebelum dikirim: tangan harus mengepal utuh, boss tidak kena tepi atau tertutup tokoh. Tawarkan thumbnail bersama video tanpa menunggu diminta.
 
 ## Identitas channel
 `public/merek/`: `tulisan.webp` (memanjang, untuk pojok video atau atas thumbnail), `logo.webp` (transparan), `foto.webp` (foto profil). Maskot: stickman berambut perak jabrik, kacamata bintang, headphone pink. Warna: emas #ffc52e, pink #e0317f, ungu #5a1fa0. Logo ini gambar sendiri, tanpa gambar milik game.
