@@ -51,8 +51,8 @@ export const Overlay: React.FC = () => {
       <J t={t} a={s("siapin")} b={B(4)} s1="SIAPIN BOOST!" p1={138} g1={EMAS} y={225} />
       <Muncul t={t} a={K.dobel} b={s("gold", 4) - 0.12} y={205} getar={12}><Besar s="DOUBLE GOLD" px={150} g={EMAS} /><div style={{ marginTop: 14, ...ikut(t, s("hampir")) }}><Tag bg={MERAHP}>HAMPIR TIAP MINGGU</Tag></div></Muncul>
       <J t={t} a={s("gold", 4)} b={B(5)} s1="GOLD" p1={150} s2="×2" p2={260} g2={EMAS} a2={K.kali2} y={165} getar={22} />
-      <Muncul t={t} a={K.cape} b={K.gow - 0.1} y={190} getar={12}><Besar s="CAPE OF AWE" px={128} g={MERAH} /><div style={ikut(t, K.p25)}><Besar s="+25%" px={190} g={EMAS} /></div></Muncul>
-      <Muncul t={t} a={K.gow} b={B(6)} y={190} getar={12}><Besar s="GODDESS OF WAR" px={112} g={HANGAT} /><div style={ikut(t, K.p30)}><Besar s="+30%" px={210} g={EMAS} /></div></Muncul>
+      <Muncul t={t} a={K.cape} b={K.beast - 0.1} y={190} getar={12}><Besar s="CAPE OF AWE" px={128} g={MERAH} /><div style={ikut(t, K.p25)}><Besar s="+25%" px={190} g={EMAS} /></div></Muncul>
+      <Muncul t={t} a={K.beast} b={B(6)} y={190} getar={12}><Besar s="HEAD OF THE" px={104} g={BIRU} /><Besar s="LEGION BEAST" px={122} g={BIRU} /><div style={ikut(t, K.p30)}><Besar s="+30%" px={210} g={EMAS} /></div></Muncul>
       <Muncul t={t} a={s("doom")} b={K.roda - 0.1} y={215} getar={12}><Besar s="DOOM" px={150} g={MERAH} /><Besar s="GOLD BOOST" px={140} g={EMAS} /></Muncul>
       <Muncul t={t} a={K.roda} b={B(7)} y={165} getar={12}><Besar s="PUTAR" px={110} /><Besar s="WHEEL OF DOOM" px={122} g={MERAH} /><Pil px={46} st={{ marginTop: 10 }}><span style={{ color: "#8fe3ff" }}>/join </span>doom</Pil></Muncul>
       <Muncul t={t} a={s("xp")} b={K.dua2 - 0.1} y={225}><div style={{ display: "flex", alignItems: "center", gap: 26 }}><Besar s="XP" px={150} g={BIRU} /><div style={ikut(t, K.tukar)}><Besar s="→" px={130} /></div><div style={ikut(t, K.tukar + 0.06)}><Besar s="GOLD" px={170} g={EMAS} /></div></div></Muncul>
@@ -138,41 +138,41 @@ export const Overlay: React.FC = () => {
       <Muncul t={t} a={K.sejuta} b={B(39)} y={170} getar={30}><Besar s="1 JUTA" px={230} g={EMAS} st={0.13} /><div style={ikut(t, s("tiap", 4))}><Besar s="TIAP HARI!" px={132} g={HANGAT} /></div></Muncul>
       <Muncul t={t} a={K.minggu} b={s("resetnya") - 0.1} y={195} getar={12}><Besar s="7 ULTRA" px={160} g={EMAS} /><Besar s="MINGGUAN" px={150} g={HANGAT} /></Muncul>
       <Muncul t={t} a={s("resetnya")} b={B(40)} y={215}><Minggu t={t} judul="RESET TIAP JUMAT" g={EMAS} on={(i) => (i === 4 ? pop(t, K.jumatR) : 0)} /></Muncul>
-      {([["ULTRA DRAGO", K.drago, 41, "200", 200000], ["ULTRA GRAMIEL", K.gramiel, 43, "750", 750000], ["ULTRA DARKON", K.darkon, 44, "1", 1000000], ["ULTRA SPEAKER", K.speaker, 45, "2", 2000000]] as [string, number, number, string, number][]).map(([n, a, id, w, v]) => <Muncul key={n} t={t} a={a - 0.12} b={B(id)} y={170} getar={16}><Besar s={n} px={128} g={HANGAT} />{t > s(w) - 0.05 && <Gold t={t} a={s(w)} v={v} px={v > 999999 ? 152 : 180} />}</Muncul>)}
+      {([["ULTRA DRAGO", K.drago, 41, "200", 200000], ["ULTRA GRAMIEL", K.gramiel, 45, "750", 750000], ["ULTRA DARKON", K.darkon, 46, "1", 1000000], ["ULTRA SPEAKER", K.speaker, 47, "2", 2000000]] as [string, number, number, string, number][]).map(([n, a, id, w, v]) => <Muncul key={n} t={t} a={a - 0.12} b={B(id)} y={170} getar={16}><Besar s={n} px={128} g={HANGAT} />{t > s(w) - 0.05 && <Gold t={t} a={s(w)} v={v} px={v > 999999 ? 152 : 180} />}</Muncul>)}
       <J t={t} a={s("dan", 5)} b={s("ultra", 7) - 0.1} s1="PALING GEDE..." p1={132} g1={EMAS} y={225} getar={8} />
       {([["DAGE", K.dage, K.nulgath], ["NULGATH", K.nulgath, K.drakath], ["CHAMPION DRAKATH", K.drakath, s("masingmasing", 2)]] as [string, number, number][]).map(([n, a, b]) => <Muncul key={n} t={t} a={a - 0.1} b={b - 0.16} y={215} getar={14} dur={0.2}><Besar s={n} px={Math.min(170, 1700 / n.length)} g={HANGAT} /></Muncul>)}
-      <Muncul t={t} a={s("masingmasing", 2)} b={B(42)} y={178}><Besar s="MASING-MASING" px={104} />{t > K.limaratus - 0.05 && <Gold t={t} a={K.limaratus} v={500000} px={170} />}</Muncul>
+      <Muncul t={t} a={s("masingmasing", 2)} b={B(44)} y={178}><Besar s="MASING-MASING" px={104} />{t > K.limaratus - 0.05 && <Gold t={t} a={K.limaratus} v={500000} px={170} />}</Muncul>
       <J t={t} a={K.semua} b={K.duabelas - 0.1} s1="SEMUANYA BERES" p1={120} y={215} getar={8} />
       <Muncul t={t} a={K.duabelas} b={s("pakai", 3) - 0.1} y={165} getar={24}><Besar s="12 JUTA+" px={210} g={EMAS} /><div style={ikut(t, s("seminggu"))}><Besar s="SEMINGGU!" px={134} g={HANGAT} /></div></Muncul>
       <Muncul t={t} a={s("pakai", 3)} b={K.enam4 - 0.08} y={235} getar={8}><Tag bg={MERAHP} px={92}>BOOST PENUH</Tag></Muncul>
-      <Muncul t={t} a={K.enam4} b={B(46)} y={160} getar={36}><Besar s="64 JUTA" px={246} g={EMAS} st={0.13} /><Besar s="GOLD!" px={150} g={HANGAT} /></Muncul>
+      <Muncul t={t} a={K.enam4} b={B(48)} y={160} getar={36}><Besar s="64 JUTA" px={246} g={EMAS} st={0.13} /><Besar s="GOLD!" px={150} g={HANGAT} /></Muncul>
       {/* ---------- Awescension ---------- */}
       <J t={t} a={s("ini", 3)} b={K.buka - 0.1} s1="INI DIA" p1={150} s2="QUEST-NYA!" p2={150} g2={EMAS} a2={s("quest", 6)} getar={10} />
-      <Muncul t={t} a={K.buka} b={B(47)} y={195} getar={24}><Besar s="AWESCENSION" px={140} g={EMAS} />{t < s("map", 3) - 0.05 && <div style={{ marginTop: 10, ...ikut(t, s("trissa")) }}><Tag bg={UNGU} px={64}>NPC TRISSA</Tag></div>}{t > s("map", 3) - 0.05 && <div style={{ marginTop: 10, ...ikut(t, s("map", 3)) }}><Pil px={60}><span style={{ color: "#8fe3ff" }}>/join </span>museum</Pil></div>}</Muncul>
+      <Muncul t={t} a={K.buka} b={B(49)} y={195} getar={24}><Besar s="AWESCENSION" px={140} g={EMAS} />{t < s("map", 3) - 0.05 && <div style={{ marginTop: 10, ...ikut(t, s("trissa")) }}><Tag bg={UNGU} px={64}>NPC TRISSA</Tag></div>}{t > s("map", 3) - 0.05 && <div style={{ marginTop: 10, ...ikut(t, s("map", 3)) }}><Pil px={60}><span style={{ color: "#8fe3ff" }}>/join </span>museum</Pil></div>}</Muncul>
       <J t={t} a={K.q8} b={s("yang", 7) - 0.1} s1="8 QUEST" p1={190} g1={EMAS} y={175} />
       <Muncul t={t} a={s("yang", 7)} b={s("yang", 8) - 0.1} y={170} getar={8}><Besar s="QUEST KE-7" px={118} />{t > K.q7 - 0.05 && <Besar s="7 JUTA!" px={176} g={EMAS} />}</Muncul>
-      <Muncul t={t} a={s("yang", 8)} b={B(48)} y={170} getar={8}><Besar s="YANG TERAKHIR" px={114} />{t > K.q10 - 0.05 && <div style={ikut(t, K.q10)}><Besar s="10 JUTA!" px={190} g={EMAS} /></div>}</Muncul>
+      <Muncul t={t} a={s("yang", 8)} b={B(50)} y={170} getar={8}><Besar s="YANG TERAKHIR" px={114} />{t > K.q10 - 0.05 && <div style={ikut(t, K.q10)}><Besar s="10 JUTA!" px={190} g={EMAS} /></div>}</Muncul>
       <Muncul t={t} a={s("pakai", 4)} b={K.boost52 - 0.08} y={235} getar={8}><Tag bg={MERAHP} px={92}>BOOST PENUH</Tag></Muncul>
-      <Muncul t={t} a={K.boost52} b={B(49)} y={155} getar={38}><Besar s="52 JUTA" px={250} g={EMAS} st={0.13} /><Besar s="GOLD!" px={170} g={HANGAT} /></Muncul>
+      <Muncul t={t} a={K.boost52} b={B(51)} y={155} getar={38}><Besar s="52 JUTA" px={250} g={EMAS} st={0.13} /><Besar s="GOLD!" px={170} g={HANGAT} /></Muncul>
       <J t={t} a={s("syaratnya")} b={K.lv100 - 0.1} s1="SYARATNYA" p1={136} s2="BERAT!" p2={200} g2={MERAH} a2={K.syarat} getar={12} y={190} />
       <J t={t} a={K.lv100} b={s("punya") - 0.1} s1="LEVEL 100" p1={200} g1={EMAS} y={215} />
       <Muncul t={t} a={s("punya")} b={K.adk - 0.1} y={235}><Besar s="PUNYA ITEM INI" px={130} g={EMAS} /></Muncul>
       <J t={t} a={K.adk} b={K.awe - 0.06} s1="ARCH" p1={130} g1={MERAH} s2="DOOMKNIGHT" p2={138} g2={MERAH} getar={10} />
       <J t={t} a={K.awe} b={K.dra - 0.06} s1="ARMOR" p1={130} g1={EMAS} s2="OF AWE" p2={140} g2={EMAS} getar={10} />
-      <J t={t} a={K.dra} b={B(50)} s1="ORIGINAL" p1={124} g1={UNGUG} s2="DRAKATH ARMOR" p2={116} g2={UNGUG} getar={10} />
+      <J t={t} a={K.dra} b={B(52)} s1="ORIGINAL" p1={124} g1={UNGUG} s2="DRAKATH ARMOR" p2={116} g2={UNGUG} getar={10} />
       <J t={t} a={s("cuma", 3)} b={s("jadi", 6) - 0.1} s1="CUMA BISA" p1={136} s2="SEKALI!" p2={200} g2={MERAH} a2={K.sekali} y={190} />
       <J t={t} a={K.jangan} b={s("sebelum") - 0.08} s1="JANGAN" p1={180} g1={MERAH} s2="DISETOR DULU!" p2={126} a2={s("disetor")} getar={22} y={195} />
-      <J t={t} a={s("sebelum")} b={B(51)} s1="BOOST LENGKAP" p1={126} g1={EMAS} s2="DULU!" p2={150} g2={EMAS} a2={K.lengkap} getar={10} />
+      <J t={t} a={s("sebelum")} b={B(53)} s1="BOOST LENGKAP" p1={126} g1={EMAS} s2="DULU!" p2={150} g2={EMAS} a2={K.lengkap} getar={10} />
       {/* ---------- 100 juta ---------- */}
       <J t={t} a={K.mentok - 0.5} b={s("gold", 21) - 0.1} s1="AWAS" p1={150} s2="MENTOK!" p2={210} g2={MERAH} a2={K.mentok} getar={10} y={185} />
-      <Muncul t={t} a={s("gold", 21)} b={B(52)} y={185} getar={t > K.max100 ? 0 : 6}><Kotak><Bar judul="GOLD KAMU" v={g52} teks={`${Math.round(g52 * 100)} JUTA`} c={g52 > 0.98 ? BHY : EMAS} lebar={840} /></Kotak><div style={{ marginTop: 18, ...ikut(t, K.max100) }}><Tag bg={MERAHP} px={80}>MAKSIMAL 100 JUTA</Tag></div></Muncul>
+      <Muncul t={t} a={s("gold", 21)} b={B(54)} y={185} getar={t > K.max100 ? 0 : 6}><Kotak><Bar judul="GOLD KAMU" v={g52} teks={`${Math.round(g52 * 100)} JUTA`} c={g52 > 0.98 ? BHY : EMAS} lebar={840} /></Kotak><div style={{ marginTop: 18, ...ikut(t, K.max100) }}><Tag bg={MERAHP} px={80}>MAKSIMAL 100 JUTA</Tag></div></Muncul>
       <J t={t} a={s("triknya")} b={s("pas", 3) - 0.1} s1="TRIKNYA!" p1={190} g1={EMAS} y={225} getar={14} />
       <Muncul t={t} a={s("pas", 3)} b={K.setorB - 0.08} y={185} getar={6}><Kotak><Bar judul="GOLD KAMU" v={0.6 + 0.36 * smooth((t - s("pas", 3)) / (K.hampir - s("pas", 3)))} teks="99 JUTA" c={EMAS} lebar={840} /></Kotak><div style={{ marginTop: 18, ...ikut(t, K.hampir) }}><Tag bg="#e0a020" px={72}>HAMPIR 100 JUTA</Tag></div></Muncul>
       <J t={t} a={K.setorB} b={K.tembus - 0.08} s1="BARU SETOR" p1={136} s2="QUEST BESAR!" p2={132} g2={EMAS} a2={s("quest", 8)} getar={12} />
-      <Muncul t={t} a={K.tembus} b={B(53)} y={160} getar={38}><Besar s="TEMBUS!" px={236} g={EMAS} st={0.13} /><div style={ikut(t, s("lewat"))}><Besar s="LEWAT BATAS!" px={128} g={HANGAT} /></div></Muncul>
+      <Muncul t={t} a={K.tembus} b={B(55)} y={160} getar={38}><Besar s="TEMBUS!" px={236} g={EMAS} st={0.13} /><div style={ikut(t, s("lewat"))}><Besar s="LEWAT BATAS!" px={128} g={HANGAT} /></div></Muncul>
       {/* ---------- penutup ---------- */}
-      <Muncul t={t} a={s("pemain", 2)} b={B(54)} y={165} getar={8}><Tag bg={HIJAU} px={76}>PEMAIN GRATIS</Tag><div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 16 }}><Baris t={t} a={K.seven3} s1="SEVEN CIRCLES WAR" c={BIRU[1]} /><Baris t={t} a={K.ultraH} s1="ULTRA HARIAN" c={EMAS[1]} /></div></Muncul>
-      <Muncul t={t} a={s("member", 4)} b={B(55)} y={175} getar={10}><Tag bg={UNGU} px={86}>MEMBER</Tag><div style={{ marginTop: 12, ...ikut(t, K.gas) }}><Besar s="LEERY" px={150} g={EMAS} /><Besar s="CONTRACT!" px={150} g={EMAS} /></div></Muncul>
+      <Muncul t={t} a={s("pemain", 2)} b={B(56)} y={165} getar={8}><Tag bg={HIJAU} px={76}>PEMAIN GRATIS</Tag><div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 16 }}><Baris t={t} a={K.seven3} s1="SEVEN CIRCLES WAR" c={BIRU[1]} /><Baris t={t} a={K.ultraH} s1="ULTRA HARIAN" c={EMAS[1]} /></div></Muncul>
+      <Muncul t={t} a={s("member", 4)} b={B(57)} y={175} getar={10}><Tag bg={UNGU} px={86}>MEMBER</Tag><div style={{ marginTop: 12, ...ikut(t, K.gas) }}><Besar s="LEERY" px={150} g={EMAS} /><Besar s="CONTRACT!" px={150} g={EMAS} /></div></Muncul>
       <J t={t} a={s("gold", 23)} b={K.komen - 0.12} s1="GOLD KAMU" p1={150} s2="BERAPA?" p2={200} g2={EMAS} a2={K.tanya} getar={8} y={190} />
       {t > K.komen && <div style={{ position: "absolute", left: 0, right: 0, top: 225, display: "flex", flexDirection: "column", alignItems: "center", transform: `scale(${pop(t, K.komen, 0.24)})` }}><div style={{ background: "#fff", border: "10px solid #1a1016", borderRadius: 54, padding: "26px 54px 30px", position: "relative", boxShadow: "0 12px 0 rgba(20,8,14,.45)" }}><Besar s="KOMENTAR" px={136} g={["#ff8a5a", "#e2281c"]} st={0.1} /><div style={{ position: "absolute", left: 120, bottom: -56, width: 0, height: 0, borderLeft: "10px solid transparent", borderRight: "64px solid transparent", borderTop: "56px solid #1a1016" }} /></div></div>}
       <Subtitle t={t} />

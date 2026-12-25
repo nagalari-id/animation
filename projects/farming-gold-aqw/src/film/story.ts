@@ -12,7 +12,7 @@ const D: [number, Place3][] = [
   [a_("sekarang"), "inn"],           // 3 tujuh tempat farming
   [a_("tapi"), "kota"],              // 4 siapin boost
   [a_("pertama"), "kota"],           // 5 Double Gold
-  [a_("kedua"), "spell"],            // 6 item boost: Cape of Awe, Goddess of War
+  [a_("kedua"), "spell"],            // 6 item boost: Cape of Awe, Head of the Legion Beast
   [a_("ketiga"), "wheelroom"],       // 7 Doom Gold Boost, putar roda
   [a_("tukar"), "wheelroom"],        // 8 XP Boost jadi Gold Boost
   [a_("digabung"), "kota"],          // 9 lima kali lipat
@@ -47,30 +47,32 @@ const D: [number, Place3][] = [
   [a_("yang", 3), "inn"],            // 38 empat Ultra harian
   [a_("masingmasing"), "inn"],       // 39 sejuta tiap hari
   [a_("yang", 4), "jam"],            // 40 mingguan, reset Jumat
-  [a_("ultra", 2), "ezrajal"],       // 41 Drago
-  [a_("ultra", 3), "warden"],        // 42 Dage, Nulgath, Champion Drakath
-  [a_("ultra", 5), "ezrajal"],       // 43 Gramiel
-  [a_("ultra", 6), "lava"],          // 44 Darkon
-  [a_("dan", 5), "engineer"],        // 45 Speaker
-  [a_("semuanya"), "inn"],           // 46 12 juta -> 64 juta
-  [a_("nah"), "museum"],             // 47 Awescension, Trissa
-  [a_("ada", 4), "museum"],          // 48 delapan quest
-  [a_("pakai", 4), "museum"],        // 49 52 juta
-  [a_("tapi", 4), "spell"],          // 50 syaratnya berat
-  [a_("cuma", 3), "museum"],         // 51 cuma sekali
-  [a_("terakhir", 2), "kota"],       // 52 maksimal 100 juta
-  [a_("triknya"), "kota"],           // 53 triknya
-  [a_("jadi", 7), "circles"],        // 54 pemain gratis
-  [a_("kalau", 4), "evilwar"],       // 55 member
-  [a_("gold", 23), "kota"],          // 56 tulis di komentar
+  [a_("ultra", 2), "udrago"],        // 41 Drago, tiap Ultra mingguan di arenanya sendiri
+  [a_("ultra", 3), "udage"],         // 42 Dage
+  [a_("ultra", 4), "unulgath"],      // 43 Nulgath
+  [a_("sama", 6), "udrakath"],       // 44 Champion Drakath, masing-masing 500 ribu
+  [a_("ultra", 5), "ugramiel"],      // 45 Gramiel
+  [a_("ultra", 6), "udarkon"],       // 46 Darkon
+  [a_("dan", 5), "uspeaker"],        // 47 Speaker
+  [a_("semuanya"), "inn"],           // 48 12 juta -> 64 juta
+  [a_("nah"), "museum"],             // 49 Awescension, Trissa
+  [a_("ada", 4), "museum"],          // 50 delapan quest
+  [a_("pakai", 4), "museum"],        // 51 52 juta
+  [a_("tapi", 4), "spell"],          // 52 syaratnya berat
+  [a_("cuma", 3), "museum"],         // 53 cuma sekali
+  [a_("terakhir", 2), "kota"],       // 54 maksimal 100 juta
+  [a_("triknya"), "kota"],           // 55 triknya
+  [a_("jadi", 7), "circles"],        // 56 pemain gratis
+  [a_("kalau", 4), "evilwar"],       // 57 member
+  [a_("gold", 23), "kota"],          // 58 tulis di komentar
 ];
-export const XFADE: Record<number, number> = { 5: 8, 10: 10, 12: 10, 16: 10, 19: 10, 22: 10, 26: 10, 30: 12, 37: 12, 47: 12, 52: 10, 54: 10 };
+export const XFADE: Record<number, number> = { 5: 8, 10: 10, 12: 10, 16: 10, 19: 10, 22: 10, 26: 10, 30: 12, 37: 12, 49: 12, 54: 10, 56: 10 };
 
 // ---------------- detik kejadian: gambar, teks, dan suara memakai angka yang sama ----------------
 const rata = (a: number, b: number, n: number) => Array.from({ length: n }, (_, i) => +(a + ((b - a) * i) / Math.max(1, n - 1)).toFixed(3));
 export const KJ = {
   koin52: s("52"), siluet: s("cuma", 1, 0.02), setor: s("setor") + 0.02, kartu7: rata(s("7"), s("tercepat") + 0.1, 7), boost: s("boostnya") - 0.02,
-  dobel: s("double"), kali2: s("dua", 1) - 0.02, cape: s("cape"), gow: s("goddess"), p25: s("25"), p30: s("30"),
+  dobel: s("double"), kali2: s("dua", 1) - 0.02, cape: s("cape"), beast: s("head"), p25: s("25"), p30: s("30"),
   roda: s("putar"), tukar: s("jadi", 1), dua2: s("dikali", 2), lima: s("5"), gabung: s("digabung"),
   r7: s("battleground"), h7: rata(s("tiap", 2), s("monster") + 0.75, 5), koin7: s("10", 2) + 0.15,
   r6: s("seven"), buku: s("tamatin"), h6: rata(s("lawan") + 0.35, s("sampai") + 0.1, 6), medali: s("kumpulin"), setor6: s("setor", 2), koin6: s("810"),
@@ -105,7 +107,7 @@ const CAMS: Record<number, Key[]> = {
   3: [k_(A(3), [-0.4, 1.9, 9.0], [0, 2.4, 0], { roll: -0.02 }), k_(F(s("7")), [0, 2.6, 13.6], [0, 3.05, -1], { dur: 20, laju: 0.0016 })],
   4: [k_(A(4), [-0.4, 1.75, 6.4], [-0.15, 1.75, 0.2], { roll: 0.03, laju: 0.003, h: 0.005 })],
   5: [k_(A(5), [0.3, 1.9, 9.6], [0, 1.9, 0], { roll: -0.015 }), k_(F(s("munculnya")), [-0.5, 1.8, 8.4], [0, 1.85, 0], { dur: 22, roll: 0.02 }), k_(F(s("gold", 4)), [0, 1.9, 8.0], [0, 2.0, 0], { cut: true, roll: -0.02, laju: 0.0026 })],
-  6: [k_(A(6), [0.2, 1.9, 9.2], [0, 1.85, 0], {}), k_(F(KJ.cape), [-0.7, 1.8, 7.2], [-0.45, 1.8, 0], { dur: 18, roll: -0.025 }), k_(F(KJ.gow), [0.7, 1.8, 7.2], [0.5, 1.8, 0], { dur: 18, roll: 0.025 })],
+  6: [k_(A(6), [0.2, 1.9, 9.2], [0, 1.85, 0], {}), k_(F(KJ.cape), [-0.7, 1.8, 7.2], [-0.45, 1.8, 0], { dur: 18, roll: -0.025 }), k_(F(KJ.beast), [0.7, 1.8, 7.2], [0.5, 1.8, 0], { dur: 18, roll: 0.025 })],
   7: [k_(A(7), [-0.3, 1.9, 9.8], [0.1, 2.1, -1], { roll: 0.02 }), k_(F(KJ.roda), [0.35, 2.4, 6.6], [0.45, 2.65, -2.6], { dur: 20, roll: -0.04, laju: 0.0026 })],
   8: [k_(A(8), [0.2, 1.9, 9.0], [0, 1.95, -0.2], { roll: -0.015 }), k_(F(KJ.dua2), [-0.2, 1.8, 7.2], [0.05, 2.0, 0], { cut: true, roll: 0.03, laju: 0.003, h: 0.005 })],
   9: [k_(A(9), [0, 1.9, 9.4], [0, 1.8, 0], { roll: 0.02 }), k_(F(KJ.lima), [0, 2.1, 11.4], [0, 2.2, 0], { dur: 14, roll: -0.02, laju: 0.0024, h: 0.004 })],
@@ -140,27 +142,29 @@ const CAMS: Record<number, Key[]> = {
   38: [k_(A(38), [0, 2.4, 14.4], [0, 3.1, -2], { fov: 48 }), k_(F(KJ.harian[0]), [-0.5, 2.5, 9.0], [-1.35, 2.5, -1.6], { dur: 14, fov: 48, roll: -0.03 }), k_(F(KJ.harian[1]), [0.5, 2.6, 9.0], [1.35, 2.7, -1.4], { dur: 14, fov: 48, roll: 0.03 }), k_(F(KJ.harian[2]), [-0.6, 3.6, 7.4], [-1.6, 5.6, -4.4], { dur: 14, fov: 50, roll: -0.03 }), k_(F(KJ.harian[3]), [0.6, 3.6, 7.4], [1.6, 5.6, -4.6], { dur: 14, fov: 50, roll: 0.03 })],
   39: [k_(A(39), [0, 2.4, 14.6], [0, 3.2, -2], { fov: 48 }), k_(F(KJ.sejuta), [0, 2.1, 9.0], [0, 2.3, 0.6], { dur: 18, fov: 46, laju: 0.002 })],
   40: [k_(A(40), [-1.0, 1.75, 8.6], [-0.9, 1.9, -1], { fov: 46, roll: -0.015 }), k_(F(KJ.jumatR), [-1.2, 1.75, 6.4], [-1.1, 1.7, 0], { dur: 14, fov: 44, roll: 0.025 })],
-  41: [k_(A(41), [0.1, 1.95, 10.4], [0, 1.9, 0], { roll: 0.02, laju: 0.0022 })],
-  42: [k_(A(42), [0, 2.0, 11.4], [0, 2.2, -0.5], { roll: -0.015 }), k_(F(KJ.drakath), [0.1, 2.0, 11.0], [0, 2.15, -0.5], { dur: 18, roll: 0.02 }), k_(F(KJ.limaratus), [0, 2.0, 11.8], [0, 2.2, -0.5], { dur: 14, laju: 0.002 })],
-  43: [k_(A(43), [-0.1, 1.95, 10.4], [0, 1.95, 0], { roll: -0.02, laju: 0.0022 })],
-  44: [k_(A(44), [0.1, 1.95, 10.2], [0, 1.9, 0], { roll: 0.02, laju: 0.0022 })],
-  45: [k_(A(45), [0, 1.7, 9.4], [0, 1.9, 0], { roll: -0.02 }), k_(F(KJ.speaker), [0, 2.0, 11.0], [0, 2.2, -0.5], { dur: 14, laju: 0.0024, h: 0.005 })],
-  46: [k_(A(46), [0, 2.5, 13.8], [0, 3.0, -1.5], { fov: 46 }), k_(F(KJ.enam4), [0, 2.4, 12.6], [0, 2.9, -1], { dur: 12, fov: 48, laju: 0.0024, h: 0.005 })],
-  47: [k_(A(47), [0.3, 1.8, 9.0], [0.1, 1.65, 0], { roll: -0.02 }), k_(F(KJ.buka), [0.5, 1.7, 6.4], [0.75, 1.55, -0.2], { cut: true, roll: 0.03, laju: 0.0024, h: 0.005 }), k_(F(s("museum")), [0.1, 1.85, 9.2], [0.1, 1.7, 0], { dur: 20, roll: -0.01 })],
-  48: [k_(A(48), [0, 1.9, 9.6], [0, 1.95, 0], { roll: 0.015 }), k_(F(KJ.q7), [-0.1, 1.9, 8.8], [0, 1.95, 0], { dur: 18, roll: -0.02 })],
-  49: [k_(A(49), [0, 1.8, 9.4], [0, 1.75, 0], { roll: 0.02, laju: 0.003 }), k_(F(KJ.boost52), [0, 2.2, 11.8], [0, 2.3, 0], { dur: 10, laju: 0.0024, h: 0.006 })],
-  50: [k_(A(50), [-0.4, 1.75, 7.6], [-0.2, 1.65, 0.2], { roll: -0.02 }), k_(F(s("harus")), [0.1, 1.85, 9.4], [0, 1.75, 0], { dur: 22 }), k_(F(KJ.adk), [0, 1.85, 10.0], [0, 1.75, 0], { cut: true, laju: 0.0018 })],
-  51: [k_(A(51), [0.2, 1.8, 8.6], [0, 1.75, 0], { roll: 0.02 }), k_(F(KJ.jangan), [-0.6, 1.7, 6.6], [-0.5, 1.6, 0.4], { cut: true, roll: -0.03, laju: 0.0024 })],
-  52: [k_(A(52), [-0.6, 1.7, 7.0], [-0.4, 1.6, 0.4], { roll: 0.02 }), k_(F(s("gold", 21)), [0, 1.95, 10.0], [0, 1.85, 0], { cut: true, roll: -0.015 })],
-  53: [k_(A(53), [0.3, 1.75, 7.4], [-0.1, 1.65, 0.3], { roll: -0.02 }), k_(F(s("pas", 3)), [0, 1.9, 9.6], [0, 1.85, 0], { dur: 22 }), k_(F(KJ.tembus), [0, 2.2, 11.6], [0, 2.3, 0], { dur: 10, laju: 0.0024, h: 0.006 })],
-  54: [k_(A(54), [-0.2, 1.8, 8.6], [0, 1.75, 0], { roll: 0.02 }), k_(F(KJ.seven3), [0.3, 1.85, 9.4], [0.05, 1.8, 0], { dur: 20, roll: -0.02 })],
-  55: [k_(A(55), [0.2, 1.8, 8.8], [0, 1.7, 0], { roll: -0.02 }), k_(F(KJ.gas), [-0.2, 1.9, 10.0], [0, 1.85, 0], { dur: 12, roll: 0.02, laju: 0.0026 })],
-  56: [k_(A(56), [0, 1.9, 9.8], [0, 1.85, 0], { roll: 0.015 }), k_(F(KJ.komen), [0, 1.75, 7.6], [0, 1.75, 0.6], { dur: 14, roll: -0.02, laju: 0.0024 })],
+  41: [k_(A(41), [0.1, 1.95, 10.2], [0, 2.35, 0], { roll: 0.02, laju: 0.0022 })],
+  42: [k_(A(42), [0.2, 1.9, 9.8], [0, 1.25, 0], { roll: -0.02, laju: 0.003 })],
+  43: [k_(A(43), [-0.2, 1.7, 10.2], [0, 2.1, 0], { roll: 0.02, laju: 0.003 })],
+  44: [k_(A(44), [0.1, 1.9, 10.4], [0, 1.95, 0], { roll: -0.015, laju: 0.0022 }), k_(F(KJ.limaratus), [0, 2.0, 11.2], [0, 2.1, 0], { dur: 14, laju: 0.002 })],
+  45: [k_(A(45), [-0.1, 1.95, 10.4], [0, 1.95, 0], { roll: -0.02, laju: 0.0022 })],
+  46: [k_(A(46), [0.1, 1.95, 10.4], [0, 1.95, 0], { roll: 0.02, laju: 0.0022 })],
+  47: [k_(A(47), [0, 1.7, 9.4], [0, 1.9, 0], { roll: -0.02 }), k_(F(KJ.speaker), [0, 1.9, 11.0], [0, 2.3, -0.5], { dur: 14, laju: 0.0016, h: 0.005 })],
+  48: [k_(A(48), [0, 2.5, 13.8], [0, 3.0, -1.5], { fov: 46 }), k_(F(KJ.enam4), [0, 2.4, 12.6], [0, 2.9, -1], { dur: 12, fov: 48, laju: 0.0024, h: 0.005 })],
+  49: [k_(A(49), [0.3, 1.8, 9.0], [0.1, 1.65, 0], { roll: -0.02 }), k_(F(KJ.buka), [0.5, 1.7, 6.4], [0.75, 1.55, -0.2], { cut: true, roll: 0.03, laju: 0.0024, h: 0.005 }), k_(F(s("museum")), [0.1, 1.85, 9.2], [0.1, 1.7, 0], { dur: 20, roll: -0.01 })],
+  50: [k_(A(50), [0, 1.9, 9.6], [0, 1.95, 0], { roll: 0.015 }), k_(F(KJ.q7), [-0.1, 1.9, 8.8], [0, 1.95, 0], { dur: 18, roll: -0.02 })],
+  51: [k_(A(51), [0, 1.8, 9.4], [0, 1.75, 0], { roll: 0.02, laju: 0.003 }), k_(F(KJ.boost52), [0, 2.2, 11.8], [0, 2.3, 0], { dur: 10, laju: 0.0024, h: 0.006 })],
+  52: [k_(A(52), [-0.4, 1.75, 7.6], [-0.2, 1.65, 0.2], { roll: -0.02 }), k_(F(s("harus")), [0.1, 1.85, 9.4], [0, 1.75, 0], { dur: 22 }), k_(F(KJ.adk), [0, 1.85, 10.0], [0, 1.75, 0], { cut: true, laju: 0.0018 })],
+  53: [k_(A(53), [0.2, 1.8, 8.6], [0, 1.75, 0], { roll: 0.02 }), k_(F(KJ.jangan), [-0.6, 1.7, 6.6], [-0.5, 1.6, 0.4], { cut: true, roll: -0.03, laju: 0.0024 })],
+  54: [k_(A(54), [-0.6, 1.7, 7.0], [-0.4, 1.6, 0.4], { roll: 0.02 }), k_(F(s("gold", 21)), [0, 1.95, 10.0], [0, 1.85, 0], { cut: true, roll: -0.015 })],
+  55: [k_(A(55), [0.3, 1.75, 7.4], [-0.1, 1.65, 0.3], { roll: -0.02 }), k_(F(s("pas", 3)), [0, 1.9, 9.6], [0, 1.85, 0], { dur: 22 }), k_(F(KJ.tembus), [0, 2.2, 11.6], [0, 2.3, 0], { dur: 10, laju: 0.0024, h: 0.006 })],
+  56: [k_(A(56), [-0.2, 1.8, 8.6], [0, 1.75, 0], { roll: 0.02 }), k_(F(KJ.seven3), [0.3, 1.85, 9.4], [0.05, 1.8, 0], { dur: 20, roll: -0.02 })],
+  57: [k_(A(57), [0.2, 1.8, 8.8], [0, 1.7, 0], { roll: -0.02 }), k_(F(KJ.gas), [-0.2, 1.9, 10.0], [0, 1.85, 0], { dur: 12, roll: 0.02, laju: 0.0026 })],
+  58: [k_(A(58), [0, 1.9, 9.8], [0, 1.85, 0], { roll: 0.015 }), k_(F(KJ.komen), [0, 1.75, 7.6], [0, 1.75, 0.6], { dur: 14, roll: -0.02, laju: 0.0024 })],
 };
 
 // ---------------- guncangan kamera: [detik, kuat] ----------------
 const P_ = (H: number[], g: number): [number, number][] => H.map((h) => [h, g]);
-const KICKS: [number, number][] = ([[KJ.koin52, 1.1], [KJ.setor, 0.6], ...P_(KJ.kartu7, 0.25), [KJ.boost, 0.6], [KJ.dobel, 0.6], [KJ.kali2, 0.9], [KJ.cape, 0.6], [KJ.gow, 0.6], [KJ.dua2, 0.9], [KJ.lima, 1.2],
+const KICKS: [number, number][] = ([[KJ.koin52, 1.1], [KJ.setor, 0.6], ...P_(KJ.kartu7, 0.25), [KJ.boost, 0.6], [KJ.dobel, 0.6], [KJ.kali2, 0.9], [KJ.cape, 0.6], [KJ.beast, 0.6], [KJ.dua2, 0.9], [KJ.lima, 1.2],
   [KJ.r7, 1], ...P_(KJ.h7, 0.5), [KJ.r6, 1], ...P_(KJ.h6, 0.5), [KJ.koin6, 1.2], [KJ.r5, 1], ...P_(KJ.quest5, 0.5), ...P_(KJ.h5, 0.5), [KJ.koin5, 0.8], [KJ.r4, 1], [KJ.jumat, 0.6], ...P_(KJ.h4, 0.5), [KJ.setor4, 0.8],
   [KJ.r3, 1], [KJ.lemah, 0.8], ...P_(KJ.h3, 0.55), [KJ.binding, 0.5], [KJ.jual, 0.5], [KJ.r2, 1], [KJ.binky, 1], [KJ.stun, 1], [KJ.counter, 0.7], [KJ.questA, 0.5], [KJ.matiA, 0.8], [KJ.questB, 0.6],
   [KJ.r1, 1.4], [KJ.juta3, 0.9], [KJ.crag, 0.8], [KJ.kontrak, 0.8], ...P_(KJ.h1, 0.55), [KJ.rune, 0.6], [KJ.satu, 0.5], [KJ.juta13, 0.9], [KJ.juta67, 1.3], [KJ.voucher, 0.6], [KJ.koinV, 0.8],
@@ -168,7 +172,7 @@ const KICKS: [number, number][] = ([[KJ.koin52, 1.1], [KJ.setor, 0.6], ...P_(KJ.
   [KJ.buka, 1.2], [KJ.q7, 0.6], [KJ.q10, 0.8], [KJ.boost52, 1.5], [KJ.syarat, 0.8], [KJ.adk, 0.5], [KJ.awe, 0.5], [KJ.dra, 0.5], [KJ.jangan, 0.6], [KJ.mentok, 0.9], [KJ.max100, 0.8], [KJ.setorB, 0.6], [KJ.tembus, 1.4], [KJ.gas, 0.8], [KJ.komen, 0.8]] as [number, number][]).sort((x, y) => x[0] - y[0]);
 
 // ---------------- lensa: latar sedikit kabur supaya tokoh menonjol, tajam saat map diperkenalkan ----------------
-const DOF: Dof[] = D.map(([f], i) => ({ f, cInf: [3, 7, 10, 12, 16, 19, 22, 26, 30, 35, 37, 38, 39, 40, 46].includes(i + 1) ? 0 : 2.2 }));
+const DOF: Dof[] = D.map(([f], i) => ({ f, cInf: [3, 7, 10, 12, 16, 19, 22, 26, 30, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48].includes(i + 1) ? 0 : 2.2 }));
 
 export const { SHOTS, shotAt, layersAt, kickAt, camAt, CUTS, dofAt } = rakit({ TOTAL, D, XFADE, CAMS, KICKS, DOF });
 /** untuk node scripts/cek_cerita.mjs <frame>: posisi tokoh utama di layar */

@@ -167,6 +167,7 @@ def peta(n):
     for s in c["src"]:
         a = np.array(Image.open(os.path.join(ASLI, s["gambar"] + ".png")).convert("RGB").resize((W, H), Image.LANCZOS)).astype(np.float32); m = np.zeros((H, W), np.uint8)
         for b in s["buang"]: cv2.fillPoly(m, [np.array(b if isinstance(b[0], list) else [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], np.int32)], 1)
+        if "topeng" in s: m |= (np.array(Image.open(os.path.join(ASLI, s["topeng"] + ".png")).convert("L")) > 127).astype(np.uint8)  # topeng jadi (959 x 494), untuk boss yang bentuknya rumit
         if out is None: out, sisa = a, m
         else: k = (sisa & (1 - m)); g = np.maximum(cv2.GaussianBlur(k.astype(np.float32), (0, 0), 1.0) * (1 - m), k)[..., None]; out = out * (1 - g) + a * g; sisa = sisa & m
     for x0, y0, x1, y1 in c.get("cermin", []): # bagian yang boleh diisi dari sisi seberang; sumbu = x kiri + x kanan

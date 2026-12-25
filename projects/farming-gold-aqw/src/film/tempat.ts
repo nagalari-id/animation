@@ -2,10 +2,11 @@
 import type { V3 } from "./gerak";
 
 /** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn, spell = kelas Craft Magic (/spellcraft), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius,
+ * udrago ... uspeaker = arena Ultra mingguan (/ultradrago, /ultradage, /ultranulgath, /championdrakath, /ultragramiel, /ultradarkon, /ultraspeaker),
  * arena = /battlegrounde, circles = /sevencircleswar, vault = /doomvault, evilwar = /evilwardage, wheelroom = Wheel of Doom (/doom), sisanya sama dengan nama map-nya */
-export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang" | "arena" | "circles" | "lichwar" | "archmage" | "vault" | "evilwar" | "museum" | "wheelroom";
+export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang" | "arena" | "circles" | "lichwar" | "archmage" | "vault" | "evilwar" | "museum" | "wheelroom" | "udrago" | "udage" | "unulgath" | "udrakath" | "ugramiel" | "udarkon" | "uspeaker";
 export type Light = "day" | "inn" | "hall" | "space" | "lava";
-export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava", arena: "hall", circles: "space", lichwar: "hall", archmage: "day", vault: "hall", evilwar: "hall", museum: "inn", wheelroom: "hall" };
+export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava", arena: "hall", circles: "space", lichwar: "hall", archmage: "day", vault: "hall", evilwar: "hall", museum: "inn", wheelroom: "hall", udrago: "hall", udage: "hall", unulgath: "hall", udrakath: "space", ugramiel: "day", udarkon: "day", uspeaker: "space" };
 
 // ---------------- letak tokoh dan boss bawaan ----------------
 export const HERO_T: V3 = [-1.05, 0, 0.2], FROG: V3 = [0.8, 0, -0.1];
@@ -35,7 +36,7 @@ export const TEAM: V3[] = [[-1.7, 0, -0.7], [-0.6, 0, 0.3], [0.6, 0, 0.3], [1.62
 
 // ---------------- proyeksi lukisan map (dipakai sets.ts) ----------------
 /** cx = kolom lukisan di tengah panggung, yb = baris tepi belakang lantai, zb = letak layar tegak, f = piksel per satuan sudut (kecil = lukisan lebih besar) */
-export type Peta = { cx: number; yb: number; zb: number; f: number; denyut?: number; getar?: number };
+export type Peta = { cx: number; yb: number; zb: number; f: number; denyut?: number; getar?: number; /** >1 = lukisan yang gelap diangkat sedikit supaya terbaca di HP */ terang?: number };
 export const MATA = { y: 1.8, z: 9 };
 export const PETA: Record<Place3, Peta> = {
   kota: { cx: 500, yb: 360, zb: -5, f: 740 },
@@ -56,10 +57,19 @@ export const PETA: Record<Place3, Peta> = {
   evilwar: { cx: 420, yb: 300, zb: -9, f: 660 },
   museum: { cx: 482, yb: 312, zb: -7, f: 620 },
   wheelroom: { cx: 485, yb: 300, zb: -7, f: 620 },
+  udrago: { cx: 480, yb: 345, zb: -6, f: 640 },
+  udage: { cx: 485, yb: 236, zb: -8, f: 680, terang: 1.45 },
+  unulgath: { cx: 612, yb: 352, zb: -6, f: 700 },
+  udrakath: { cx: 690, yb: 262, zb: -8, f: 700 },
+  ugramiel: { cx: 482, yb: 262, zb: -8, f: 700 },
+  udarkon: { cx: 480, yb: 372, zb: -6, f: 700 },
+  uspeaker: { cx: 480, yb: 226, zb: -9, f: 640 },
 };
 export const yh = (p: Peta) => p.yb - (MATA.y * p.f) / (MATA.z - p.zb);
 /** titik lukisan (px, py) di layar tegak -> posisi dunia */
 export const titik = (n: Place3, px: number, py: number): [number, number, number] => { const p = PETA[n], D = MATA.z - p.zb; return [((px - p.cx) * D) / p.f, MATA.y - ((py - yh(p)) * D) / p.f, p.zb]; };
+/** titik lantai lukisan (px, py) -> tempat berdiri di lantai 3D, plus meter per piksel lukisan di situ (untuk menyamakan ukuran boss dengan arenanya) */
+export const lantai = (n: Place3, px: number, py: number): { p: [number, number, number]; m: number } => { const p = PETA[n], D = (MATA.y * p.f) / (py - yh(p)); return { p: [((px - p.cx) * D) / p.f, 0, MATA.z - D], m: D / p.f }; };
 export const JAM: V3 = titik("jam", 728, 70.8);
 export const RJ = (51.5 * (MATA.z - PETA.jam.zb)) / PETA.jam.f;
 
