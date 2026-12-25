@@ -29,6 +29,10 @@ Quest 1-5: 10.000. Quest 6 Artifact Hunting: 500.000 (level 50). Quest 7 What Do
 ## Rumus boost (wiki)
 Server x item x potion saling dikali, contoh 2 x 1,3 x 2 = 5,2 kali. Cocok dengan AQW Hub: 750K jadi 3,9 juta. Doom GOLD Boost = 2 kali, 1 jam, dari Wheel of Doom.
 
+Boost penuh = Double Gold event (x2) x item 30% (x1,3) x Doom GOLD Boost (x2) = 5,2 kali. Item gold tertinggi di wiki 30%: Awescended, Goddess of War, Higure, Empowered Higure. Item dari Artix Calendar (2011, 2026, 2027) tidak punya catatan boost gold di wiki.
+Hasil boost penuh: Leery 13 kontrak 1,3 jt = 6,76 jt; Ultra harian 1 jt = 5,2 jt; seminggu 12,45 jt = 64,74 jt; Awescended quest 7 = 36,4 jt, quest 8 = 52 jt. Boost hanya untuk gold dari monster dan quest, bukan jual item (Elemental Binding).
+Angka gold per menit berasal dari daftar grup user, bukan wiki. Di narasi tidak disebut "komunitas" (permintaan user).
+
 Belum pasti: GPM adalah hitungan komunitas, bukan angka resmi. Arti "Leery (Diamonds)" 240K = termasuk waktu farming diamond (tafsiran). Lich War beda jauh antara grup dan AQW Hub; naskah memakai angka grup yang lebih kecil. Video YouTube hanya terbaca judul dan cuplikannya.
 
 Friday the 13th berikutnya: 13 Agustus 2027.
