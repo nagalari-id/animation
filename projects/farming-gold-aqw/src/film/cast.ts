@@ -104,7 +104,7 @@ export type FxPlace = { key: string; cw: number; ch: number; draw: (p: Pen) => v
 export type CamInfo = { pos: THREE.Vector3; right: THREE.Vector3; fwd: THREE.Vector3; sun?: THREE.Vector3 };
 export type Bola = { x: number; y: number; z: number; rx: number; ry: number; col: [number, number, number]; a: number };
 export type Sinar = { a: V3; b: V3; w: number; col: [number, number, number] };
-export type Stage = { places: Place[]; fx: FxPlace[]; spr: Spr[]; bola: Bola[]; sinar: Sinar[]; dyn: Dyn };
+export type Stage = { places: Place[]; fx: FxPlace[]; spr: Spr[]; bola: Bola[]; sinar: Sinar[]; dyn: Dyn; wajah?: [number, number, number, number][] };
 
 export const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
 export const q = (v: number, n = 120) => Math.round(v * n) / n;
@@ -394,6 +394,7 @@ daftarKelas("ds", { armor: "dragonslayer", senjata: "pedang", kulit: SKINS[1], r
   pundak: [[140, 47], [109, 47], [121, 58], [81, 75], [72, 86], [34, 87], [54, 100], [19, 105], [47, 118], [20, 137], [34, 136], [33, 146], [48, 140], [42, 160], [60, 163], [68, 160], [83, 178], [118, 150], [136, 128], [144, 112], [143, 84]] });
 export const main = (out: Stage, cam: CamInfo, t: number, n: Kelas, p: V3, h: HO = {}) => {
   const [o, ok, sj, i, d] = CL[n]; orang(out, cam, t, p, { o, ok, i, sj, facing: 1, ...(h.k === undefined && !h.arms ? d : {}), ...h });
+  if (h.mode !== "sit" && h.mode !== "fall") (out.wajah ??= []).push([p[0], p[1] + (h.hop ?? 0) + (n === "vhl" || n === "cav" ? 1.93 : n === "hero" ? 1.7 : 1.82) * (h.sc ?? 1), p[2], 0.42 * (h.sc ?? 1)]);
   if (n === "loo" && h.mode !== "sit" && h.mode !== "fall") cincinLoo(out, t, p[0], p[1] + (h.hop ?? 0), p[2], 0.4);
 };
 /** gulungan Scroll of Enrage: lambangnya diambil dari gambar item di AQW Wiki */
@@ -459,5 +460,13 @@ export const pasangGambar = (f: (n: string) => HTMLImageElement) => { IMGEL = f;
 /** isi cerita per shot -> fungsi yang dipanggil mesin: export const stage = panggung(S) di akhir adegan.ts */
 export type Adegan = Record<number, (t: number, cam: CamInfo, out: Stage) => void>;
 export const panggung = (S: Adegan) => (id: number, t: number, cam: CamInfo): Stage => {
-  const out: Stage = { places: [], fx: [], spr: [], bola: [], sinar: [], dyn: {} }; findSun(cam, SUN); S[id]?.(t, cam, out); return out;
+  const out: Stage = { places: [], fx: [], spr: [], bola: [], sinar: [], dyn: {} }; findSun(cam, SUN); S[id]?.(t, cam, out); jagaWajah(out, cam); return out;
+};
+/** koin dan medali yang melayang tepat di depan wajah tokoh dipudarkan, supaya wajahnya tidak pernah tertutup */
+const KECIL = new Set(["koinG", "medal", "mega", "diamond"]);
+const jagaWajah = (out: Stage, cam: CamInfo) => {
+  if (!out.wajah?.length) return; const R = cam.right, F = cam.fwd, ux = R.y * F.z - R.z * F.y, uy = R.z * F.x - R.x * F.z, uz = R.x * F.y - R.y * F.x;
+  const layar = (x: number, y: number, z: number) => { const a = x - cam.pos.x, b = y - cam.pos.y, c = z - cam.pos.z, d = Math.max(0.1, a * F.x + b * F.y + c * F.z); return [(a * R.x + b * R.y + c * R.z) / d, (a * ux + b * uy + c * uz) / d, d]; };
+  const W = out.wajah.map(([x, y, z, r]) => { const [a, b, d] = layar(x, y, z); return [a, b, r / d]; });
+  for (const k of out.spr) if (KECIL.has(k.id) && (k.order ?? 0) >= 18) { const [a, b, d] = layar(k.x, k.y, k.z); for (const [wa, wb, wr] of W) k.alpha = (k.alpha ?? 1) * smooth((Math.hypot(a - wa, b - wb) - wr - 0.3 * k.h / d) / (0.22 * k.h / d + 0.012)); }
 };
