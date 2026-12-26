@@ -1,33 +1,43 @@
 Darah bosnya tinggal 20 persen! Tim kamu udah senang. Eh, darahnya balik jadi 90 persen!
 Ini Ultra Darkon! Cuma ada satu skill yang bisa nyelamatin tim kamu di momen itu. Yang mana? Aku bongkar!
 
-Kenapa harus dilawan? Tiap minggu, dia ngasih 1 juta gold, sama 5 Darkon Insignia!
+Kenapa harus dilawan? Tiap minggu, dia ngasih 1 juta gold, 1 juta EXP, sama 5 Darkon Insignia!
 Insignianya buat buka Arcana's Concerto, enhancement andalannya Legion Revenant!
 
 Syaratnya, level 90, dan udah tamatin cerita Darkon. Maksimal 4 orang. Masuknya, join Ultra Darkon!
-Ingat, waktunya cuma 4 menit 30 detik. Lewat dari itu, satu tim mati!
+Darahnya 22 juta! Tapi waktu kamu cuma 4 menit 30 detik. Lewat dari itu, satu tim mati!
 
-Ini timnya! Legion Revenant sama StoneCrusher, gantian taunt pakai Scroll of Enrage.
-LightCaster sama Lord of Order, gantian heal!
-Enhancement sama potion-nya ada di layar. Screenshot sekarang!
+Sekarang, timnya! Satu peran, satu class.
+Yang taunt, Legion Revenant sama Lord of Order, gantian pakai Scroll of Enrage.
+Yang heal, StoneCrusher. Yang damage, LightCaster. Ini tim standarnya!
+Mau lebih cepat? Yang heal, ganti Paladin Chronomancer. Yang damage, ganti Chrono ShadowHunter, King's Echo, Arcana Invoker, atau Verus DoomKnight!
+
+Satu aturan wajib! Jangan ada yang pakai cape Vainglory. Nanti aku jelasin kenapa!
+Yang taunt sama yang heal, pakai cape Absolution. Heal-nya naik 50 persen!
+Enhancement sama potion lengkapnya ada di layar. Screenshot sekarang!
 
 Fase satu! Tiap 12 detik, Darkon motong 90 persen darah satu orang!
 Itu nggak bisa di-taunt. Jadi, selalu simpan satu heal buat nolongin yang kena!
 Tiap kali dia mukul, nadanya naik. Re, Mi, Fa, Sol, La, Ti. Kalau nadanya habis, critical damage dia naik 50.000 persen!
-Jadi, sebelum 72 detik, darahnya harus udah turun ke 70 persen!
+Jadi, kamu cuma punya 72 detik, buat nurunin darahnya ke 15,5 juta!
 
-Fase dua! Sekarang, dia nanam benih ke orang yang lagi taunt.
+Tiap 5 detik, dia juga nyerang yang lagi taunt. Kena dua kali berturut-turut, kamu kena stun 4 detik!
+Makanya, taunt-nya gantian! Legion Revenant duluan. Begitu tanda tengkoraknya hilang, Lord of Order nyusul!
+
+Fase dua! Serangan itu berubah jadi benih.
 Kena sekali, ditanam. Kena dua kali, tumbuh. Kena tiga kali? Dipanen! Langsung mati!
-Makanya, taunt-nya harus gantian! Begitu tanda tengkorak temanmu hilang, giliran kamu!
+Jadi, taunt-nya jangan sampai telat gantian!
+Tiap pukulan biasa, haste kamu juga dipotong 6 persen. Makin lama, skill kamu makin lambat. Jadi, jangan kelamaan di fase ini!
 
-Nah, ini momen paling penting! Pas darahnya 9 juta, Lord of Order berhenti pakai skill 5. Simpan dulu!
-Begitu darahnya 4,5 juta, langsung pakai! Damage Darkon hilang, selama 4 detik!
-Pas banget, soalnya habis itu dia ngeluarin serangan terbesarnya. Tim kamu selamat!
+Nah, ini momen paling penting! Pas darahnya 12 juta, Lord of Order berhenti pakai skill 5. Simpan!
+Soalnya, habis dipakai, efeknya kekunci 25 detik!
+Begitu darahnya 4,7 juta, baru pakai! Damage Darkon hilang, tapi cuma 4 detik!
+Langsung serang bareng-bareng, sampai 4,4 juta! Di situ, dia ngeluarin serangan terbesarnya. Tapi, tim kamu selamat!
 
-Tapi, darahnya balik jadi 90 persen. Masuk fase tiga!
-Heal kamu dipotong 80 persen. Jadi, jangan pakai cape Vainglory! Heal-nya malah jadi nyakitin kamu! 
-Bertahan dulu 50 detik! Taunt tetap gantian, heal tetap gantian.
-Lewat 50 detik, damage dia jadi nol, dan dia kena damage tiga kali lipat! Sekarang, habisin!
+Darahnya balik jadi 90 persen. Masuk fase tiga!
+Di sini, heal kamu dipotong 80 persen. Ditambah Vainglory, dipotong 50 persen lagi. Heal-nya malah nyakitin kamu! 
+Di awal, damage kamu belum masuk. Jadi, bertahan dulu 50 detik! Taunt gantian, heal juga gantian.
+Lewat 50 detik, damage Darkon jadi nol, dan dia kena damage tiga kali lipat! Sekarang, habisin!
 
 Satu lagi! Tiap ada yang mati, darah Darkon nambah 750 ribu. Jadi, jaga teman kamu!
 

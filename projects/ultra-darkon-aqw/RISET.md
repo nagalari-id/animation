@@ -31,23 +31,31 @@ Dibaca 26 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "Vanaheim" = vanaheim.app
 
 ## Kunci: skill 5 Lord of Order (Blessing of Order)
 - Quixotic: damage physical dan magical target -105% selama 4 detik. Lalu Stability 25 detik yang mencegah Quixotic dipasang lagi (wiki).
-- Berhenti memakai skill 5 sekitar 9 juta HP (MrGoon, dari cuplikan) atau 25 detik sebelumnya (Vanaheim). Pakai lagi di 4,5-4,6 juta HP (Vanaheim, semua tim).
+- Berhenti di 12 juta HP dan pakai lagi di 4,7 juta HP (user, dipakai naskah). Sumber lain: berhenti di 9 juta (MrGoon) atau 25 detik sebelumnya (Vanaheim), pakai lagi di 4,5-4,6 juta (Vanaheim).
 
-## Tim standar (Vanaheim, AQWHub, MrGoon sama)
+## Tim (dari user, jadi patokan; sejalan dengan Vanaheim, AQWHub, MrGoon)
+Satu peran satu class. LR dan LoO taunt gantian, LR duluan. **Tidak ada yang memakai cape Vainglory.** LoO berhenti memakai skill 5 di 12 juta HP, pakai lagi di 4,7 juta HP.
+
 | Peran | Class | Weapon / Class / Helm / Cape | Potion |
 |---|---|---|---|
-| Taunt 1 | Legion Revenant | Arcana's Concerto / Wizard / Wizard / Absolution atau Lament | Sage Tonic, Potent Malevolence Elixir, Scroll of Enrage |
-| Taunt 2 | StoneCrusher | Valiance / Fighter / Anima atau Forge / Absolution | Fate Tonic, Potent Destruction Elixir, Scroll of Enrage |
-| Heal | LightCaster | Praxis / Wizard / Wizard / Wizard | Sage Tonic, Potent Malevolence Elixir, Potent Honor Potion |
-| Heal + skill 5 | Lord of Order | Awe Blast atau Valiance / (belum pasti) / Forge / Absolution | Fate Tonic, Divine Elixir, Potent Life Potion |
+| Taunt 1 | Legion Revenant | Arcana's Concerto / Wizard / Wizard / Absolution | Sage Tonic, Potent Malevolence Elixir, Scroll of Enrage |
+| Taunt 2 | Lord of Order | Awe Blast / Luck / Forge / Absolution | Divine Elixir, Sage Tonic, Scroll of Enrage |
+| Heal | StoneCrusher (HoT) | Valiance / Hybrid / Anima / Absolution | (Unstable) Divine Elixir, Might Tonic, Potent Honor Potion |
+| Heal | (Obsidian) Paladin Chronomancer | Mana Vamp / Healer / Examen / Absolution | Potent Malevolence Elixir, Sage Tonic, Creeping Horror atau Scroll of Dark Grip |
+| Damage | LightCaster | Praxis atau Ravenous / Wizard / Wizard / Penitence | Malevolence Elixir, Sage Tonic, Felicitous Philtre atau Potent Honor Potion |
+| Damage | Chrono ShadowHunter | Valiance atau Arcana's Concerto / Luck / Forge / Lament atau "PWD" | Unstable Fate Tonic, Potent Battle Elixir, Felicitous Philtre |
+| Damage | Arcana Invoker | Ravenous / Luck / Examen / Lament | Unstable Fate Tonic, Potent Battle Elixir, Felicitous Philtre |
+| Damage | King's Echo | Ravenous / Luck / Examen / Lament | Fate Tonic, Potent Battle Elixir, Felicitous Philtre |
+| Damage | Verus DoomKnight | Ravenous / Luck / Anima / Avarice | Destruction atau Battle Elixir, Fate Tonic, Potent Honor Potion |
 
-- Satu heal (LoO atau LC) selalu disimpan untuk Special 1 tiap 12 detik.
-- Jangan pakai cape Vainglory: heal -50% ditambah -80% dari Darkon membuat heal jadi minus (AQWHub).
-- Alternatif cepat (Vanaheim): LR + LoO taunt, King's Echo damage, Frostval Barbarian heal. Atau LR, LoO, Paladin Chronomancer, Chrono ShadowSlayer.
+- Satu heal selalu disimpan untuk Special 1 tiap 12 detik (Vanaheim).
+- Vainglory: heal -50% ditambah -80% dari Darkon membuat heal jadi minus (AQWHub, wiki). Absolution: heal +50% (wiki).
+- Skill 5 cuma mematikan damage 4 detik dan ledakan Aria jatuh di 4,44 juta HP. Jadi sesudah dipakai di 4,7 juta, tim harus menurunkan sekitar 260 ribu HP dalam 4 detik. Kalau damage tim kecil, pakai lebih dekat, 4,5-4,6 juta (Vanaheim).
+- Jangan sebut tim standar "gratis": LightCaster butuh 1.000 AC (AQWG).
 
 ## Belum pasti
 - Detik taunt pertama dan irama pastinya untuk Darkon tidak ditulis di sumber mana pun yang terbaca. Naskah memakai "gantian begitu tanda Focus temanmu hilang".
-- Enhancement class untuk LoO di Darkon.
+- Singkatan cape "PWD" untuk Chrono ShadowHunter.
 
 ## Sumber
 - https://aqwwiki.wikidot.com : ultra-darkon, darkon-the-conductor, la-s-quests, darkon-insignia, cysero-s-forge-s-quests, lord-of-order-0-ac
