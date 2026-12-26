@@ -71,3 +71,6 @@ Satu peran satu class. **Tidak ada yang memakai cape Vainglory.** Di kedua tim, 
 - https://vanaheim.app/guides/darkon-the-conductor-041986
 - https://www.aqwhub.com/ultra-guides/astravia-ultras/ (cuplikan pencarian)
 - https://www.youtube.com/watch?v=UP8Mgx9GDSo (cuplikan pencarian)
+
+## Gaya naskah
+User minta bahasa orang awam: taunt = "mancing", heal = "nyembuhin", fase = "babak". Angka lengkap dan tim cepat cukup di kartu layar. Versi istilah game disimpan di `voice/naskah_tts_detail.txt`.
