@@ -7,13 +7,14 @@ Insignianya buat buka Arcana's Concerto, enhancement andalannya Legion Revenant!
 Syaratnya, level 90, dan udah tamatin cerita Darkon. Maksimal 4 orang. Masuknya, join Ultra Darkon!
 Darahnya 22 juta! Tapi waktu kamu cuma 4 menit 30 detik. Lewat dari itu, satu tim mati!
 
-Sekarang, timnya! Satu peran, satu class.
-Yang taunt, Legion Revenant sama Lord of Order, gantian pakai Scroll of Enrage.
-Yang heal, StoneCrusher. Yang damage, LightCaster. Ini tim standarnya!
-Mau lebih cepat? Yang heal, ganti Paladin Chronomancer. Yang damage, ganti Chrono ShadowHunter, King's Echo, Arcana Invoker, atau Verus DoomKnight!
+Sekarang, timnya! Ini tim standarnya.
+Yang taunt, Legion Revenant sama StoneCrusher, gantian pakai Scroll of Enrage.
+Yang heal, LightCaster sama Lord of Order, gantian juga!
+Mau lebih cepat? Lord of Order yang taunt bareng Legion Revenant. Yang heal, Paladin Chronomancer.
+Yang damage, pilih satu! Chrono ShadowHunter, King's Echo, Arcana Invoker, atau Verus DoomKnight!
 
 Satu aturan wajib! Jangan ada yang pakai cape Vainglory. Nanti aku jelasin kenapa!
-Yang taunt sama yang heal, pakai cape Absolution. Heal-nya naik 50 persen!
+Yang taunt, sama Lord of Order, pakai cape Absolution. Heal-nya naik 50 persen!
 Enhancement sama potion lengkapnya ada di layar. Screenshot sekarang!
 
 Fase satu! Tiap 12 detik, Darkon motong 90 persen darah satu orang!
@@ -22,7 +23,7 @@ Tiap kali dia mukul, nadanya naik. Re, Mi, Fa, Sol, La, Ti. Kalau nadanya habis,
 Jadi, kamu cuma punya 72 detik, buat nurunin darahnya ke 15,5 juta!
 
 Tiap 5 detik, dia juga nyerang yang lagi taunt. Kena dua kali berturut-turut, kamu kena stun 4 detik!
-Makanya, taunt-nya gantian! Legion Revenant duluan. Begitu tanda tengkoraknya hilang, Lord of Order nyusul!
+Makanya, taunt-nya gantian! Legion Revenant duluan. Begitu tanda tengkoraknya hilang, StoneCrusher nyusul!
 
 Fase dua! Serangan itu berubah jadi benih.
 Kena sekali, ditanam. Kena dua kali, tumbuh. Kena tiga kali? Dipanen! Langsung mati!

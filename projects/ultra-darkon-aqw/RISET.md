@@ -33,20 +33,29 @@ Dibaca 26 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "Vanaheim" = vanaheim.app
 - Quixotic: damage physical dan magical target -105% selama 4 detik. Lalu Stability 25 detik yang mencegah Quixotic dipasang lagi (wiki).
 - Berhenti di 12 juta HP dan pakai lagi di 4,7 juta HP (user, dipakai naskah). Sumber lain: berhenti di 9 juta (MrGoon) atau 25 detik sebelumnya (Vanaheim), pakai lagi di 4,5-4,6 juta (Vanaheim).
 
-## Tim (dari user, jadi patokan; sejalan dengan Vanaheim, AQWHub, MrGoon)
-Satu peran satu class. LR dan LoO taunt gantian, LR duluan. **Tidak ada yang memakai cape Vainglory.** LoO berhenti memakai skill 5 di 12 juta HP, pakai lagi di 4,7 juta HP.
+## Dua tim, jangan dicampur
+Satu peran satu class. **Tidak ada yang memakai cape Vainglory.** Di kedua tim, LoO berhenti memakai skill 5 di 12 juta HP dan pakai lagi di 4,7 juta HP (user).
 
+### Tim standar (Vanaheim, AQWHub, MrGoon): LR + SC taunt, LC + LoO heal
+| Peran | Class | Weapon / Class / Helm / Cape | Potion |
+|---|---|---|---|
+| Taunt 1 | Legion Revenant | Arcana's Concerto / Wizard / Wizard / Absolution atau Lament | Sage Tonic, Potent Malevolence Elixir, Scroll of Enrage |
+| Taunt 2 | StoneCrusher | Valiance / Fighter / Anima atau Forge / Absolution | Fate Tonic, Potent Destruction Elixir, Scroll of Enrage |
+| Heal | LightCaster | Praxis / Wizard / Wizard / Wizard | Sage Tonic, Potent Malevolence Elixir, Potent Honor Potion |
+| Heal + skill 5 | Lord of Order | Awe Blast atau Valiance / Luck / Forge / Absolution | Divine Elixir, Fate Tonic, Potent Life Potion |
+
+### Tim cepat (user): LR + LoO taunt, satu heal, satu damage
 | Peran | Class | Weapon / Class / Helm / Cape | Potion |
 |---|---|---|---|
 | Taunt 1 | Legion Revenant | Arcana's Concerto / Wizard / Wizard / Absolution | Sage Tonic, Potent Malevolence Elixir, Scroll of Enrage |
-| Taunt 2 | Lord of Order | Awe Blast / Luck / Forge / Absolution | Divine Elixir, Sage Tonic, Scroll of Enrage |
-| Heal | StoneCrusher (HoT) | Valiance / Hybrid / Anima / Absolution | (Unstable) Divine Elixir, Might Tonic, Potent Honor Potion |
+| Taunt 2 + skill 5 | Lord of Order | Awe Blast / Luck / Forge / Absolution | Divine Elixir, Sage Tonic, Scroll of Enrage |
 | Heal | (Obsidian) Paladin Chronomancer | Mana Vamp / Healer / Examen / Absolution | Potent Malevolence Elixir, Sage Tonic, Creeping Horror atau Scroll of Dark Grip |
-| Damage | LightCaster | Praxis atau Ravenous / Wizard / Wizard / Penitence | Malevolence Elixir, Sage Tonic, Felicitous Philtre atau Potent Honor Potion |
+| Heal | StoneCrusher (HoT) | Valiance / Hybrid / Anima / Absolution | (Unstable) Divine Elixir, Might Tonic, Potent Honor Potion |
 | Damage | Chrono ShadowHunter | Valiance atau Arcana's Concerto / Luck / Forge / Lament atau "PWD" | Unstable Fate Tonic, Potent Battle Elixir, Felicitous Philtre |
 | Damage | Arcana Invoker | Ravenous / Luck / Examen / Lament | Unstable Fate Tonic, Potent Battle Elixir, Felicitous Philtre |
 | Damage | King's Echo | Ravenous / Luck / Examen / Lament | Fate Tonic, Potent Battle Elixir, Felicitous Philtre |
 | Damage | Verus DoomKnight | Ravenous / Luck / Anima / Avarice | Destruction atau Battle Elixir, Fate Tonic, Potent Honor Potion |
+| Damage | LightCaster | Praxis atau Ravenous / Wizard / Wizard / Penitence | Malevolence Elixir, Sage Tonic, Felicitous Philtre atau Potent Honor Potion |
 
 - Satu heal selalu disimpan untuk Special 1 tiap 12 detik (Vanaheim).
 - Vainglory: heal -50% ditambah -80% dari Darkon membuat heal jadi minus (AQWHub, wiki). Absolution: heal +50% (wiki).
