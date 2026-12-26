@@ -1,43 +1,42 @@
 Cara gampang ngalahin Ultra Darkon! Kamu kalah terus? <gasp> Bukan kamu yang lemah, tapi caranya yang salah!
-Boss ini curang. Udah mau mati, darahnya malah hampir penuh lagi! Tapi, kamu cuma butuh tiga kunci. Salah di kunci ketiga, satu tim mati bareng!
+Boss ini curang. Darahnya udah mau habis, malah balik jadi sembilan puluh persen! Cuma ada satu skill yang bisa nyelamatin tim kamu. Tonton sampai habis!
 
-<short pause> Kenalan dulu! Darkon ini boss mingguan, dilawan bareng empat orang. Hadiahnya, satu juta gold tiap minggu!
+<short pause> Kenalan dulu! Darkon ini Ultra mingguan, buat empat orang. Hadiahnya, satu juta gold tiap minggu!
 Syaratnya, level sembilan puluh, sama udah tamatin cerita Darkon. Masuknya, join Ultra Darkon!
-Waktunya cuma empat menit tiga puluh detik. Kelewat, satu tim langsung mati!
+Darahnya dua puluh dua juta, tapi waktunya cuma empat menit tiga puluh detik. Kelewat, satu tim langsung mati!
 
-<short pause> Semuanya nyerang, tapi ada tugas tambahan. Dua orang jadi pemancing, dua orang jadi dokter!
-Pemancing, pakai Legion Revenant sama StoneCrusher. Tugasnya, bikin Darkon ngincar mereka, bukan temannya.
-Dokter, pakai LightCaster sama Lord of Order. Tugasnya, nyembuhin tim!
+<short pause> Sekarang, timnya! Dua orang taunt, dua orang heal, dan semuanya tetap nyerang.
+Yang taunt, Legion Revenant sama StoneCrusher. Dua-duanya bawa Scroll of Enrage!
+Yang heal, LightCaster sama Lord of Order!
 Enhancement, potion, sama pilihan class lainnya ada di layar. Screenshot dulu!
 
-<short pause> Kunci pertama, loop taunt!
-Taunt itu artinya mancing. Kamu pakai Scroll of Enrage, terus Darkon ngincar kamu, selama enam detik.
-Loop itu artinya muter. Jadi, dua pemancing mancingnya gantian, kayak lari estafet!
-Legion Revenant duluan. Nanti muncul ikon tengkorak. Begitu ikonnya hilang, StoneCrusher langsung nyusul!
-Habis itu, tunggu scroll-nya siap, balik lagi ke Legion Revenant. Muter terus, sampai menang!
-Ingat, jangan mancing barengan! Yang belakangan nimpa yang duluan, jadi satu scroll kebuang. <laugh>
+<short pause> Sebelum mulai, kamu harus paham loop taunt!
+Taunt itu maksa boss nyerang kamu, bukan teman kamu. Caranya, pakai Scroll of Enrage. Efeknya enam detik.
+Nah, loop taunt artinya, dua orang taunt-nya gantian terus!
+Legion Revenant duluan. Nanti muncul ikon tengkorak. Begitu ikonnya hilang, StoneCrusher langsung taunt!
+Habis itu, balik lagi ke Legion Revenant. Gitu terus, sampai menang!
+Ingat, jangan taunt barengan! Nanti satu scroll kebuang.
 
-<short pause> Kunci kedua, simpan satu heal!
-Masuk babak satu, tiap dua belas detik, Darkon mukul satu orang sampai hampir mati. Siapa aja bisa kena, dan ini nggak bisa dipancing!
-Jadi, dua dokter juga gantian. Satu nyembuhin, satu lagi siap-siap!
-Tiap pukulan, nadanya naik. Re, Mi, Fa, Sol, La, Si. Begitu balik ke Do, <gasp> pukulannya jadi super sakit. Tamat!
-Makanya, kejar! Dalam satu menit, potong darahnya tiga puluh persen!
+<short pause> Fase satu! Tiap dua belas detik, Darkon motong sembilan puluh persen darah satu orang. Orangnya acak, dan nggak bisa di-taunt!
+Jadi, heal-nya juga gantian. Satu orang heal, satu lagi simpan heal-nya, buat nolongin yang kena!
+Tiap pukulan, nadanya naik. Re, Mi, Fa, Sol, La, Si. Begitu sampai Do, <gasp> damage-nya jadi super sakit. Sekali kena, mati!
+Makanya, dalam satu menit, darah Darkon harus udah di bawah tujuh puluh persen!
 
-<short pause> Babak dua, awas benih!
-Darkon nanam benih di badan pemancing. Kena sekali, ditanam. Dua kali, tumbuh. Tiga kali? <gasp> Dipanen! Langsung mati!
-Nah, ini gunanya loop taunt! Kalau gantian, benihnya nggak numpuk di satu orang.
+<short pause> Fase dua, hati-hati sama benih!
+Tiap lima detik, Darkon nyerang orang yang lagi taunt, sambil nanam benih.
+Kena sekali, ditanam. Kena dua kali, tumbuh. Kena tiga kali? <gasp> Dipanen! Langsung mati!
+Makanya, loop taunt-nya jangan sampai telat! Kalau gantian, benihnya nggak sempat dipanen.
 
-<short pause> Kunci ketiga, tahan ledakannya!
-Pas darahnya tinggal dua puluh persen, Darkon meledak, terus darahnya naik lagi jadi sembilan puluh persen!
-Penyelamatnya, skill nomor lima punya Lord of Order. Ledakannya jadi nggak sakit, tapi cuma empat detik!
-Jadi, pas darahnya dua belas juta, skill lima jangan dipakai dulu. Simpan!
-Begitu darahnya empat koma tujuh juta, pakai! Terus, semuanya serang bareng! <gasp> Dia meledak, dan kalian selamat!
+<short pause> Nah, ini momen paling penting! Pas darahnya tinggal dua puluh persen, Darkon ngeluarin ledakan besar. Satu tim bisa mati!
+Yang nyelamatin kamu, skill lima Lord of Order! Damage Darkon hilang, tapi cuma empat detik.
+Jadi, pas darahnya dua belas juta, Lord of Order berhenti pakai skill lima. Simpan dulu!
+Begitu darahnya empat koma tujuh juta, baru pakai! Terus, semuanya serang bareng, sampai dia meledak. <gasp> Tim kamu selamat!
 
-<short pause> Babak terakhir, bertahan!
-Di sini, heal kamu jadi lemah banget. Satu larangan, jangan pakai cape Vainglory! Heal-nya bisa jadi racun, malah ngurangin darah kamu! <laugh>
-Tapi tenang, Darkon cuma kuat lima puluh detik. Tahan dulu! Mancing gantian, nyembuhin gantian.
-Lewat lima puluh detik, dia langsung lemes! Pukulannya nggak sakit lagi, dan serangan kamu jadi tiga kali lipat! <laugh> Habisin!
+<short pause> Habis itu, darahnya balik jadi sembilan puluh persen. <sigh> Masuk fase tiga!
+Di sini, heal kamu dipotong delapan puluh persen. Jadi, jangan ada yang pakai cape Vainglory! Heal-nya malah ngurangin darah kamu! <laugh>
+Tugas kamu cuma satu, bertahan lima puluh detik! Taunt gantian, heal juga gantian.
+Lewat lima puluh detik, damage Darkon jadi nol, dan dia kena damage tiga kali lipat! <laugh> Sekarang, habisin!
 
-<short pause> Jadi, ingat tiga kuncinya! Loop taunt, simpan satu heal, sama tahan skill lima!
+<short pause> Satu lagi! Tiap ada yang mati, darah Darkon nambah tujuh ratus lima puluh ribu. Jadi, jaga teman kamu!
 
-Follow A-Q-W Funky buat tutorial boss berikutnya! Kamu biasanya mati di babak berapa? Tulis di komentar!
+Follow A-Q-W Funky buat tutorial Ultra berikutnya! Kamu paling sering mati di fase berapa? Tulis di komentar!

@@ -27,6 +27,7 @@ Tulis `aset/<nama>.json`, koordinat = piksel gambar asli yang terbaca di kisi. C
 - `bahu` tepat di pangkal lengan, di balik pelindung bahu. `pegang` = tengah kepalan tangan. `sol` = telapak kaki.
 - `badan` mencakup pelindung bahu, jubah, sampai selangkangan, dan boleh menumpuk lengan sedikit.
 - `latar`: `rata` (langit/warna polos), `putih`, `model` (latar ramai), atau kosong (otomatis/transparan). `gamma` 0.6–0.8 mencerahkan armor yang terlalu gelap.
+- Armor putih di latar putih (LightCaster): `latar:"luar"` membuang putih yang tersambung ke tepi gambar saja; celah putih tertutup (ketiak, sela kaki) ditandai dengan `benih:[[x,y],...]`. Bagian badan yang tertutup lengan diisi dengan `balik:[...]` supaya tidak bolong saat lengannya bergerak. `kanan` = `rata` yang hanya membaca tepi kanan (kiri ada rumput).
 
 `python scripts/gambar.py armor <nama>`, lihat `out/potong_<nama>.jpg`: tidak ada sisa rumput/langit, pangkal lengan bulat dan tersambung. Lalu daftarkan di atas `adegan.ts`:
 ```ts
@@ -37,6 +38,7 @@ daftarKelas("arch", { armor: "archmage", senjata: "tongkat", kain: true, rambut:
 
 ## Senjata
 `{"latar":"rata", "pegang":[x,y], "arah":[[x gagang,y],[x ujung,y]], "poli":[...], "lubang":[...]}` → `gambar.py senjata <nama>` (diputar jadi tegak, ujung di atas; garis putus-putus atau tangan di belakangnya dibuang dengan `poli`/`lubang` kalau masih tersisa) → `daftarSenjata("tongkat", "<nama>", 2.1)`; angka = panjang dalam meter, tokoh ±2,2 m.
+Senjata gelap yang ikut terhapus: paksa ikut dengan `isi:[[...]]`. Senjata dari kepingan terpisah (StoneCrusher Fist): kecilkan `bintik` (bawaan 6000 piksel) supaya kepingan kecil tidak terbuang.
 
 ## Boss dan monster
 `gambar.py boss <nama>` memotong otomatis. Hasil kurang bersih: buat `aset/<nama>.json` dengan `poli` (batas luar) atau `buang`. Daftarkan: `daftarBoss("<nama>", tinggi, gerak)`; gerak 0 diam, 1 sayap, 2 kabut, 3 mesin, 4 api.

@@ -78,13 +78,16 @@ def poli(L, sh):
 def gumpal(m, n):
     from scipy.ndimage import label
     L, _ = label(m); s = np.bincount(L.ravel()); s[0] = 0; return s[L] > n
-def latar(im, cara, batas=None):
-    """topeng latar: alfa (png transparan) | putih | rata (langit/warna polos, dibaca dari tepi kiri-kanan tiap baris) | model (jaringan pemisah tokoh)"""
+def latar(im, cara, batas=None, benih=()):
+    """topeng latar: alfa (png transparan) | putih | luar (putih yang tersambung ke tepi gambar, untuk armor yang bagian dalamnya juga putih; benih = titik di celah tertutup, mis. ketiak) | rata (langit/warna polos, dibaca dari tepi kiri-kanan tiap baris) | kanan (sama, tapi hanya tepi kanan: kiri ada rumput) | model (jaringan pemisah tokoh)"""
     from scipy.ndimage import binary_dilation, binary_opening, gaussian_filter1d
     if im.shape[2] == 4 and cara in (None, "alfa"): return im[..., 3] < 100
     rgb = im[..., :3]; cara = cara or ("putih" if np.median(rgb[:, :12].min(-1)) > 238 else "rata")
+    if cara == "luar":
+        from scipy.ndimage import label
+        p = np.pad(rgb.min(-1) > (batas or 232), 1, constant_values=True); L, _ = label(p); k = {L[0, 0]} | {L[int(y * S) + 1, int(x * S) + 1] for x, y in benih} - {0}; return binary_dilation(np.isin(L, list(k))[1:-1, 1:-1], iterations=2)
     if cara == "putih": return binary_dilation(gumpal(rgb.min(-1) > (batas or 240), 900), iterations=2)
-    if cara == "rata": t = np.median(np.concatenate([rgb[:, 8:40], rgb[:, -40:-8]], 1), 1); return binary_dilation(gumpal(binary_opening(np.abs(rgb - gaussian_filter1d(t, 8, axis=0)[:, None]).max(-1) < (batas or 11), iterations=2), 700), iterations=1)
+    if cara in ("rata", "kanan"): t = np.median(rgb[:, -40:-8] if cara == "kanan" else np.concatenate([rgb[:, 8:40], rgb[:, -40:-8]], 1), 1); return binary_dilation(gumpal(binary_opening(np.abs(rgb - gaussian_filter1d(t, 8, axis=0)[:, None]).max(-1) < (batas or 11), iterations=2), 700), iterations=1)
     return matte(rgb) < 0.5
 def matte(rgb):
     import cv2
@@ -108,7 +111,11 @@ def lembar(n, F):
     c = Image.new("RGB", (1500, 900), (110, 190, 182)); x = 10
     for f in F: i = Image.open(os.path.join(PUB, f + ".webp")).convert("RGBA"); i.thumbnail((1480 // len(F), 880)); c.paste(i, (x, 10), i); x += i.width + 10
     p = os.path.join(AK, "out", f"potong_{n}.jpg"); c.save(p, quality=90); print("lihat", p)
-def catat(f, n, d): p = os.path.join(FILM, f); j = json.load(open(p)); j[n] = d; json.dump(j, open(p, "w")); print(f, n, d)
+def catat(f, n, d):
+    import fcntl  # dikunci supaya beberapa gambar.py boleh jalan bersamaan
+    p = os.path.join(FILM, f)
+    with open(p, "r+") as h: fcntl.flock(h, fcntl.LOCK_EX); j = json.load(h); j[n] = d; h.seek(0); json.dump(j, h); h.truncate()
+    print(f, n, d)
 def garis(im, P, isi=None):
     """latar mirip warna bosnya: garis luar dibuat tangan (longgar 3-6 piksel), tepinya dirapikan dengan membandingkan warna dalam dan luar garis. isi = bagian yang pasti milik bosnya (tulang tipis, gigi, mata)"""
     import cv2
@@ -136,18 +143,24 @@ def senjata(n):
     import cv2
     c = spek(n); im = baca(c.get("src", n)); H, W = im.shape[:2]; m = ~latar(im, c.get("latar"), c.get("batas")); m = m & poli(c["poli"], im.shape) if "poli" in c else m
     if "lubang" in c: m &= ~poli(c["lubang"], im.shape)
-    m = gumpal(m, 6000); al = tepi(m); (x0, y0), (x1, y1) = c["arah"]; R = cv2.getRotationMatrix2D((0, 0), 90 + np.degrees(np.arctan2(y1 - y0, x1 - x0)), 1.0); q = R @ np.array([[0, 0, 1], [W, 0, 1], [0, H, 1], [W, H, 1]], float).T; R[:, 2] -= q.min(1); w, h = np.ceil(q.max(1) - q.min(1)).astype(int)
+    if "isi" in c: m |= poli(c["isi"], im.shape) # bagian gelap yang warnanya sama dengan langit: dipaksa ikut
+    m = gumpal(m, c.get("bintik", 6000)); al = tepi(m); (x0, y0), (x1, y1) = c["arah"]; R = cv2.getRotationMatrix2D((0, 0), 90 + np.degrees(np.arctan2(y1 - y0, x1 - x0)), 1.0); q = R @ np.array([[0, 0, 1], [W, 0, 1], [0, H, 1], [W, H, 1]], float).T; R[:, 2] -= q.min(1); w, h = np.ceil(q.max(1) - q.min(1)).astype(int)
     r = cv2.warpAffine(np.dstack([pinggir(im, al) * al[..., None], al]).astype(np.float32), R, (int(w), int(h)), flags=cv2.INTER_LINEAR); A = r[..., 3].clip(0, 1); _, (X0, Y0, X1, Y1) = simpan(f"senjata/{n}", r[..., :3] / np.maximum(A, 1e-3)[..., None], A, 1.0, 1800); p = R @ np.array([c["pegang"][0] * S, c["pegang"][1] * S, 1.0])
     catat("senjata.json", n, dict(px=round(float((p[0] - X0) / (X1 - X0)), 4), py=round(float(1 - (p[1] - Y0) / (Y1 - Y0)), 4), asp=round(float((X1 - X0) / (Y1 - Y0)), 4))); lembar(n, [f"senjata/{n}"])
 def armor(n):
     """badan + lengan depan + kaki depan (dicerminkan jadi yang belakang). Ujung lengan dan paha dibulatkan lalu disambung kain sampai titik sendi, supaya tidak terlihat putus saat digerakkan"""
     import cv2
     from scipy.ndimage import binary_fill_holes
-    c = spek(n); im = baca(c.get("src", n)); sh = im.shape; lt = latar(im, c.get("latar"), c.get("batas")); rgb = pinggir(im, tepi(~lt)); rgb = 255 * (rgb.clip(0, 255) / 255) ** c.get("gamma", 1.0); M = {k: c[k] for k in ("leher", "sol", "pusat", "bahu", "bahu2", "pegang", "pinggul")}; M["kaki2"] = c.get("kaki2", 0.95); kep = poli(c["kepala"], sh); INK = np.array([29, 16, 22], np.float32)
+    c = spek(n); im = baca(c.get("src", n)); sh = im.shape; lt = latar(im, c.get("latar"), c.get("batas"), c.get("benih", ())); rgb = pinggir(im, tepi(~lt)); rgb = 255 * (rgb.clip(0, 255) / 255) ** c.get("gamma", 1.0); M = {k: c[k] for k in ("leher", "sol", "pusat", "bahu", "bahu2", "pegang", "pinggul")}; M["kaki2"] = c.get("kaki2", 0.95); kep = poli(c["kepala"], sh); INK = np.array([29, 16, 22], np.float32)
     for b in ("badan", "lengan", "kaki"):
         m = poli(c[b], sh) & ~lt
         if b == "badan": m &= ~kep
         m = gumpal(m, 3000); lub = binary_fill_holes(m) & ~m & ~kep; m |= lub & ~gumpal(lub, 900); al = tepi(m); q = rgb.copy()
+        if b == "badan" and "balik" in c: # bagian badan yang tertutup lengan: ditebak dari sekitarnya, supaya tidak bolong saat lengannya bergerak
+            from scipy.ndimage import binary_dilation, binary_erosion, gaussian_filter
+            tk = poli(c["balik"], sh) & ~m; sb = (binary_erosion(m, iterations=6) & ~binary_dilation(poli(c["lengan"], sh), iterations=8)).astype(np.float32); isi = np.zeros_like(q); W = np.zeros(sh[:2], np.float32)
+            for r in (6, 14, 30, 60): d = gaussian_filter(sb, r); k = (W < 1e-3) & (d > 0.02); isi[k] = (np.stack([gaussian_filter(q[..., v] * sb, r) for v in range(3)], -1) / np.maximum(d, 1e-6)[..., None])[k]; W[k] = 1
+            isi = np.stack([gaussian_filter(isi[..., v], 5) for v in range(3)], -1); m |= tk; al = tepi(m); isi = np.where(binary_erosion(m, iterations=9)[..., None], isi, INK); q = np.where(tk[..., None], isi, q)
         if b != "badan": # sambungan ke sendi
             J = c["bahu"] if b == "lengan" else c["pinggul"]; r0 = int(np.where((al > .5).any(1))[0][0]); cs = np.where((al[r0 + 5 * S:r0 + 13 * S] > .5).any(0))[0]; c0, c1 = cs[0], cs[-1]; cx, L = (c0 + c1) / 2, (c1 - c0) * (0.92 if b == "lengan" else 0.8); rr = min((c1 - c0) / 2, 16 * S); Y, X = np.mgrid[0:int(rr) + 1, 0:sh[1]]
             for ex, t in ((c0 + rr, -1), (c1 - rr, 1)): k = ((X - ex) * t > 0) & ((X - ex) ** 2 + (Y - rr) ** 2 > rr * rr); al[r0:r0 + int(rr) + 1][k] = 0

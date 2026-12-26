@@ -74,11 +74,11 @@ Satu peran satu class. **Tidak ada yang memakai cape Vainglory.** Di kedua tim, 
 - https://www.youtube.com/watch?v=UP8Mgx9GDSo (cuplikan pencarian)
 
 ## Gaya naskah
-User minta bahasa orang awam: taunt = "mancing", heal = "nyembuhin", fase = "babak". Angka lengkap dan tim cepat cukup di kartu layar. Versi istilah game disimpan di `voice/naskah_tts_detail.txt`.
+User minta penjelasan normal tapi mudah dimengerti: pakai istilah game yang biasa (taunt, heal, fase, damage), dan istilah yang sulit dijelaskan satu kalimat ("taunt itu maksa boss nyerang kamu"). Jangan pakai kiasan "mancing", "pemancing", "dokter", "babak" (user tidak suka). Angka lengkap dan tim cepat cukup di kartu layar. Versi yang lebih rinci: `voice/naskah_tts_detail.txt`.
 
 ## Loop taunt (penjelasan umum)
 - Scroll of Enrage: boss mengincar pemakainya 6 detik, damage boss -15% selama 10 detik, jeda 20 detik (wiki).
-- Pemancing 1 mulai duluan, pemancing 2 menyusul 6 detik kemudian, lalu masing-masing memakai lagi setiap scroll siap (AQWG).
+- Taunter 1 mulai duluan, taunter 2 menyusul 6 detik kemudian, lalu masing-masing memakai lagi setiap scroll siap (AQWG).
 - Taunt yang belakangan menimpa yang duluan, jadi jangan barengan (AQWG).
 - Tandanya ikon tengkorak Focus di boss (dari user, panduan Nulgath).
 
