@@ -51,7 +51,7 @@ Satu peran satu class. **Tidak ada yang memakai cape Vainglory.** Di kedua tim, 
 | Taunt 2 + skill 5 | Lord of Order | Awe Blast / Luck / Forge / Absolution | Divine Elixir, Sage Tonic, Scroll of Enrage |
 | Heal | (Obsidian) Paladin Chronomancer | Mana Vamp / Healer / Examen / Absolution | Potent Malevolence Elixir, Sage Tonic, Creeping Horror atau Scroll of Dark Grip |
 | Heal | StoneCrusher (HoT) | Valiance / Hybrid / Anima / Absolution | (Unstable) Divine Elixir, Might Tonic, Potent Honor Potion |
-| Damage | Chrono ShadowHunter | Valiance atau Arcana's Concerto / Luck / Forge / Lament atau Powerword Die | Unstable Fate Tonic, Potent Battle Elixir, Felicitous Philtre |
+| Damage | Chrono ShadowHunter | Valiance atau Arcana's Concerto / Luck / Forge / Lament | Unstable Fate Tonic, Potent Battle Elixir, Felicitous Philtre |
 | Damage | Arcana Invoker | Ravenous / Luck / Examen / Lament | Unstable Fate Tonic, Potent Battle Elixir, Felicitous Philtre |
 | Damage | King's Echo | Ravenous / Luck / Examen / Lament | Fate Tonic, Potent Battle Elixir, Felicitous Philtre |
 | Damage | Verus DoomKnight | Ravenous / Luck / Anima / Avarice | Destruction atau Battle Elixir, Fate Tonic, Potent Honor Potion |
@@ -65,7 +65,6 @@ Satu peran satu class. **Tidak ada yang memakai cape Vainglory.** Di kedua tim, 
 ## Belum pasti
 - Detik taunt pertama khusus Darkon tidak ditulis di sumber mana pun yang terbaca. Naskah memakai aturan umum loop taunt di bawah.
 - Haste memendekkan jeda skill, tapi belum ada sumber yang memastikan jeda scroll ikut memendek. Naskah cukup bilang "tunggu scroll-nya siap".
-- Powerword Die versi cape: kalimat efeknya hanya ditemukan untuk enhancement Awe senjata, dan cara mendapat versi cape-nya belum terbaca di sumber.
 
 ## Sumber
 - https://aqwwiki.wikidot.com : ultra-darkon, darkon-the-conductor, la-s-quests, darkon-insignia, cysero-s-forge-s-quests, lord-of-order-0-ac
@@ -74,10 +73,9 @@ Satu peran satu class. **Tidak ada yang memakai cape Vainglory.** Di kedua tim, 
 - https://www.youtube.com/watch?v=UP8Mgx9GDSo (cuplikan pencarian)
 
 ## Gaya naskah
-User minta penjelasan normal tapi mudah dimengerti: pakai istilah game yang biasa (taunt, heal, fase, damage), dan istilah yang sulit dijelaskan satu kalimat ("taunt itu maksa boss nyerang kamu"). Jangan pakai kiasan "mancing", "pemancing", "dokter", "babak" (user tidak suka). Angka lengkap dan tim cepat cukup di kartu layar. Versi yang lebih rinci: `voice/naskah_tts_detail.txt`.
+User tidak mau Powerword Die (PWD) disebut di video: cape Chrono ShadowHunter cukup Lament.
 
-## Powerword Die (PWD)
-- 0,3% kemungkinan tiap auto attack memberi 999.999 true damage (AQWG, https://sites.google.com/view/aqwg-net/enhancing). Boss Shield Darkon memangkas damage di atas 122.222, jadi di kartu layar Lament ditulis lebih dulu.
+User minta penjelasan normal tapi mudah dimengerti: pakai istilah game yang biasa (taunt, heal, fase, damage), dan istilah yang sulit dijelaskan satu kalimat ("taunt itu maksa boss nyerang kamu"). Jangan pakai kiasan "mancing", "pemancing", "dokter", "babak" (user tidak suka). Angka lengkap dan tim cepat cukup di kartu layar. Versi yang lebih rinci: `voice/naskah_tts_detail.txt`.
 
 ## Loop taunt (penjelasan umum)
 - Scroll of Enrage: boss mengincar pemakainya 6 detik, damage boss -15% selama 10 detik, jeda 20 detik (wiki).
