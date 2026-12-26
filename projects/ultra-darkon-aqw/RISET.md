@@ -80,7 +80,7 @@ User minta penjelasan normal tapi mudah dimengerti: pakai istilah game yang bias
 - Scroll of Enrage: boss mengincar pemakainya 6 detik, damage boss -15% selama 10 detik, jeda 20 detik (wiki).
 - Taunter 1 mulai duluan, taunter 2 menyusul 6 detik kemudian, lalu masing-masing memakai lagi setiap scroll siap (AQWG).
 - Taunt yang belakangan menimpa yang duluan, jadi jangan barengan (AQWG).
-- Tandanya ikon tengkorak Focus di boss (dari user, panduan Nulgath).
+- Tandanya ikon tengkorak Focus (tangkapan layar dari user): tengkorak cokelat keemasan di kotak abu-abu tua, bayangan hitam berputar dari atas searah jarum jam selama efeknya jalan. Di film: `ikonTaunt()` di `src/film/lambang.ts`. Arah gelapnya (makin gelap = makin habis) disimpulkan dari satu tangkapan layar.
 
 ## Rujukan hook (judul dan jumlah tonton per 26 Desember 2026; isi videonya tidak ditonton)
 - Pola "kamu salah": https://www.youtube.com/shorts/avplS3_XN5U (128 ribu, short AQW)
