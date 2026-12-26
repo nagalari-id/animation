@@ -73,6 +73,7 @@ Satu peran satu class. **Tidak ada yang memakai cape Vainglory.** Di kedua tim, 
 - https://www.youtube.com/watch?v=UP8Mgx9GDSo (cuplikan pencarian)
 
 ## Gaya naskah
+Jangan pakai kata "curang" untuk boss (user: aneh).
 User tidak mau Powerword Die (PWD) disebut di video: cape Chrono ShadowHunter cukup Lament.
 
 User minta penjelasan normal tapi mudah dimengerti: pakai istilah game yang biasa (taunt, heal, fase, damage), dan istilah yang sulit dijelaskan satu kalimat ("taunt itu maksa boss nyerang kamu"). Jangan pakai kiasan "mancing", "pemancing", "dokter", "babak" (user tidak suka). Angka lengkap dan tim cepat cukup di kartu layar. Versi yang lebih rinci: `voice/naskah_tts_detail.txt`.
