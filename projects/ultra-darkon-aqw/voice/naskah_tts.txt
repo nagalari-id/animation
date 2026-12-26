@@ -2,26 +2,28 @@ Jangan panik, kalau tiba-tiba darahnya nambah lagi! <gasp> Itu emang jurusnya Ul
 Pas udah mau mati, dia meledak, terus darahnya balik jadi sembilan puluh persen! Satu tim bisa langsung mati!
 Tenang, ada satu skill yang bisa nyelamatin kalian. Skill apa? Tonton sampai habis, ini cara ngalahinnya!
 
-<short pause> Darkon ini boss mingguan, buat empat orang. Hadiahnya, satu juta gold tiap minggu!
-Syaratnya, level sembilan puluh, dan udah tamatin cerita Darkon. Masuknya, join Ultra Darkon!
+<short pause> Darkon ini boss mingguan, buat empat orang. Syaratnya, level sembilan puluh, dan udah tamatin cerita Darkon.
+Masuknya, join Ultra Darkon! Sebelum mulai, ambil dulu quest-nya dari N-P-C La!
+Hadiahnya, satu juta gold, sama lima Darkon Insignia, bahan buat enhancement Arcana's Concerto!
 Darahnya dua puluh dua juta, dan waktu kamu cuma empat menit tiga puluh detik. Kelewat, satu tim mati!
 
 <short pause> Pertama, siapin timnya! Dua orang taunt, dua orang heal.
-Yang taunt, Legion Revenant sama StoneCrusher. Wajib bawa Scroll of Enrage!
+Yang taunt, Legion Revenant sama StoneCrusher. Wajib bawa Scroll of Enrage! Belum punya? Bikin di join Spellcraft.
 Yang heal, LightCaster sama Lord of Order.
 Enhancement, potion, sama class penggantinya ada di layar. Screenshot dulu!
 
-<short pause> Kedua, pahami loop taunt! Ini dipakai dari awal sampai akhir.
+<short pause> Kedua, pahami loop taunt!
 Taunt itu maksa boss ngincar kamu, bukan teman kamu. Caranya, pakai Scroll of Enrage. Efeknya enam detik.
-Kalau loop taunt, artinya dua orang taunt-nya gantian, jangan sampai putus!
+Kenapa harus ada yang taunt? Soalnya, kalau nggak ada, ada serangan Darkon yang kena ke empat orang sekaligus!
+Nah, loop taunt artinya, dua orang taunt-nya gantian.
 Legion Revenant duluan. Nanti muncul ikon tengkorak. Begitu ikonnya hilang, StoneCrusher langsung taunt!
-Habis itu, balik ke Legion Revenant. Ulang terus, sampai menang!
+Habis itu, balik ke Legion Revenant, begitu scroll-nya siap lagi. Ulang terus, sampai menang!
 Jangan taunt barengan, ya! Nanti satu scroll kebuang. <laugh>
 
 <short pause> Sekarang, fase satu!
 Tiap dua belas detik, Darkon motong sembilan puluh persen darah satu orang. Orangnya acak, dan nggak bisa di-taunt!
 Makanya, jangan heal barengan. Satu orang heal, satu lagi simpan, buat nolongin yang kena.
-Tiap pukulan, nadanya naik. Re, Mi, Fa, Sol, La, Si. Kalau udah sampai Do, <gasp> sekali kena, langsung mati!
+Tiap serangan itu keluar, nadanya naik. Re, Mi, Fa, Sol, La, Si. Kalau udah sampai Do, <gasp> sekali kena, langsung mati!
 Jadi, kejar! Dalam satu menit, darah Darkon harus udah di bawah tujuh puluh persen!
 
 <short pause> Fase dua, awas benih!
@@ -30,15 +32,18 @@ Kena sekali, ditanam. Dua kali, tumbuh. Tiga kali? <gasp> Dipanen! Langsung mati
 Tapi, kalau loop taunt kamu rapi, benihnya nggak bakal sempat dipanen!
 
 <short pause> Nah, ini dia momen paling bahaya! Pas darahnya dua puluh persen, Darkon meledak, dan satu tim bisa mati!
-Penyelamatnya, skill lima Lord of Order! Damage Darkon langsung hilang, tapi cuma empat detik. Jadi, waktunya harus pas!
+Penyelamatnya, skill lima Lord of Order! Damage ledakannya langsung hilang.
+Tapi, efeknya cuma empat detik, dan baru bisa dipasang lagi setelah dua puluh lima detik. Jadi, waktunya harus pas!
 Darahnya dua belas juta, berhenti pakai skill lima. Simpan!
 Darahnya empat koma tujuh juta, pakai! Terus, semuanya serang bareng, sampai dia meledak. <gasp> Kalian selamat!
 
 <short pause> Nah, darahnya nambah lagi, jadi sembilan puluh persen. Ingat, jangan panik! Ini fase terakhir!
-Di sini, heal kamu dipotong delapan puluh persen. Jangan ada yang pakai cape Vainglory! Heal-nya malah ngurangin darah kamu sendiri! <laugh>
-Tugas kamu cuma satu, bertahan lima puluh detik! Taunt gantian, heal juga gantian.
-Lewat lima puluh detik, damage Darkon jadi nol, dan damage kamu ke dia jadi tiga kali lipat! <laugh> Habisin!
+Selama lima puluh detik, Darkon kebal! Damage dia juga lagi sakit-sakitnya, dan heal kamu dipotong delapan puluh persen.
+Makanya, jangan ada yang pakai cape Vainglory! Heal-nya malah ngurangin darah kamu sendiri! <laugh>
+Jadi, nggak usah buru-buru nyerang. Yang penting, bertahan! Taunt gantian, heal juga gantian.
+Lewat lima puluh detik, keadaannya kebalik! Damage Darkon jadi nol, dan damage kamu ke dia jadi tiga kali lipat! <laugh> Habisin!
 
 <short pause> Satu lagi, jangan ada yang mati! Tiap satu orang mati, darah Darkon nambah tujuh ratus lima puluh ribu.
 
+<short pause> Jadi, ingat tiga hal! Taunt gantian, heal gantian, sama simpan skill lima dari dua belas juta!
 Follow A-Q-W Funky buat tutorial Ultra berikutnya! Kamu paling sering mati di fase berapa? Tulis di komentar!

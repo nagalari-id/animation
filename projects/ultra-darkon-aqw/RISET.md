@@ -3,6 +3,7 @@
 Dibaca 26 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "Vanaheim" = vanaheim.app (diperbarui 5 Desember 2026).
 
 ## Dasar
+- Quest mingguan diambil dari NPC La di ultradarkon (wiki). Scroll of Enrage dibuat di /join spellcraft pakai Zealous Ink, sekali buat 40, butuh SpellCrafting rank 5 (wiki).
 - `/join ultradarkon`, level 90 ke atas, maksimal 4 orang, harus sudah menamatkan quest "The World" (cerita Darkon) (wiki).
 - Quest "Darkon, the Conductor" sekali seminggu: 1.000.000 gold, 1.000.000 exp, 5 Darkon Insignia (wiki). Reset Jumat (AQWG).
 - Insignia: 5 untuk quest enhancement Arcana's Concerto (ditambah 5 King Drago Insignia dan syarat lain), 20 untuk Darkon's Debris 2 (Reconstructed) (wiki).
@@ -18,7 +19,7 @@ Dibaca 26 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "Vanaheim" = vanaheim.app
 - Special 1 tiap 12 detik: 90% dari HP satu pemain. Pemain acak, seperti mengabaikan taunt (pengalaman Vanaheim).
 - Tiap Special 1 menambah aura Re, Mi, Fa, So, La, Ti (crit damage +100% per aura). Sesudah Ti: Do Dusk, crit damage +50.000%.
 - Batas aman fase 1: 72 detik (6 x 12) (Vanaheim).
-- Special 2 tiap 5 detik: kena dua kali = stun 4 detik. Bisa ditahan dengan taunt gantian.
+- Special 2 tiap 5 detik: kena dua kali = stun 4 detik. Mengenai 4 orang kalau tidak ada yang taunt; tidak bertanda "ignores focus" di wiki, jadi taunt menahannya ke satu orang.
 
 ### Fase 2, Recitative (70% -> 20%)
 - Serangan biasa mengurangi haste 6% per tumpuk, sampai 22 tumpuk. Buff haste SC, LoO, dan LC menutupinya (Vanaheim).
@@ -27,10 +28,11 @@ Dibaca 26 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "Vanaheim" = vanaheim.app
 ### Fase 3, Aria (di 20% = 4,44 juta HP)
 - Ledakan besar ke satu tim (physical, mengabaikan Focus), lalu HP Darkon balik ke 90%. Tidak bisa dicegah Decay.
 - Heal yang diterima pemain -80%. Special 1 menambah DoT 8 detik.
+- Selama 50 detik itu damage yang masuk ke Darkon -200% (praktis kebal, B Major) dan damage Darkon +1000% (C Major) (wiki). Jadi tidak perlu dikejar, cukup bertahan.
 - Sesudah 50 detik: damage Darkon jadi 0 dan damage yang dia terima +200%.
 
 ## Kunci: skill 5 Lord of Order (Blessing of Order)
-- Quixotic: damage physical dan magical target -105% selama 4 detik. Lalu Stability 25 detik yang mencegah Quixotic dipasang lagi (wiki).
+- Quixotic: damage physical dan magical target -105% selama 4 detik (ledakan Aria itu physical, jadi hilang; serangan true damage tetap masuk). Lalu Stability 25 detik yang mencegah Quixotic dipasang lagi (wiki).
 - Berhenti di 12 juta HP dan pakai lagi di 4,7 juta HP (user, dipakai naskah). Sumber lain: berhenti di 9 juta (MrGoon) atau 25 detik sebelumnya (Vanaheim), pakai lagi di 4,5-4,6 juta (Vanaheim).
 
 ## Dua tim, jangan dicampur
@@ -71,6 +73,11 @@ Satu peran satu class. **Tidak ada yang memakai cape Vainglory.** Di kedua tim, 
 - https://vanaheim.app/guides/darkon-the-conductor-041986
 - https://www.aqwhub.com/ultra-guides/astravia-ultras/ (cuplikan pencarian)
 - https://www.youtube.com/watch?v=UP8Mgx9GDSo (cuplikan pencarian)
+
+## Tulisan layar yang tidak dibacakan
+- Damage di atas 122.222 sekali pukul dipotong (Boss Shield).
+- Scroll of Enrage: Zealous Ink, SpellCrafting rank 5, sekali buat 40.
+- Fase 1: kena Special 2 dua kali = stun 4 detik.
 
 ## Gaya naskah
 Jangan pakai kata "curang" untuk boss (user: aneh).

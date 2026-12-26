@@ -2,26 +2,28 @@ Jangan panik, kalau tiba-tiba darahnya nambah lagi! Itu emang jurusnya Ultra Dar
 Pas udah mau mati, dia meledak, terus darahnya balik jadi 90 persen! Satu tim bisa langsung mati!
 Tenang, ada satu skill yang bisa nyelamatin kalian. Skill apa? Tonton sampai habis, ini cara ngalahinnya!
 
-Darkon ini boss mingguan, buat 4 orang. Hadiahnya, 1 juta gold tiap minggu!
-Syaratnya, level 90, dan udah tamatin cerita Darkon. Masuknya, join Ultra Darkon!
+Darkon ini boss mingguan, buat 4 orang. Syaratnya, level 90, dan udah tamatin cerita Darkon.
+Masuknya, join Ultra Darkon! Sebelum mulai, ambil dulu quest-nya dari NPC La!
+Hadiahnya, 1 juta gold, sama 5 Darkon Insignia, bahan buat enhancement Arcana's Concerto!
 Darahnya 22 juta, dan waktu kamu cuma 4 menit 30 detik. Kelewat, satu tim mati!
 
 Pertama, siapin timnya! 2 orang taunt, 2 orang heal.
-Yang taunt, Legion Revenant sama StoneCrusher. Wajib bawa Scroll of Enrage!
+Yang taunt, Legion Revenant sama StoneCrusher. Wajib bawa Scroll of Enrage! Belum punya? Bikin di join Spellcraft.
 Yang heal, LightCaster sama Lord of Order.
 Enhancement, potion, sama class penggantinya ada di layar. Screenshot dulu!
 
-Kedua, pahami loop taunt! Ini dipakai dari awal sampai akhir.
+Kedua, pahami loop taunt!
 Taunt itu maksa boss ngincar kamu, bukan teman kamu. Caranya, pakai Scroll of Enrage. Efeknya 6 detik.
-Kalau loop taunt, artinya dua orang taunt-nya gantian, jangan sampai putus!
+Kenapa harus ada yang taunt? Soalnya, kalau nggak ada, ada serangan Darkon yang kena ke 4 orang sekaligus!
+Nah, loop taunt artinya, dua orang taunt-nya gantian.
 Legion Revenant duluan. Nanti muncul ikon tengkorak. Begitu ikonnya hilang, StoneCrusher langsung taunt!
-Habis itu, balik ke Legion Revenant. Ulang terus, sampai menang!
+Habis itu, balik ke Legion Revenant, begitu scroll-nya siap lagi. Ulang terus, sampai menang!
 Jangan taunt barengan, ya! Nanti satu scroll kebuang.
 
 Sekarang, fase 1!
 Tiap 12 detik, Darkon motong 90 persen darah satu orang. Orangnya acak, dan nggak bisa di-taunt!
 Makanya, jangan heal barengan. Satu orang heal, satu lagi simpan, buat nolongin yang kena.
-Tiap pukulan, nadanya naik. Re, Mi, Fa, Sol, La, Si. Kalau udah sampai Do, sekali kena, langsung mati!
+Tiap serangan itu keluar, nadanya naik. Re, Mi, Fa, Sol, La, Si. Kalau udah sampai Do, sekali kena, langsung mati!
 Jadi, kejar! Dalam 1 menit, darah Darkon harus udah di bawah 70 persen!
 
 Fase 2, awas benih!
@@ -30,15 +32,18 @@ Kena sekali, ditanam. Dua kali, tumbuh. Tiga kali? Dipanen! Langsung mati!
 Tapi, kalau loop taunt kamu rapi, benihnya nggak bakal sempat dipanen!
 
 Nah, ini dia momen paling bahaya! Pas darahnya 20 persen, Darkon meledak, dan satu tim bisa mati!
-Penyelamatnya, skill 5 Lord of Order! Damage Darkon langsung hilang, tapi cuma 4 detik. Jadi, waktunya harus pas!
+Penyelamatnya, skill 5 Lord of Order! Damage ledakannya langsung hilang.
+Tapi, efeknya cuma 4 detik, dan baru bisa dipasang lagi setelah 25 detik. Jadi, waktunya harus pas!
 Darahnya 12 juta, berhenti pakai skill 5. Simpan!
 Darahnya 4,7 juta, pakai! Terus, semuanya serang bareng, sampai dia meledak. Kalian selamat!
 
 Nah, darahnya nambah lagi, jadi 90 persen. Ingat, jangan panik! Ini fase terakhir!
-Di sini, heal kamu dipotong 80 persen. Jangan ada yang pakai cape Vainglory! Heal-nya malah ngurangin darah kamu sendiri!
-Tugas kamu cuma satu, bertahan 50 detik! Taunt gantian, heal juga gantian.
-Lewat 50 detik, damage Darkon jadi nol, dan damage kamu ke dia jadi 3 kali lipat! Habisin!
+Selama 50 detik, Darkon kebal! Damage dia juga lagi sakit-sakitnya, dan heal kamu dipotong 80 persen.
+Makanya, jangan ada yang pakai cape Vainglory! Heal-nya malah ngurangin darah kamu sendiri!
+Jadi, nggak usah buru-buru nyerang. Yang penting, bertahan! Taunt gantian, heal juga gantian.
+Lewat 50 detik, keadaannya kebalik! Damage Darkon jadi nol, dan damage kamu ke dia jadi 3 kali lipat! Habisin!
 
 Satu lagi, jangan ada yang mati! Tiap satu orang mati, darah Darkon nambah 750 ribu.
 
+Jadi, ingat 3 hal! Taunt gantian, heal gantian, sama simpan skill 5 dari 12 juta!
 Follow AQW Funky buat tutorial Ultra berikutnya! Kamu paling sering mati di fase berapa? Tulis di komentar!
