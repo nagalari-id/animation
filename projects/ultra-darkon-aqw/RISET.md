@@ -63,7 +63,8 @@ Satu peran satu class. **Tidak ada yang memakai cape Vainglory.** Di kedua tim, 
 - Jangan sebut tim standar "gratis": LightCaster butuh 1.000 AC (AQWG).
 
 ## Belum pasti
-- Detik taunt pertama dan irama pastinya untuk Darkon tidak ditulis di sumber mana pun yang terbaca. Naskah memakai "gantian begitu tanda Focus temanmu hilang".
+- Detik taunt pertama khusus Darkon tidak ditulis di sumber mana pun yang terbaca. Naskah memakai aturan umum loop taunt di bawah.
+- Haste memendekkan jeda skill, tapi belum ada sumber yang memastikan jeda scroll ikut memendek. Naskah cukup bilang "tunggu scroll-nya siap".
 - Singkatan cape "PWD" untuk Chrono ShadowHunter.
 
 ## Sumber
@@ -74,3 +75,17 @@ Satu peran satu class. **Tidak ada yang memakai cape Vainglory.** Di kedua tim, 
 
 ## Gaya naskah
 User minta bahasa orang awam: taunt = "mancing", heal = "nyembuhin", fase = "babak". Angka lengkap dan tim cepat cukup di kartu layar. Versi istilah game disimpan di `voice/naskah_tts_detail.txt`.
+
+## Loop taunt (penjelasan umum)
+- Scroll of Enrage: boss mengincar pemakainya 6 detik, damage boss -15% selama 10 detik, jeda 20 detik (wiki).
+- Pemancing 1 mulai duluan, pemancing 2 menyusul 6 detik kemudian, lalu masing-masing memakai lagi setiap scroll siap (AQWG).
+- Taunt yang belakangan menimpa yang duluan, jadi jangan barengan (AQWG).
+- Tandanya ikon tengkorak Focus di boss (dari user, panduan Nulgath).
+
+## Rujukan hook (judul dan jumlah tonton per 26 Desember 2026; isi videonya tidak ditonton)
+- Pola "kamu salah": https://www.youtube.com/shorts/avplS3_XN5U (128 ribu, short AQW)
+- Pola "gampang lawan susah": https://www.youtube.com/watch?v=9Xo9P4xnqqM (586 ribu), https://www.youtube.com/watch?v=4q3Jk4BitzY (876 ribu)
+- Pola "ternyata tidak sesulit itu": https://www.youtube.com/watch?v=Yhbp8geFEcY, https://www.youtube.com/watch?v=VExd2YwD7GE
+- Pola "dijelaskan sesederhana mungkin": https://www.youtube.com/watch?v=Gjhzf9utcww
+- https://www.tubebuddy.com/blog/youtube-shorts-engagement-tips/ : hook = penasaran + emosi + dekat dengan penonton
+- https://sites.google.com/view/aqwg-net/ultra-bosses
