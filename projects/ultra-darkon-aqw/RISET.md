@@ -1,0 +1,56 @@
+# Riset Ultra Darkon (tutorial)
+
+Dibaca 26 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "Vanaheim" = vanaheim.app (diperbarui 5 Desember 2026).
+
+## Dasar
+- `/join ultradarkon`, level 90 ke atas, maksimal 4 orang, harus sudah menamatkan quest "The World" (cerita Darkon) (wiki).
+- Quest "Darkon, the Conductor" sekali seminggu: 1.000.000 gold, 1.000.000 exp, 5 Darkon Insignia (wiki). Reset Jumat (AQWG).
+- Insignia: 5 untuk quest enhancement Arcana's Concerto (ditambah 5 King Drago Insignia dan syarat lain), 20 untuk Darkon's Debris 2 (Reconstructed) (wiki).
+
+## Darkon the Conductor: HP 22.222.222
+- Serangan biasa: ke 4 orang, tidak bisa di-taunt, selalu crit. Semua serangannya true damage.
+- Boss Shield: bagian damage di atas 122.222 dipangkas. Tidak bisa di-stun.
+- The Cycle's End: tiap 30 detik damage masuk ke Darkon +10%, sampai 10 tumpuk.
+- End of the World: setelah 4 menit 30 detik, 100.000.337 damage ke 4 orang.
+- Exeunt: tiap pemain yang mati, Darkon pulih 750.000 HP.
+
+### Fase 1, Overture (100% -> 70%)
+- Special 1 tiap 12 detik: 90% dari HP satu pemain. Pemain acak, seperti mengabaikan taunt (pengalaman Vanaheim).
+- Tiap Special 1 menambah aura Re, Mi, Fa, So, La, Ti (crit damage +100% per aura). Sesudah Ti: Do Dusk, crit damage +50.000%.
+- Batas aman fase 1: 72 detik (6 x 12) (Vanaheim).
+- Special 2 tiap 5 detik: kena dua kali = stun 4 detik. Bisa ditahan dengan taunt gantian.
+
+### Fase 2, Recitative (70% -> 20%)
+- Serangan biasa mengurangi haste 6% per tumpuk, sampai 22 tumpuk. Buff haste SC, LoO, dan LC menutupinya (Vanaheim).
+- Special 2: Seed Planted (8 detik) -> Grown (8 detik) -> Harvested, langsung mati. Karena itu taunt harus gantian.
+
+### Fase 3, Aria (di 20% = 4,44 juta HP)
+- Ledakan besar ke satu tim (physical, mengabaikan Focus), lalu HP Darkon balik ke 90%. Tidak bisa dicegah Decay.
+- Heal yang diterima pemain -80%. Special 1 menambah DoT 8 detik.
+- Sesudah 50 detik: damage Darkon jadi 0 dan damage yang dia terima +200%.
+
+## Kunci: skill 5 Lord of Order (Blessing of Order)
+- Quixotic: damage physical dan magical target -105% selama 4 detik. Lalu Stability 25 detik yang mencegah Quixotic dipasang lagi (wiki).
+- Berhenti memakai skill 5 sekitar 9 juta HP (MrGoon, dari cuplikan) atau 25 detik sebelumnya (Vanaheim). Pakai lagi di 4,5-4,6 juta HP (Vanaheim, semua tim).
+
+## Tim standar (Vanaheim, AQWHub, MrGoon sama)
+| Peran | Class | Weapon / Class / Helm / Cape | Potion |
+|---|---|---|---|
+| Taunt 1 | Legion Revenant | Arcana's Concerto / Wizard / Wizard / Absolution atau Lament | Sage Tonic, Potent Malevolence Elixir, Scroll of Enrage |
+| Taunt 2 | StoneCrusher | Valiance / Fighter / Anima atau Forge / Absolution | Fate Tonic, Potent Destruction Elixir, Scroll of Enrage |
+| Heal | LightCaster | Praxis / Wizard / Wizard / Wizard | Sage Tonic, Potent Malevolence Elixir, Potent Honor Potion |
+| Heal + skill 5 | Lord of Order | Awe Blast atau Valiance / (belum pasti) / Forge / Absolution | Fate Tonic, Divine Elixir, Potent Life Potion |
+
+- Satu heal (LoO atau LC) selalu disimpan untuk Special 1 tiap 12 detik.
+- Jangan pakai cape Vainglory: heal -50% ditambah -80% dari Darkon membuat heal jadi minus (AQWHub).
+- Alternatif cepat (Vanaheim): LR + LoO taunt, King's Echo damage, Frostval Barbarian heal. Atau LR, LoO, Paladin Chronomancer, Chrono ShadowSlayer.
+
+## Belum pasti
+- Detik taunt pertama dan irama pastinya untuk Darkon tidak ditulis di sumber mana pun yang terbaca. Naskah memakai "gantian begitu tanda Focus temanmu hilang".
+- Enhancement class untuk LoO di Darkon.
+
+## Sumber
+- https://aqwwiki.wikidot.com : ultra-darkon, darkon-the-conductor, la-s-quests, darkon-insignia, cysero-s-forge-s-quests, lord-of-order-0-ac
+- https://vanaheim.app/guides/darkon-the-conductor-041986
+- https://www.aqwhub.com/ultra-guides/astravia-ultras/ (cuplikan pencarian)
+- https://www.youtube.com/watch?v=UP8Mgx9GDSo (cuplikan pencarian)

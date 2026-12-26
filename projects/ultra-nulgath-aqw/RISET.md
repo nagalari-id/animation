@@ -49,3 +49,4 @@ Dibaca 26 Desember 2026. "Wiki" = aqwwiki.wikidot.com. "User" = strategi yang di
 - https://sites.google.com/view/aqwg-net/ultra-bosses
 - https://www.aqwhub.com/ultra-guides/ultra-nulgath/ (cuplikan pencarian saja, situsnya memblokir pembaca otomatis)
 - YouTube: ada beberapa video panduan, isinya tidak bisa dibaca dari sini.
+- https://vanaheim.app/guides/lord-of-order-139348 (diperbarui November 2026, ada bagian Lord of Order vs Ultra Nulgath; baca dulu sebelum merekam). Panduan King's Echo di situs yang sama: taunt 1 sekitar detik ke-5, taunt 2 saat "Behold", sejalan dengan strategi user.
