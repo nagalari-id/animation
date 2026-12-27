@@ -31,7 +31,7 @@ if ADA_LAGU:
     # bagian lagu yang sepi diangkat halus (paling banyak 6 dB) supaya tidak hilang di bawah VO
     m_ = np.asarray(momentary(music)); w_ = 150; m_ = np.convolve(np.pad(np.maximum(m_, -70), w_, mode="edge"), np.ones(2 * w_ + 1) / (2 * w_ + 1), mode="valid")
     g_ = np.clip(np.median(m_) - 1.5 - m_, 0, 6); music *= dbg(np.interp(np.arange(N) / SR, np.arange(len(g_)) * 0.01, g_))[None, :]
-    fo_ = min(ns(2.2), N // 4); music[:, -fo_:] *= np.cos(np.linspace(0, np.pi / 2, fo_)) ** 1.2
+    fo_ = min(ns(getattr(acara, "PUDAR", 2.2)), N // 4); music[:, -fo_:] *= np.cos(np.linspace(0, np.pi / 2, fo_)) ** 1.2
 else:
     BAL = {"bas": 0.9, "perc": 0.8, "arp": 0.75, "pad": 0.8, "brass": 0.8, "mel": 0.9}
     music = sum((BAL[n] * x for n, x in T.items()), np.zeros((2, N))); music = hp(music + 0.18 * convolve_st(music.mean(0), make_ir(1.3, 5, pre=0.016, hf=1.4))[:, :N], 35, 2)
