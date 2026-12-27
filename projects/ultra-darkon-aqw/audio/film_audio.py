@@ -50,9 +50,17 @@ def sela(x, bas, tengah, atas):
     """turunkan (dB) per pita selama VO bicara"""
     lo, hi = (signal.sosfiltfilt(q, x) for q in PITA); mid = x - lo - hi
     return lo * dbg(bas * duck)[None, :] + mid * dbg(tengah * duck)[None, :] + hi * dbg(atas * duck)[None, :]
+def mundur(x, vo, batas=13.0, paling=7.0):
+    """kata yang diucapkan pelan: pita suara manusia di musik turun sedikit lagi, hanya selama kata itu, sampai VO unggul <batas> dB (paling banyak <paling> dB)"""
+    ukur = lambda y, b: uniform_filter1d(signal.sosfiltfilt(signal.butter(4, b, "bandpass", fs=SR, output="sos"), y) ** 2, ns(0.04)); t = np.zeros(N)
+    for b in ((300, 1000), (1000, 4000)):
+        pv, pm = ukur(vo.mean(0), b), ukur(x.mean(0), b)
+        for w in KATA:
+            i, j = ns(w["s"]), min(N, max(ns(w["e"]), ns(w["s"]) + ns(0.05))); k = 10 * np.log10((pv[i:j].mean() + 1e-12) / (pm[i:j].mean() + 1e-12)); p, q = max(0, i - ns(0.07)), min(N, j + ns(0.07)); t[p:q] = np.maximum(t[p:q], np.clip(batas - k, 0, paling))
+    t = uniform_filter1d(t, ns(0.09)); lo, hi = (signal.sosfiltfilt(q, x) for q in PITA); return lo + hi + (x - lo - hi) * dbg(-t)[None, :]
 bus = sum(S.values(), np.zeros((2, N))); bus = bus + 0.12 * convolve_st(bus.mean(0), make_ir(0.9, 9, pre=0.01, hf=1.2))[:, :N]; bus = hp(bus, 30, 2)
 bus *= dbg(Lv - 18.0 - integrated(bus)); bus = sela(limiter(bus, puncak_vo - 10.0), -2.0, -12.0, -8.0)
-music *= dbg(Lv - 15.5 - integrated(music)); AKHIR = dbg(-14.5 - Lv)   # satu gain tetap untuk seluruh film: VO tetap satu nada
+music *= dbg(Lv - 15.5 + getattr(acara, "LAGU_DB", 0.0) - integrated(music)); AKHIR = dbg(-14.5 - Lv)   # satu gain tetap untuk seluruh film: VO tetap satu nada
 versi = [("mix", music, None)]
 if POLA:
     perang = intens.lapisan(N, music, acara, POLA); perang *= dbg(Lv - 16.5 - integrated(perang)); perang = limiter(perang, puncak_vo - 9.0); perang[:, -ns(0.5):] *= np.linspace(1, 0, ns(0.5))
@@ -61,7 +69,7 @@ if POLA:
 # ---------------- tulis ----------------
 fi, fo = ns(0.01), ns(0.12); rep = {}
 for nama, lagu_, lapis in versi:
-    x_ = {"stem_voice": voice, "stem_music" + ("" if lapis is None else "_i"): sela(lagu_, -3.5, -10.0, -6.0), "stem_sfx": bus, **({} if lapis is None else {"stem_intens": lapis})}; x_ = {n: x * AKHIR for n, x in x_.items()}
+    x_ = {"stem_voice": voice, "stem_music" + ("" if lapis is None else "_i"): mundur(sela(lagu_, -3.5, -10.0, -6.0), voice), "stem_sfx": bus, **({} if lapis is None else {"stem_intens": lapis})}; x_ = {n: x * AKHIR for n, x in x_.items()}
     mix = limiter(sum(x_.values())); mix[:, :fi] *= np.linspace(0, 1, fi); mix[:, -fo:] *= np.linspace(1, 0, fo); write_wav(os.path.join(OUT, nama + ".wav"), mix)
     for n, x in x_.items(): write_wav(os.path.join(OUT, n + ".wav"), x)
     rep[nama] = {"mix_LUFS": round(float(integrated(mix)), 2), "puncak_dBTP": round(float(true_peak(mix)), 2), **{n[5:] + "_LUFS": round(float(integrated(x)), 1) for n, x in x_.items()}}

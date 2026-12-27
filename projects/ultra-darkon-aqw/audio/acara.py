@@ -2,7 +2,7 @@
 # 1) alat tambahan  2) musik cadangan (hanya kalau tidak ada lagu)  3) efek suara per kejadian  4) peta intensitas untuk lapisan drum
 from alat_suara import *
 import intens
-PUDAR = 0.15     # lagunya sudah disusun (susun_lagu.py 336 544 96) dan punya penutup sendiri di akhir film: tidak perlu dipudarkan 2 detik
+LAGU_DB = 4.0    # permintaan: backsound sedikit lebih besar dari biasanya (0 = standar)
 RATAKAN = False   # VO ElevenLabs sudah rata (sebaran 0,75 dB): jangan diolah lagi
 _d = json.load(open(os.path.join(HERE, "kj.json"))); K = _d["KJ"]; A = {i: a for i, a, b, _ in _d["SHOTS"]}; B = {i: b for i, a, b, _ in _d["SHOTS"]}
 s = saat
