@@ -52,7 +52,7 @@ Sudah ada: armor ArchPaladin, Lord of Order, Legion Revenant, StoneCrusher, King
 ## Aset (siap pakai)
 
 - Logo skill: `public/aqw/tombol/<shaman|sc|loo|ap|lr|ke>_<1..5|pasif>.webp` (`scripts/tombol.py`).
-- Class di film (`src/film/tim.ts`): `sh` Shaman, `sc` StoneCrusher, `ti` Infinity Titan, `loo`, `ap`, `lr`, `ke` King's Echo. Senjata baru: `mana`, `gada`, `naga`.
+- Class di film (`src/film/tim.ts`): `sh` Shaman, `sc` StoneCrusher, `ti` Infinity Titan, `loo`, `ap`, `lr`, `ke` King's Echo (laki-laki, jenggot cokelat, mahkota King Alteon's Crown). Senjata baru: `mana`, `gada`, `naga`.
 - Tokoh dan monster (`boss()`): artix, victoria, mdrakath, rayst, gorilla, corvak (sayap dan ekor terpotong di kanan: taruh menempel tepi kanan layar), udage, nulgath, udrakath, gramiel.
 - Barang Raja Alteon: `senjata/rds`, `senjata/mace`, `crown`, `rarmor`.
 - Map (`src/film/tempat.ts`): arcan, hutan (pakai sisi kiri saja, kanan masih ada bercak), gaiazor, battleoff, hub, revenant, termina, kamar, mace (sudut kamar dengan gada di dinding), takhta, alteon, udage, unulgath.

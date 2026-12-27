@@ -1,5 +1,6 @@
 // Class, senjata, rambut, NPC, dan monster film class wajib. Armor dan senjata = gambar asli AQW Wiki (dipotong scripts/gambar.py).
-import { daftarKelas, daftarSenjata, daftarBoss, potongan, Gaya } from "./cast";
+import { daftarKelas, daftarSenjata, daftarBoss, potongan, Gaya, IMGEL, u_ } from "./cast";
+import type { Outfit } from "./toon";
 
 // ---------------- rambut: tiap class beda ----------------
 /** StoneCrusher: mohawk */
@@ -12,12 +13,18 @@ const BOB: Gaya = {
 };
 /** Chrono ShadowHunter: acak-acakan */
 const ACAK: Gaya = { depan: [[-54, 16, 1], [-64, -6], [-72, -30, 1], [-58, -40], [-62, -64, 1], [-38, -62], [-26, -86, 1], [-8, -70], [14, -90, 1], [26, -68], [52, -76, 1], [52, -52], [72, -44, 1], [62, -20], [60, -2], [52, 18, 1], [46, -6], [38, -22], [28, -4, 1], [18, -26], [4, -6, 1], [-8, -28], [-20, -6, 1], [-32, -28], [-42, -10]], helai: [[-40, -52, -36, -40, -34, -30], [-10, -62, -8, -48, -8, -34], [18, -62, 20, -46, 18, -32], [42, -52, 42, -40, 40, -28]] };
-/** King's Echo: surai raja, disisir ke belakang */
-const SURAI: Gaya = {
-  belakang: [[-20, -66], [-58, -56], [-78, -24], [-74, 12, 1], [-88, 30, 1], [-70, 42], [-80, 68, 1], [-50, 58], [-30, 72, 1], [0, 56], [30, 72, 1], [50, 58], [80, 68, 1], [70, 42], [88, 30, 1], [74, 12, 1], [78, -24], [58, -56], [20, -66]],
-  depan: [[-52, 14, 1], [-61, -14], [-51, -48], [-25, -73], [0, -79], [25, -73], [51, -48], [61, -14], [52, 14, 1], [48, -14], [36, -38], [14, -47], [0, -32, 1], [-14, -47], [-36, -38], [-48, -14]],
-  helai: [[-6, -42, -14, -58, -14, -72], [10, -48, 18, -60, 18, -72], [-34, -40, -40, -50, -38, -60], [36, -40, 42, -50, 40, -60]],
+/** King's Echo: laki-laki, rambut dan jenggot cokelat pendek seperti Raja Alteon, memakai King Alteon's Crown (gambar wiki) */
+const CAMBANG: Gaya = {
+  depan: [[-20, -62], [-46, -50], [-56, -24], [-55, -4], [-51, 6, 1], [-46, -4], [-42, -20, 1], [-20, -26], [20, -26], [42, -20, 1], [46, -4], [51, 6, 1], [55, -4], [56, -24], [46, -50], [20, -62]], helai: [],
 };
+const JENGGOT: Gaya = { depan: [[-51, 12, 1], [-52, 28], [-45, 46], [-34, 58, 1], [-26, 60], [-18, 76, 1], [-8, 74], [2, 90, 1], [10, 74], [20, 75, 1], [27, 60], [35, 57, 1], [45, 46], [52, 28], [51, 12, 1], [43, 26], [30, 36], [14, 37], [0, 41, 1], [-14, 37], [-30, 36], [-43, 26]], helai: [[-28, 44, -22, 54, -17, 66], [-8, 50, -4, 62, 1, 78], [12, 48, 14, 58, 18, 68], [32, 42, 32, 48, 32, 54]] };
+const RAJA = ((): Pick<Outfit, "kepala" | "belakang"> => {
+  const r = potongan("#8a4d28", "#54290f", CAMBANG), j = potongan("#8a4d28", "#54290f", JENGGOT);
+  return { kepala: (p, k) => {
+    j.kepala!(p, k); r.kepala!(p, k); const im = IMGEL("crown"), g = p.g, L = 176 * k.u, T = L * (im.height / im.width) * 0.86, [x, y] = u_(k, -94, -10); g.save();
+    if (p.rot) { const [A, cx, cy, dx = 0, dy = 0] = p.rot; g.translate(cx + dx, cy + dy); g.rotate(A); g.translate(-cx, -cy); } g.drawImage(im, x, y - T, L, T); g.restore();
+  } };
+})();
 /** Arcana Invoker: duri ke atas */
 const DURI: Gaya = { depan: [[-52, 10, 1], [-62, -16], [-84, -44, 1], [-56, -48], [-64, -90, 1], [-32, -70], [-20, -116, 1], [0, -78], [20, -116, 1], [32, -70], [64, -90, 1], [56, -48], [84, -44, 1], [62, -16], [52, 10, 1], [46, -14], [34, -36], [16, -28, 1], [0, -46], [-16, -28, 1], [-34, -36], [-46, -14]], helai: [[-20, -42, -22, -66, -20, -92], [20, -42, 22, -66, 20, -92], [-42, -34, -50, -52, -56, -72], [42, -34, 50, -52, 56, -72]] };
 /** Paladin Chronomancer: kuncir samping */
@@ -48,7 +55,7 @@ daftarSenjata("mana", "mana_scepter", 1.95); daftarSenjata("gada", "mace", 1.95)
 daftarKelas("sc", { armor: "stonecrusher", senjata: "tinju", kulit: "#f8c89a", kain: true, nomor: 31, rambut: potongan("#4a332a", "#241612", MOHAWK), sikap: { ang: -0.3, naik: [20, 14] }, pundak: [[48, 68], [142, 68], [150, 95], [140, 125], [116, 150], [100, 167], [74, 153], [48, 153]] });
 daftarKelas("lc", { armor: "lightcaster", senjata: "cahaya", kain: true, nomor: 32, rambut: potongan("#d6e6ff", "#8fa8dc", BOB), sikap: { ang: -0.05, naik: [18, 12] }, pundak: [[62, 48], [150, 48], [153, 80], [160, 100], [167, 137], [152, 142], [150, 165], [125, 164], [97, 182], [62, 176]] });
 daftarKelas("csh", { armor: "chrono", senjata: "pistol", kulit: "#edc4a0", kain: true, nomor: 33, rambut: potongan("#8a5a34", "#54321a", ACAK), sikap: { ang: -0.6, naik: [34, 11] }, pundak: [[70, 74], [128, 74], [136, 100], [134, 121], [122, 132], [93, 142], [80, 159], [70, 159]] });
-daftarKelas("ke", { armor: "king", senjata: "raja", nomor: 34, kain: true, rambut: potongan("#c9c2bb", "#8a817a", SURAI), pundak: [[16, 52], [80, 28], [105, 8], [130, 10], [150, 60], [156, 196], [128, 256], [113, 192], [116, 169], [90, 164], [66, 156], [34, 142]] });
+daftarKelas("ke", { armor: "king", senjata: "raja", nomor: 34, kain: true, rambut: RAJA, pundak: [[16, 52], [80, 28], [105, 8], [130, 10], [150, 60], [156, 196], [128, 256], [113, 192], [116, 169], [90, 164], [66, 156], [34, 142]] });
 daftarKelas("ai", { armor: "arcana", senjata: "ana", kulit: "#e9c0a4", nomor: 35, rambut: potongan("#c22a30", "#6a0f18", DURI), pundak: [[38, 108], [91, 46], [104, 76], [116, 70], [112, 97], [126, 97], [126, 126], [113, 124], [92, 141], [80, 148], [62, 147], [38, 142]] });
 daftarKelas("pcm", { armor: "pcm", senjata: "palu", nomor: 36, kain: true, rambut: potongan("#e39243", "#a3561c", KUNCIR), sikap: { ang: -0.2, naik: [18, 11] }, pundak: [[10, 36], [92, 48], [119, 90], [106, 120], [99, 157], [44, 168], [10, 158]] });
 daftarKelas("vdk", { armor: "verus", senjata: "takdir", kulit: "#e6cdb6", nomor: 37, rambut: potongan("#3a2c38", "#170f18", LURUS), pundak: [[0, 0], [104, 50], [112, 106], [126, 101], [132, 140], [126, 180], [113, 210], [100, 213], [58, 225], [10, 236], [0, 218]] });
