@@ -60,11 +60,11 @@ const D: [number, Place3][] = [
   [a_("mau", 215.2), "udage"],        // 44 Ultra Dage tiap minggu
   [a_("dalam", 218.3), "revenant"],   // 45 4 minggu
   [a_("nomor", 221.8), "takhta"],     // 46 KING'S ECHO
-  [a_("kenapa", 226.8), "ugramiel"],  // 47 skill 2 dan 3
+  [a_("kenapa", 226.8), "sepul"],     // 47 skill 2 dan 3, lawan Sepulchure
   [a_("terus", 233.3), "alteon"],     // 48 naga
-  [a_("serangan", 236.2), "ugramiel"],// 49 pasti crit, mana, 13 kali
-  [a_("jadi", 243.1), "ugramiel"],    // 50 combo
-  [a_("boss", 249.8), "ugramiel"],    // 51 skill 4 + taunt
+  [a_("serangan", 236.2), "sepul"],   // 49 pasti crit, mana, 13 kali
+  [a_("jadi", 243.1), "sepul"],       // 50 combo
+  [a_("boss", 249.8), "sepul"],       // 51 skill 4 + taunt
   [a_("syaratnya", 258.4), "termina"],// 52 syarat
   [a_("terus", 265.3), "takhta"],     // 53 4 barang
   [a_("macenya", 270.5), "mace"],     // 54 mace di dinding

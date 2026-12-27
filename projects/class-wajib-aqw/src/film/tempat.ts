@@ -3,10 +3,10 @@ import type { V3 } from "./gerak";
 
 /** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn, spell = kelas Craft Magic (/spellcraft), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius, udarkon = arena /ultradarkon, ulobi = ruang depan /ultradarkon tempat NPC La */
 export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang" | "udarkon" | "ulobi"
-  | "arcan" | "hutan" | "gaiazor" | "battleoff" | "hub" | "revenant" | "termina" | "kamar" | "mace" | "takhta" | "alteon" | "udage" | "unulgath" | "udrakath" | "ugramiel" | "tercess" | "lair";
+  | "arcan" | "hutan" | "gaiazor" | "battleoff" | "hub" | "revenant" | "termina" | "kamar" | "mace" | "takhta" | "alteon" | "udage" | "unulgath" | "udrakath" | "ugramiel" | "tercess" | "lair" | "sepul";
 export type Light = "day" | "inn" | "hall" | "space" | "lava";
 export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava", udarkon: "day", ulobi: "day",
-  arcan: "day", hutan: "day", gaiazor: "hall", battleoff: "inn", hub: "hall", revenant: "hall", termina: "day", kamar: "inn", mace: "inn", takhta: "inn", alteon: "day", udage: "hall", unulgath: "hall", udrakath: "space", ugramiel: "day", tercess: "hall", lair: "lava" };
+  arcan: "day", hutan: "day", gaiazor: "hall", battleoff: "inn", hub: "hall", revenant: "hall", termina: "day", kamar: "inn", mace: "inn", takhta: "inn", alteon: "day", udage: "hall", unulgath: "hall", udrakath: "space", ugramiel: "day", tercess: "hall", lair: "lava", sepul: "hall" };
 
 // ---------------- letak tokoh dan boss bawaan ----------------
 export const HERO_T: V3 = [-1.05, 0, 0.2], FROG: V3 = [0.8, 0, -0.1];
@@ -71,6 +71,8 @@ export const PETA: Record<Place3, Peta> = {
   ugramiel: { cx: 482, yb: 262, zb: -8, f: 700 },
   // ruang Red Dragon di /join lair (Vasalkar's Lair)
   lair: { cx: 445, yb: 206, zb: -8, f: 700, terang: 1.3 },
+  // ruang singgasana Sepulchure di /join sepulchurebattle
+  sepul: { cx: 405, yb: 332, zb: -7, f: 700, terang: 1.2 },
   tercess: { cx: 380, yb: 300, zb: -7, f: 620, terang: 1.2 },
 };
 export const yh = (p: Peta) => p.yb - (MATA.y * p.f) / (MATA.z - p.zb);
