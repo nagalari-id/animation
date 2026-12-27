@@ -79,6 +79,12 @@ Satu peran satu class. **Tidak ada yang memakai cape Vainglory.** Di kedua tim, 
 - Scroll of Enrage: Zealous Ink, SpellCrafting rank 5, sekali buat 40.
 - Fase 1: kena Special 2 dua kali = stun 4 detik.
 
+## VO ElevenLabs (user pindah dari Google AI Studio)
+- Pakai Eleven v4 (v3 juga bisa): keduanya mendukung bahasa Indonesia dan membaca tanda [kurung siku] sebagai arahan. Batas sekali buat: v3 5.000 huruf, v4 10.000 atau lebih (halaman resminya berbeda-beda).
+- Jeda dari tanda baca dan baris kosong, SSML break tidak didukung. Pakai untuk komersial mulai paket Starter.
+- Naskahnya dibuat dari `voice/naskah_tts.txt` dengan `scripts/naskah_elevenlabs.py`.
+- Sumber (cuplikan pencarian): https://elevenlabs.io/docs/overview/models , https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech , https://elevenlabs.io/v4 , https://elevenlabs.io/pricing/api
+
 ## Gaya naskah
 Jangan pakai kata "curang" untuk boss (user: aneh).
 User tidak mau Powerword Die (PWD) disebut di video: cape Chrono ShadowHunter cukup Lament.
