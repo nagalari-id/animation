@@ -37,5 +37,14 @@ Nomor skill = tombol di layar: 1 auto attack, 2 sampai 5 skill.
 - **Legion Revenant**: 1 kena 3 target dan mengisi 15 mana; 2 Atramentous Shade (3 target, racun 12 detik, selalu crit); 3 Wicked Purgatory (3 target, damage masuk -20% sampai -40%, crit musuh -15% sampai -30%); 4 Depraved Empowerment (7 orang: dodge, crit, damage +30%, 12 detik; diri sendiri haste +20%, crit damage +30%, heal, perisai); 5 Anathema (300%, 3 target). Pasif rank 10: skill 2, 3, 5 berpeluang 50% menaikkan damage yang diterima musuh 7%, tumpuk 15 = 105%, 30 detik.
 - **King's Echo**: 1 Dragon Sword (55% sampai 715% = 13 kali, sesuai energi); 2 Liberation Mace (0 mana, 250%, tahan damage/crit/dodge musuh -20%; kalau skill 4 aktif, damage musuh -8% tumpuk 4); 3 Bolt of Authority (energi tumpuk 8, 10 detik); 4 King's Shield (lihat atas; tahan damage +50% dan heal 6 detik); 5 CORVAK! (300% sampai 1.350% tergantung mana yang habis, pasti crit, mana +200, energi masuk pedang 20 detik). Pasif: Endurance +200%, haste dan crit +25%. Combo: 2-3 sampai energi 8, lalu 5 (Solaris, Vanaheim).
 
+## Combo (Solaris dan Vanaheim, keduanya cocok)
+- Shaman: farming 2-3 diulang; boss 5 lalu 2-3 tiga kali, 4 seperlunya.
+- StoneCrusher: 3 dan 4 sebelum mulai, lalu semua skill begitu siap.
+- Lord of Order: 2-3-4 begitu siap; 5 dipaskan dengan serangan besar boss.
+- ArchPaladin: buka 4 lawan boss galak, spam 2, 5 saat 4 hampir habis, 3 saat butuh heal.
+- Legion Revenant: tanpa urutan, semua skill begitu siap; buff dan debuff jangan putus.
+- King's Echo: 2-3 sampai energi 8, lalu 5, ulang. Bertahan: buka dengan 4.
+- Di video: tampilkan combo sebagai deretan tombol skill bernomor yang menyala mengikuti VO.
+
 ## Bahan gambar
 Sudah ada: armor ArchPaladin, Lord of Order, Legion Revenant, StoneCrusher, King's Echo dan senjatanya (projects/ultra-darkon-aqw). Perlu dicari: armor Shaman, Infinity Titan, naga Corvak, Alden's Mace, King Alteon's Crown, map Arcangrove, Gaiazor, Throne of Darkness Hub, BattleOff, Revenant, Termina Temple, Swordhaven Castle, NPC Artix, Mirror Drakath, Queen Victoria, Dage Insignia, Gold Voucher.
