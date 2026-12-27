@@ -1,10 +1,10 @@
 // Tempat (lukisan map asli AQW) dan letak berdiri tokoh/boss bawaan. Map baru = satu nama di Place3 + satu baris di LIGHT_OF dan PETA.
 import type { V3 } from "./gerak";
 
-/** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn, spell = kelas Craft Magic (/spellcraft), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius, udarkon = /ultradarkon */
-export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang" | "udarkon";
+/** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn, spell = kelas Craft Magic (/spellcraft), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius, udarkon = arena /ultradarkon, ulobi = ruang depan /ultradarkon tempat NPC La */
+export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang" | "udarkon" | "ulobi";
 export type Light = "day" | "inn" | "hall" | "space" | "lava";
-export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava", udarkon: "day" };
+export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava", udarkon: "day", ulobi: "day" };
 
 // ---------------- letak tokoh dan boss bawaan ----------------
 export const HERO_T: V3 = [-1.05, 0, 0.2], FROG: V3 = [0.8, 0, -0.1];
@@ -40,7 +40,7 @@ export const PETA: Record<Place3, Peta> = {
   kota: { cx: 500, yb: 360, zb: -5, f: 740 },
   jam: { cx: 640, yb: 330, zb: -5, f: 640, denyut: 0.1 },
   papan: { cx: 555, yb: 332, zb: -4.5, f: 650, denyut: 0.1 },
-  spell: { cx: 478, yb: 322, zb: -5, f: 740 },
+  spell: { cx: 478, yb: 322, zb: -5, f: 740, terang: 1.5 },
   inn: { cx: 510, yb: 292, zb: -20, f: 640 },
   ezrajal: { cx: 480, yb: 262, zb: -8, f: 505 },
   warden: { cx: 480, yb: 262, zb: -8, f: 505 },
@@ -48,6 +48,7 @@ export const PETA: Record<Place3, Peta> = {
   lava: { cx: 390, yb: 290, zb: -15, f: 640, denyut: 0.16, getar: 1.1 },
   ladang: { cx: 470, yb: 304, zb: -9, f: 740, denyut: 0.2, getar: 0.8 },
   udarkon: { cx: 480, yb: 372, zb: -6, f: 700, terang: 0.86 },
+  ulobi: { cx: 520, yb: 364, zb: -6, f: 700, terang: 0.84 },
 };
 export const yh = (p: Peta) => p.yb - (MATA.y * p.f) / (MATA.z - p.zb);
 /** titik lukisan (px, py) di layar tegak -> posisi dunia */

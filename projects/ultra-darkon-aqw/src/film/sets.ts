@@ -22,7 +22,7 @@ const lukisan = (n: Place3): { g: THREE.Group; tick: (t: number) => void } => {
     fragmentShader: `uniform sampler2D map; uniform vec4 uP; uniform float uT, uDenyut, uGetar, uTerang; varying vec3 vW; ${UNTONE}
       void main(){ float D = max(${MATA.z.toFixed(1)} - vW.z, 0.4); vec2 p = vec2(uP.x + uP.z * vW.x / D, uP.y + uP.z * (uP.w - vW.y) / D);
         p.x += uGetar * sin(p.y * 0.13 - uT * 4.0) * sin(p.y * 0.031 + uT * 1.7);
-        vec3 c = texture2D(map, vec2(p.x / 959.0, 1.0 - (p.y + 60.0) / 644.0)).rgb; if (uTerang < 0.999) c = pow(c, vec3(uTerang));
+        vec3 c = texture2D(map, vec2(p.x / 959.0, 1.0 - (p.y + 60.0) / 644.0)).rgb; if (abs(uTerang - 1.0) > 0.001) c = pow(c, vec3(uTerang));
         float m = smoothstep(0.35, 0.9, c.r) * smoothstep(0.15, 0.55, c.r - c.b);
         c *= 1.0 + uDenyut * m * (sin(uT * 2.3 + p.x * 0.021 + p.y * 0.034) + 0.6 * sin(uT * 5.1 + p.x * 0.05));
         c *= 1.0 - 0.7 * smoothstep(20.0, 260.0, -60.0 - p.y); c *= 1.0 - 0.8 * smoothstep(545.0, 625.0, p.y); // di luar lukisan digelapkan, supaya cerminannya tidak terbaca
