@@ -64,4 +64,6 @@ daftarKelas("sh", { armor: "shaman", senjata: "mana", kulit: "#e2ae84", kain: tr
 daftarKelas("ti", { armor: "titan", senjata: "tinju", kulit: "#e8bd98", nomor: 42, rambut: potongan("#f0c24a", "#a8761e", DURI), sikap: { ang: -0.3, naik: [18, 12] }, pundak: PDK([[64, 88], [107, 91], [124, 97], [134, 112], [138, 134], [130, 152], [112, 150], [100, 148], [88, 137], [71, 128], [67, 118]]) });
 // ---------------- NPC, monster, naga: tinggi (meter), gerak, titik tumpu ----------------
 for (const [n, h, px] of [["artix", 2.35, 0.32], ["victoria", 2.1, 0.45], ["mdrakath", 2.35, 0.35], ["rayst", 2.1, 0.5]] as const) daftarBoss(n, h, 0, px, 0.02, true);
-daftarBoss("gorilla", 2.0, 0, 0.55, 0.02, true); daftarBoss("corvak", 4.6, 0, 0.5, 0.02, true); daftarBoss("udage", 3.6, 0, 0.5, 0.02, true); daftarBoss("nulgath", 3.8, 0, 0.5, 0.02, true); daftarBoss("udrakath", 3.6, 0, 0.5, 0.02, true); daftarBoss("gramiel", 3.8, 0, 0.5, 0.02, true);
+daftarBoss("gorilla", 2.0, 0, 0.55, 0.02, true); daftarBoss("makai", 1.7, 0, 0.5, 0.02); daftarBoss("corvak", 4.6, 0, 0.5, 0.02, true);
+// boss Ultra: titik tumpu = kaki badannya (sayap, ekor, dan singgasana melebar ke satu sisi)
+daftarBoss("nulgath", 3.9, 0, 0.4, 0.02, true); daftarBoss("gramiel", 4.1, 0, 0.5, 0.02, true); daftarBoss("udage", 3.1, 0, 0.68, 0.04, true); daftarBoss("udrakath", 3.2, 0, 0.32, 0.03, true);
