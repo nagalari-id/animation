@@ -74,7 +74,7 @@ for i in range(5): tekan(K["semua"] + 0.2 * i, i, 0.8)
 larik(K["t16"], 0.75)
 for i, k in enumerate(("r1", "r2", "r3")): kertas(K[k], 1.1, -0.2 + 0.2 * i); sfx("kaki", kayu(0.2), K[k], 0.0, 0.6)
 jeb(w("arcangrovenya", 76.8), 0.6, -0.4); ui(K["dapat1"], 0.8, 1.3); kilau(K["dapat1"], (79, 84, 88), 0.06, 0.6)
-silang(K["tunggu"], 0.9); boom(K["tunggu"], 0.8); cring(K["ac"], 0.9); koin(K["ac"] + 0.05, 10, 0.3, 0.8); ui(K["dolar"], 0.7, 1.0); jeb(K["cek"], 0.6, 0.0); isi(K["titan"], 0.7, 0.6); jeb(K["titan"], 1.0, 0.3); kilau(K["titan"] + 0.03, (72, 79, 84, 88, 91), 0.055, 0.9, 0.3); gema(K["titan"], 0.2, 0.7); ui(K["sama"], 0.6, 1.0); kilau(K["perlu"], (76, 81, 84, 88), 0.06, 0.7); ui(K["perlu"], 0.6, 1.2)
+silang(K["tunggu"], 0.9); boom(K["tunggu"], 0.8); cring(K["ac"], 0.9); koin(K["ac"] + 0.05, 10, 0.3, 0.8); cring(K["member"], 0.7); ui(K["dolar"], 0.7, 1.0); jeb(K["cek"], 0.6, 0.0); isi(K["titan"], 0.7, 0.6); jeb(K["titan"], 1.0, 0.3); kilau(K["titan"] + 0.03, (72, 79, 84, 88, 91), 0.055, 0.9, 0.3); gema(K["titan"], 0.2, 0.7); ui(K["sama"], 0.6, 1.0); kilau(K["perlu"], (76, 81, 84, 88), 0.06, 0.7); ui(K["perlu"], 0.6, 1.2)
 # 3 lord of order
 nama(K["loo"]); skill(K["buff"], 0.9, 76)
 tekan(w("skill", 92.2), 1); skill(K["l2"], 0.9); kilau(K["p20"], (76, 83, 88, 91), 0.055, 0.7); boom(K["p20"], 0.6); tekan(w("skill", 95.4), 2); sembuh(K["heal"], 1.0); skill(w("damage", 97), 0.7, 74); boom(K["p30"], 0.7); kilau(K["p30"], (76, 83, 88), 0.06, 0.6)
@@ -93,7 +93,7 @@ detak(K["tujuh"], 4, 0.2, 0.4); tekan(w("skill", 134.4), 2); sembuh(K["aheal"], 
 tekan(w("skill", 139.6), 4); isi(K["sakit2"], 0.7, 0.8); sabet(K["sakit2"], 0.2, 1.3); boom(K["sakit2"], 1.4, 1.8); cring(K["sakit2"] + 0.05, 0.6); ui(w("kalau", 141.6), 0.6, 0.9); sfx("zap", naik(0.6, 1200, 200), K["lenyap"] - 0.1, 0.2, 0.9); silang(K["lenyap"], 0.8)
 for t, n in zip(K["ca"], (4, 2, 2, 2)): tekan(t, n - 1)
 skill(K["ca"][0], 0.7, 76); larik(K["a33"], 0.8); detak(w("mau", 150.5), 5, 0.17, 0.5); tekan(K["ca5"], 4); sabet(K["ca5"], 0.1, 1.2); boom(K["ca5"], 1.2, 1.6); sabet(K["tipis"], -0.1, 0.9); mati(K["tipis"] + 0.02, -0.2, 0.5); tekan(K["ca3"], 2); sembuh(K["ca3"] + 0.02, 1.2)
-ui(K["agak"], 0.6, 0.8); isi(K["lords"], 0.8, 0.7); jeb(K["lords"], 1.1, 0.3); sfx("raung", raung(1.5, 48), K["lords"] + 0.05, 0.3, 1.1); gema(K["lords"], 0.2, 0.8); kertas(K["q8"], 1.1); kilau(K["artix"], (76, 81, 88), 0.07, 0.6, 0.3); kertas(w("join", 162.4), 1.0); ui(w("tenang", 164.3), 0.6, 1.1); kilau(K["nomem"], (76, 81, 84, 88), 0.06, 0.8); cring(K["nomem"], 0.4)
+ui(K["agak"], 0.6, 0.8); isi(K["lords"], 0.8, 0.7); jeb(K["lords"], 1.1, 0.3); sfx("raung", raung(1.5, 48), K["lords"] + 0.05, 0.3, 1.1); gema(K["lords"], 0.2, 0.8); kertas(K["q8"], 1.1); kilau(K["artix"], (76, 81, 88), 0.07, 0.6, 0.3); cring(K["nomem"] - 0.35, 0.45); kertas(w("join", 162.4), 1.0); ui(w("tenang", 164.3), 0.6, 1.1); kilau(K["nomem"], (76, 81, 84, 88), 0.06, 0.8); cring(K["nomem"], 0.4)
 # 5 legion revenant
 nama(K["lr"]); ui(w("paling", 168.8), 0.6, 1.0); sabet(K["g1"], 0.0, 0.8); skill(K["g2"], 0.9, 74); sabet(K["g3"], 0.1, 1.0)
 for i, k in enumerate(("g1", "g2", "g3")): ui(K[k], 0.7, 0.9 + 0.15 * i)

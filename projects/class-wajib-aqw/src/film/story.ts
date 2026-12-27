@@ -90,7 +90,7 @@ export const KJ = {
   // stonecrusher
   sc: w("stonecrusher", 51), c3: w("3nya", 55.1), cepat: w("cepat", 56.7), crit30: w("30", 58.5), c4: w("4nya", 59.9), tahan: w("tahan", 61.5), p50: w("50", 62.2), c2: w("2nya", 63.8), empuk: w("empuk", 65.3),
   cc: [w("3", 67.9), w("4", 68.4)], semua: w("semua", 70.4), butuh3: w("3", 72.2), r1: w("arcangrove", 73.9), r2: w("brightoak", 74.7), r3: w("mythsong", 75.6), dapat1: w("dapat", 78), dariSh: w("shaman", 78.5),
-  tunggu: w("tunggu", 79.9), ac: w("ac", 81.1), dolar: w("10", 82.7), cek: w("cek", 83.5), titan: w("infinity", 85), sama: w("sama", 86.8), perlu: w("nggak", 87.5),
+  tunggu: w("tunggu", 79.9), ac: w("ac", 81.1), member: w("member", 81.7), dolar: w("10", 82.7), cek: w("cek", 83.5), titan: w("infinity", 85), sama: w("sama", 86.8), perlu: w("nggak", 87.5),
   // lord of order
   loo: w("lord", 89.7), buff: w("buff", 91.4), l2: w("2", 92.4), p20: w("20", 94.4), l3: w("3", 95.5), heal: w("ngeheal", 96.3), p30: w("30", 98.3), l4: w("4", 99.6), p40: w("40", 101.7), l5: w("5", 103.2), hilang: w("hilang", 104.8), detik4: w("4", 105.8),
   cl: [w("2", 108.1), w("3", 108.6), w("4", 109.1)], simpan: w("simpan", 110.4), sakit5: w("sakit", 112.3), cicil: w("cicil", 114.5), q10: w("10", 116.7), sehari1: w("1", 118.4), telat: w("telat", 119), telat2: w("telat", 120), lv50: w("50", 122.3), mirror: w("mirror", 124), battle: w("battleoff", 125.4),
