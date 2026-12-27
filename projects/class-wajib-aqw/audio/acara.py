@@ -2,7 +2,7 @@
 # 1) alat tambahan  2) musik cadangan (hanya kalau tidak ada lagu)  3) efek suara per kejadian  4) peta intensitas untuk lapisan drum
 from alat_suara import *
 import intens
-LAGU_DB = 4.0    # selera user: backsound sedikit lebih besar dari standar (0), VO tetap paling jelas
+LAGU_DB = 6.0    # selera user: backsound sedikit lebih besar dari standar (0), VO tetap paling jelas
 RATAKAN = True   # keras tiap kalimat VO disamakan (tempo tidak disentuh)
 _d = json.load(open(os.path.join(HERE, "kj.json"))); K = _d["KJ"]; A = {i: a for i, a, b, _ in _d["SHOTS"]}; B = {i: b for i, a, b, _ in _d["SHOTS"]}
 _K = [("".join(c for c in x["w"].lower() if c.isalnum()), x["s"]) for x in json.load(open(os.path.join(HERE, "..", "voice", "words.json")))]

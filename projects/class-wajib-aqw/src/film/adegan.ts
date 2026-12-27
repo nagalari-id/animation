@@ -24,7 +24,7 @@ const cvBalok = (W: number, H: number, c1: string, c2: string): Cv => [W, H, (p,
 // ---------------- class ----------------
 type N = "sh" | "sc" | "loo" | "ap" | "lr" | "ke"; const N6: N[] = ["sh", "sc", "loo", "ap", "lr", "ke"];
 const TB: Record<N, string> = { sh: "shaman", sc: "sc", loo: "loo", ap: "ap", lr: "lr", ke: "ke" };
-const WR: Record<string, [string, string]> = { sh: ["#5fd0ff", "#e6faff"], sc: ["#38e0c0", "#e0fff8"], loo: ["#ffb03a", "#fff0c8"], ap: ["#ffd24a", "#fff6d0"], lr: ["#4f8cff", "#dfe8ff"], ke: ["#ffcf3a", "#fff6c8"], ti: ["#ffd24a", "#fff6d0"], dot: ["#4fe0f0", "#e8fdff"], hero: ["#d8dce8", "#ffffff"] };
+const WR: Record<string, [string, string]> = { sh: ["#5fd0ff", "#e6faff"], sc: ["#38e0c0", "#e0fff8"], loo: ["#ffb03a", "#fff0c8"], ap: ["#ffd24a", "#fff6d0"], lr: ["#4f8cff", "#dfe8ff"], ke: ["#ffcf3a", "#fff6c8"], ti: ["#ffd24a", "#fff6d0"], dot: ["#4fe0f0", "#e8fdff"], lc: ["#ffe27a", "#fffbe6"], cav: ["#a45aff", "#ecd8ff"], hero: ["#d8dce8", "#ffffff"] };
 const SORAK: HO = { arms: "cheer", sj: null, expr: "laugh" };
 const sorak = (t: number, k: number): HO => (t > k ? { ...SORAK, hop: lompat(t, k, 0.36, 0.34) + lompat(t, k + 0.5, 0.34, 0.2) } : {});
 /** gerak memakai skill di detik-detik T: senjata diangkat, sedikit melompat */
@@ -101,7 +101,7 @@ const energi = (out: Stage, t: number, n: number, P: V3, a = 1) => { if (a < 0.0
 
 const BP: Record<B, V3> = { darkon: [0.5, 0.45, -2.4], sepulchure: [0.95, 0.2, -2.3], reddragon: BN, gramiel: [0.05, 0.6, -2.5], udrakath: [-0.75, 0.9, -2.3], udage: [0.35, 0.7, -2.3], nulgath: [0.25, 0.35, -2.4] };
 const BG: V3 = BP.sepulchure;
-const TSC = ["lr", "sc", "ap", "loo"], TLO = ["ap", "loo", "lr", "sc"], TAP = ["lr", "ap", "dot", "loo"], TLR = ["sc", "lr", "loo", "ap"], PS = P4[1];
+const TSC = ["lr", "sc", "lc", "loo"], TLO = ["ap", "loo", "lr", "sc"], TAP = ["lr", "ap", "dot", "loo"], TLR = ["cav", "lr", "loo", "ap"], PS = P4[1];
 const NPC: V3 = [1.0, 0, -0.35], KN: V3 = [-0.95, 0, 0.55];
 const npc = (out: Stage, t: number, n: string, k: number, z = 1e9, x = NPC[0]) => { mon(out, n, [x, NPC[1], NPC[2]], t, { bay: 0.001 }); if (t < z) tempel(out, { cv: cvSeru, id: "seru" }, x - 0.05, 2.95 + 0.06 * Math.abs(Math.sin(t * 4)), NPC[2] + 0.1, 0.62 * pop(t, k, 0.28) * (1 - smooth((t - z + 0.15) / 0.15)), 0, 1, true, 19); };
 
