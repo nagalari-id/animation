@@ -62,7 +62,8 @@ const bs = (out: Stage, t: number, n: B, p: V3, o: BO & { mau?: number[]; kuat?:
 };
 /** serangan boss ke satu orang, sampai tepat di k */
 const serbu = (out: Stage, t: number, k: number, n: B, p: V3, b: V3, s = 2.4, q = 1.5) => { const a = DADA(n, p); lempar(out, t, k, [a[0] - 0.4, a[1] - 1.5, a[2]], [b[0], b[1] + 1.1, b[2] + 0.35], CB[n][0], CB[n][1], s); ledak(out, t, k, b[0], b[1] + 1.15, b[2] + 0.4, q, CB[n][1], CB[n][0]); };
-const sakit = (t: number, H: number[], k = 0.07): BO => ({ flash: kena(t, H), dx: guncang(t, H, k) });
+/** boss kena pukul: putih sesaat + bergetar. Pukulan beruntun (< 0,36 detik) hanya memutihkan sesekali dan lebih redup, supaya layar tidak berkedip cepat. */
+const sakit = (t: number, H: number[], k = 0.07): BO => { const J: number[] = []; for (const h of H) if (!J.length || h - J[J.length - 1] >= 0.36) J.push(h); const f = kena(t, J); return { flash: f && J.length < H.length ? [f[0], f[1], f[2], f[3] * 0.5] : f, dx: guncang(t, H, k) }; };
 /** tepi kubah berwarna supaya pelindung terbaca di map terang */
 const cvTepi = (c: string): Cv => [512, 512, (_p, g) => { const r = g.createRadialGradient(256, 256, 120, 256, 256, 244); r.addColorStop(0, c + "10"); r.addColorStop(0.72, c + "3c"); r.addColorStop(0.94, c + "a0"); r.addColorStop(1, c + "00"); g.fillStyle = r; g.beginPath(); g.arc(256, 256, 246, 0, 7); g.fill(); g.strokeStyle = c; g.lineWidth = 9; g.beginPath(); g.arc(256, 256, 236, 0, 7); g.stroke(); g.strokeStyle = "#ffffffcc"; g.lineWidth = 7; g.beginPath(); g.arc(256, 256, 214, 3.6, 4.4); g.stroke(); }];
 const lindung = (out: Stage, t: number, a: number, c: string, rgb: [number, number, number], x = 0, z = 0.7, rx = 2.4, ry = 1.75, y = 1.0) => { if (a < 0.02) return; out.spr.push({ id: "tepi" + c, cv: cvTepi(c), x, y, z: z - 1.1, w: 2.1 * rx * (1 + 0.015 * Math.sin(t * 9)), h: 2.1 * ry * (1 + 0.015 * Math.sin(t * 9)), alpha: clamp01(a), order: 3 }); kubah(out, t, x, y, z, rx, ry, rgb, c, a); };
