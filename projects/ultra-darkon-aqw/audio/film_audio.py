@@ -6,7 +6,8 @@ from scipy.ndimage import maximum_filter1d, uniform_filter1d
 import subprocess, sys
 import acara, intens
 
-RATA = os.path.join(ROOT, "voice", "voice_rata.wav"); subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ratakan.py"), os.path.join(ROOT, "voice", "voice.wav"), RATA], check=True)  # semua kalimat disamakan kerasnya; waktunya tidak bergeser
+RATA = os.path.join(ROOT, "voice", "voice_rata.wav" if getattr(acara, "RATAKAN", True) else "voice.wav")
+if getattr(acara, "RATAKAN", True): subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ratakan.py"), os.path.join(ROOT, "voice", "voice.wav"), RATA], check=True)  # semua kalimat disamakan kerasnya; waktunya tidak bergeser; acara.RATAKAN = False = VO sudah rata, dipakai apa adanya
 v, sr = read_wav(RATA); v = v.mean(0)
 if sr != SR: g = np.gcd(sr, SR); v = signal.resample_poly(v, SR // g, sr // g)
 voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]; voice = st(voice); Lv = integrated(voice); puncak_vo = 20 * np.log10(np.abs(voice).max())
