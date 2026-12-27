@@ -50,7 +50,7 @@ def sela(x, bas, tengah, atas):
     """turunkan (dB) per pita selama VO bicara"""
     lo, hi = (signal.sosfiltfilt(q, x) for q in PITA); mid = x - lo - hi
     return lo * dbg(bas * duck)[None, :] + mid * dbg(tengah * duck)[None, :] + hi * dbg(atas * duck)[None, :]
-def mundur(x, vo, batas=13.0, paling=7.0):
+def mundur(x, vo, batas=13.0, paling=getattr(acara, "MUNDUR", 7.0)):
     """kata yang diucapkan pelan: pita suara manusia di musik turun sedikit lagi, hanya selama kata itu, sampai VO unggul <batas> dB (paling banyak <paling> dB)"""
     ukur = lambda y, b: uniform_filter1d(signal.sosfiltfilt(signal.butter(4, b, "bandpass", fs=SR, output="sos"), y) ** 2, ns(0.04)); t = np.zeros(N)
     for b in ((300, 1000), (1000, 4000)):
