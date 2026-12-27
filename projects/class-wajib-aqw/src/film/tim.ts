@@ -25,6 +25,18 @@ const RAJA = ((): Pick<Outfit, "kepala" | "belakang"> => {
     if (p.rot) { const [A, cx, cy, dx = 0, dy = 0] = p.rot; g.translate(cx + dx, cy + dy); g.rotate(A); g.translate(-cx, -cy); } g.drawImage(im, x, y - T, L, T); g.restore();
   } };
 })();
+/** Dragon of Time: rambut putih menyala terurai di kedua sisi, memakai mahkota bertanduk Dragon of Time Helm (gambar wiki) */
+const URAI: Gaya = {
+  belakang: [[-30, -62], [-60, -40], [-72, 0], [-74, 40], [-86, 78], [-104, 104, 1], [-70, 96], [-50, 60], [50, 60], [64, 92], [82, 116, 1], [80, 70], [74, 40], [72, 0], [60, -40], [30, -62]], helaiB: [[-66, 10, -68, 46, -84, 86], [66, 10, 68, 46, 76, 90]],
+  depan: [[0, -73], [-34, -65], [-58, -38], [-66, 0], [-70, 40], [-62, 74, 1], [-52, 36], [-46, 6, 1], [-40, -14], [-14, -30], [16, -30], [40, -14], [46, 6, 1], [53, 36], [66, 70, 1], [70, 36], [66, 0], [58, -38], [34, -65]], helai: [[-52, -30, -60, 0, -61, 46], [54, -30, 60, 0, 63, 44], [-34, -56, -46, -36, -50, -10], [36, -56, 46, -36, 50, -10]],
+};
+const WAKTU = ((): Pick<Outfit, "kepala" | "belakang"> => {
+  const r = potongan("#fffdf0", "#efc052", URAI);
+  return { belakang: r.belakang, kepala: (p, k) => {
+    r.kepala!(p, k); const im = IMGEL("dot_tanduk"), g = p.g, L = 138 * k.u, T = L * (im.height / im.width), [x, y] = u_(k, -86, -2); g.save();
+    if (p.rot) { const [A, cx, cy, dx = 0, dy = 0] = p.rot; g.translate(cx + dx, cy + dy); g.rotate(A); g.translate(-cx, -cy); } g.drawImage(im, x, y - T, L, T); g.restore();
+  } };
+})();
 /** Arcana Invoker: duri ke atas */
 const DURI: Gaya = { depan: [[-52, 10, 1], [-62, -16], [-84, -44, 1], [-56, -48], [-64, -90, 1], [-32, -70], [-20, -116, 1], [0, -78], [20, -116, 1], [32, -70], [64, -90, 1], [56, -48], [84, -44, 1], [62, -16], [52, 10, 1], [46, -14], [34, -36], [16, -28, 1], [0, -46], [-16, -28, 1], [-34, -36], [-46, -14]], helai: [[-20, -42, -22, -66, -20, -92], [20, -42, 22, -66, 20, -92], [-42, -34, -50, -52, -56, -72], [42, -34, 50, -52, 56, -72]] };
 /** Paladin Chronomancer: kuncir samping */
@@ -50,6 +62,7 @@ const KEPANG: Gaya = {
 daftarSenjata("tinju", "sc_fist", 1.05); daftarSenjata("cahaya", "celestial_staff", 2.3); daftarSenjata("pistol", "cs_gun", 0.8); daftarSenjata("raja", "king_sword", 1.95);
 daftarSenjata("ana", "anagenesis", 2.2); daftarSenjata("palu", "pcm_hammer", 2.05); daftarSenjata("takdir", "fated_blade", 1.85);
 daftarSenjata("mana", "mana_scepter", 1.95); daftarSenjata("gada", "mace", 1.95); daftarSenjata("naga", "rds", 2.0);
+daftarSenjata("waktu", "dot_wing", 2.35); daftarSenjata("gauntlet", "titan_gauntlet2", 0.98); // gauntlet = sarung tangan: selalu searah lengan (cast.ts)
 
 // ---------------- class ----------------
 daftarKelas("sc", { armor: "stonecrusher", senjata: "tinju", kulit: "#f8c89a", kain: true, nomor: 31, rambut: potongan("#4a332a", "#241612", MOHAWK), sikap: { ang: -0.3, naik: [20, 14] }, pundak: [[48, 68], [142, 68], [150, 95], [140, 125], [116, 150], [100, 167], [74, 153], [48, 153]] });
@@ -61,9 +74,10 @@ daftarKelas("pcm", { armor: "pcm", senjata: "palu", nomor: 36, kain: true, rambu
 daftarKelas("vdk", { armor: "verus", senjata: "takdir", kulit: "#e6cdb6", nomor: 37, rambut: potongan("#3a2c38", "#170f18", LURUS), pundak: [[0, 0], [104, 50], [112, 106], [126, 101], [132, 140], [126, 180], [113, 210], [100, 213], [58, 225], [10, 236], [0, 218]] });
 const PDK = (P: number[][]) => P;
 daftarKelas("sh", { armor: "shaman", senjata: "mana", kulit: "#e2ae84", kain: true, nomor: 41, rambut: potongan("#2f2a3a", "#16131f", KEPANG), sikap: { ang: -0.1, naik: [20, 12] }, pundak: PDK([[54, 104], [64, 97], [64, 86], [80, 76], [100, 72], [112, 71], [125, 53], [136, 28], [143, 45], [148, 72], [149, 100], [152, 126], [139, 147], [121, 160], [105, 180], [86, 164], [66, 158], [59, 136]]) });
-daftarKelas("ti", { armor: "titan", senjata: "tinju", kulit: "#e8bd98", nomor: 42, rambut: potongan("#f0c24a", "#a8761e", DURI), sikap: { ang: -0.3, naik: [18, 12] }, pundak: PDK([[64, 88], [107, 91], [124, 97], [134, 112], [138, 134], [130, 152], [112, 150], [100, 148], [88, 137], [71, 128], [67, 118]]) });
+daftarKelas("dot", { armor: "dot", senjata: "waktu", kulit: "#f6c69a", kain: true, nomor: 43, rambut: WAKTU, sikap: { ang: -0.12, naik: [20, 12] }, pundak: PDK([[108, 88], [140, 20], [155, 22], [165, 40], [180, 45], [212, 108], [222, 78], [232, 105], [237, 112], [245, 130], [243, 150], [236, 165], [225, 175], [206, 187], [190, 189.5], [187, 178], [179, 172], [168, 180.5], [122, 182], [118, 180], [117, 160], [122, 138], [116, 126]]) });
+daftarKelas("ti", { armor: "titan", senjata: "gauntlet", kulit: "#e8bd98", nomor: 42, rambut: potongan("#f0c24a", "#a8761e", DURI), sikap: { ang: -0.3, naik: [18, 12] }, pundak: PDK([[64, 88], [107, 91], [124, 97], [134, 112], [138, 134], [130, 152], [112, 150], [100, 148], [88, 137], [71, 128], [67, 118]]) });
 // ---------------- NPC, monster, naga: tinggi (meter), gerak, titik tumpu ----------------
 for (const [n, h, px] of [["artix", 2.35, 0.32], ["victoria", 2.1, 0.45], ["mdrakath", 2.35, 0.35], ["rayst", 2.1, 0.5]] as const) daftarBoss(n, h, 0, px, 0.02, true);
 daftarBoss("gorilla", 2.0, 0, 0.55, 0.02, true); daftarBoss("makai", 1.7, 0, 0.5, 0.02); daftarBoss("corvak", 4.6, 0, 0.5, 0.02, true); daftarBoss("reddragon", 3.3, 0, 0.4, 0.04, true);
 // boss Ultra: titik tumpu = kaki badannya (sayap, ekor, dan singgasana melebar ke satu sisi)
-daftarBoss("nulgath", 3.9, 0, 0.4, 0.02, true); daftarBoss("gramiel", 4.1, 0, 0.5, 0.02, true); daftarBoss("udage", 3.1, 0, 0.68, 0.04, true); daftarBoss("udrakath", 3.2, 0, 0.32, 0.03, true);
+daftarBoss("nulgath", 3.9, 0, 0.4, 0.02, true); daftarBoss("darkon", 3.75, 0, 0.7, 0.02, true); daftarBoss("gramiel", 4.1, 0, 0.5, 0.02, true); daftarBoss("udage", 3.1, 0, 0.68, 0.04, true); daftarBoss("udrakath", 3.2, 0, 0.32, 0.03, true);

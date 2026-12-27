@@ -26,10 +26,10 @@ const D: [number, Place3][] = [
   [a_("lawan", 35.7), "lair"],        // 10 combo boss 5-2-3-2-3, lawan Red Dragon
   [a_("dapatnya", 44.1), "arcan"],    // 11 reputasi Arcangrove
   [a_("nomor", 50.2), "gaiazor"],     // 12 STONECRUSHER
-  [a_("kenapa", 54), "ugramiel"],     // 13 skill 3
-  [a_("skill", 59.7), "ugramiel"],    // 14 skill 4
-  [a_("skill", 63.6), "ugramiel"],    // 15 skill 2
-  [a_("combonya", 66.1), "ugramiel"], // 16 combo
+  [a_("kenapa", 54), "udarkon"],     // 13 skill 3, lawan Ultra Darkon
+  [a_("skill", 59.7), "udarkon"],    // 14 skill 4
+  [a_("skill", 63.6), "udarkon"],    // 15 skill 2
+  [a_("combonya", 66.1), "udarkon"], // 16 combo
   [a_("butuh", 71.9), "gaiazor"],     // 17 3 reputasi
   [a_("eh", 79.5), "gaiazor"],        // 18 eh, tunggu
   [a_("kamu", 84.35), "gaiazor"],     // 19 Infinity Titan

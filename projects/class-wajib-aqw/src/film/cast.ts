@@ -317,9 +317,9 @@ export const orang = (out: Stage, cam: CamInfo, t: number, pos: V3, h: HO = {}) 
   if (sj) {
     hpen.rot = null; bodyFront(hpen, o, { ...fo, light: 0, seed: (i * 5 + 3) % 7 + 1 });
     const hd = hpen.hands[h.tangan ?? (arm ? 0 : 1)], W = SJ[sj], s1 = h.balik ? -1 : 1, dx = s1 * (hd[0] - 300) * SU * sc, dy = (975 - hd[1]) * SU * sc;
-    const dk = arm ? 0.04 : -0.07;
+    const srg = sj === "gauntlet", dk = srg ? 0.14 : arm ? 0.04 : -0.07;
     const ang = h.ang ?? (ayun ? arah(h.k!) : -1.85);
-    out.spr.push({ id: "sj" + sj, img: W.img, x: pos[0] + nz * dx + nx * dk, y: y + dy, z: pos[2] - nx * dx + nz * dk, yaw, w: W.w * sc, h: W.h * sc, px: W.px, py: W.py, rot: s1 * (W.rot - ang), mirror: h.balik, order: 4 });
+    out.spr.push({ id: "sj" + sj, img: W.img, x: pos[0] + nz * dx + nx * dk, y: y + dy, z: pos[2] - nx * dx + nz * dk, yaw, w: W.w * sc, h: W.h * sc, px: W.px, py: W.py, rot: srg ? s1 * (Math.PI - (fo.naik![0] * Math.PI) / 180) : s1 * (W.rot - ang), mirror: h.balik, order: 4 });
   }
 };
 export type BO = { sc?: number; a?: number; flash?: [number, number, number, number]; tint?: [number, number, number]; dx?: number; dy?: number; rot?: number; amp?: number; bay?: number };
