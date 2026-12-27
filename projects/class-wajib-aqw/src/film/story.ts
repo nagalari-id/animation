@@ -23,7 +23,7 @@ const D: [number, Place3][] = [
   [a_("kenapa", 23.6), "hutan"],      // 7 kena 3 monster
   [a_("dan", 27.8), "hutan"],         // 8 damage 2 kali lipat
   [a_("jadi", 32.1), "hutan"],        // 9 combo farming 2-3
-  [a_("lawan", 35.7), "unulgath"],    // 10 combo boss 5-2-3-2-3
+  [a_("lawan", 35.7), "lair"],        // 10 combo boss 5-2-3-2-3, lawan Red Dragon
   [a_("dapatnya", 44.1), "arcan"],    // 11 reputasi Arcangrove
   [a_("nomor", 50.2), "gaiazor"],     // 12 STONECRUSHER
   [a_("kenapa", 54), "ugramiel"],     // 13 skill 3
@@ -119,7 +119,7 @@ export const HIT = {
 };
 // ---------------- letak ----------------
 /** boss di belakang tim, boss di kanan (satu lawan satu), orang di kiri depan, tim berempat */
-export const BB: V3 = [0.3, 0.2, -2.6], BR: V3 = [1.15, 0, -1.7], KI: V3 = [-1.15, 0, 0.7];
+export const BB: V3 = [0.3, 0.2, -2.6], BR: V3 = [1.15, 0, -1.7], KI: V3 = [-1.15, 0, 0.7], BN: V3 = [1.42, 0, -1.3];
 export const P4: V3[] = [[-1.5, 0, 0.2], [-0.52, 0, 1.0], [0.52, 0, 1.0], [1.5, 0, 0.2]];
 /** panggung dua tingkat: depan Shaman, StoneCrusher, Lord of Order; belakang ArchPaladin, Legion Revenant, King's Echo */
 export const P6: Record<string, V3> = { sh: [-1.42, 0, 1.0], sc: [0, 0, 1.15], loo: [1.42, 0, 1.0], ap: [-1.42, 1.62, -0.7], lr: [0, 1.62, -0.6], ke: [1.42, 1.62, -0.7] };
@@ -146,7 +146,7 @@ const CAMS: Record<number, Key[]> = {
   6: NAMA(6, KJ.sh), 7: [k_(A(7), [0.2, 1.9, 9.6], [0.1, 1.85, 0], -0.02), k_(KJ.s3m - 0.15, [0.25, 1.85, 8.9], [0.2, 1.85, 0], 0.02, G(9))],
   8: [k_(A(8), [-0.1, 1.9, 9.4], [0.05, 1.85, 0], 0.02), k_(KJ.dua - 0.3, [0.3, 1.85, 8.8], [0.2, 1.85, 0], -0.03, { dur: 8, laju: 0.0024 })],
   9: [k_(A(9), [0.1, 1.95, 9.8], [0.05, 1.95, 0], -0.015)],
-  10: [k_(A(10), [-0.3, 1.8, 10.0], [0.1, 2.0, 0], 0.02, { laju: 0.002 }), k_(w("bossnya", 40.2) - 0.1, [0.3, 1.8, 9.2], [0.25, 2.05, -0.4], -0.03, C), k_(w("serangan", 41.6), [0, 1.95, 9.6], [0.1, 2.0, 0], 0.02, { cut: true, laju: 0.002 })],
+  10: [k_(A(10), [0.5, 1.95, 11.3], [0.62, 2.1, 0], 0.015, { laju: 0.002 }), k_(KJ.cb[0] - 0.25, [-0.2, 1.8, 9.9], [0.12, 2.0, 0], -0.02, G(14)), k_(w("bossnya", 40.2) - 0.1, [0.1, 1.8, 9.0], [0.12, 1.95, -0.2], 0.03, C), k_(w("serangan", 41.6), [0, 1.95, 9.7], [0.15, 2.0, 0], -0.02, { cut: true, laju: 0.002 })],
   11: [k_(A(11), [0.1, 1.8, 8.8], [0, 1.85, 0], -0.02), k_(KJ.rep, [0, 1.85, 8.2], [0, 1.9, 0], 0.015, G(16)), k_(w("ambil", 48.1), [0.1, 1.8, 7.6], [0.1, 1.85, 0.2], -0.015, G(16))],
   12: NAMA(12, KJ.sc), 13: [TIM(A(13), 0.02), TIM(KJ.cepat - 0.1, -0.02, G(12), 9.6)], 14: [TIM(A(14), -0.015, {}, 10.6), TIM(KJ.p50 - 0.1, 0.02, G(10), 9.6)], 15: [k_(A(15), [0.6, 1.7, 9.0], [0.35, 2.15, -0.8], -0.03, { laju: 0.002 })],
   16: [TIM(A(16), 0.015, {}, 10.0), TIM(w("habis", 69.3), -0.015, { cut: true, laju: 0.002 }, 10.6)],

@@ -2,7 +2,7 @@
 import { Adegan, panggung, SIAP, Stage, CamInfo, HO, BO, cahaya, main, tarik, kubah, ledak, angka, lompat, jatuh, kejut, nk, kena, guncang, naikan, pusing, lempar, debu, hh, lembut, tebas, sabet, label, BH, cvTambah, cvPlus, cvNaik, cvBara, cvRune, cvAsap, cvBidik } from "./cast";
 import { barang, tempel, serang, gelang, gunung, sembur, mon, kalah, datang, cvQuest, cvBingkai, hujan } from "./barang";
 import type { Spr } from "./sprites";
-import { V3, KJ, HIT, w, pop, smooth, clamp01, easeOut, BB, BR, KI, P4, P6, TG, titik } from "./story";
+import { V3, KJ, HIT, w, pop, smooth, clamp01, easeOut, BB, BN, BR, KI, P4, P6, TG, titik } from "./story";
 import { ikonTaunt } from "./lambang";
 import "./tim";
 
@@ -52,7 +52,7 @@ const muncul = (out: Stage, cam: CamInfo, t: number, k: number, n: N, h: HO = {}
 
 // ---------------- boss dan monster ----------------
 const TIN: Partial<Record<string, [number, number, number]>> = { udrakath: [1.75, 1.7, 1.8], udage: [1.45, 1.45, 1.5] };
-type B = "nulgath" | "gramiel" | "udrakath" | "udage"; const CB: Record<B, [string, string]> = { nulgath: ["#ff4a2a", "#ffd8c0"], gramiel: ["#5fc4ff", "#eafaff"], udrakath: ["#b04aff", "#f0d8ff"], udage: ["#3f9aff", "#d8ecff"] };
+type B = "reddragon" | "nulgath" | "gramiel" | "udrakath" | "udage"; const CB: Record<B, [string, string]> = { reddragon: ["#ff6a1e", "#ffe0a8"], nulgath: ["#ff4a2a", "#ffd8c0"], gramiel: ["#5fc4ff", "#eafaff"], udrakath: ["#b04aff", "#f0d8ff"], udage: ["#3f9aff", "#d8ecff"] };
 const pulsa = (t: number, k: number, a = 0.3, b = 0.35) => smooth((t - k + a) / (a * 0.7)) * (1 - smooth((t - k - 0.08) / b));
 const DADA = (n: B, p: V3): V3 => [p[0] - (n === "gramiel" ? 0 : 0.15), p[1] + (n === "gramiel" ? 0.42 : 0.55) * BH[n][0], p[2] + 0.35];
 /** boss menerkam di detik mau (Gramiel duduk di singgasana: tidak bergeser, hanya menyala) */
@@ -94,11 +94,13 @@ const naga = (out: Stage, t: number, k: number, p: V3, o: { balik?: boolean; sc?
   mon(out, "corvak", p, t, { sc: o.sc ?? 1, balik: o.balik, bay: 0.001, dx: s * (5.5 * (1 - e) - 0.5 * m), dy: 0.05 * Math.sin(t * 2.2) + 0.1 * m, rot: s * (0.05 * m) }); debu(out, t, 12, cvBara, "bara", [p[0] - 1.8, p[0] + 1.8, 0.4, 5, p[2] + 0.6], 0.8, 0.16); for (let i = 0; i < 8; i++) { const u = (t - k) / 0.6; if (u > 0 && u < 1) out.spr.push({ id: "asap", cv: cvAsap, x: p[0] + 3.2 * (hh(i, 1) - 0.5), y: 0.25 + 0.5 * u * hh(i, 2), z: p[2] + 0.8, w: 1.2 * (1 - 0.4 * u), h: 1.0 * (1 - 0.4 * u), alpha: 0.8 * (1 - u) }); } };
 const cvApi: Cv = [128, 128, (_p, g) => lembut(g, 64, 64, 64, [[0, "#fffbe0ff"], [0.35, "#ffd84aff"], [0.7, "#ff961ee0"], [1, "#ff6a1e00"]])];
 /** semburan cahaya naga ke boss tepat di k */
+/** semburan api kecil dari mulut naga ke satu orang, sampai tepat di k */
+const napas = (out: Stage, t: number, k: number, a: V3, b: V3) => { const u = (t - k + 0.3) / 0.62; if (u > 0 && u < 1) for (let i = 0; i < 12; i++) { const v = clamp01(u * 2.4 - i * 0.075); if (v > 0 && v < 1) out.spr.push({ id: "napas", cv: cvApi, x: a[0] + (b[0] - a[0]) * v, y: a[1] + (b[1] - a[1]) * v + 0.12 * (hh(i, 1) - 0.5), z: a[2] + (b[2] - a[2]) * v, w: 0.35 + 0.75 * v, h: 0.35 + 0.75 * v, glow: 1.05, front: true, order: 18.4 }); } };
 const sembur8 = (out: Stage, t: number, k: number, a: V3, b: V3, s: string) => { const u = (t - k + 0.28) / 0.8; if (u > 0 && u < 1) for (let i = 0; i < 16; i++) { const v = clamp01(u * 2.6 - i * 0.06); if (v > 0 && v < 1) out.spr.push({ id: "napas", cv: cvApi, x: a[0] + (b[0] - a[0]) * v, y: a[1] + (b[1] - a[1]) * v + 0.25 * (hh(i, 1) - 0.5), z: a[2] + (b[2] - a[2]) * v, w: 0.8 + 1.2 * v, h: 0.8 + 1.2 * v, glow: 1.25, front: true, order: 18.4 }); } for (let i = 0; i < 4; i++) ledak(out, t, k + 0.08 * i, b[0] + 1.2 * (hh(i, 4) - 0.5), b[1] + 1.4 * (hh(i, 5) - 0.5), b[2] + 0.4, i ? 2.2 : 3.8, "#fff6c8", i % 2 ? "#ff8a1e" : "#ffc52e"); angka(out, t, k, s, b[0] - 0.35, b[1] + 0.6, b[2] + 0.8, "#ffd84a", 1.0, 1.3, 0.35); };
 /** delapan butir energi melingkar di atas kepala, n = yang sudah menyala */
 const energi = (out: Stage, t: number, n: number, P: V3, a = 1) => { if (a < 0.02) return; for (let i = 0; i < 8; i++) { const w0 = Math.PI * (1.08 - (1.16 * i) / 7), on = i < Math.floor(n + 0.001), s = 0.36 * a * (on ? 1 + 0.1 * Math.sin(t * 8 + i) : 0.85); tempel(out, { cv: cvEnergi(on), id: on ? "en1" : "en0" }, P[0] + 0.88 * Math.cos(w0), P[1] + 2.0 + 1.0 * Math.sin(w0), P[2] + 0.15, s, 0, 1, true, 19); } };
 
-const BP: Record<B, V3> = { gramiel: [0.05, 0.6, -2.5], udrakath: [-0.75, 0.9, -2.3], udage: [0.35, 0.7, -2.3], nulgath: [0.25, 0.35, -2.4] };
+const BP: Record<B, V3> = { reddragon: BN, gramiel: [0.05, 0.6, -2.5], udrakath: [-0.75, 0.9, -2.3], udage: [0.35, 0.7, -2.3], nulgath: [0.25, 0.35, -2.4] };
 const BG: V3 = [0.92, 0, -2.3];
 const TSC = ["lr", "sc", "ap", "loo"], TLO = ["ap", "loo", "lr", "sc"], TAP = ["lr", "ap", "sc", "loo"], TLR = ["sc", "lr", "loo", "ap"], PS = P4[1];
 const NPC: V3 = [1.0, 0, -0.35], KN: V3 = [-0.95, 0, 0.55];
@@ -120,9 +122,9 @@ const S: Adegan = {
     pakai(out, t, K.s2, "sh", KI); pakai(out, t, K.s3 + 0.05, "sh", KI); main(out, cam, t, "sh", KI, { expr: kejut(t, [[0, "smile"], [K.s2 - 0.2, "stern"], [H[2], "grin"]]), ...rapal(t, [K.s2, K.s3 + 0.05], 0.35) }); },
   8: (t, cam, out) => { const a = K.d2, b = K.dua; kawanan(out, t, [a, b]); bakar(out, t, a, G3, "100"); ombak(out, t, b, G3, "200", 0.9, "#ffd84a", 0.78); pakai(out, t, a, "sh", KI); pakai(out, t, b - 0.1, "sh", KI); main(out, cam, t, "sh", KI, { expr: kejut(t, [[0, "smile"], [a - 0.2, "stern"], [b + 0.3, "laugh"]]), ...rapal(t, [a, b - 0.1], 0.4) }); },
   9: (t, cam, out) => { const H = HIT.s9; kawanan(out, t, H, H[1], H[2] - 0.35); bakar(out, t, H[0], G3); ombak(out, t, H[1], G3, "200", 0.9, "#ffd84a", 0.62); if (t > H[2] - 0.35) { bakar(out, t, H[2], G3); ombak(out, t, H[3], G3, "200", 0.9, "#ffd84a", 0.62); } main(out, cam, t, "sh", KI, { expr: "grin", ...rapal(t, H, 0.2) }); },
-  10: (t, cam, out) => { const H = HIT.s10, J = HIT.s10b, T: V3 = [BR[0] - 0.35, 1.1, BR[2] + 0.7], c = K.nocrit; bs(out, t, "nulgath", BR, { mau: [c], ...sakit(t, [...H, ...J]) }); pakai(out, t, K.cb[0], "sh", KI);
+  10: (t, cam, out) => { const H = HIT.s10, J = HIT.s10b, T: V3 = [BN[0] - 0.95, 1.15, BN[2] + 0.7], M: V3 = [BN[0] - 1.6, 1.15, BN[2] + 0.4], c = K.nocrit; bs(out, t, "reddragon", BN, { mau: [c], ...sakit(t, [...H, ...J]) }); pakai(out, t, K.cb[0], "sh", KI);
     const a = buka(t, K.cb[0]); naikan(out, t, KI[0], KI[2] + 0.2, 0.8 * a, cvNaik, "naik", 7); cahaya(out, KI[0], 1.1, KI[2] - 0.2, 3.4, "#ff8a3a", 0.35 * a);
-    H.forEach((h, i) => (i % 2 ? ombak(out, t, h, [T], "200", 0.3) : bakar(out, t, h, [T], "100", 0.3))); serbu(out, t, c, "nulgath", BR, KI, 2); angka(out, t, c, "50", KI[0], 2.3, KI[2] + 0.5, "#ff8a7a", 0.46);
+    H.forEach((h, i) => (i % 2 ? ombak(out, t, h, [T], "200", 0.3) : bakar(out, t, h, [T], "100", 0.3))); napas(out, t, c, M, [KI[0], 1.1, KI[2] + 0.35]); ledak(out, t, c, KI[0], 1.15, KI[2] + 0.4, 1.5, "#ffe0a8", "#ff6a1e"); angka(out, t, c, "50", KI[0], 2.3, KI[2] + 0.5, "#ff8a7a", 0.46);
     J.forEach((h, i) => { ledak(out, t, h, T[0] + 0.5 * (hh(i, 1) - 0.5), T[1] + 0.7, T[2], 2 + 0.5 * i, "#fff2a8", i % 2 ? "#3a9cf0" : "#ff5a1a"); bola(out, t, h, KI, T); angka(out, t, h, `${[100, 200, 300, 450, 700][i]}`, T[0] - 0.55 + 0.6 * (i % 2), T[1] + 0.8, T[2] + 0.4, i > 2 ? "#ffd84a" : "#ffffff", 0.42 + 0.14 * i, 0.9); });
     main(out, cam, t, "sh", KI, { expr: kejut(t, [[0, "stern"], [c + 0.15, "smile"], [K.makin[2], "laugh"]]), ...rapal(t, [K.cb[0], ...H, ...J], 0.18) }); },
   11: (t, cam, out) => { const P = KN, k = K.arcan; npc(out, t, "rayst", K.gratis, w("ambil", 48.1)); const a = smooth((t - K.rep) / 0.3) * (1 - smooth((t - K.rank10 - 0.4) / 0.4)); naikan(out, t, P[0], P[2] + 0.2, a, cvNaik, "naik", 8); if (t > K.rank10 - 0.1) { cahaya(out, P[0], 1.2, P[2] - 0.2, 4, "#5dea8f", 0.6); ledak(out, t, K.rank10, P[0], 1.3, P[2] + 0.4, 3, "#e0ffd0", "#4fd06a"); }

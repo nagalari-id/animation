@@ -58,11 +58,11 @@ for i in range(3): sfx("koin", I.glock(F(76 + 4 * i), 0.8, R(), dur=0.6), K["s7"
 tekan(K["d2"], 1, 0.7); apinya(K["d2"], 0.8); tekan(K["dua"] - 0.05, 2); airnya(K["dua"], 1.2); boom(K["dua"], 1.0, 1.4); cring(K["dua"] + 0.05, 0.6)
 for i, t in enumerate(K["s9"]): tekan(t - 0.05, 1 + i % 2); (airnya if i % 2 else apinya)(t, 0.8)
 sfx("whoosh", X.whoosh(0.5, R(), peak=0.5), K["ulang"] - 0.1, 0.0, 0.7)
-sfx("raung", raung(1.0, 54), A[10] + 0.05, 0.3, 0.8); ui(w("lawan", 35.7), 0.6, 0.8)
+sfx("raung", raung(1.4, 50), A[10] + 0.05, 0.3, 1.1); sfx("raung", raung(1.0, 76), A[10] + 0.12, 0.3, 0.6); ui(w("lawan", 35.7), 0.6, 0.8)
 for t, n in zip(K["cb"], (5, 2, 3, 2, 3)): tekan(t, n - 1)
 skill(K["cb"][0], 0.9, 69)
 for i, t in enumerate(K["s10"]): (airnya if i % 2 else apinya)(t, 0.8)
-sabet(K["nocrit"], -0.3, 0.7); silang(K["nocrit"], 0.7)
+api(K["nocrit"] - 0.3, 0.8, 0.5); sfx("whoosh", X.whoosh(0.5, R(), peak=0.6, tail=0.15, f_lo=200, f_hi=1500), K["nocrit"] - 0.35, 0.1, 0.9); boom(K["nocrit"], 0.7, 1.0); silang(K["nocrit"], 0.6)
 for i, t in enumerate(K["s10b"]): (airnya if i % 2 else apinya)(t, 0.6 + 0.13 * i)
 boom(K["s10b"][-1], 1.1, 1.5); cring(K["gratis"], 0.8); kertas(K["rep"], 1.0); kilau(K["rank10"], (76, 81, 84, 88, 93), 0.055, 0.9); boom(K["rank10"], 0.6); ui(K["rank10"] + 0.3, 0.7, 1.3); kertas(w("ambil", 48.1), 1.0); cring(K["arcan"], 0.5)
 # 2 stonecrusher
