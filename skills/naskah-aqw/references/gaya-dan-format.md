@@ -27,7 +27,8 @@ Kalimat pendek, bahasa lisan ("nggak", "kamu", "bareng"), satu gagasan per kalim
 
 ## Versi ElevenLabs (yang dipakai user sekarang)
 User merekam VO sendiri dengan ElevenLabs (Eleven v4). Tulis langsung `voice/naskah_elevenlabs.txt`.
-- `[excited]` di awal tiap paragraf, `[laughs]` tepat sebelum bagian lucu (5 sampai 10 untuk 3 menit), `[sighs]` seperlunya. **Jangan pakai `[gasps]`**, user tidak mau.
+- **Jangan terlalu excited** (permintaan user, 28 Desember 2026): nadanya seperti cerita ke teman. `[excited]` paling banyak sekali, di kabar terbaiknya; tanda seru secukupnya; `[curious]` untuk membaca pertanyaan, `[chuckles]` sebelum bagian lucu, `[sighs]` di bagian haru.
+- Satu cerita yang mengalir lebih disukai daripada daftar alasan bernomor. **Jangan pakai `[gasps]`**, user tidak mau.
 - Jeda dari koma, titik, dan baris kosong. Tidak ada tanda jeda.
 - Angka dieja, singkatan diberi strip supaya dibaca per huruf: `A-Q-W`, `M-M-O-R-P-G`. "HP" (ponsel) ditulis `hape`. Perintah map ditulis "join rangda" tanpa garis miring.
 - `voice/naskah.txt` tetap ejaan untuk subtitle: AQW, MMORPG, HP, angka biasa.
