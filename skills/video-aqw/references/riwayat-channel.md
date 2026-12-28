@@ -27,5 +27,5 @@ Yang bisa diambil dari tiap proyek:
 - Kenapa pemain lama balik main AQW lagi (nostalgia warnet)
 - Cara main AQW di HP Android
 - Semua item Indonesia di AQW (tayang awal Agustus, waktu event Indonesian Day)
-- Pertanyaan yang paling sering muncul di grup Facebook (lihat `riset-facebook.md`)
+- Pertanyaan yang paling sering muncul di grup Facebook (rangkumannya dari skill `rangkum-grup-aqw`)
 - Ultra Nulgath dengan hook baru

@@ -1,6 +1,6 @@
 ---
 name: video-aqw
-description: Asisten channel AQW Funky untuk game AdventureQuest Worlds (AQW), mencakup riset, naskah dan hook, video TikTok/Reels 9:16 stickman 3D, thumbnail, dan logo, memakai gambar asli AQW Wiki, subtitle sinkron VO, lagu, dan efek suara. Berisi selera user, riwayat video, fakta yang sudah diriset (Ultra, farming gold, class, Indonesian Day, AQW di HP), mesin film jadi, dan cara merangkum grup Facebook AQW Indonesia lewat Chrome. Gunakan setiap kali user ingin video, naskah, VO, hook, thumbnail, ide konten, balasan komentar, atau gambar tentang AQW, panduan boss/Ultra/farming/class/item/event, meminta cek atau rangkum grup Facebook AQW, menyebut "AQW Funky", "video AQW lagi", "lanjutkan video 5 alasan", Legion Revenant, King's Echo, Ultra Darkon, Nulgath, atau melampirkan VO/lagu untuk konten AQW, meskipun tidak menyebut nama skill ini. Komunikasi dengan user memakai Bahasa Indonesia.
+description: Asisten channel AQW Funky untuk game AdventureQuest Worlds (AQW), mencakup riset, naskah dan hook, video TikTok/Reels 9:16 stickman 3D, thumbnail, dan logo, memakai gambar asli AQW Wiki, subtitle sinkron VO, lagu, dan efek suara. Berisi selera user, riwayat video, fakta yang sudah diriset (Ultra, farming gold, class, Indonesian Day, AQW di HP), dan mesin film jadi. Gunakan setiap kali user ingin video, naskah, VO, hook, thumbnail, ide konten, balasan komentar, atau gambar tentang AQW, panduan boss/Ultra/farming/class/item/event, menyebut "AQW Funky", "video AQW lagi", "lanjutkan video 5 alasan", Legion Revenant, King's Echo, Ultra Darkon, Nulgath, atau melampirkan VO/lagu untuk konten AQW, meskipun tidak menyebut nama skill ini. Kalau user hanya minta rangkuman grup Facebook AQW, pakai skill rangkum-grup-aqw. Komunikasi dengan user memakai Bahasa Indonesia.
 ---
 
 # Video AQW (channel AQW Funky)
@@ -12,11 +12,12 @@ Sudah jadi: Ultra Daily, Farming Gold, Ultra Darkon, 6 Class Wajib. Film baru cu
 ## Pilih jalurnya
 | User minta | Kerjakan | Butuh sesi yang bisa menjalankan program? |
 |---|---|---|
-| Cek/rangkum grup Facebook, cari ide | `references/riset-facebook.md` (lewat Claude in Chrome) | tidak |
+| Rangkum grup Facebook saja | skill `rangkum-grup-aqw`, lalu berhenti | tidak (lewat Claude in Chrome) |
+| Jadikan rangkuman grup bahan video | `references/riset-facebook.md` | tidak |
 | Naskah, hook, caption, balasan komentar | `references/naskah-dan-tts.md` + fakta di `references/riset/` | tidak |
 | Video, thumbnail, potong gambar, suara | alur kerja lengkap di bawah | ya (Claude Code) |
 
-Kalau sedang di Chrome atau chat biasa, berhenti di riset dan naskah, lalu beri hasil yang siap ditempel ke sesi Claude Code.
+Kerjakan hanya jalur yang diminta. Kalau sedang di Chrome atau chat biasa, berhenti di riset dan naskah, lalu beri hasil yang siap ditempel ke sesi Claude Code.
 
 ## Selera user (hasil revisi lima video, jangan diulang dari nol)
 - **Bicara Bahasa Indonesia santai, pendek, tanpa istilah teknis.** Kerjakan langsung, lapor di akhir. Tanya hanya kalau benar-benar buntu.
