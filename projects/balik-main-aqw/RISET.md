@@ -34,3 +34,13 @@ Tutorial Indonesia "main AQW di HP" yang ketemu masih memakai Puffin, Bear Brows
 ## Jangan dipakai
 - Jumlah pemain dari situs pihak ketiga: mmostats ±4.300 per hari, mmo-population 149–175. Saling bertentangan.
 - Tanggal rilis Infinity: Steam masih "Coming soon"; alpha sejak 26 Mei 2026 untuk pendukung Kickstarter.
+
+## Naskah "Game apa ini + kenapa harus comeback" (voice/)
+| Klaim | Sumber | Status |
+|---|---|---|
+| AQW asli jalan 60+ FPS di ruangan ramai, lewat launcher baru | artix.com, "24 Years of Adventure" (10 Nov 2026): "Seeing the original AQWorlds run without lag in a crowded room at 60+ FPS is insane" | yakin itu ucapan Artix; tidak ada tombol "60 FPS", hasil tergantung perangkat. Pembuat launcher tidak resmi mengukur jauh lebih rendah di ruangan ramai (8 sampai 24 FPS) |
+| Setelan Smooth Motion; RAM minimal 4 GB, disarankan 8 GB; akun dan game yang sama; masih Release Candidate | halaman Artix Experimental Launcher | yakin |
+| Badge 8 Years Played membuka /join nostalgiaquest, lilinnya 0 AC; Artix, Cysero, Twilly, Yulgar ada di sana | AQW Wiki `book-of-lore`, `nostalgia-quest`, `golden-8th-birthday-candle` | yakin |
+| Akun gratis berlevel sangat rendah bisa dihapus kalau 6 bulan lebih tidak login | support.artix.com (cuplikan pencarian) | yakin; "bisa", bukan pasti |
+| Umur 18 tahun, update tiap minggu, King's Echo tanpa member, Android | `../lima-alasan-aqw/RISET.md` | yakin |
+| AC gratis: Januari/Februari (Honorable Hero) dan Oktober (ulang tahun), bukan hadiah login Desember | design notes aq.com (cuplikan) | tidak dipakai di naskah |
