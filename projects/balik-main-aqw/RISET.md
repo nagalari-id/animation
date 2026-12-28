@@ -44,3 +44,4 @@ Tutorial Indonesia "main AQW di HP" yang ketemu masih memakai Puffin, Bear Brows
 | Akun gratis berlevel sangat rendah bisa dihapus kalau 6 bulan lebih tidak login | support.artix.com (cuplikan pencarian) | yakin; "bisa", bukan pasti |
 | Umur 18 tahun, update tiap minggu, King's Echo tanpa member, Android | `../lima-alasan-aqw/RISET.md` | yakin |
 | AC gratis: Januari/Februari (Honorable Hero) dan Oktober (ulang tahun), bukan hadiah login Desember | design notes aq.com (cuplikan) | tidak dipakai di naskah |
+| Lore: perang Good lawan Evil; Drakath datang, Raja Alteon kena Chaos, Sepulchure dibunuh; Drakath memilih 13 Chaos Lord untuk menyerang Lore; nomor 13 = Hero (pemain) | AQW Wiki `chaos` | yakin; bagian Chaos Lord ke-13 itu spoiler (tayang Agustus 2014) |
