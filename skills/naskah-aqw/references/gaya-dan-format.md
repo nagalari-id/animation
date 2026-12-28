@@ -1,9 +1,9 @@
-# Naskah dan teks TTS
+# Gaya dan format naskah
 
 ## Riset
-1. Halaman AQW Wiki untuk setiap boss, class, item, dan map yang disebut: `python scripts/gambar.py cari "<nama>"` lalu `wiki <alamat>`. Angka (persen, detik, harga, level) hanya dari wiki atau dari user.
+1. Halaman AQW Wiki untuk setiap boss, class, item, dan map yang disebut. Alamatnya biasanya nama dengan strip: `aqwwiki.wikidot.com/legion-revenant`. Pencarian di wiki mati; pakai pencarian web atau halaman daftar. Angka (persen, detik, harga, level) hanya dari wiki atau dari user.
 2. Strategi (urutan taunt, komposisi) dari panduan pemain: situs komunitas, video tutorial. Kalau dua sumber berbeda, pilih yang lebih umum dan sampaikan ke user mana yang tidak pasti.
-3. Catat di `RISET.md` proyek: klaim, sumber, yakin atau belum. Simpan nama pemain di luar catatan.
+3. Catat (di `RISET.md` kalau ada proyeknya): klaim, sumber, yakin atau belum. Simpan nama pemain di luar catatan.
 
 ## Bentuk naskah
 | Bagian | Isi | Panjang |
@@ -26,7 +26,7 @@ Kalimat pendek, bahasa lisan ("nggak", "kamu", "bareng"), satu gagasan per kalim
 - Setelah perubahan kecil: tunjukkan bagian yang berubah di chat dan kirim naskah lengkapnya sebagai file, jangan menempel ulang semuanya.
 
 ## Versi ElevenLabs (yang dipakai user sekarang)
-User merekam VO sendiri dengan ElevenLabs (Eleven v4). Tulis langsung `voice/naskah_elevenlabs.txt`, atau ubah dari `naskah_tts.txt` dengan `python scripts/naskah_elevenlabs.py`.
+User merekam VO sendiri dengan ElevenLabs (Eleven v4). Tulis langsung `voice/naskah_elevenlabs.txt`.
 - `[excited]` di awal tiap paragraf, `[laughs]` tepat sebelum bagian lucu (5 sampai 10 untuk 3 menit), `[sighs]` seperlunya. **Jangan pakai `[gasps]`**, user tidak mau.
 - Jeda dari koma, titik, dan baris kosong. Tidak ada tanda jeda.
 - Angka dieja, singkatan diberi strip supaya dibaca per huruf: `A-Q-W`, `M-M-O-R-P-G`. "HP" (ponsel) ditulis `hape`. Perintah map ditulis "join rangda" tanpa garis miring.
@@ -45,6 +45,4 @@ Model ini membaca semua yang ada di kotak teks. Yang tidak dibaca hanya tag jeda
 - nama sulit boleh ditulis menurut bunyinya di versi TTS, sementara `naskah.txt` tetap ejaan aslinya;
 - `<short pause>` di antar bagian saja. `<long pause>` di tiap bagian ditambah `tempo.py` pernah membuat user protes suaranya terlalu lambat.
 
-Simpan dua berkas: `voice/naskah.txt` (ejaan untuk subtitle, kata per kata sama dengan yang dibaca) dan `voice/naskah_tts.txt`. Contoh nyata: `contoh/`.
-
-Setelah VO datang: jalankan `waktu_kata.py`, bandingkan dengan naskah. Kalau VO melewatkan atau menambah kalimat, sesuaikan `naskah.txt` dengan yang benar-benar terdengar. Kalau tag ikut terbaca atau faktanya salah ucap, beri tahu user bagian dan detiknya.
+Simpan dua berkas: `voice/naskah.txt` (ejaan untuk subtitle, kata per kata sama dengan yang dibaca) dan `voice/naskah_tts.txt`. 

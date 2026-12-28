@@ -1,6 +1,6 @@
 ---
 name: video-aqw
-description: Asisten channel AQW Funky untuk game AdventureQuest Worlds (AQW), mencakup riset, naskah dan hook, video TikTok/Reels 9:16 stickman 3D, thumbnail, dan logo, memakai gambar asli AQW Wiki, subtitle sinkron VO, lagu, dan efek suara. Berisi selera user, riwayat video, fakta yang sudah diriset (Ultra, farming gold, class, Indonesian Day, AQW di HP), dan mesin film jadi. Gunakan setiap kali user ingin video, naskah, VO, hook, thumbnail, ide konten, balasan komentar, atau gambar tentang AQW, panduan boss/Ultra/farming/class/item/event, menyebut "AQW Funky", "video AQW lagi", "lanjutkan video 5 alasan", Legion Revenant, King's Echo, Ultra Darkon, Nulgath, atau melampirkan VO/lagu untuk konten AQW, meskipun tidak menyebut nama skill ini. Kalau user hanya minta rangkuman grup Facebook AQW, pakai skill rangkum-grup-aqw. Komunikasi dengan user memakai Bahasa Indonesia.
+description: Membuat video TikTok/Reels/Shorts 9:16 tentang game AdventureQuest Worlds (AQW) untuk channel AQW Funky dari VO dan naskah yang sudah jadi, bergaya stickman 3D dengan gambar asli AQW (armor class, senjata, boss, map dari AQW Wiki), subtitle per kata sinkron VO, lagu, efek suara, juga thumbnail dan logo channel. Berisi mesin film jadi, selera user, dan daftar proyek yang bisa ditiru. Gunakan setiap kali user mengirim VO atau lagu untuk konten AQW, minta video, animasi, thumbnail, logo, atau gambar AQW, atau merevisi video AQW yang sudah ada (armor, boss, map, backsound, volume, tempo), menyebut "AQW Funky", "video AQW lagi", "lanjutkan video 5 alasan", meskipun tidak menyebut nama skill ini. Untuk naskah saja pakai skill naskah-aqw, untuk rangkuman grup Facebook pakai skill rangkum-grup-aqw. Komunikasi dengan user memakai Bahasa Indonesia.
 ---
 
 # Video AQW (channel AQW Funky)
@@ -9,15 +9,7 @@ Sudah jadi: Ultra Daily, Farming Gold, Ultra Darkon, 6 Class Wajib. Film baru cu
 
 **Baca dulu `references/riwayat-channel.md`**: video apa yang sudah ada, mana yang sedang menunggu (misalnya "5 Alasan" menunggu VO), dan proyek mana yang paling cocok ditiru.
 
-## Pilih jalurnya
-| User minta | Kerjakan | Butuh sesi yang bisa menjalankan program? |
-|---|---|---|
-| Rangkum grup Facebook saja | skill `rangkum-grup-aqw`, lalu berhenti | tidak (lewat Claude in Chrome) |
-| Jadikan rangkuman grup bahan video | `references/riset-facebook.md` | tidak |
-| Naskah, hook, caption, balasan komentar | `references/naskah-dan-tts.md` + fakta di `references/riset/` | tidak |
-| Video, thumbnail, potong gambar, suara | alur kerja lengkap di bawah | ya (Claude Code) |
-
-Kerjakan hanya jalur yang diminta. Kalau sedang di Chrome atau chat biasa, berhenti di riset dan naskah, lalu beri hasil yang siap ditempel ke sesi Claude Code.
+Skill ini mulai dari VO dan naskah. Belum ada naskah: pakai skill `naskah-aqw`, lalu tunggu VO dari user. Butuh sesi yang bisa menjalankan program (Claude Code).
 
 ## Selera user (hasil revisi lima video, jangan diulang dari nol)
 - **Bicara Bahasa Indonesia santai, pendek, tanpa istilah teknis.** Kerjakan langsung, lapor di akhir. Tanya hanya kalau benar-benar buntu.
@@ -28,7 +20,7 @@ Kerjakan hanya jalur yang diminta. Kalau sedang di Chrome atau chat biasa, berhe
 - **VO paling penting.** Musik dan efek tidak boleh menimpa suara. Satu lagu saja; kalau mau lebih tegang, tambah lapisan drum dan dentuman, bukan lagu kedua.
 - **Isi harus berguna:** cara mengalahkannya, komposisi tim, item wajib, mekanik boss. Riset dulu, sebut hanya yang ada sumbernya.
 - **Cepat.** User tidak suka menunggu lama tanpa kabar. Kirim hasil begitu jadi, beri kabar singkat sebelum proses panjang.
-- Pilihan kata dan hook: `references/naskah-dan-tts.md`. "Ultra Daily" berarti empat boss: Ezrajal, Warden, Engineer, Tyndarius.
+- Kata di layar ikut gaya naskahnya: "member" (bukan Legend), "mati" (bukan wipe), tanpa kata "komunitas" dan "curang". "Ultra Daily" berarti empat boss: Ezrajal, Warden, Engineer, Tyndarius.
 - **Benda harus persis seperti di game:** AC = koin emas bergambar naga, member = lambang bulat hitam emas bergambar naga, taunt = ikon tengkorak, Infinity Titan = sarung tangan besi (bukan pedang), Wheel of Chance = roda kayu. King's Echo laki-laki, berjenggot, bermahkota.
 - **Sisi hitam pekat pada model AQW itu badannya**, jangan terpotong. Periksa kepala, sayap, dan ujung kaki boss.
 - Boss harus besar di layar dan berada di arenanya sendiri. Singgasana dan latar tidak boleh ikut goyang. Jangan terlalu gelap.
@@ -40,14 +32,8 @@ Kerjakan hanya jalur yang diminta. Kalau sedang di Chrome atau chat biasa, berhe
 
 User bisa mulai dari mana saja. Lihat bahan yang sudah ada, lalu masuk di langkah yang sesuai.
 
-### 1. Riset dan naskah → `references/naskah-dan-tts.md`
-Hanya topik: riset (AQW Wiki dulu, lalu panduan pemain), tulis naskah, kirim versi siap tempel untuk **ElevenLabs**, lalu berhenti dan tunggu VO dari user. Skill ini tidak membuat suara.
-
-Yang sudah diriset (`references/riset/`), cek lagi kalau sudah lama karena game berubah:
-- `ultra-daily.md`, `ultra-darkon.md` (fase, loop taunt, enhancement), `ultra-nulgath.md`
-- `farming-gold.md` (gold per tempat, semua Ultra, Awescended, boost, batas gold)
-- `class-wajib.md` (skill, combo, syarat Shaman, StoneCrusher, Lord of Order, ArchPaladin, Legion Revenant, King's Echo, Void Highlord)
-- `lima-alasan.md` (AQW di HP Android, Indonesian Day, jumlah class, konser, AQW Infinity)
+### 1. Bahan
+VO dari user (ElevenLabs, biasanya mp3) dan naskah yang dibaca. Simpan naskah dengan ejaan subtitle di `voice/naskah.txt`: AQW, HP, angka biasa, tanpa tanda `[excited]`. Setelah waktu kata keluar, bandingkan dengan naskah: kalimat yang terlewat atau berubah di VO diikuti di `naskah.txt`; tanda yang ikut terbaca atau fakta yang salah ucap diberitahukan ke user lengkap dengan detiknya. Riset fakta per topik ada di skill `naskah-aqw` dan di `RISET.md` tiap proyek.
 
 ### 2. Proyek
 ```bash

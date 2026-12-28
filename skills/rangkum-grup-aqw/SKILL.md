@@ -5,7 +5,7 @@ description: Merangkum isi grup Facebook AQW Indonesia (AdventureQuest Worlds) l
 
 # Rangkum grup Facebook AQW Indonesia
 
-Tugasnya satu: **membaca grup, lalu memberi rangkuman.** Sesudah rangkuman terkirim, berhenti. Jangan menulis naskah, membuat gambar, atau membuat video, kecuali user memintanya sesudah membaca rangkuman (untuk itu ada skill `video-aqw`).
+Tugasnya satu: **membaca grup, lalu memberi rangkuman.** Sesudah rangkuman terkirim, berhenti. Jangan menulis naskah, membuat gambar, atau membuat video, kecuali user memintanya sesudah membaca rangkuman (untuk itu ada skill `naskah-aqw` dan `video-aqw`).
 
 Grup: https://www.facebook.com/groups/698883304333720 (user anggotanya, isinya hanya terbuka untuk yang login)
 
