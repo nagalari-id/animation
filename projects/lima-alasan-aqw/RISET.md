@@ -21,3 +21,6 @@
 - `/join wentira`: Pesugihan Boar (babi ngepet), Kabasaran Waranei; kaleng krupuk.
 - `/join graveyard`: toko Pocong's Reward (pocong).
 Sate "Value Meal" dan "BIG BITE" sudah langka; yang masih musiman: Satay Skewers Snack.
+
+## Hook: balas komentar TikTok
+Di layar muncul kotak komentar gaya TikTok bertumpuk: "game apa ini wok", "nm game ny ap", "nama game dan maen di hp bisa gak ??", "game apa ini?". Nama dan foto penulis komentar tidak ditampilkan (gambar aslinya di `aset/asli/komen`, tidak masuk repo).
