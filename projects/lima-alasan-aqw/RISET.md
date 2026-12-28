@@ -13,7 +13,7 @@
 | Konser Korn (Agustus 2019) dan Alice in Chains (November 2019) di AQWorlds | artix.com/korn, blabbermouth, aq.com/gamedesignnotes/aicbattleconcert-7618 | yakin |
 | Indonesian Day tiap Agustus (2020 sampai 2026, pertama 2013) | AQW Wiki `indonesian-day` | yakin |
 | AQW Infinity: Steam, Android, iOS; login akun AQW yang sama | aq2d.com Q&A, rpgfan | yakin; level mulai dari 1 lagi menurut Q&A, tanggal rilis belum ada, jadi tidak disebut |
-| AQW yang sekarang hanya PC/Mac/Linux lewat Artix Games Launcher | support.artix.com, artix.com/downloads | yakin |
+| AQW bisa di HP Android, PC, Mac, Linux lewat Artix Experimental Launcher (resmi, versi 9.3.0, 17 Desember 2026, masih uji coba); ada joystick dan bisa dua jari | artix.com/experiments/artixexperimentallauncher (dari user) dan halaman riwayat rilisnya, dibaca lewat hasil pencarian | yakin; iPhone tidak disebut di halaman resmi |
 
 ## Barang Indonesian Day (semua musiman, muncul Agustus)
 - `/join rangda`: Tuyul, Leyak, Rangda; armor Gatotkaca, Reog Companion, Nyi Roro Kidul Regalia, Aegis of the Golden Garuda, Dayak; sate.
