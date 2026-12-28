@@ -24,3 +24,4 @@ Sate "Value Meal" dan "BIG BITE" sudah langka; yang masih musiman: Satay Skewers
 
 ## Hook: balas komentar TikTok
 Di layar muncul kotak komentar gaya TikTok bertumpuk: "game apa ini wok", "nm game ny ap", "nama game dan maen di hp bisa gak ??", "game apa ini?". Nama dan foto penulis komentar tidak ditampilkan (gambar aslinya di `aset/asli/komen`, tidak masuk repo).
+- Pocong bisa jadi penjaga rumah: `pocong-house-guard` (0 AC, ditukar Gold Voucher di Pocong's Reward, tidak perlu member).
