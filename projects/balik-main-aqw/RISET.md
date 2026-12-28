@@ -20,6 +20,8 @@ Dua sumber: rangkuman grup Facebook dari user (lewat Chrome) dan pencarian YouTu
 | The BEST Progression Path for New & Returning Players (2026) | RUSY7EzZm_0 | 11 Jan 2026, 105.925 | bab: item boost termudah, class awal, Awe Enhancement, senjata boost, dua cara naik level, class akhir |
 | 2026 Progression Guide For New & Returning Players | AqiECPfeeK8 | ±Apr 2026, 132 rb | class dan item terbaik di semua level |
 | A Complete Ultra Guide for Returning Players | 5fnA89d06Ic | – | hanya judul |
+| I Spent 100 Days in a Dead MMO (it was amazing) | Kw6LqLszMho | ±Apr 2026, 2,2 jt | BELUM PASTI tentang AQW: deskripsinya hanya menyebut game tahun 2000-an yang hampir terlupakan |
+
 Tutorial Indonesia "main AQW di HP" yang ketemu masih memakai Puffin, Bear Browser, atau Winlator; tidak ada yang tentang launcher resmi.
 
 ## Situs resmi dan wiki
