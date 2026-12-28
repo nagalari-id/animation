@@ -1,0 +1,34 @@
+# Riset: kenapa orang main dan balik ke AQW (28 Desember 2026)
+
+Dua sumber: rangkuman grup Facebook dari user (lewat Chrome) dan pencarian YouTube + situs resmi. Halaman video YouTube tidak bisa dibuka dari sesi cloud (diminta login), jadi yang tercatat hanya judul, deskripsi, tanggal, jumlah tonton. Isi videonya BELUM dilihat.
+
+## Dari grup Facebook (ringkas, tanpa nama)
+- Kenal AQW dari warnet ±16 orang, diajak teman/saudara ±15, iklan web ±7, pemain baru sesudah Covid ±7 (sekitar 60 komentar, hitungan kasar). Kebanyakan mulai 2009–2014.
+- Balik karena: kenangan masa kecil (satu pemain balik sesudah 11 tahun, menyebut AQW "tempat untuk pulang"), bisa di HP (minimal 3 orang), sekarang mampu beli member, akun lama ketemu, AC gratis Desember.
+- Malas balik karena: grinding lama, banyak yang AFK, email lama mati, bingung mulai dari mana (pertanyaan class ±11 kali).
+- 24 Desember: 8.380 pemain online, 3 server penuh; hari biasa 3–5 ribu [kata pemain].
+
+## Dari YouTube
+| Video | Id | Tanggal / tonton | Yang diketahui dari halaman atau deskripsi |
+|---|---|---|---|
+| Why Won't AdventureQuest Worlds Die? | s3W7GTvRtVk | ±26 Des 2026, 34 rb | mencari tahu kenapa AQW masih ada |
+| Am I the Last New Player in AdventureQuest Worlds? | u1E8WXQbbHw | ±17 Des 2026, 31 rb | pemain baru minta tips; penonton mengajari menghindar, menyarankan DragonSlayer General, membetulkan launcher |
+| AQW Should Have Died 4 Times. This Is How It Survived | DStftgk5uDg | – | server tumbang di hari rilis 2008; 2017 Adobe mengumumkan akhir Flash |
+| How Good Is AdventureQuest Worlds 18 Years Later? | f5uh-xJDO7g | 2026 | akun baru, menilai masih layak atau tidak |
+| How I Accidentally Got Carried in an OLD MMORPG | 9FdzsWsdOFE | 2026 | balik main lalu dibantu orang yang tidak dikenal |
+| Reliving the MAGIC of Adventure Quest Worlds | JOIgrRPLMvk | ±Juli 2025 | balik ke game masa kecil sesudah 17 tahun |
+| The BEST Progression Path for New & Returning Players (2026) | RUSY7EzZm_0 | 11 Jan 2026, 105.925 | bab: item boost termudah, class awal, Awe Enhancement, senjata boost, dua cara naik level, class akhir |
+| 2026 Progression Guide For New & Returning Players | AqiECPfeeK8 | ±Apr 2026, 132 rb | class dan item terbaik di semua level |
+| A Complete Ultra Guide for Returning Players | 5fnA89d06Ic | – | hanya judul |
+Tutorial Indonesia "main AQW di HP" yang ketemu masih memakai Puffin, Bear Browser, atau Winlator; tidak ada yang tentang launcher resmi.
+
+## Situs resmi dan wiki
+- 10 Nov 2026: Artix menulis "We're NOT giving up on AQW"; AQW sudah berjalan 18 tahun; AQW dan Infinity dikembangkan bersama. artix.com/posts/24-years-of-adventure-and-an-infinity-more-to-go
+- 27 Nov 2026: seniman di balik Darkon terkena aneurisma otak tahun 2025, dirawat 4 bulan, belajar lagi berjalan, bicara, dan menggambar; sekarang sudah menggambar dan mengerjakan animasi boss lagi. artix.com/posts/darkon-story-irl
+- /join nostalgiaquest: map kota lama, perlu Golden 8th Birthday Candle (0 AC, Book of Lore, badge 8 Years Played). aqwwiki.wikidot.com/nostalgia-quest
+- Pyromancer (Merge): 84 Shurpu Blaze Token; tokennya sekarang juga jatuh dari monster di Ruins of Shurpu. aqwwiki.wikidot.com/shurpu-blaze-token
+- Oktober 2026 (ulang tahun ke-18): +10 slot tas gratis, batas beli 520 [cuplikan pencarian aq.com]. "100 slot gratis" dan "class tidak makan slot": belum ketemu sumbernya.
+
+## Jangan dipakai
+- Jumlah pemain dari situs pihak ketiga: mmostats ±4.300 per hari, mmo-population 149–175. Saling bertentangan.
+- Tanggal rilis Infinity: Steam masih "Coming soon"; alpha sejak 26 Mei 2026 untuk pendukung Kickstarter.
