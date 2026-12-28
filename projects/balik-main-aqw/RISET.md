@@ -36,6 +36,8 @@ Tutorial Indonesia "main AQW di HP" yang ketemu masih memakai Puffin, Bear Brows
 - Tanggal rilis Infinity: Steam masih "Coming soon"; alpha sejak 26 Mei 2026 untuk pendukung Kickstarter.
 
 ## Naskah "Game apa ini + kenapa harus comeback" (voice/)
+Versi 1 (daftar 4 alasan) dan versi 2 (ditambah lore) ditolak user: "kurang bagus". Versi 3 = satu cerita: lore dan twist jadi hook, lalu kenangan warnet, 60 FPS + HP, akun lama, map nostalgia. King's Echo dan Smooth Motion tidak dipakai lagi.
+
 | Klaim | Sumber | Status |
 |---|---|---|
 | AQW asli jalan 60+ FPS di ruangan ramai, lewat launcher baru | artix.com, "24 Years of Adventure" (10 Nov 2026): "Seeing the original AQWorlds run without lag in a crowded room at 60+ FPS is insane" | yakin itu ucapan Artix; tidak ada tombol "60 FPS", hasil tergantung perangkat. Pembuat launcher tidak resmi mengukur jauh lebih rendah di ruangan ramai (8 sampai 24 FPS) |
