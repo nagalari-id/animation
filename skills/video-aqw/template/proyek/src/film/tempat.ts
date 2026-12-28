@@ -34,7 +34,7 @@ export const TEAM: V3[] = [[-1.7, 0, -0.7], [-0.6, 0, 0.3], [0.6, 0, 0.3], [1.62
 
 // ---------------- proyeksi lukisan map (dipakai sets.ts) ----------------
 /** cx = kolom lukisan di tengah panggung, yb = baris tepi belakang lantai, zb = letak layar tegak, f = piksel per satuan sudut (kecil = lukisan lebih besar) */
-export type Peta = { cx: number; yb: number; zb: number; f: number; denyut?: number; getar?: number; /** >1 = lukisan yang gelap diangkat sedikit supaya terbaca di HP */ terang?: number };
+export type Peta = { /** nama lukisan kalau satu map dipakai dua sudut */ map?: Place3; cx: number; yb: number; zb: number; f: number; denyut?: number; getar?: number; /** >1 = lukisan yang gelap diangkat sedikit supaya terbaca di HP */ terang?: number };
 export const MATA = { y: 1.8, z: 9 };
 export const PETA: Record<Place3, Peta> = {
   kota: { cx: 500, yb: 360, zb: -5, f: 740 },

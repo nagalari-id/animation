@@ -20,3 +20,9 @@ Semua di folder `audio/`. `acara.py` = isi film ini; sisanya mesin umum.
 - "backsound terlalu besar": ubah −15.5 di `film_audio.py` jadi −18. "Kekecilan": −13.
 - "kurang intens/hambar": naikkan `ALUR` dan tambah `PUNCAK`, bukan volume lagu.
 - Gambar tidak berubah? Cukup `film_audio.py` lalu `final.mjs ... --gabung`, selesai dalam hitungan menit. Nama keluaran baru? Salin dulu `<lama>_kirim.mp4` jadi `<baru>_kirim.mp4`, supaya gambarnya tidak dikodekan ulang.
+
+## Tambahan dari video yang lebih baru
+- Setelan di `acara.py`: `LAGU_DB` (0 = bawaan; 5 = backsound "agak besar", yang disukai user di Ultra Darkon dan Class Wajib), `MUNDUR` (paling banyak berapa dB lagu turun saat kata pelan; 9,5 kalau `LAGU_DB` 5), `PUDAR` (lama lagu memudar di akhir), `RATAKAN = False` kalau VO sudah rata (ElevenLabs biasanya sudah).
+- Lagu lebih pendek dari film: `python ukur_lagu.py <lagu>` lalu `python susun_lagu.py <mulai> <pindah> <ke>` mencari titik ulang yang isinya sama, jadi sambungannya tidak terdengar. `audio/in/lagu.wav` proyek lama bisa berupa tautan ke proyek lain: periksa dengan `ls -l` sebelum menimpanya.
+- Berkas kirim diukur lagi sesudah digabung: −14,5 LUFS, puncak paling tinggi −1,5 dBTP.
+- Ganti lagu atau volume saja: `film_audio.py`, lalu `final.mjs ... --gabung` (beberapa menit, gambar tidak dirender ulang).

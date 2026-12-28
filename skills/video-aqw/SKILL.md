@@ -1,13 +1,24 @@
 ---
 name: video-aqw
-description: Pembuat video TikTok/Reels/Shorts 9:16 tentang game AdventureQuest Worlds (AQW) untuk channel AQW Funky, bergaya stickman 3D dengan gambar asli AQW (armor class, senjata, boss, map dari AQW Wiki), subtitle per kata sinkron VO, lagu + efek suara, juga thumbnail dan logo channel. Sudah berisi mesin film jadi, 8 class, boss Ultra, 10 map, alat potong gambar wiki, dan contoh lengkap "Ultra Daily". Gunakan skill ini setiap kali user ingin video, naskah, VO, thumbnail, atau gambar tentang AQW/AdventureQuest Worlds, panduan boss/Ultra/farming/class/item/enhancement/event AQW, menyebut "AQW Funky", "video kayak Ultra Daily", "video AQW lagi", Ezrajal, Warden, Tyndarius, Legion Revenant, Void Highlord, Scroll of Enrage, atau melampirkan VO/lagu untuk konten AQW, meskipun tidak menyebut nama skill ini. Komunikasi dengan user memakai Bahasa Indonesia.
+description: Asisten channel AQW Funky untuk game AdventureQuest Worlds (AQW), mencakup riset, naskah dan hook, video TikTok/Reels 9:16 stickman 3D, thumbnail, dan logo, memakai gambar asli AQW Wiki, subtitle sinkron VO, lagu, dan efek suara. Berisi selera user, riwayat video, fakta yang sudah diriset (Ultra, farming gold, class, Indonesian Day, AQW di HP), mesin film jadi, dan cara merangkum grup Facebook AQW Indonesia lewat Chrome. Gunakan setiap kali user ingin video, naskah, VO, hook, thumbnail, ide konten, balasan komentar, atau gambar tentang AQW, panduan boss/Ultra/farming/class/item/event, meminta cek atau rangkum grup Facebook AQW, menyebut "AQW Funky", "video AQW lagi", "lanjutkan video 5 alasan", Legion Revenant, King's Echo, Ultra Darkon, Nulgath, atau melampirkan VO/lagu untuk konten AQW, meskipun tidak menyebut nama skill ini. Komunikasi dengan user memakai Bahasa Indonesia.
 ---
 
 # Video AQW (channel AQW Funky)
 
-Bukti jadi: **Ultra Daily**, 163 detik, 40 shot, disetujui user. Semua polanya ada di `template/`: film baru cukup mengganti isi cerita, bukan mesinnya. `$S` = folder skill ini.
+Sudah jadi: Ultra Daily, Farming Gold, Ultra Darkon, 6 Class Wajib. Film baru cukup mengganti isi cerita, bukan mesinnya. `$S` = folder skill ini.
 
-## Selera user (hasil lima kali revisi, jangan diulang dari nol)
+**Baca dulu `references/riwayat-channel.md`**: video apa yang sudah ada, mana yang sedang menunggu (misalnya "5 Alasan" menunggu VO), dan proyek mana yang paling cocok ditiru.
+
+## Pilih jalurnya
+| User minta | Kerjakan | Butuh sesi yang bisa menjalankan program? |
+|---|---|---|
+| Cek/rangkum grup Facebook, cari ide | `references/riset-facebook.md` (lewat Claude in Chrome) | tidak |
+| Naskah, hook, caption, balasan komentar | `references/naskah-dan-tts.md` + fakta di `references/riset/` | tidak |
+| Video, thumbnail, potong gambar, suara | alur kerja lengkap di bawah | ya (Claude Code) |
+
+Kalau sedang di Chrome atau chat biasa, berhenti di riset dan naskah, lalu beri hasil yang siap ditempel ke sesi Claude Code.
+
+## Selera user (hasil revisi lima video, jangan diulang dari nol)
 - **Bicara Bahasa Indonesia santai, pendek, tanpa istilah teknis.** Kerjakan langsung, lapor di akhir. Tanya hanya kalau benar-benar buntu.
 - **Gambar harus asli AQW dan akurat.** Class yang disebut tampil dengan armor class itu, senjatanya cocok, map-nya map yang benar. Cari di AQW Wiki, jangan menggambar kira-kira. Ini keluhan paling sering di awal.
 - **Rambut tiap tokoh beda**, tangan tidak terputus dari bahu, senjata benar-benar digenggam, wajah tidak tertutup senjata atau teks.
@@ -15,16 +26,27 @@ Bukti jadi: **Ultra Daily**, 163 detik, 40 shot, disetujui user. Semua polanya a
 - **Naskah santai dibaca.** VO tidak pernah dipercepat, dipotong, atau diubah nadanya. Durasi video = durasi VO, agak panjang tidak apa-apa.
 - **VO paling penting.** Musik dan efek tidak boleh menimpa suara. Satu lagu saja; kalau mau lebih tegang, tambah lapisan drum dan dentuman, bukan lagu kedua.
 - **Isi harus berguna:** cara mengalahkannya, komposisi tim, item wajib, mekanik boss. Riset dulu, sebut hanya yang ada sumbernya.
-- Kata "wipe" diganti "mati". "Ultra Daily" berarti empat boss: Ezrajal, Warden, Engineer, Tyndarius.
-- Thumbnail menampilkan boss/isi utamanya secara utuh dan jelas.
-- Nama karakter dan nama pemain di screenshot user itu pribadi: jangan masuk gambar, teks, atau nama file.
+- **Cepat.** User tidak suka menunggu lama tanpa kabar. Kirim hasil begitu jadi, beri kabar singkat sebelum proses panjang.
+- Pilihan kata dan hook: `references/naskah-dan-tts.md`. "Ultra Daily" berarti empat boss: Ezrajal, Warden, Engineer, Tyndarius.
+- **Benda harus persis seperti di game:** AC = koin emas bergambar naga, member = lambang bulat hitam emas bergambar naga, taunt = ikon tengkorak, Infinity Titan = sarung tangan besi (bukan pedang), Wheel of Chance = roda kayu. King's Echo laki-laki, berjenggot, bermahkota.
+- **Sisi hitam pekat pada model AQW itu badannya**, jangan terpotong. Periksa kepala, sayap, dan ujung kaki boss.
+- Boss harus besar di layar dan berada di arenanya sendiri. Singgasana dan latar tidak boleh ikut goyang. Jangan terlalu gelap.
+- Komposisi tim di layar mengikuti yang diminta user (daftar di `riwayat-channel.md`), dan sama dengan yang disebut VO.
+- Thumbnail menampilkan boss/isi utamanya utuh dan jelas. Gaya yang dipilih user: tokoh channel kaget di kiri, siluet hitam dengan tanda tanya menyala di kanan, judul 3 sampai 5 kata. Beri 2 atau 3 pilihan bersama videonya.
+- Nama karakter dan nama orang di screenshot user (termasuk penulis komentar) itu pribadi: jangan masuk gambar, teks, atau nama file.
 
 ## Alur kerja
 
 User bisa mulai dari mana saja. Lihat bahan yang sudah ada, lalu masuk di langkah yang sesuai.
 
 ### 1. Riset dan naskah → `references/naskah-dan-tts.md`
-Hanya topik: riset (AQW Wiki dulu, lalu panduan pemain), tulis naskah, kirim **versi TTS siap tempel** untuk Google AI Studio, lalu berhenti dan tunggu VO dari user. Skill ini tidak membuat suara. Fakta Ultra Daily yang sudah diriset ada di `references/fakta-ultra.md`; cek lagi kalau sudah lama, karena game berubah.
+Hanya topik: riset (AQW Wiki dulu, lalu panduan pemain), tulis naskah, kirim versi siap tempel untuk **ElevenLabs**, lalu berhenti dan tunggu VO dari user. Skill ini tidak membuat suara.
+
+Yang sudah diriset (`references/riset/`), cek lagi kalau sudah lama karena game berubah:
+- `ultra-daily.md`, `ultra-darkon.md` (fase, loop taunt, enhancement), `ultra-nulgath.md`
+- `farming-gold.md` (gold per tempat, semua Ultra, Awescended, boost, batas gold)
+- `class-wajib.md` (skill, combo, syarat Shaman, StoneCrusher, Lord of Order, ArchPaladin, Legion Revenant, King's Echo, Void Highlord)
+- `lima-alasan.md` (AQW di HP Android, Indonesian Day, jumlah class, konser, AQW Infinity)
 
 ### 2. Proyek
 ```bash
@@ -50,7 +72,7 @@ Taruh VO di `voice/voice.wav` (ubah dulu dengan ffmpeg kalau mp3) dan naskah yan
 
 Setelah itu periksa dengan mata: `python scripts/lihat_suara.py out/suara.png 0-6 6-12 ...` menggambar suara VO dengan garis di awal tiap kata. Pengenal suara biasanya 0,1 sampai 0,25 detik terlalu awal dan sering salah di kata sesudah angka ("ribu", "juta") atau di dekat tawa dan tarikan napas. Betulkan di `voice/betul.json` (`{"kata#n": detik di VO asli}`), terutama kata yang memicu kejadian besar.
 
-Tempo: user suka santai dan VO tidak pernah dipercepat. Salin VO ke `voice/vo_asli.wav` dan keluaran waktu_kata ke `voice/words_asli.json`, lalu `python scripts/tempo.py` meratakan jeda dan memperlambat kalimat yang terburu-buru (paling banyak 16%). Hasilnya `voice.wav`, `words.json`, dan TOTAL yang baru. Tambahkan suku kata nama baru ke `SUKU` di dalamnya.
+Tempo: VO dipakai apa adanya. `scripts/tempo.py` (meratakan jeda, memperlambat kalimat terburu-buru) hanya kalau user memintanya.
 
 ### 4. Gambar AQW → `references/aset-aqw.md`
 Daftar dulu class, senjata, boss, dan map yang disebut naskah, cocokkan dengan yang sudah tersedia. Yang belum ada dicari dan dipotong dengan `scripts/gambar.py`.

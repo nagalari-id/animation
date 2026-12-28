@@ -17,7 +17,23 @@
 
 Kalimat pendek, bahasa lisan ("nggak", "kamu", "bareng"), satu gagasan per kalimat. Tempo VO yang disetujui sekitar 2,3 kata per detik: 150 kata ≈ 65 detik. Istilah game tetap dalam bahasa aslinya (taunt, heal, drone). Sebutan pemain ikut kebiasaan user: "member" (bukan Legend), "jadi legioner" (bukan masuk Undead Legion), "mati" (bukan wipe).
 
-## Versi TTS (user memakai Gemini 3.8 Flash TTS di Google AI Studio)
+## Kesukaan user soal naskah
+- **Hook harus kuat dan langsung kena.** Yang disukai: "Jangan panik kalau darahnya nambah lagi!", "Jangan asal farming class!", membalas komentar penonton ("Game apa ini, wok?"). Yang ditolak: perkenalan biasa, "game luar negeri ini" (pakai "game MMORPG ini"), judul "cara mengalahkan ..." saja.
+- Jelaskan untuk orang awam dengan istilah game yang normal. Istilah sulit dijelaskan satu kalimat ("taunt itu maksa boss nyerang kamu"). Jangan pakai kiasan "mancing", "pemancing", "dokter", "babak".
+- Kata yang dihindari: "curang", "komunitas", "wipe" (pakai "mati"), "Legend" (pakai "member"), "masuk Undead Legion" (pakai "jadi legioner"), Powerword Die/PWD.
+- Class dijelaskan dengan: kenapa bagus (skill mana, efeknya apa), combo, cara dapat. Urut dari yang gampang.
+- Yang dijanjikan di hook harus benar-benar muncul di isi.
+- Setelah perubahan kecil: tunjukkan bagian yang berubah di chat dan kirim naskah lengkapnya sebagai file, jangan menempel ulang semuanya.
+
+## Versi ElevenLabs (yang dipakai user sekarang)
+User merekam VO sendiri dengan ElevenLabs (Eleven v4). Tulis langsung `voice/naskah_elevenlabs.txt`, atau ubah dari `naskah_tts.txt` dengan `python scripts/naskah_elevenlabs.py`.
+- `[excited]` di awal tiap paragraf, `[laughs]` tepat sebelum bagian lucu (5 sampai 10 untuk 3 menit), `[sighs]` seperlunya. **Jangan pakai `[gasps]`**, user tidak mau.
+- Jeda dari koma, titik, dan baris kosong. Tidak ada tanda jeda.
+- Angka dieja, singkatan diberi strip supaya dibaca per huruf: `A-Q-W`, `M-M-O-R-P-G`. "HP" (ponsel) ditulis `hape`. Perintah map ditulis "join rangda" tanpa garis miring.
+- `voice/naskah.txt` tetap ejaan untuk subtitle: AQW, MMORPG, HP, angka biasa.
+- Perkiraan durasi: jumlah kata dibagi 2,4 per detik (terukur di Ultra Darkon dan Class Wajib).
+
+## Versi Google AI Studio (cadangan: Gemini 3.8 Flash TTS)
 Beri user **dua kotak terpisah** siap salin:
 1. **Style instructions:** `excited and energetic, like a hyped gaming YouTuber, at a lively, natural pace. Keep the volume steady from start to finish and end every sentence at full strength.`
 2. **Teks:** naskah saja.

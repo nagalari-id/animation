@@ -104,7 +104,7 @@ export type FxPlace = { key: string; cw: number; ch: number; draw: (p: Pen) => v
 export type CamInfo = { pos: THREE.Vector3; right: THREE.Vector3; fwd: THREE.Vector3; sun?: THREE.Vector3 };
 export type Bola = { x: number; y: number; z: number; rx: number; ry: number; col: [number, number, number]; a: number };
 export type Sinar = { a: V3; b: V3; w: number; col: [number, number, number] };
-export type Stage = { places: Place[]; fx: FxPlace[]; spr: Spr[]; bola: Bola[]; sinar: Sinar[]; dyn: Dyn };
+export type Stage = { places: Place[]; fx: FxPlace[]; spr: Spr[]; bola: Bola[]; sinar: Sinar[]; dyn: Dyn; wajah?: [number, number, number, number][] };
 
 export const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
 export const q = (v: number, n = 120) => Math.round(v * n) / n;
@@ -226,6 +226,13 @@ export const PONI: Gaya = {
   depan: [[-52, 14, 1], [-60, -12], [-54, -42], [-28, -66], [6, -74], [36, -64], [56, -40], [62, -8], [58, 16], [50, 34, 1], [44, 18], [26, 11, 1], [18, -2], [-2, -12, 1], [-8, -16], [-30, -16, 1], [-38, -18], [-46, -4]],
   helai: [[-22, -52, 10, -34, 34, 10], [-4, -60, 30, -40, 48, 8], [-38, -46, -20, -34, 4, -18]],
 };
+// Chaos Avenger: disisir ke belakang, diikat tinggi seperti samurai
+export const SAMURAI: Gaya = {
+  belakang: [[2, -64], [-14, -92], [-46, -108], [-84, -96], [-108, -62], [-116, -18, 1], [-96, -46], [-92, -6, 1], [-76, -48], [-66, -24, 1], [-56, -58], [-30, -62]],
+  helaiB: [[-14, -76, -54, -92, -92, -58], [-20, -68, -56, -74, -78, -40]], ikat: [-6, -72, "#e2281c"],
+  depan: [[-52, 18, 1], [-61, -10], [-54, -42], [-30, -64], [0, -72], [30, -64], [54, -42], [61, -10], [52, 18, 1], [47, -10], [40, -30], [30, -14, 1], [22, -36], [6, -20, 1], [0, -40], [-14, -18, 1], [-22, -38], [-38, -24], [-46, -6]],
+  helai: [[-44, -22, -34, -48, -10, -62], [44, -26, 30, -48, 4, -62], [-18, -34, -10, -52, 0, -64]],
+};
 // armor asli dari AQW Wiki (Warrior untuk hero di awal, lalu Lord Of Order, ArchPaladin (0 AC), Legion Revenant, Infernal Flame Pyromancer), dipasang ke stickman
 export const armor = (n: keyof typeof KELAS, pundak: number[][], kain: boolean, celana?: [string, number]): Armor => ({ ...(KELAS[n] as unknown as Omit<Armor, "gambar" | "pundak">), pundak, kain, celana, gambar: (b) => IMGEL(`kelas/${n}_${b}`) });
 export const kelasOutfit = (a: Armor, skin: string, r: Outfit["kepala"] | Pick<Outfit, "kepala" | "belakang">): Outfit => ({ jacket: "#444", pants: "#444", boots: "#444", skin, ...(typeof r === "function" ? { kepala: r } : r), armor: a });
@@ -235,8 +242,8 @@ export const AP = kelasOutfit(armor("ap", [[0, 190], [0, 0], [150, 0], [150, 90]
 export const LR = kelasOutfit(armor("lr", [[50, 178], [60, 60], [184, 60], [172, 120], [176, 150], [158, 164], [146, 157], [122, 160], [96, 164]], true, ["#12141f", 54]), "#e6cdb6", potongan("#3d4a78", "#1b2140", PONI));
 export const PYROMAN = kelasOutfit(armor("pyro", [[100, 214], [100, 60], [250, 60], [275, 120], [262, 200], [250, 246], [218, 274], [196, 236], [180, 216], [150, 200], [122, 217]], true, ["#4d1212", 84]), SKINS[0], rambut("#dfe4ee", "#97a1b8"));
 
-export const VHL = kelasOutfit(armor("vhl", [[20, 40], [130, 50], [124, 100], [103, 118], [107, 150], [130, 196], [132, 228], [112, 262], [92, 249], [64, 256], [34, 258], [26, 225]], true), SKINS[0], rambut("#dfe4ee", "#97a1b8"));
-export const CAV = kelasOutfit(armor("cav", [[36, 40], [75, 40], [92, 92], [106, 58], [126, 84], [129, 110], [112, 150], [112, 178], [60, 190], [28, 176], [42, 120]], true), SKINS[0], rambut("#dfe4ee", "#97a1b8"));
+export const VHL = kelasOutfit(armor("vhl", [[20, 40], [130, 50], [124, 100], [103, 118], [107, 150], [130, 196], [132, 228], [112, 262], [92, 249], [64, 256], [34, 258], [26, 225]], true), SKINS[0], rambut("#4a3f4c", "#1e1822"));
+export const CAV = kelasOutfit(armor("cav", [[36, 40], [75, 40], [92, 92], [106, 58], [126, 84], [129, 110], [112, 150], [112, 178], [60, 190], [28, 176], [42, 120]], true), SKINS[0], potongan("#a98be0", "#5a3f9c", SAMURAI));
 
 // ---------------- lukisan efek ----------------
 export type G2 = CanvasRenderingContext2D;
@@ -310,9 +317,9 @@ export const orang = (out: Stage, cam: CamInfo, t: number, pos: V3, h: HO = {}) 
   if (sj) {
     hpen.rot = null; bodyFront(hpen, o, { ...fo, light: 0, seed: (i * 5 + 3) % 7 + 1 });
     const hd = hpen.hands[h.tangan ?? (arm ? 0 : 1)], W = SJ[sj], s1 = h.balik ? -1 : 1, dx = s1 * (hd[0] - 300) * SU * sc, dy = (975 - hd[1]) * SU * sc;
-    const dk = arm ? 0.04 : -0.07;
+    const srg = sj === "gauntlet", dk = srg ? 0.14 : arm ? 0.04 : -0.07;
     const ang = h.ang ?? (ayun ? arah(h.k!) : -1.85);
-    out.spr.push({ id: "sj" + sj, img: W.img, x: pos[0] + nz * dx + nx * dk, y: y + dy, z: pos[2] - nx * dx + nz * dk, yaw, w: W.w * sc, h: W.h * sc, px: W.px, py: W.py, rot: s1 * (W.rot - ang), mirror: h.balik, order: 4 });
+    out.spr.push({ id: "sj" + sj, img: W.img, x: pos[0] + nz * dx + nx * dk, y: y + dy, z: pos[2] - nx * dx + nz * dk, yaw, w: W.w * sc, h: W.h * sc, px: W.px, py: W.py, rot: srg ? s1 * (Math.PI - (fo.naik![0] * Math.PI) / 180) : s1 * (W.rot - ang), mirror: h.balik, order: 4 });
   }
 };
 export type BO = { sc?: number; a?: number; flash?: [number, number, number, number]; tint?: [number, number, number]; dx?: number; dy?: number; rot?: number; amp?: number; bay?: number };
@@ -387,6 +394,7 @@ daftarKelas("ds", { armor: "dragonslayer", senjata: "pedang", kulit: SKINS[1], r
   pundak: [[140, 47], [109, 47], [121, 58], [81, 75], [72, 86], [34, 87], [54, 100], [19, 105], [47, 118], [20, 137], [34, 136], [33, 146], [48, 140], [42, 160], [60, 163], [68, 160], [83, 178], [118, 150], [136, 128], [144, 112], [143, 84]] });
 export const main = (out: Stage, cam: CamInfo, t: number, n: Kelas, p: V3, h: HO = {}) => {
   const [o, ok, sj, i, d] = CL[n]; orang(out, cam, t, p, { o, ok, i, sj, facing: 1, ...(h.k === undefined && !h.arms ? d : {}), ...h });
+  if (h.mode !== "sit" && h.mode !== "fall") (out.wajah ??= []).push([p[0], p[1] + (h.hop ?? 0) + (n === "vhl" || n === "cav" ? 1.93 : n === "hero" ? 1.7 : 1.82) * (h.sc ?? 1), p[2], 0.42 * (h.sc ?? 1)]);
   if (n === "loo" && h.mode !== "sit" && h.mode !== "fall") cincinLoo(out, t, p[0], p[1] + (h.hop ?? 0), p[2], 0.4);
 };
 /** gulungan Scroll of Enrage: lambangnya diambil dari gambar item di AQW Wiki */
@@ -452,5 +460,13 @@ export const pasangGambar = (f: (n: string) => HTMLImageElement) => { IMGEL = f;
 /** isi cerita per shot -> fungsi yang dipanggil mesin: export const stage = panggung(S) di akhir adegan.ts */
 export type Adegan = Record<number, (t: number, cam: CamInfo, out: Stage) => void>;
 export const panggung = (S: Adegan) => (id: number, t: number, cam: CamInfo): Stage => {
-  const out: Stage = { places: [], fx: [], spr: [], bola: [], sinar: [], dyn: {} }; findSun(cam, SUN); S[id]?.(t, cam, out); return out;
+  const out: Stage = { places: [], fx: [], spr: [], bola: [], sinar: [], dyn: {} }; findSun(cam, SUN); S[id]?.(t, cam, out); jagaWajah(out, cam); return out;
+};
+/** koin dan medali yang melayang tepat di depan wajah tokoh dipudarkan, supaya wajahnya tidak pernah tertutup */
+const KECIL = new Set(["koinG", "medal", "mega", "diamond"]);
+const jagaWajah = (out: Stage, cam: CamInfo) => {
+  if (!out.wajah?.length) return; const R = cam.right, F = cam.fwd, ux = R.y * F.z - R.z * F.y, uy = R.z * F.x - R.x * F.z, uz = R.x * F.y - R.y * F.x;
+  const layar = (x: number, y: number, z: number) => { const a = x - cam.pos.x, b = y - cam.pos.y, c = z - cam.pos.z, d = Math.max(0.1, a * F.x + b * F.y + c * F.z); return [(a * R.x + b * R.y + c * R.z) / d, (a * ux + b * uy + c * uz) / d, d]; };
+  const W = out.wajah.map(([x, y, z, r]) => { const [a, b, d] = layar(x, y, z); return [a, b, r / d]; });
+  for (const k of out.spr) if (KECIL.has(k.id) && (k.order ?? 0) >= 18) { const [a, b, d] = layar(k.x, k.y, k.z); for (const [wa, wb, wr] of W) k.alpha = (k.alpha ?? 1) * smooth((Math.hypot(a - wa, b - wb) - wr - 0.3 * k.h / d) / (0.22 * k.h / d + 0.012)); }
 };

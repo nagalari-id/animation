@@ -129,12 +129,13 @@ def sisi(im, al, c):
     mx, mn = im.max(-1), im.min(-1); P = lambda k: poli(c[k], im.shape)
     if "bukanhitam" in c: al = al * (1 - tepi(gumpal(P("bukanhitam") & (mx < 10), 3000)))
     if "rumput" in c: al = al * (1 - tepi(gumpal(P("rumput") & (im[..., 1] >= im[..., 0]) & (im[..., 1] - im[..., 2] > 22), 60)))
+    if "biru" in c: al = al * (1 - tepi(P("biru") & (im[..., 2] - im[..., 0] > 24)))
     if "isi" in c: al = np.maximum(al, tepi(P("isi")))
     if "nyala" in c: al = np.maximum(al, tepi(gumpal(P("nyala") & ((mx - mn > 70) | (mn > 185)), 200)))
     if "hitam" in c: al = np.maximum(al, tepi(gumpal(P("hitam") & (mx <= c.get("ambang", 9)), 700)))
     return al
 def boss(n, ke=None):
-    im = baca(n); c = spek(n) if os.path.exists(os.path.join(AK, "aset", n + ".json")) else {}; al = im[..., 3] / 255 if im.shape[2] == 4 and not c.get("latar") else garis(im[..., :3], c["poli"], c.get("isi")) if c.get("latar") == "garis" else np.ones(im.shape[:2], np.float32) if c.get("latar") == "poli" else tepi((im[..., :3].min(-1) > 165) & (im[..., 2] >= im[..., 0] - 2)) if c.get("latar") == "terang" else matte(im[..., :3]) if c.get("latar", "model") == "model" else tepi(~latar(im, c["latar"], c.get("batas")))
+    im = baca(n); c = spek(n) if os.path.exists(os.path.join(AK, "aset", n + ".json")) else {}; al = im[..., 3] / 255 if im.shape[2] == 4 and not c.get("latar") else garis(im[..., :3], c["poli"], c.get("isi")) if c.get("latar") == "garis" else np.ones(im.shape[:2], np.float32) if c.get("latar") == "poli" else tepi((im[..., :3].min(-1) > 165) & (im[..., 2] >= im[..., 0] - 2)) if c.get("latar") == "terang" else matte(im[..., :3]) if c.get("latar", "model") == "model" else tepi(~latar(im, c["latar"], c.get("batas"), c.get("benih", ())))
     al = sisi(im[..., :3], al, c)
     if "poli" in c and c.get("latar") != "garis": al = al * tepi(poli(c["poli"], im.shape))
     if "buang" in c: al = al * (1 - tepi(poli(c["buang"], im.shape)))
@@ -197,11 +198,14 @@ def peta(n):
     tambal(n)
 
 def tambal(n):
-    """bersihkan sisa kecil di map yang sudah jadi (tanpa menghapus tokoh ulang): "tambal":[[x0,y0,x1,y1],...] di aset/<n>.json, koordinat 959 x 494. Tiap baris diisi halus dari warna di kiri dan kanan kotaknya, cocok untuk langit, dinding, dan lantai bergaris datar. "halus":[[x0,y0,x1,y1,r],...] = langit tebakan yang kotak-kotak dihaluskan"""
+    """bersihkan sisa kecil di map yang sudah jadi (tanpa menghapus tokoh ulang): "tambal":[[x0,y0,x1,y1],...] di aset/<n>.json, koordinat 959 x 494. Tiap baris diisi halus dari warna di kiri dan kanan kotaknya, cocok untuk langit, dinding, dan lantai bergaris datar. "halus":[[x0,y0,x1,y1,r],...] = langit tebakan yang kotak-kotak dihaluskan. "atas": y = semua di atas baris ini digelapkan mengikuti baris itu. "abu":[[x0,y0,x1,y1],...] = bercak warna di batu/tangga abu-abu dinetralkan"""
     from PIL import Image; import cv2
-    c = spek(n); T = c.get("tambal", []); Hs = c.get("halus", []); f = os.path.join(PUB, "peta", n + ".webp")
-    if not T and not Hs: return
+    c = spek(n); T = c.get("tambal", []); Hs = c.get("halus", []); At = c.get("atas"); Ab = c.get("abu", []); f = os.path.join(PUB, "peta", n + ".webp")
+    if not (T or Hs or Ab) and At is None: return
     a = np.array(Image.open(f).convert("RGB")).astype(np.float32)
+    if At is not None: Y = (At + 60) * 3; a[:Y] = cv2.GaussianBlur(a[Y + 3:Y + 15].mean(0, keepdims=True), (61, 1), 20) * np.linspace(0.35, 1, Y)[:, None, None]  # langit-langit ruangan gelap: baris tambahan di atas disambung dari baris pertama map
+    for x0, y0, x1, y1 in Ab:
+        m = np.zeros(a.shape[:2], np.float32); m[(y0 + 60) * 3:(y1 + 60) * 3, x0 * 3:x1 * 3] = 1; m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]; a = a * (1 - m) + a.mean(-1, keepdims=True) * np.array([1.02, 1.0, 0.97]) * m
     for x0, y0, x1, y1 in T:
         X0, X1, Y0, Y1 = x0 * 3, x1 * 3, (y0 + 60) * 3, (y1 + 60) * 3; L, R = a[Y0:Y1, X0 - 9:X0].mean(1), a[Y0:Y1, X1:X1 + 9].mean(1); u = np.linspace(0, 1, X1 - X0)[None, :, None]; a[Y0:Y1, X0:X1] = L[:, None] * (1 - u) + R[:, None] * u
     for x0, y0, x1, y1, r in Hs:
