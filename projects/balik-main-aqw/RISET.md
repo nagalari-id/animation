@@ -65,3 +65,20 @@ Versi 1 (daftar 4 alasan) dan versi 2 (ditambah lore) ditolak user: "kurang bagu
 | Android boros kuota 300 MB per 5 sampai 10 menit | uji satu pembuat video, tidak ada angka resmi | hanya "makan kuota" |
 | Senjata +20% EXP dari /join river | benar, tapi senjatanya level 30 (`arcane-blade-of-glory`, `shadow-blade-of-despair`) | cadangan untuk video pemula |
 | 60.000+ item, 10.000+ quest, 5.000+ monster | belum ketemu di sumber yang bisa dibuka | tidak |
+
+## Naskah final (dari user, 29 Desember 2026)
+Yang dipakai = naskah tulisan user sendiri di `voice/`. Kata-katanya tidak diubah, hanya dirapikan untuk ElevenLabs. Sekitar 840 kata, kira-kira 6 sampai 7 menit. Menunggu VO.
+- "kehilangan nama penggunanya": belum ada sumbernya. Yang ada sumbernya hanya akun gratis level sangat rendah yang bisa dihapus kalau 6 bulan lebih tidak login.
+- "baru saja" untuk Kickstarter: kampanyenya Maret sampai April 2026. Angkanya cocok ($2.149.404, 28.917 pendukung).
+- 60 FPS sudah tidak disebut.
+
+## Aset (lembar: `out/Lembar_Aset_Comeback_AQW.jpg`)
+| Aset | Asal |
+|---|---|
+| 12 Chaos Lord (`cl01` sampai `cl12`), King Alteon biasa (`raja2`) dan kena Chaos (`raja1`), Twilly, Cysero, pet Platinum Twilly, armor + helm + pedang Malignant Doomknight, armor Mage, tongkat | AQW Wiki; garis potong di `aset/*.json` |
+| Map `nostalgia` (/join nostalgiaquest), `shadowfall`, `yulgar`; `takhta`, `sepul`, `udrakath`, `kota` dari film class wajib | AQW Wiki, tulisan dan pemain sudah dihapus |
+| `barang/infinity`, `kickstarter`, `launcher`, `launcher2`, gambar di `iklan` | gambar promosi resmi Artix |
+| `peta/warnet`, `barang/hp`, `iklan`, `plugin`, `login`, `buku`, `lilin`, `gioda`, `lord13` | digambar sendiri di `aset/barang.html` (`node scripts/barang.mjs`); lilin, GIoDA, dan Book of Lore tidak ada gambarnya di wiki, ganti kalau user mengirim screenshot |
+
+Chaos Lord ke-13 hanya siluet bertanda tanya: naskah sengaja tidak membocorkan jawabannya.
+`story.ts`, `adegan.ts`, `teks.tsx` sekarang berisi film uji aset 11 shot, dan `voice/words.json` baru perkiraan. `sampul.tsx` dan `audio/acara.py` masih isi film class wajib. Semuanya diganti sesudah VO datang.

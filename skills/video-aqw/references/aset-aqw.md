@@ -60,3 +60,8 @@ Pilih tangkapan layar ruangannya (959×494) di halaman tempat itu, bukan gambar 
 - Boss kecil atau gelap di gambar arenanya: cari gambar tokoh yang sama di halaman NPC/monster/**armor** lain (The First Speaker = Malgor; armornya `malgor-the-shadowlord`, latar putih dan tanpa senjata). Cocokkan dulu apakah boss itu memegang senjata di arenanya; kalau tidak, pakai gambar armor. Rakit badan besar itu di depan sayap/ekor aslinya; sayap simetris cukup satu sisi yang paling utuh, sisi lain dicerminkan. Terangkan dengan gamma 0,5 sampai 0,65; merah murni (255,0,0) menjadi pink di film, pakai paling terang sekitar (210,26,18). Contoh lengkap: `scripts/rakit_speaker.py` di proyek farming-gold-aqw.
 - Map gelap: tambah `terang: 1.45` di `PETA`; boss gelap: `tint: [2.3, 2.4, 2.6]`. Kaki boss harus di atas garis subtitle (turunkan `look` kamera).
 
+## Tambahan dari film comeback
+- `boss`: `"warna": [[garis, [r,g,b], selisih]]` membuang warna latar di dalam garis (celah jari, sela sayap). Untuk tokoh di depan pemandangan ramai, `"latar": "garis"` dengan `poli` (tepi badan) dan `isi` (bagian yang pasti badan) paling rapi.
+- `armor`: `"abu": [min, max]` membuang latar abu-abu yang kelihatan lewat lubang armor.
+- Benda yang tidak ada gambarnya di wiki digambar sebagai SVG di `aset/barang.html`, lalu `node scripts/barang.mjs [nama]`. Beri tahu user mana yang gambar sendiri.
+- Sebelum VO datang, pasang aset baru di film uji satu shot per kelompok, supaya tangan, tepi potongan, dan map diperiksa di mesin film.

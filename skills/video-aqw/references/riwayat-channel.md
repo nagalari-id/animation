@@ -29,3 +29,6 @@ Yang bisa diambil dari tiap proyek:
 - Semua item Indonesia di AQW (tayang awal Agustus, waktu event Indonesian Day)
 - Pertanyaan yang paling sering muncul di grup Facebook (rangkumannya dari skill `rangkum-grup-aqw`)
 - Ultra Nulgath dengan hook baru
+
+## Menunggu VO: "Game apa ini, jir?" (comeback AQW)
+`projects/balik-main-aqw`: naskah final tulisan user, aset siap (12 Chaos Lord, King Alteon, Doomknight 15 tahun, Mage, map nostalgia, Shadowfall, Yulgar, warnet, HP Android). Tinggal VO, lalu cerita, kamera, teks, dan suara.
