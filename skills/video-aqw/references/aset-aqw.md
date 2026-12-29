@@ -66,6 +66,10 @@ Pilih tangkapan layar ruangannya (959×494) di halaman tempat itu, bukan gambar 
 - Benda yang tidak ada gambarnya di wiki digambar sebagai SVG di `aset/barang.html`, lalu `node scripts/barang.mjs [nama]`. Beri tahu user mana yang gambar sendiri.
 - Sebelum VO datang, pasang aset baru di film uji satu shot per kelompok, supaya tangan, tepi potongan, dan map diperiksa di mesin film.
 
+- **Tempat harus bervariasi dan cocok.** User protes kalau latarnya itu-itu saja, dan tiap Chaos Lord harus berada di sarangnya sendiri (Escherion /escherion, Vath /stalagbite, Kitsune /kitsune, Wolfwing /wolfwing). Cek daftar shot: tempat yang sama tidak lebih dari tiga atau empat kali dalam satu film. Map siap pakai ada di `public/aqw/peta/` semua proyek (`hachiko`, `lobi`, `akiba`, `bambu`, `kuburan`, `museum`, `vault`, `lichwar`, dan lain-lain), tinggal disalin bersama baris `PETA`-nya.
+- Tokoh pendukung boss memakai tokoh ceritanya (Sepulchure ditemani Gravelyn), dan senjata contoh memakai yang terkenal (Dragonblade of Nulgath).
+- Map baru: beberapa screenshot tempat yang sama saling menambal (`"src"` lebih dari satu), hasilnya jauh lebih bersih daripada satu gambar. Sesudahnya: `tambal.py` untuk sisa kecil (7 detik), `balok.py` atau `kanopi.py` untuk baris kosong di atas map.
+
 ## Ruangan 3D dan benda bergaya AQW (film comeback)
 User minta tempat yang tidak ada di AQW (warnet, kamar) dibuat 3D dengan cahaya dramatis, dan semua logo serta benda mirip gambar AQW. Caranya:
 - **Ruangan:** `aset/ruang/warnet.py` dan `kamar.py` dirender Blender (`buat.sh <warnet|rumah|sore> [skala%] [sampel]`; bpy dari pip) dari kamera (0, 1,8, 9). Gambarnya ditempel ke bentuk ruangan (`.bin`) di `sets.ts` (`ruang3`), jadi kamera tetap bisa bergerak. 66% sampai 72% ukuran penuh sudah cukup, ukuran penuh terlalu lama.

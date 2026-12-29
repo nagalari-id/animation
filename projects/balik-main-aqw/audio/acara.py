@@ -70,9 +70,9 @@ jeb(K["alteon"], 0.8, 0.0); [mus("brass", I.brass(F(m), 0.9, 0.7, R()), K["alteo
 sfx("raung", raung(1.0, 54), A[14] + 0.08, 0.2, 0.8); sabet(K["singkir"], 0.0, 1.2); sfx("whoosh", X.whoosh(0.7, R(), peak=0.3, f_lo=300, f_hi=3200), K["singkir"], 0.5, 0.9)
 isi(K["l13"], 0.7, 0.7); boom(K["l13"], 1.1, 1.6); [puf(A[15] + 0.1 * i, 0.4, -0.5 + 0.09 * i) for i in range(12)]; sfx("raung", raung(1.2, 48), K["hancur"], 0.1, 0.9); boom(K["hancur"], 1.0, 1.5)
 jeb(K["kalahkan"], 0.8, 0.0); larik(K["s16"], 0.75)
-for k in ("s17", "s18"): larik(K[k], 0.9)
-for k in ("k1", "k2"): sabet(K[k], 0.1, 1.1); boom(K[k], 1.1, 1.5); puf(K[k] + 0.1, 0.7, 0.2); ui(K[k], 0.6, 1.1)
-for i, t in enumerate(K["jatuh"]): boom(t, 0.45 + 0.05 * i, 0.8); sfx("pukul", dentang(0.4), t, -0.5 + 0.09 * i, 0.45); ui(t, 0.35, 0.8 + 0.06 * i)
+for k in ("s17", "s18", "s85", "s86"): larik(K[k], 0.9)
+for k in ("k1", "k2", "k3", "k4"): sabet(K[k], 0.1, 1.1); boom(K[k], 1.1, 1.5); puf(K[k] + 0.1, 0.7, 0.2); ui(K[k], 0.6, 1.1)
+for i, t in enumerate(K["jatuh"]): boom(t, 0.45 + 0.05 * i, 0.8); sfx("pukul", dentang(0.4), t, -0.5 + 0.09 * i, 0.45); ui(t, 0.35, 0.9 + 0.08 * i)
 boom(K["tumbang"], 1.3, 1.8); kilau(K["tumbang"], (76, 81, 84, 88, 93), 0.05, 0.7)
 isi(K["ke13"], 1.1, 0.8); boom(K["ke13"], 1.2, 1.8); gema(K["ke13"], 0.0, 1.0); muncul(K["sendiri"], 0.8); silang(K["spoiler"], 0.9)
 # kenangan

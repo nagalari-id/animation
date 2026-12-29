@@ -4,7 +4,7 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { useF } from "./frame";
 import { pop, smooth, clamp01, easeOut } from "./gerak";
-import { KJ as K, SHOTS, w, TOTAL } from "./story";
+import { KJ as K, HIT, SHOTS, w, TOTAL } from "./story";
 import { Subtitle, Muncul, Besar, Pil, Panel, TombolAQW, Centang, EMAS, F2, F3 } from "./papan";
 
 const gbr = (n: string) => staticFile(`aqw/${n}.webp`), ikut = (t: number, a: number, d = 0.26): React.CSSProperties => ({ transform: `scale(${pop(t, a - 0.03, d)})` });
@@ -40,7 +40,7 @@ const LogoAQW: React.FC<{ t: number; a: number; b: number; y?: number; W?: numbe
 export const Overlay: React.FC = () => {
   const f = useF(), t = f / 30, T = { t }, akhir = TOTAL / 30 + 1;
   // penghitung Chaos Lord yang kalah
-  const n = t < K.k1 ? 0 : t < K.k2 ? 1 : t < K.k12 ? 2 : Math.min(12, 2 + Math.round(10 * clamp01((t - K.k12) / (K.tumbang - K.k12)))), dn = Math.max(0, 1 - ((t - (t < K.k2 ? K.k1 : t < K.k12 ? K.k2 : K.k12)) / 0.25));
+  const N = [K.k1, K.k2, K.k3, K.k4, ...HIT.jatuh].filter((k) => t >= k), n = N.length, dn = n ? Math.max(0, 1 - (t - N[n - 1]) / 0.25) : 0;
   const juta = 2.1 * easeOut((t - K.juta + 0.1) / 1.0), org = Math.round(29000 * easeOut((t - K.org29 + 0.1) / 0.9) / 100) * 100;
   return (<AbsoluteFill>
     {/* pembuka */}

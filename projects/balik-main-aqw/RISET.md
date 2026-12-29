@@ -86,4 +86,16 @@ Dasarnya naskah tulisan user sendiri; urutan ceritanya tetap, kalimatnya dibuat 
 | `barang/iklan`, `plugin`, `lord13` | digambar sendiri di `aset/barang.html`. JANGAN jalankan ulang `scripts/barang.mjs` untuk semua: versi datar yang lama akan menimpa benda di atas |
 
 Chaos Lord ke-13 hanya siluet bertanda tanya: naskah sengaja tidak membocorkan jawabannya.
-Film jadi: 84 shot, 4 menit 52 detik, tempo VO apa adanya. Lagu: AQW OST Battleon dari user (dipakai ulang karena tidak ada lagu khusus).
+## Revisi 29 Desember 2026 (permintaan user)
+| Aset baru | Asal |
+|---|---|
+| `gravelyn` (pendukung Sepulchure, 0:28), `tanuki` (lawan di hutan bambu) | AQW Wiki; dipotong dengan `scripts/gambar.py boss` (`gravelyn.webp` sudah dicerminkan supaya menghadap kiri) |
+| `senjata/dbon` = Dragonblade of Nulgath ("Item bisa hilang") | AQW Wiki; `scripts/potong_dbon.py` |
+| Sarang Chaos Lord: `escherion` (/escherion), `vath` (/stalagbite), `kitsune` (/kitsune), `wolfwing` (/wolfwing) | screenshot AQW Wiki, pemain dan tulisan dihapus (`aset/<nama>.json`) |
+| Tempat baru: `lobi` + `hachiko` (/hachiko), `akiba` (/akiba), `bambu` + `bambu2` (/bamboo), `kuburan` (/graveyard) | sama |
+| `lichwar`, `museum`, `vault` | disalin dari film farming gold |
+
+Sisa kecil di map: `scripts/tambal.py`; baris kosong di atas map: `scripts/balok.py` (langit-langit kayu) atau `scripts/kanopi.py` (tajuk daun).
+"Satu kalah" = Escherion, "dua kalah" = Vath, lalu Kitsune dan Wolfwing sekilas, sisanya bersama; tiap lord di tempat aslinya.
+
+Film jadi: 86 shot, 4 menit 52 detik, tempo VO apa adanya. Lagu: AQW OST Battleon dari user (dipakai ulang karena tidak ada lagu khusus).

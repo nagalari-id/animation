@@ -108,4 +108,4 @@ export const LORD = ["cl01_escherion", "cl02_xiang", "cl03_vath", "cl04_kitsune"
 // [tinggi meter, titik tumpu mendatar = tengah badan] (pedang, sayap, dan ekor melebar ke satu sisi)
 const LT: [number, number][] = [[2.7, 0.52], [2.5, 0.52], [2.3, 0.42], [2.7, 0.72], [2.5, 0.45], [2.2, 0.5], [3.0, 0.5], [3.1, 0.6], [2.9, 0.55], [2.4, 0.5], [2.9, 0.68], [2.9, 0.45]];
 LORD.forEach((n, i) => daftarBoss(n, LT[i][0], 0, LT[i][1], 0.02, n !== "cl08_tibicenas"));
-daftarBoss("raja1", 2.6, 0, 0.5, 0.02, true); daftarBoss("raja2", 2.6, 0, 0.62, 0.02, true); daftarBoss("cysero1", 2.25, 0, 0.5, 0.01, true); daftarBoss("twilly1", 0.95, 0, 0.6, 0.02, true); daftarBoss("twilly_pet", 0.95, 0, 0.68, 0.02, true);
+daftarBoss("gravelyn", 2.35, 0, 0.68, 0.02, true); daftarBoss("tanuki", 1.75, 0, 0.36, 0.02, true); daftarBoss("raja1", 2.6, 0, 0.5, 0.02, true); daftarBoss("raja2", 2.6, 0, 0.62, 0.02, true); daftarBoss("cysero1", 2.25, 0, 0.5, 0.01, true); daftarBoss("twilly1", 0.95, 0, 0.6, 0.02, true); daftarBoss("twilly_pet", 0.95, 0, 0.68, 0.02, true);

@@ -4,11 +4,13 @@ import type { V3 } from "./gerak";
 /** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn, spell = kelas Craft Magic (/spellcraft), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius, udarkon = arena /ultradarkon, ulobi = ruang depan /ultradarkon tempat NPC La */
 export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang" | "udarkon" | "ulobi"
   | "arcan" | "hutan" | "gaiazor" | "battleoff" | "hub" | "revenant" | "termina" | "kamar" | "mace" | "takhta" | "alteon" | "udage" | "unulgath" | "udrakath" | "ugramiel" | "tercess" | "lair" | "sepul"
-  | "nostalgia" | "shadowfall" | "yulgar" | "warnet" | "rumah" | "sore";
+  | "nostalgia" | "shadowfall" | "yulgar" | "warnet" | "rumah" | "sore"
+  | "lobi" | "hachiko" | "akiba" | "bambu" | "bambu2" | "kuburan" | "lichwar" | "museum" | "vault" | "escherion" | "vath" | "kitsune" | "wolfwing";
 export type Light = "day" | "inn" | "hall" | "space" | "lava" | "neon" | "malam" | "senja";
 export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava", udarkon: "day", ulobi: "day",
   arcan: "day", hutan: "day", gaiazor: "hall", battleoff: "inn", hub: "hall", revenant: "hall", termina: "day", kamar: "inn", mace: "inn", takhta: "inn", alteon: "day", udage: "hall", unulgath: "hall", udrakath: "space", ugramiel: "day", tercess: "hall", lair: "lava", sepul: "hall",
-  nostalgia: "day", shadowfall: "hall", yulgar: "inn", warnet: "neon", rumah: "malam", sore: "senja" };
+  nostalgia: "day", shadowfall: "hall", yulgar: "inn", warnet: "neon", rumah: "malam", sore: "senja",
+  lobi: "inn", hachiko: "inn", akiba: "day", bambu: "day", bambu2: "day", kuburan: "hall", lichwar: "hall", museum: "inn", vault: "hall", escherion: "hall", vath: "lava", kitsune: "day", wolfwing: "hall" };
 
 // ---------------- letak tokoh dan boss bawaan ----------------
 export const HERO_T: V3 = [-1.05, 0, 0.2], FROG: V3 = [0.8, 0, -0.1];
@@ -81,6 +83,11 @@ export const PETA: Record<Place3, Peta> = {
   yulgar: { cx: 440, yb: 344, zb: -6, f: 700, terang: 1.15 },
   // ruangan 3D (aset/ruang, sets.ts ruang3): angka di sini tidak dipakai
   warnet: { cx: 480, yb: 360, zb: -6, f: 700 }, rumah: { cx: 480, yb: 360, zb: -6, f: 700 }, sore: { cx: 480, yb: 360, zb: -6, f: 700 },
+  // ---- revisi: lobi + hachiko = /hachiko (lobi dan kamar Hachiko Hotel), akiba = /akiba (kota Yokai), bambu + bambu2 = /bamboo (kuil lentera, tempat Tanuki), kuburan = /graveyard, lichwar = hutan gelap, museum + vault = /museum dan /doomvault
+  lobi: { cx: 482, yb: 312, zb: -6, f: 700 }, hachiko: { cx: 235, yb: 300, zb: -6, f: 700 }, akiba: { cx: 480, yb: 414, zb: -6, f: 800 }, bambu: { cx: 520, yb: 420, zb: -6, f: 700 }, bambu2: { cx: 620, yb: 440, zb: -6, f: 700 }, kuburan: { cx: 504, yb: 380, zb: -6, f: 700, terang: 1.2 },
+  lichwar: { cx: 400, yb: 292, zb: -9, f: 660, terang: 1.3 }, museum: { cx: 482, yb: 312, zb: -7, f: 620 }, vault: { cx: 475, yb: 306, zb: -7, f: 660, terang: 1.3 },
+  // sarang Chaos Lord: escherion = /escherion, vath = /stalagbite (naga Stalagbite), kitsune = /kitsune, wolfwing = /wolfwing
+  escherion: { cx: 350, yb: 372, zb: -6, f: 700, terang: 1.25 }, vath: { cx: 640, yb: 330, zb: -6, f: 700 }, kitsune: { cx: 480, yb: 330, zb: -6, f: 700 }, wolfwing: { cx: 450, yb: 320, zb: -6, f: 700, terang: 1.6 },
   tercess: { cx: 380, yb: 300, zb: -7, f: 620, terang: 1.2 },
 };
 export const yh = (p: Peta) => p.yb - (MATA.y * p.f) / (MATA.z - p.zb);
