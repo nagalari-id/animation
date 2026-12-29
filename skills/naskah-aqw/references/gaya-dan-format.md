@@ -23,6 +23,7 @@ Kalimat pendek, bahasa lisan ("nggak", "kamu", "bareng"), satu gagasan per kalim
 - Kata yang dihindari: "curang", "komunitas", "wipe" (pakai "mati"), "Legend" (pakai "member"), "masuk Undead Legion" (pakai "jadi legioner"), Powerword Die/PWD.
 - Class dijelaskan dengan: kenapa bagus (skill mana, efeknya apa), combo, cara dapat. Urut dari yang gampang.
 - Yang dijanjikan di hook harus benar-benar muncul di isi.
+- **Bagian nostalgia pun harus ada datanya.** Jangan mengarang pengalaman penonton ("kamu lulus, warnetnya tutup, kamu kira game-nya hilang" ditolak user karena tidak valid). Pakai cerita pemain dari rangkuman grup, tanpa nama.
 - Setelah perubahan kecil: tunjukkan bagian yang berubah di chat dan kirim naskah lengkapnya sebagai file, jangan menempel ulang semuanya.
 
 ## Versi ElevenLabs (yang dipakai user sekarang)

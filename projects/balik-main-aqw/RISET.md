@@ -47,3 +47,7 @@ Versi 1 (daftar 4 alasan) dan versi 2 (ditambah lore) ditolak user: "kurang bagu
 | Umur 18 tahun, update tiap minggu, King's Echo tanpa member, Android | `../lima-alasan-aqw/RISET.md` | yakin |
 | AC gratis: Januari/Februari (Honorable Hero) dan Oktober (ulang tahun), bukan hadiah login Desember | design notes aq.com (cuplikan) | tidak dipakai di naskah |
 | Lore: perang Good lawan Evil; Drakath datang, Raja Alteon kena Chaos, Sepulchure dibunuh; Drakath memilih 13 Chaos Lord untuk menyerang Lore; nomor 13 = Hero (pemain) | AQW Wiki `chaos` | yakin; bagian Chaos Lord ke-13 itu spoiler (tayang Agustus 2014) |
+| Flash berhenti didukung browser akhir 2020; Artix sudah menyuruh pemain memakai Artix Games Launcher sebelum itu, jadi AQW tidak sempat hilang | support.artix.com "How can I play the Artix Games?" (cuplikan) | yakin |
+| Kenal dari warnet / diajak teman / iklan; berhenti karena grinding dan akun hilang; satu pemain balik sesudah 11 tahun, "tempat untuk pulang" | rangkuman grup Facebook dari user | pengalaman pemain, bukan statistik |
+
+**Dikoreksi user:** "Terus kamu lulus. Warnetnya tutup. Flash-nya dimatiin. Kamu kira, game-nya ikut hilang." Itu karangan, bukan hasil riset. Jangan mengarang perjalanan hidup penonton; pakai pengalaman yang ada datanya.
