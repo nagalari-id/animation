@@ -37,15 +37,34 @@ export const Muncul: React.FC<{ t: number; a: number; b: number; y: number; chil
   if (t < a || t > b) return null; const s = pop(t, a - 0.02, dur), o = 1 - smooth((t - b + 0.14) / 0.14), d = getar * Math.exp(-5 * (t - a)) * Math.sin((t - a) * 70);
   return <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", flexDirection: "column", alignItems: "center", transform: `translateX(${d}px) scale(${s})`, opacity: o }}>{children}</div>;
 };
-export const Besar: React.FC<{ s: string; px: number; c?: string; g?: [string, string]; st?: number }> = ({ s, px, c = "#fff", g, st = 0.15 }) => (
-  <div style={{ position: "relative", fontFamily: F1, fontSize: px, lineHeight: 1.0, whiteSpace: "nowrap", textAlign: "center" }}>
-    <span style={{ color: "#1a1016", ...garis(px * st), filter: "drop-shadow(0 8px 0 rgba(20,8,14,.55))" }}>{s}</span>
-    <span style={{ position: "absolute", inset: 0, ...(g ? { backgroundImage: `linear-gradient(180deg, ${g[0]}, ${g[1]})`, WebkitBackgroundClip: "text", color: "transparent" } : { color: c }) }}>{s}</span>
+/** huruf bergaya logo AdventureQuest Worlds: muka emas berukir ulir, tepi atas putih gading, sisi tebal merah tua, garis luar hitam */
+export const F3 = "Almendra, Lilita, serif";
+const ULIR = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><g fill='none' stroke='rgb(122,62,8)' stroke-opacity='.42' stroke-width='3.4' stroke-linecap='round'><path d='M18 140 C40 110 8 88 30 60 C46 40 22 26 34 8'/><path d='M27 66 C48 72 58 54 46 47 C38 43 33 53 41 55'/><path d='M25 98 C8 92 4 108 14 111'/><path d='M36 24 C52 30 62 14 52 9'/><path d='M96 150 C84 122 118 110 106 84 C98 64 124 52 112 24'/><path d='M108 92 C126 98 138 82 127 75 C119 71 114 80 121 83'/><path d='M103 112 C86 108 80 122 90 126'/><path d='M114 44 C98 44 92 30 102 25'/></g></svg>")}")`;
+type Logam = [string, string, string, string, string]; // atas, tengah, bawah, sisi, cahaya
+const LOGAM: Record<string, Logam> = { emas: ["#fff27c", "#ffd23c", "#e08a22", "#5b1c10", "rgba(255,190,60,.6)"], merah: ["#ffd9c4", "#ff6a3c", "#b81a10", "#3a0808", "rgba(255,90,50,.6)"], biru: ["#f2fcff", "#7fd2ff", "#2f7fd8", "#0c2350", "rgba(90,190,255,.6)"], perak: ["#ffffff", "#f1ecdf", "#bfb6a8", "#3a2a30", "rgba(255,255,255,.35)"], hijau: ["#f4ffd8", "#9cec6a", "#3f9a34", "#123a14", "rgba(130,240,110,.6)"], ungu: ["#fbe6ff", "#d08aff", "#7a2fd0", "#260a4a", "rgba(190,100,255,.65)"] };
+export const Besar: React.FC<{ s: string; px: number; c?: string; g?: [string, string]; st?: number; l?: keyof typeof LOGAM }> = ({ s, px, g, l }) => {
+  const k = l ?? (!g ? "perak" : g === MERAH ? "merah" : g === BIRU ? "biru" : g === EMAS ? "emas" : "hijau"), [a, b, c, sisi, gl] = LOGAM[k], e = px / 100, lapis: React.CSSProperties = { position: "absolute", inset: 0 };
+  return (<div style={{ position: "relative", fontFamily: F3, fontWeight: 700, fontSize: px, lineHeight: 1.04, whiteSpace: "nowrap", textAlign: "center", letterSpacing: px * 0.012 }}>
+    <span style={{ position: "relative", color: "#1a0805", ...garis(px * 0.14, "#1a0805"), textShadow: `${-5 * e}px ${8 * e}px 0 #1a0805`, filter: `drop-shadow(0 0 ${9 * e}px ${gl})` }}>{s}</span>
+    <span style={{ ...lapis, color: sisi, textShadow: Array.from({ length: 7 }, (_, i) => `${(-(i + 1) * 0.6 * e).toFixed(1)}px ${((i + 1) * e).toFixed(1)}px 0 ${sisi}`).join(",") }}>{s}</span>
+    <span style={{ ...lapis, color: "#fffbe8", transform: `translate(${1.6 * e}px, ${-1.8 * e}px)` }}>{s}</span>
+    <span style={{ ...lapis, backgroundImage: `${k === "emas" ? ULIR + ", " : ""}linear-gradient(180deg, ${a} 14%, ${b} 50%, ${c} 88%)`, backgroundSize: k === "emas" ? `${px * 1.3}px ${px * 1.3}px, 100% 100%` : undefined, WebkitBackgroundClip: "text", color: "transparent" }}>{s}</span>
+  </div>);
+};
+/** panel hitam bergaris emas seperti jendela login AQW, dengan hiasan naga di dua sudut atas */
+export const Panel: React.FC<{ children: React.ReactNode; W?: number; naga?: boolean; st?: React.CSSProperties }> = ({ children, W, naga = true, st }) => (
+  <div style={{ position: "relative", width: W, boxSizing: "border-box", background: "linear-gradient(180deg, rgba(34,14,20,.94), rgba(8,4,10,.95))", border: "4px solid #d9a441", outline: "4px solid #1a0805", borderRadius: 26, boxShadow: "0 0 0 1px #1a0805 inset, 0 10px 26px rgba(0,0,0,.5)", padding: "22px 34px 26px", ...st }}>
+    {naga && [0, 1].map((i) => <Img key={i} src={staticFile("aqw/barang/naga.webp")} style={{ position: "absolute", width: 92, top: -34, [i ? "right" : "left"]: -40, transform: i ? "scaleX(-1)" : undefined, filter: "brightness(1.35)" }} />)}
+    {children}
   </div>
 );
+/** tombol merah berbingkai emas dari halaman login AQW */
+export const TombolAQW: React.FC<{ s: string; W?: number; tekan?: number }> = ({ s, W = 720, tekan = 0 }) => (
+  <div style={{ position: "relative", width: W, height: W * 0.323, transform: `scale(${1 - 0.07 * tekan})`, filter: `brightness(${1 + 0.35 * tekan}) drop-shadow(0 8px 10px rgba(0,0,0,.55))` }}><Img src={staticFile("aqw/barang/tombol.webp")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} /><div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", paddingBottom: W * 0.004 }}><Besar s={s} px={Math.min(W * 0.125, (W * 0.62) / (0.6 * s.length))} l="perak" /></div></div>
+);
 export const EMAS: [string, string] = ["#fff2a6", "#ffab1f"], MERAH: [string, string] = ["#ffb0a0", "#ff3524"], BIRU: [string, string] = ["#eafaff", "#5fc4ff"];
-export const Pil: React.FC<{ children: React.ReactNode; bg?: string; c?: string; px?: number; st?: React.CSSProperties }> = ({ children, bg = "#1d1420", c = "#fff", px = 44, st }) => (
-  <div style={{ fontFamily: F1, fontSize: px, color: c, background: bg, border: "6px solid #1a1016", borderRadius: 999, padding: "8px 34px 10px", whiteSpace: "nowrap", boxShadow: "0 8px 0 rgba(20,8,14,.45)", ...st }}>{children}</div>
+export const Pil: React.FC<{ children: React.ReactNode; bg?: string; c?: string; px?: number; st?: React.CSSProperties }> = ({ children, bg = "#2a1018", c = "#fff6e2", px = 44, st }) => (
+  <div style={{ fontFamily: F3, fontWeight: 700, fontSize: px, lineHeight: 1.1, color: c, background: `linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 46%, rgba(0,0,0,.35) 47%, rgba(0,0,0,.12)), ${bg}`, border: "4px solid #e2ae46", outline: "4px solid #1a0805", borderRadius: 999, padding: "6px 36px 9px", whiteSpace: "nowrap", boxShadow: "0 9px 14px rgba(0,0,0,.45)", textShadow: "0 3px 0 rgba(20,4,4,.85), 0 0 8px rgba(20,4,4,.6)", ...st }}>{children}</div>
 );
 export const Boss: React.FC<{ t: number; a: number; b: number; n: number; nama: string; map: string }> = ({ t, a, b, n, nama, map }) => (
   <Muncul t={t} a={a} b={b} y={170} getar={16}>

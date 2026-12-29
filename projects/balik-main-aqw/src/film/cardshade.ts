@@ -52,13 +52,20 @@ vec3 outgoingLight = diffuseColor.rgb * tintK;
     float torso = step( 0.27, vMapUv.y ) * step( vMapUv.y, 0.57 ) * step( 0.5, c1.a ) * step( 0.5, c2.a ) * step( 0.04, max( c1.r, max( c1.g, c1.b ) ) );
     float rim = warm * smoothstep( 0.1, 0.4, sl ) * edge * max( skin * head, torso ) * mix( 0.6, 1.0, sunVis );
     outgoingLight += vec3( 0.95, 0.52, 0.16 ) * rim;
+    // cahaya tepi ruangan 3D: pita lembut di dalam siluet, kiri dan kanan layar punya warna sendiri
+    if ( uRimL.x + uRimL.y + uRimL.z + uRimR.x + uRimR.y + uRimR.z > 0.0 ) {
+      vec2 px = uPx * dFdx( vMapUv ), py = uPx * dFdy( vMapUv ); float kiri = 0.0, kanan = 0.0;
+      for ( int i = 1; i <= 5; i++ ) { float q = float( i ) * 2.6; kiri += 1.0 - texture2D( map, vMapUv - q * px + 0.45 * q * py ).a; kanan += 1.0 - texture2D( map, vMapUv + q * px + 0.45 * q * py ).a; }
+      kiri *= 0.2 * smoothstep( 0.5, 1.0, texture2D( map, vMapUv + 26.0 * px ).a ); kanan *= 0.2 * smoothstep( 0.5, 1.0, texture2D( map, vMapUv - 26.0 * px ).a ); // anggota badan yang tipis tetap hitam
+      vec3 dasar = 0.35 + diffuseColor.rgb; outgoingLight += dasar * ( uRimL * kiri * kiri + uRimR * kanan * kanan );
+    }
   }
   #endif
 }
 #endif
 `;
 
-const DECL = "#include <common>\nuniform vec3 uCharTint; uniform float uCharShade; uniform float uGrad; uniform float uBodyGrad; uniform vec3 uSideTint;"
+const DECL = "#include <common>\nuniform vec3 uCharTint; uniform float uCharShade; uniform float uGrad; uniform float uBodyGrad; uniform vec3 uSideTint; uniform vec3 uRimL; uniform vec3 uRimR;"
   + " uniform float uGradK; uniform float uGradKB; uniform float uTintK; uniform float uNorm; uniform float uGain; uniform float uPx;";
 /** card-only constants (not per light): gradient share, tint share, overall gain (calibrated: faces ~.93 V) */
 export const CARD_K = { uGradK: { value: GRAD_K }, uGradKB: { value: GRAD_KB }, uTintK: { value: TINT_K }, uNorm: { value: 0.7 }, uGain: { value: 1.03 }, uPx: { value: 0.5 } }; // uPx = render height / 1920 (set per draw in cast.ts)
@@ -73,7 +80,7 @@ export function cardShade(m: THREE.MeshLambertMaterial) {
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
       .replace("vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;", CARD);
   };
-  m.customProgramCacheKey = () => "card10";
+  m.customProgramCacheKey = () => "card12";
   return m;
 }
 

@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { V, Kit } from "./build";
 import { RIG, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
+import { CARD_K } from "./cardshade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, pasangGambar } from "./cast";
 import { stage } from "./adegan";
@@ -55,7 +56,7 @@ export class World {
     this.sun.position.copy(focus).addScaledVector(sunDir, 160); this.sun.target.position.copy(focus);
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 20; sc.far = 330; sc.updateProjectionMatrix(); this.sun.shadow.bias = L.bias * 2; this.sun.shadow.normalBias = L.normalBias * (Rr / 6);
     TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift); TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...K.bounce); TONE.uSat.value = K.sat;
-    CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad; CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
+    CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad; CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint); CHAR.uRimL.value.set(...(L.rimL ?? [0, 0, 0])); CHAR.uRimR.value.set(...(L.rimR ?? [0, 0, 0])); CARD_K.uGain.value = L.gain ?? 1.03;
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = null;
     // tokoh + efek
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0), fwd = V(0, 0, 0); cam.getWorldDirection(fwd);

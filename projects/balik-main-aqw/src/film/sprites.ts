@@ -10,10 +10,17 @@ import { Pen } from "./toon";
 export const NAMA = ASET as string[];
 export const IMG: Record<string, THREE.Texture> = {};
 export const ASP: Record<string, number> = {};
+/** geometri ruangan 3D dari Blender (aset/ruang): segitiga + peta kedalaman dari titik proyektor */
+export const RUANG: Record<string, { pos: Int16Array; w: number; h: number; dalam: Float32Array }> = {};
 export const muatAset = async () => {
   if (Object.keys(IMG).length) return;
-  await Promise.all([["Lilita", "font/lilita.woff2", "400"], ["Baloo", "font/baloo800.woff2", "800"]].map(async ([n, f, w]) => {
-    const ff = new FontFace(n, `url(${staticFile(f)})`, { weight: w }); (document.fonts as unknown as { add: (f: FontFace) => void }).add(await ff.load());
+  // angka Almendra bergaya lama (kecil), jadi angkanya dari Cinzel
+  await Promise.all([["Lilita", "font/lilita.woff2", "400"], ["Baloo", "font/baloo800.woff2", "800"], ["Almendra", "font/almendra700.woff2", "700", "U+0000-0023, U+0025-002E, U+003A-10FFFF"], ["Almendra", "font/cinzel900.woff2", "700", "U+0024, U+002F-0039"]].map(async ([n, f, w, r]) => {
+    const ff = new FontFace(n, `url(${staticFile(f)})`, { weight: w, ...(r ? { unicodeRange: r } : {}) }); (document.fonts as unknown as { add: (f: FontFace) => void }).add(await ff.load());
+  }));
+  await Promise.all(["warnet", "rumah"].map(async (n) => {
+    const b = await (await fetch(staticFile(`aqw/ruang/${n}.bin`))).arrayBuffer(), [k, w, h] = new Uint32Array(b, 0, 3), a = 12 + k * 6 + ((k * 6) % 4), z = new Uint16Array(b, a, w * h);
+    RUANG[n] = { pos: new Int16Array(b, 12, k * 3), w, h, dalam: Float32Array.from(z, (v) => v / 1000) };
   }));
   await Promise.all(NAMA.map(async (berkas) => {
     const n = berkas.replace(/\.\w+$/, "");

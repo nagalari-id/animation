@@ -6,7 +6,7 @@ import { V, lam } from "./build";
 import { NOINK } from "./ink";
 import { untone } from "./shade";
 import { DRONE_A, DRONE_D, PULAU, PETA, MATA, JAM, RJ, yh, Place3 } from "./tempat";
-import { IMG, ASP, UNTONE } from "./sprites";
+import { IMG, ASP, UNTONE, RUANG } from "./sprites";
 
 export type Dyn = { jam?: number; droneA?: { s: number; panas: number } | null; droneD?: { s: number; panas: number } | null };
 export type SetObj = { root: THREE.Group; tick?: (t: number, d: Dyn, cam: THREE.PerspectiveCamera) => void };
@@ -89,6 +89,32 @@ const inn = (): SetObj => {
   const R = new THREE.Group(), L = lukisan("inn"); PULAU.forEach((p) => { const m = papan2(IMG[p.n], ASP[p.n], p.w, p.p[0], p.p[1] - (0.26 * p.w) / ASP[p.n], p.p[2], { depan: p.depan, urut: p.depan ? -0.5 : -1 }); if (p.cermin) m.scale.x = -1; R.add(m); }); R.add(L.g);
   return { root: R, tick: (t) => L.tick(t) };
 };
+// ---------------- ruangan 3D (Blender) ----------------
+const bulat = () => { const c = document.createElement("canvas"); c.width = c.height = 32; const g = c.getContext("2d")!, r = g.createRadialGradient(16, 16, 0, 16, 16, 16); r.addColorStop(0, "#fff"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); };
+/** gambar ruang dirender Blender dari satu titik (0, 1.8, 9), sudut tegak 54 derajat, lalu diproyeksikan ke geometri aslinya: perabot benar-benar bergeser saat kamera bergerak.
+ *  Bagian yang tidak terlihat dari titik itu diberi warna sekitarnya yang digelapkan. nyala = kotak layar gambar (u0, v0, u1, v1) yang berkedip (neon). */
+const ruang3 = (n: "warnet" | "rumah" | "sore"): SetObj => {
+  const r = RUANG[n === "sore" ? "rumah" : n], tx = IMG[`ruang/${n}`], k = Math.tan((27 * Math.PI) / 180), R = new THREE.Group(), g = new THREE.BufferGeometry(); tx.anisotropy = 8; tx.generateMipmaps = true; tx.minFilter = THREE.LinearMipmapLinearFilter;
+  const dl = new THREE.DataTexture(r.dalam, r.w, r.h, THREE.RedFormat, THREE.FloatType); dl.minFilter = dl.magFilter = THREE.NearestFilter; dl.needsUpdate = true;
+  g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(r.pos, (v) => v / 1000), 3));
+  const mat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, fog: false, uniforms: { map: { value: tx }, dalam: { value: dl }, uK: { value: new THREE.Vector2(k * (1560 / 2520), k) }, uT: { value: 0 }, uKedip: { value: 1 }, uNyala: { value: new THREE.Vector4(...(n === "warnet" ? [0.27, 0.53, 0.73, 0.64] : [0, 0, 0, 0])) } },
+    vertexShader: "varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
+    fragmentShader: `uniform sampler2D map, dalam; uniform vec2 uK; uniform vec4 uNyala; uniform float uT, uKedip; varying vec3 vW; ${UNTONE}
+      void main(){ float D = max(9.0 - vW.z, 0.05); vec2 u = clamp(0.5 + 0.5 * vec2(vW.x, vW.y - 1.8) / (D * uK), 0.001, 0.999);
+        float tutup = 0.0; vec2 e = 1.0 / vec2(textureSize(dalam, 0)); for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 q = (u / e - 0.5) + 1.2 * vec2(i, j), f = fract(q), b = (floor(q) + 0.5) * e; vec4 z = vec4(texture2D(dalam, b).r, texture2D(dalam, b + vec2(e.x, 0.0)).r, texture2D(dalam, b + vec2(0.0, e.y)).r, texture2D(dalam, b + e).r), k = smoothstep(vec4(0.06 + 0.012 * D), vec4(0.14 + 0.02 * D), D - z); tutup += mix(mix(k.x, k.y, f.x), mix(k.z, k.w, f.x), f.y) / 9.0; }
+        tutup = smoothstep(0.45, 0.95, tutup);
+        vec3 c = mix(texture2D(map, u).rgb, textureLod(map, u, 6.5).rgb * 0.5, tutup); c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 160.0; // bintik halus: gradasi gelap tidak bergaris
+        float dn = step(uNyala.x, u.x) * step(u.x, uNyala.z) * step(uNyala.y, u.y) * step(u.y, uNyala.w); c *= mix(1.0, uKedip, dn * smoothstep(0.25, 0.6, max(c.r, max(c.g, c.b))));
+        float t = max(c.r, max(c.g, c.b)); vec3 h = untone(c); gl_FragColor = vec4(h * (1.0 + 0.55 * smoothstep(0.86, 1.0, t)), 1.0); }` });
+  const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = -2; R.add(m);
+  // debu halus yang melayang di berkas cahaya
+  const N = 70, a = new Float32Array(N * 3), s = (i: number, q: number) => { const v = Math.sin(i * 127.1 + q * 311.7) * 43758.5453; return v - Math.floor(v); }, dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.BufferAttribute(a, 3));
+  const debuMat = new THREE.PointsMaterial({ size: 0.034, map: bulat(), color: new THREE.Color(...(n === "warnet" ? [0.75, 0.6, 0.8] : n === "rumah" ? [0.5, 0.65, 1.0] : [1.0, 0.75, 0.45]) as [number, number, number]), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }), debu = new THREE.Points(dg, debuMat); debu.frustumCulled = false; debu.renderOrder = -1; R.add(debu);
+  return { root: noink(R), tick: (t) => {
+    mat.uniforms.uT.value = t; const q = Math.floor(t * 14); mat.uniforms.uKedip.value = 1 + 0.03 * Math.sin(t * 40) - (s(q, 9) > 0.965 ? 0.4 : 0);
+    for (let i = 0; i < N; i++) { a[3 * i] = -3 + 6 * s(i, 1) + 0.22 * Math.sin(t * 0.5 + i); a[3 * i + 1] = 0.2 + ((3.6 * s(i, 2) + t * (0.03 + 0.05 * s(i, 4))) % 3.6); a[3 * i + 2] = -4.6 + 6.4 * s(i, 3) + 0.2 * Math.cos(t * 0.4 + 2 * i); } dg.attributes.position.needsUpdate = true;
+  } };
+};
 const polos = (n: Place3): SetObj => { const R = new THREE.Group(), L = lukisan(n); R.add(L.g); return { root: R, tick: (t) => L.tick(t) }; };
 
-export const bangun = (p: Place3): SetObj => (p === "engineer" ? engineer() : p === "jam" ? kamarJam() : p === "inn" ? inn() : polos(p));
+export const bangun = (p: Place3): SetObj => (p === "engineer" ? engineer() : p === "jam" ? kamarJam() : p === "inn" ? inn() : p === "warnet" || p === "rumah" || p === "sore" ? ruang3(p) : polos(p));

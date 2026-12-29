@@ -9,9 +9,9 @@ import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode, EffectC
 import { World, loadKit } from "./world";
 import { InkPass, noInkFallback } from "./ink";
 import { LensBlur, GrainEffect } from "./lensblur";
-import { GradeEffect, GRADES, GRADE_STRENGTH } from "./grade";
+import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { Kit } from "./build";
-import { TOTAL, FLASHES, layersAt, dofAt } from "./story";
+import { TOTAL, FLASHES, SHOTS, LIGHT_OF, layersAt, dofAt } from "./story";
 import { Overlay } from "./teks";
 import { SAMPUL, VARIAN } from "./sampul";
 import { useF } from "./frame";
@@ -87,6 +87,7 @@ const Inner: React.FC<{ id: number; kit: Kit }> = ({ id, kit }) => {
   const cam = camera as THREE.PerspectiveCamera;
   target.copy(world.update(id, f, cam, scene));
   noInkFallback(world.root);
+  const li = id ? SHOTS[id - 1].light : LIGHT_OF[SAMPUL[VARIAN()].place]; gradeFor(fx.grade, li === "neon" || li === "malam" || li === "senja" ? "ruang" : "day");
   // thin-lens focus: distance along the view axis to the shot's focus point (default: the camera's look target)
   const d = id ? dofAt(f) : SAMPUL[VARIAN()].dof;
   cam.getWorldDirection(fwd);

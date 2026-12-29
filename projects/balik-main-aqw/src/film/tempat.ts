@@ -4,11 +4,11 @@ import type { V3 } from "./gerak";
 /** map asli AQW: kota = /battleontown, inn + jam + papan = /timeinn, spell = kelas Craft Magic (/spellcraft), ezrajal/warden/engineer = arena Ultra, lava + ladang = /ultratyndarius, udarkon = arena /ultradarkon, ulobi = ruang depan /ultradarkon tempat NPC La */
 export type Place3 = "kota" | "jam" | "papan" | "inn" | "spell" | "ezrajal" | "warden" | "engineer" | "lava" | "ladang" | "udarkon" | "ulobi"
   | "arcan" | "hutan" | "gaiazor" | "battleoff" | "hub" | "revenant" | "termina" | "kamar" | "mace" | "takhta" | "alteon" | "udage" | "unulgath" | "udrakath" | "ugramiel" | "tercess" | "lair" | "sepul"
-  | "nostalgia" | "shadowfall" | "yulgar" | "warnet";
-export type Light = "day" | "inn" | "hall" | "space" | "lava";
+  | "nostalgia" | "shadowfall" | "yulgar" | "warnet" | "rumah" | "sore";
+export type Light = "day" | "inn" | "hall" | "space" | "lava" | "neon" | "malam" | "senja";
 export const LIGHT_OF: Record<Place3, Light> = { kota: "day", jam: "inn", papan: "inn", spell: "inn", inn: "space", ezrajal: "hall", warden: "hall", engineer: "space", lava: "lava", ladang: "lava", udarkon: "day", ulobi: "day",
   arcan: "day", hutan: "day", gaiazor: "hall", battleoff: "inn", hub: "hall", revenant: "hall", termina: "day", kamar: "inn", mace: "inn", takhta: "inn", alteon: "day", udage: "hall", unulgath: "hall", udrakath: "space", ugramiel: "day", tercess: "hall", lair: "lava", sepul: "hall",
-  nostalgia: "day", shadowfall: "hall", yulgar: "inn", warnet: "inn" };
+  nostalgia: "day", shadowfall: "hall", yulgar: "inn", warnet: "neon", rumah: "malam", sore: "senja" };
 
 // ---------------- letak tokoh dan boss bawaan ----------------
 export const HERO_T: V3 = [-1.05, 0, 0.2], FROG: V3 = [0.8, 0, -0.1];
@@ -79,7 +79,8 @@ export const PETA: Record<Place3, Peta> = {
   nostalgia: { cx: 480, yb: 424, zb: -6, f: 700 },
   shadowfall: { cx: 500, yb: 444, zb: -7, f: 720, terang: 1.3 },
   yulgar: { cx: 440, yb: 344, zb: -6, f: 700, terang: 1.15 },
-  warnet: { cx: 480, yb: 492, zb: -5, f: 960 },
+  // ruangan 3D (aset/ruang, sets.ts ruang3): angka di sini tidak dipakai
+  warnet: { cx: 480, yb: 360, zb: -6, f: 700 }, rumah: { cx: 480, yb: 360, zb: -6, f: 700 }, sore: { cx: 480, yb: 360, zb: -6, f: 700 },
   tercess: { cx: 380, yb: 300, zb: -7, f: 620, terang: 1.2 },
 };
 export const yh = (p: Peta) => p.yb - (MATA.y * p.f) / (MATA.z - p.zb);

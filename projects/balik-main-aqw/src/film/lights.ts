@@ -11,6 +11,8 @@ export type LightPreset = {
   top: string; hor: string; skyCurve: C3; fog: string; fogNear: number; fogFar: number; sunDisc: string; // depth.md 6.5
   sunCol: string; sunI: number; sky: string; ground: string; hemiI: number;         // three lights (unpatched mats only)
   bias: number; normalBias: number;
+  /** cahaya tepi tokoh dari kiri dan kanan layar (ruangan 3D) dan terang keseluruhan tokoh */
+  rimL?: C3; rimR?: C3; gain?: number;
 };
 export const LIGHTS: Record<"day" | "golden", LightPreset> = {
   day: {
@@ -63,7 +65,7 @@ export const LOOK: Record<"day" | "golden", WorldLook> = {
 };
 
 // ---------------- AQW: cahaya per arena (turunan "day") ----------------
-export type LightName = "day" | "inn" | "hall" | "space" | "lava";
+export type LightName = "day" | "inn" | "hall" | "space" | "lava" | "neon" | "malam" | "senja";
 const base = LIGHTS.day;
 export const RIG: Record<LightName, LightPreset> = {
   day: base,
@@ -71,4 +73,8 @@ export const RIG: Record<LightName, LightPreset> = {
   space: { ...base, az: 135, el: 46, lit: [1.28, 1.18, 1.28], shade: [0.46, 0.4, 0.6], lift: [0.03, 0.02, 0.08], charTint: [0.97, 0.94, 1.0], fog: "#160d33", fogNear: 200, fogFar: 900 },
   lava: { ...base, az: 150, el: 50, lit: [1.7, 1.12, 0.78], shade: [0.62, 0.27, 0.18], lift: [0.05, 0.008, 0], charTint: [1, 0.88, 0.78], fog: "#7a1c08", fogNear: 60, fogFar: 420 },
   inn: { ...base, az: 140, el: 48, lit: [1.35, 1.2, 1.02], shade: [0.46, 0.38, 0.36], lift: [0.03, 0.02, 0.02], charTint: [1, 0.94, 0.86], fog: "#2a1c12", fogNear: 200, fogFar: 900 },
+  // ruangan 3D: warnet malam (neon merah muda di belakang, lampu hangat dari kanan), kamar malam (bulan dari kiri, lampu meja dari kanan), kamar sore
+  neon: { ...base, az: 118, el: 40, charTint: [1, 0.86, 0.92], bodyGrad: 0.32, charGrad: 0.09, sideTint: [0.7, 0.72, 1.05], blob: [0.42, 0.36, 0.44], fog: "#120a1a", fogNear: 200, fogFar: 900, rimL: [0.25, 0.75, 1.5], rimR: [1.7, 0.62, 0.3], gain: 0.9 },
+  malam: { ...base, az: -110, el: 44, charTint: [0.84, 0.9, 1.08], bodyGrad: 0.34, charGrad: 0.1, sideTint: [0.95, 0.72, 0.62], blob: [0.36, 0.36, 0.5], fog: "#0a1030", fogNear: 200, fogFar: 900, rimL: [0.45, 0.8, 1.9], rimR: [1.5, 0.72, 0.25], gain: 0.84 },
+  senja: { ...base, az: -110, el: 40, charTint: [1.06, 0.88, 0.72], bodyGrad: 0.3, charGrad: 0.09, sideTint: [0.78, 0.68, 0.98], blob: [0.5, 0.4, 0.42], fog: "#5a3020", fogNear: 200, fogFar: 900, rimL: [1.9, 1.05, 0.4], rimR: [0.4, 0.3, 0.7], gain: 0.96 },
 };
