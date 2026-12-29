@@ -66,11 +66,13 @@ Versi 1 (daftar 4 alasan) dan versi 2 (ditambah lore) ditolak user: "kurang bagu
 | Senjata +20% EXP dari /join river | benar, tapi senjatanya level 30 (`arcane-blade-of-glory`, `shadow-blade-of-despair`) | cadangan untuk video pemula |
 | 60.000+ item, 10.000+ quest, 5.000+ monster | belum ketemu di sumber yang bisa dibuka | tidak |
 
-## Naskah final (dari user, 29 Desember 2026)
-Yang dipakai = naskah tulisan user sendiri di `voice/`. Kata-katanya tidak diubah, hanya dirapikan untuk ElevenLabs. Sekitar 840 kata, kira-kira 6 sampai 7 menit. Menunggu VO.
-- "kehilangan nama penggunanya": belum ada sumbernya. Yang ada sumbernya hanya akun gratis level sangat rendah yang bisa dihapus kalau 6 bulan lebih tidak login.
-- "baru saja" untuk Kickstarter: kampanyenya Maret sampai April 2026. Angkanya cocok ($2.149.404, 28.917 pendukung).
-- 60 FPS sudah tidak disebut.
+## Naskah final (ditulis ulang 29 Desember 2026, menunggu VO)
+Dasarnya naskah tulisan user sendiri; urutan ceritanya tetap, kalimatnya dibuat lebih lisan dan pendek (840 jadi sekitar 725 kata, kira-kira 5 menit). Versi user ada di riwayat git (commit 4666fb2).
+- "kehilangan nama penggunanya" dibuang (belum ada sumbernya); diganti "level sangat rendah bisa dihapus kalau enam bulan lebih nggak login".
+- "baru saja" untuk Kickstarter diganti "di tahun 2026" (kampanye Maret sampai April 2026; $2.149.404, 28.917 pendukung).
+- 60 FPS masuk lagi sebagai ucapan Artix, dengan catatan hasilnya tergantung perangkat.
+- Syarat GIoDA disebut dua yang utama (level 50, tamat Chaos Saga); Lore's Champion Seal tidak disebut, makanya "antara lain".
+- Singkatan GIoDA tidak dibacakan supaya VO tidak salah ucap; tetap ada di gambar tokennya.
 
 ## Aset (lembar: `out/Lembar_Aset_Comeback_AQW.jpg`)
 | Aset | Asal |
