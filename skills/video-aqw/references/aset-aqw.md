@@ -65,3 +65,12 @@ Pilih tangkapan layar ruangannya (959×494) di halaman tempat itu, bukan gambar 
 - `armor`: `"abu": [min, max]` membuang latar abu-abu yang kelihatan lewat lubang armor.
 - Benda yang tidak ada gambarnya di wiki digambar sebagai SVG di `aset/barang.html`, lalu `node scripts/barang.mjs [nama]`. Beri tahu user mana yang gambar sendiri.
 - Sebelum VO datang, pasang aset baru di film uji satu shot per kelompok, supaya tangan, tepi potongan, dan map diperiksa di mesin film.
+
+## Ruangan 3D dan benda bergaya AQW (film comeback)
+User minta tempat yang tidak ada di AQW (warnet, kamar) dibuat 3D dengan cahaya dramatis, dan semua logo serta benda mirip gambar AQW. Caranya:
+- **Ruangan:** `aset/ruang/warnet.py` dan `kamar.py` dirender Blender (`buat.sh <warnet|rumah|sore> [skala%] [sampel]`; bpy dari pip) dari kamera (0, 1,8, 9). Gambarnya ditempel ke bentuk ruangan (`.bin`) di `sets.ts` (`ruang3`), jadi kamera tetap bisa bergerak. 66% sampai 72% ukuran penuh sudah cukup, ukuran penuh terlalu lama.
+- **Lantai terang membuat kaki tokoh memudar** (sinarnya meluber). Lantai digelapkan lewat `uLantai`; jangan dinaikkan lagi. Cahaya tepi tokoh diatur `rimL`/`rimR` di `lights.ts`, pewarnaan di `GRADE_RUANG`.
+- **Benda:** `benda.py` menghasilkan gaya item AQW: tiga nada warna bertepi tegas, kilap miring emas, garis tinta tebal di luar. Benda baru cukup satu fungsi.
+- **Huruf judul:** Almendra (mirip logo AQW), angkanya Cinzel karena angka Almendra terlihat kecil.
+- Tampilan game (login, mobile, Book of Lore) minta screenshot ke user, lalu hapus nama pemain, guild, chat, dan jumlah gold sebelum dipakai.
+- Tokoh jangan lebih jauh dari x = 1 di ruangan, dan cahaya latar besar diredam supaya map tidak memutih.

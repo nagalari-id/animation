@@ -8,12 +8,14 @@ Semua proyek ada di repo `nagalari-id/animation`, branch `claude/bold-feynman-6o
 | Farming Gold Tercepat | `farming-gold-aqw` | "1 quest dapat 52 juta?!" | selesai. Thumbnail pilihan user: hero kaget + siluet dan tanda tanya |
 | Cara Mengalahkan Ultra Darkon | `ultra-darkon-aqw` | "Jangan panik kalau darahnya nambah lagi!" | selesai |
 | 6 Class Wajib di AQW (4:58) | `class-wajib-aqw` | "Jangan asal farming class!" | selesai (versi 5), 3 pilihan thumbnail |
+| Game apa ini, jir? / balik main AQW (4:52) | `balik-main-aqw` | membalas komentar "Game apa ini, jir?" + siluet Chaos Lord ke-13 | video jadi, 3 pilihan thumbnail |
 | 5 Alasan Harus Main AQW | `lima-alasan-aqw` | membalas komentar "game apa ini, wok?" | naskah siap, MENUNGGU VO dari user. Gambar item Indonesia dan tampilan launcher HP sudah dicari alamatnya di RISET.md |
 | Cara Mengalahkan Ultra Nulgath | `ultra-nulgath-aqw` | belum disukai ("hooknya kurang") | DITUNDA user. Riset sudah ada |
 
 **Mulai video baru:** kalau repo tersedia, tiru `class-wajib-aqw` (mesin dan gambar paling lengkap: Shaman, StoneCrusher, Infinity Titan, King's Echo, LightCaster, Dragon of Time, Sepulchure, Ultra Dage, Ultra Darkon, Red Dragon, 20 map, tombol skill dan combo). Tanpa repo, pakai `scripts/buat_proyek.py`.
 
 Yang bisa diambil dari tiap proyek:
+- `balik-main-aqw` (mesin terbaru): judul bergaya logo AQW (`Besar` di `papan.tsx`), panel dan tombol dari layar login (`Panel`, `TombolAQW`), kartu komentar, ruangan 3D warnet dan kamar (malam dan sore), 12 Chaos Lord + Drakath, pemain dunia nyata berkaos (`PEMAIN`), benda bergaya item AQW.
 - `class-wajib-aqw`: deretan tombol combo yang menyala mengikuti VO (`scripts/tombol.py`), siluet tokoh untuk thumbnail (`siluet()` di `sampul.tsx`), lagu pendek yang diulang tanpa sambungan (`audio/susun_lagu.py`).
 - `farming-gold-aqw`: 7 arena Ultra mingguan, kartu boss, roda berputar, NPC Trissa dan Swindle Bilk.
 - `ultra-darkon-aqw`: penjelasan loop taunt, ikon tengkorak Focus (`lambang.ts`), kartu tim dan enhancement.
@@ -29,6 +31,3 @@ Yang bisa diambil dari tiap proyek:
 - Semua item Indonesia di AQW (tayang awal Agustus, waktu event Indonesian Day)
 - Pertanyaan yang paling sering muncul di grup Facebook (rangkumannya dari skill `rangkum-grup-aqw`)
 - Ultra Nulgath dengan hook baru
-
-## Menunggu VO: "Game apa ini, jir?" (comeback AQW)
-`projects/balik-main-aqw`: naskah final tulisan user, aset siap (12 Chaos Lord, King Alteon, Doomknight 15 tahun, Mage, map nostalgia, Shadowfall, Yulgar, warnet, HP Android). Tinggal VO, lalu cerita, kamera, teks, dan suara.

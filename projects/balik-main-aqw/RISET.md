@@ -80,7 +80,10 @@ Dasarnya naskah tulisan user sendiri; urutan ceritanya tetap, kalimatnya dibuat 
 | 12 Chaos Lord (`cl01` sampai `cl12`), King Alteon biasa (`raja2`) dan kena Chaos (`raja1`), Twilly, Cysero, pet Platinum Twilly, armor + helm + pedang Malignant Doomknight, armor Mage, tongkat | AQW Wiki; garis potong di `aset/*.json` |
 | Map `nostalgia` (/join nostalgiaquest), `shadowfall`, `yulgar`; `takhta`, `sepul`, `udrakath`, `kota` dari film class wajib | AQW Wiki, tulisan dan pemain sudah dihapus |
 | `barang/infinity`, `kickstarter`, `launcher`, `launcher2`, gambar di `iklan` | gambar promosi resmi Artix |
-| `peta/warnet`, `barang/hp`, `iklan`, `plugin`, `login`, `buku`, `lilin`, `gioda`, `lord13` | digambar sendiri di `aset/barang.html` (`node scripts/barang.mjs`); lilin, GIoDA, dan Book of Lore tidak ada gambarnya di wiki, ganti kalau user mengirim screenshot |
+| `ruang/warnet`, `ruang/rumah`, `ruang/sore` | ruangan 3D buatan sendiri di Blender (`aset/ruang/warnet.py`, `kamar.py`, dirender `aset/ruang/buat.sh`) |
+| `barang/buku` (Book of Lore), `login`, `logo_aqw`, `tombol`, `naga`, layar di `barang/hp` | tampilan asli game dari screenshot user; nama pemain, guild, chat, dan jumlah gold sudah dihapus |
+| `barang/kue`, `kado`, `nisan`, `email`, `surat`, `tugas`, `lilin`, `gioda`, bingkai `hp` | buatan sendiri bergaya item AQW (`aset/ruang/benda.py`); lilin dan GIoDA tidak ada gambarnya di wiki |
+| `barang/iklan`, `plugin`, `lord13` | digambar sendiri di `aset/barang.html`. JANGAN jalankan ulang `scripts/barang.mjs` untuk semua: versi datar yang lama akan menimpa benda di atas |
 
 Chaos Lord ke-13 hanya siluet bertanda tanya: naskah sengaja tidak membocorkan jawabannya.
-`story.ts`, `adegan.ts`, `teks.tsx` sekarang berisi film uji aset 11 shot, dan `voice/words.json` baru perkiraan. `sampul.tsx` dan `audio/acara.py` masih isi film class wajib. Semuanya diganti sesudah VO datang.
+Film jadi: 84 shot, 4 menit 52 detik, tempo VO apa adanya. Lagu: AQW OST Battleon dari user (dipakai ulang karena tidak ada lagu khusus).

@@ -5,7 +5,7 @@ description: Membuat video TikTok/Reels/Shorts 9:16 tentang game AdventureQuest 
 
 # Video AQW (channel AQW Funky)
 
-Sudah jadi: Ultra Daily, Farming Gold, Ultra Darkon, 6 Class Wajib. Film baru cukup mengganti isi cerita, bukan mesinnya. `$S` = folder skill ini.
+Sudah jadi: Ultra Daily, Farming Gold, Ultra Darkon, 6 Class Wajib, Balik Main AQW. Film baru cukup mengganti isi cerita, bukan mesinnya. `$S` = folder skill ini.
 
 **Baca dulu `references/riwayat-channel.md`**: video apa yang sudah ada, mana yang sedang menunggu (misalnya "5 Alasan" menunggu VO), dan proyek mana yang paling cocok ditiru.
 

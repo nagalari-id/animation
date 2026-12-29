@@ -15,8 +15,8 @@ const cahaya: typeof cahaya0 = (out, x, y, z, s, c, a = 1, o = 2) => cahaya0(out
 const ledak: typeof ledak0 = (out, t, k, x, y, z, s = 2, c1, c2) => ledak0(out, t, k, x, y, z, s > 2.2 ? 2.2 + 0.32 * (s - 2.2) : s, c1, c2);
 const R5 = ["biru", "merah", "hijau", "pink", "kuning"], WR: Record<string, [string, string]> = { hero: ["#d8dce8", "#ffffff"], loo: ["#ffb03a", "#fff0c8"], ap: ["#ffd24a", "#fff6d0"], lr: ["#4f8cff", "#dfe8ff"], ke: ["#ffcf3a", "#fff6c8"], sc: ["#38e0c0", "#e0fff8"], lc: ["#ffe27a", "#fffbe6"], cav: ["#a45aff", "#ecd8ff"], vhl: ["#c04aff", "#f0d8ff"], sh: ["#5fd0ff", "#e6faff"], mage: ["#5fb0ff", "#e6f4ff"], dk: ["#ff3a3a", "#ffd8d8"], dot: ["#4fe0f0", "#e8fdff"], pyro: ["#ff8a2a", "#fff0c0"] };
 /** pemain dunia nyata (kaos) */
-const og = (out: Stage, cam: CamInfo, t: number, n: string, p: V3, h: HO = {}) => { if ((h.sc ?? 1) > 0.03) orang(out, cam, t, p, { o: PEMAIN[n], ok: n, i: R5.indexOf(n) + 1, expr: "smile", ...h }); };
-const kl = (out: Stage, cam: CamInfo, t: number, n: string, p: V3, h: HO = {}) => { if ((h.sc ?? 1) > 0.03) main(out, cam, t, n, p, { balik: p[0] > 0.25, ...h }); };
+export const og = (out: Stage, cam: CamInfo, t: number, n: string, p: V3, h: HO = {}) => { if ((h.sc ?? 1) > 0.03) orang(out, cam, t, p, { o: PEMAIN[n], ok: n, i: R5.indexOf(n) + 1, expr: "smile", ...h }); };
+export const kl = (out: Stage, cam: CamInfo, t: number, n: string, p: V3, h: HO = {}) => { if ((h.sc ?? 1) > 0.03) main(out, cam, t, n, p, { balik: p[0] > 0.25, ...h }); };
 const SORAK: HO = { arms: "cheer", sj: null, expr: "laugh" };
 const sorak = (t: number, k: number): HO => (t > k ? { ...SORAK, hop: lompat(t, k, 0.36, 0.3) + lompat(t, k + 0.5, 0.34, 0.18) } : {});
 const buka = (t: number, a: number, b = 1e9) => smooth((t - a + 0.05) / 0.18) * (1 - smooth((t - b) / 0.25));
@@ -28,15 +28,15 @@ const pesta = (out: Stage, t: number, k: number, x: number, y: number, z: number
 const susut = (t: number, k: number) => 1 - smooth((t - k) / 0.2);
 /** langkah jalan di tempat; v = langkah per detik */
 const jalan = (t: number, v = 1.5, i = 0): HO => ({ mode: "march", phase: t * v + i * 0.37 });
-const rune = (out: Stage, t: number, p: V3, a: number, c: string, s = 3.4) => { if (a > 0.02) out.spr.push({ id: "rune" + c, cv: cvRune(c), x: p[0], y: p[1] + 0.06, z: p[2], w: s * a, h: s * a, flat: true, rot: t * 1.1, add: true, alpha: a, glow: 1.4, order: 2 }); };
-const bara = (out: Stage, t: number, n = 14, c: [number, number, number, number, number] = [-3, 3, 0, 5, -1.5], s = 0.14) => debu(out, t, n, cvBara, "bara", c, 0.6, s);
+export const rune = (out: Stage, t: number, p: V3, a: number, c: string, s = 3.4) => { if (a > 0.02) out.spr.push({ id: "rune" + c, cv: cvRune(c), x: p[0], y: p[1] + 0.06, z: p[2], w: s * a, h: s * a, flat: true, rot: t * 1.1, add: true, alpha: a, glow: 1.4, order: 2 }); };
+export const bara = (out: Stage, t: number, n = 14, c: [number, number, number, number, number] = [-3, 3, 0, 5, -1.5], s = 0.14) => debu(out, t, n, cvBara, "bara", c, 0.6, s);
 const SIL: [number, number, number] = [0.05, 0.03, 0.1], LUNGU: [number, number, number] = [1.6, 1.5, 1.7];
 const C12: [string, string] = ["#b04aff", "#f0d8ff"];
-const lord = (out: Stage, i: number, t: number, p: V3, o: BO = {}) => mon(out, LORD[i], p, t, { bay: 0.001, ...o });
+export const lord = (out: Stage, i: number, t: number, p: V3, o: BO = {}) => mon(out, LORD[i], p, t, { bay: 0.001, ...o });
 /** Ultra Drakath yang menyala ungu */
-const drakath = (out: Stage, t: number, p: V3, o: BO & { mau?: number[] } = {}) => { const { mau = [], ...b } = o, m = Math.max(0, ...mau.map((k) => smooth((t - k + 0.3) / 0.2) * (1 - smooth((t - k - 0.08) / 0.35)))); cahaya(out, p[0], p[1] + 2, p[2] - 0.4, 7.5 * (o.sc ?? 1), C12[0], 0.7 * (o.a ?? 1)); cahaya(out, p[0], p[1] + 2.2, p[2] - 0.35, 4.6, "#ff9aff", 0.45 * (o.a ?? 1)); mon(out, "udrakath", p, t, { bay: 0.001, tint: LUNGU, ...b, dx: (b.dx ?? 0) - 0.35 * m, rot: (b.rot ?? 0) + 0.09 * m }); };
+export const drakath = (out: Stage, t: number, p: V3, o: BO & { mau?: number[] } = {}) => { const { mau = [], ...b } = o, m = Math.max(0, ...mau.map((k) => smooth((t - k + 0.3) / 0.2) * (1 - smooth((t - k - 0.08) / 0.35)))); cahaya(out, p[0], p[1] + 2, p[2] - 0.4, 7.5 * (o.sc ?? 1), C12[0], 0.7 * (o.a ?? 1)); cahaya(out, p[0], p[1] + 2.2, p[2] - 0.35, 4.6, "#ff9aff", 0.45 * (o.a ?? 1)); mon(out, "udrakath", p, t, { bay: 0.001, tint: LUNGU, ...b, dx: (b.dx ?? 0) - 0.35 * m, rot: (b.rot ?? 0) + 0.09 * m }); };
 /** siluet Chaos Lord ke-13 dengan mata menyala */
-const ke13 = (out: Stage, t: number, p: V3, h: number, a = 1) => { cahaya(out, p[0], p[1], p[2] - 0.4, h * 1.7, C12[0], 0.85 * a); out.spr.push({ id: "rune#c060ff", cv: cvRune("#c060ff"), x: p[0], y: p[1], z: p[2] - 0.35, w: h * 1.25, h: h * 1.25, rot: t * 0.4, add: true, alpha: 0.5 * a, order: 1.8 }); tempel(out, { img: "barang/lord13", id: "lord13" }, p[0], p[1] + 0.04 * Math.sin(t * 1.7), p[2], h, 0, a); };
+export const ke13 = (out: Stage, t: number, p: V3, h: number, a = 1) => { cahaya(out, p[0], p[1], p[2] - 0.4, h * 1.7, C12[0], 0.85 * a); out.spr.push({ id: "rune#c060ff", cv: cvRune("#c060ff"), x: p[0], y: p[1], z: p[2] - 0.35, w: h * 1.25, h: h * 1.25, rot: t * 0.4, add: true, alpha: 0.5 * a, order: 1.8 }); tempel(out, { img: "barang/lord13", id: "lord13" }, p[0], p[1] + 0.04 * Math.sin(t * 1.7), p[2], h, 0, a); };
 /** Chaos Lord kalah: beberapa pukulan lalu lenyap */
 const tumbang = (out: Stage, i: number, t: number, p: V3, H: number[], k: number, sc = 1) => { cahaya(out, p[0], 1.4, p[2] - 0.3, 4.6, C12[0], 0.55 * susut(t, k)); kalah(out, LORD[i], p, t, k, { bay: 0.001, sc, flash: kena(t, H), dx: guncang(t, H, 0.08) }); ledak(out, t, k, p[0], 1.3, p[2] + 0.5, 3.6, C12[1], C12[0]); };
 /** penghuni kota: campuran class dan pemain, tiap orang gerak sendiri */
@@ -46,7 +46,7 @@ const RAMAI: Warga[] = [["lr", [-2.35, 0, -2.2]], ["sc", [-1.2, 0, -2.9]], ["vhl
 const kursi = (i: number, s: -1 | 1): V3 => [s * 1.6, 0.66, -0.98 - 1.95 * i];
 const duduk = (s: -1 | 1, h: HO = {}): HO => ({ mode: "sit", sj: null, facing: 1, balik: s < 0, noBlob: true, ...h });
 const WAR: [string, number, -1 | 1][] = [["merah", 0, -1], ["hijau", 0, 1], ["kuning", 1, -1], ["pink", 1, 1], ["biru", 2, -1], ["merah", 2, 1], ["hijau", 3, -1], ["kuning", 3, 1]];
-const warnet = (out: Stage, cam: CamInfo, t: number, f: (i: number) => HO | null = () => ({})) => { WAR.forEach(([n, i, s], j) => { const h = f(j); if (h) og(out, cam, t + j * 0.7, n, kursi(i, s), duduk(s, { expr: (["grin", "smile", "laugh", "shock"] as const)[(j + Math.floor(t * 0.7 + j * 0.4)) % 4], tilt: 2 * Math.sin(t * 3 + j * 2), ...h })); }); };
+export const warnet = (out: Stage, cam: CamInfo, t: number, f: (i: number) => HO | null = () => ({})) => { WAR.forEach(([n, i, s], j) => { const h = f(j); if (h) og(out, cam, t + j * 0.7, n, kursi(i, s), duduk(s, { expr: (["grin", "smile", "laugh", "shock"] as const)[(j + Math.floor(t * 0.7 + j * 0.4)) % 4], tilt: 2 * Math.sin(t * 3 + j * 2), ...h })); }); };
 const layar = (out: Stage, t: number, k: number, img: string, x: number, y: number, z: number, h: number, c = "#7ab8ff", kuat = 0.6) => barang(out, t, k, { img: "barang/" + img, id: img }, x, y, z, h, c, 0, kuat);
 const tm = (x: number): HO => ({ facing: 1, balik: x > 0 });
 const cvPaham: Cv = cvQuest("QUEST|BARU", "AQW", "#2f6fd0");
