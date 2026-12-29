@@ -25,7 +25,7 @@ Skill ini mulai dari VO dan naskah. Belum ada naskah: pakai skill `naskah-aqw`, 
 - **Sisi hitam pekat pada model AQW itu badannya**, jangan terpotong. Periksa kepala, sayap, dan ujung kaki boss.
 - Boss harus besar di layar dan berada di arenanya sendiri. Singgasana dan latar tidak boleh ikut goyang. Jangan terlalu gelap.
 - Komposisi tim di layar mengikuti yang diminta user (daftar di `riwayat-channel.md`), dan sama dengan yang disebut VO.
-- Thumbnail menampilkan boss/isi utamanya utuh dan jelas. Gaya yang dipilih user: tokoh channel kaget di kiri, siluet hitam dengan tanda tanya menyala di kanan, judul 3 sampai 5 kata. Beri 2 atau 3 pilihan bersama videonya.
+- Thumbnail menampilkan boss/isi utamanya utuh dan jelas. Gaya yang dipilih user: tokoh channel kaget di kiri, siluet hitam dengan tanda tanya menyala di kanan, judul 3 sampai 5 kata. **Huruf thumbnail selalu gaya channel**: Lilita tebal putih dan emas bergaris hitam, pil merah polos (contoh `sampul.tsx` di `balik-main-aqw`), bukan huruf logo AQW yang dipakai di dalam film. Beri 2 atau 3 pilihan bersama videonya.
 - Nama karakter dan nama orang di screenshot user (termasuk penulis komentar) itu pribadi: jangan masuk gambar, teks, atau nama file.
 
 ## Alur kerja
