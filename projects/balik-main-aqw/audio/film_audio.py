@@ -61,6 +61,15 @@ def mundur(x, vo, batas=13.0, paling=getattr(acara, "MUNDUR", 7.0)):
 bus = sum(S.values(), np.zeros((2, N))); bus = bus + 0.12 * convolve_st(bus.mean(0), make_ir(0.9, 9, pre=0.01, hf=1.2))[:, :N]; bus = hp(bus, 30, 2)
 bus *= dbg(Lv - 18.0 - integrated(bus)); bus = sela(limiter(bus, puncak_vo - 10.0), -2.0, -12.0, -8.0)
 music *= dbg(Lv - 15.5 + getattr(acara, "LAGU_DB", 0.0) - integrated(music)); AKHIR = dbg(-14.5 - Lv)   # satu gain tetap untuk seluruh film: VO tetap satu nada
+# lagu lain di bagian tertentu (acara.SISIPAN): lagu utama menepi, lagu sisipan masuk dengan keras yang sama + db
+for s_ in getattr(acara, "SISIPAN", []):
+    p_ = os.path.join(HERE, "in", s_["berkas"])
+    if not os.path.exists(p_): print("sisipan dilewati, tidak ada:", p_); continue
+    y_, q_ = read_wav(p_); assert q_ == SR; i_, j_ = ns(s_["a"]), min(N, ns(s_["b"])); y_ = y_[:, ns(s_["lagu"]):ns(s_["lagu"]) + j_ - i_].copy(); n_ = y_.shape[1]; y_ = hp(y_, 40, 2); y_ = y_ - 0.30 * bp(y_, 900, 3800, 1)
+    m_ = np.maximum(np.asarray(momentary(y_)), -70); m_ = uniform_filter1d(m_, 300, mode="nearest"); y_ *= dbg(np.interp(np.arange(n_) / SR, np.arange(len(m_)) * 0.01, np.clip(0.6 * (np.median(m_) - m_), -5, 5)))[None, :]   # makin keras di lagunya boleh, tapi setengahnya saja
+    y_ *= dbg(Lv - 15.5 + getattr(acara, "LAGU_DB", 0.0) + s_.get("db", 0.0) - integrated(y_)); k_, l_ = ns(s_["masuk"]), ns(s_["keluar"]); y_[:, :k_] *= np.sin(np.linspace(0, np.pi / 2, k_)); y_[:, -l_:] *= np.cos(np.linspace(0, np.pi / 2, l_))
+    t_ = np.arange(N) / SR; u_ = np.clip((s_["a"] + 0.2 - t_) / 0.6, 0, 1) + np.clip((t_ - s_["b"] + 0.4) / 0.4, 0, 1); music *= np.sin(np.pi / 2 * np.minimum(1, u_))[None, :]; music[:, i_:i_ + n_] += y_
+    bus *= dbg(s_.get("redam", 0.0) * uniform_filter1d(((t_ >= s_["a"]) & (t_ < s_["b"] - 0.2)).astype(float), ns(0.3)))[None, :]; print("sisipan", s_["berkas"], s_["a"], "-", s_["b"])
 versi = [("mix", music, None)]
 if POLA:
     perang = intens.lapisan(N, music, acara, POLA); perang *= dbg(Lv - 16.5 - integrated(perang)); perang = limiter(perang, puncak_vo - 9.0); perang[:, -ns(0.5):] *= np.linspace(1, 0, ns(0.5))

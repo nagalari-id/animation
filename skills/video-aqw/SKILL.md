@@ -17,7 +17,7 @@ Skill ini mulai dari VO dan naskah. Belum ada naskah: pakai skill `naskah-aqw`, 
 - **Rambut tiap tokoh beda**, tangan tidak terputus dari bahu, senjata benar-benar digenggam, wajah tidak tertutup senjata atau teks.
 - **Tempo ikut VO apa adanya.** Jangan jalankan `scripts/tempo.py` (menambah jeda dan memperlambat) kecuali user memintanya: di Farming Gold user protes hasilnya terlalu lambat. Gambar yang menyesuaikan suara, bukan sebaliknya.
 - **Naskah santai dibaca.** VO tidak pernah dipercepat, dipotong, atau diubah nadanya. Durasi video = durasi VO, agak panjang tidak apa-apa.
-- **VO paling penting.** Musik dan efek tidak boleh menimpa suara. Satu lagu saja; kalau mau lebih tegang, tambah lapisan drum dan dentuman, bukan lagu kedua.
+- **VO paling penting.** Musik dan efek tidak boleh menimpa suara. Satu lagu utama; kalau mau lebih tegang, tambah lapisan drum dan dentuman, bukan lagu kedua. Lagu kedua hanya kalau user memintanya untuk momen tertentu (misalnya lagu sedih): pakai `SISIPAN`, lihat `references/audio.md`.
 - **Isi harus berguna:** cara mengalahkannya, komposisi tim, item wajib, mekanik boss. Riset dulu, sebut hanya yang ada sumbernya.
 - **Cepat.** User tidak suka menunggu lama tanpa kabar. Kirim hasil begitu jadi, beri kabar singkat sebelum proses panjang.
 - Kata di layar ikut gaya naskahnya: "member" (bukan Legend), "mati" (bukan wipe), tanpa kata "komunitas" dan "curang". "Ultra Daily" berarti empat boss: Ezrajal, Warden, Engineer, Tyndarius.

@@ -4,6 +4,12 @@ from alat_suara import *
 import intens
 LAGU_DB = 5.0    # selera user: backsound sedikit lebih besar dari standar (0), VO tetap paling jelas
 RATAKAN = True   # keras tiap kalimat VO disamakan (tempo tidak disentuh)
+# Lagu kedua di momen sedih (permintaan user): audio/in/sedih.wav (disiapkan dengan ffmpeg, 48 kHz). a..b = detik film, lagu = detik di lagunya saat a,
+# masuk/keluar = lama fade, db = keras relatif lagu utama, tangga = nada lagunya (E minor), redam = efek suara diturunkan selama bagian itu.
+# Birama lagunya 4 detik; melodi seruling masuk di detik 31,4 lagu = tepat di "Tapi lama-lama..." dan di "Katanya, AQW itu seperti tempat untuk pulang".
+SISIPAN = [dict(berkas="sedih.wav", a=83.3, b=95.85, lagu=30.95, masuk=0.4, keluar=0.7, db=2.5, tangga=(0, 2, 4, 6, 7, 9, 11), redam=-5.0),
+           dict(berkas="sedih.wav", a=241.8, b=272.15, lagu=23.85, masuk=0.5, keluar=0.8, db=4.0, tangga=(0, 2, 4, 6, 7, 9, 11), redam=-5.0)]
+TANGGA_LAIN.extend((s["a"], s["b"], set(s["tangga"])) for s in SISIPAN if os.path.exists(os.path.join(HERE, "in", s["berkas"])))
 MUNDUR = 9.5     # lagu petikan yang cerah: kata pendek ("2", "3") boleh diberi ruang sampai sekian dB
 _d = json.load(open(os.path.join(HERE, "kj.json"))); K = _d["KJ"]; A = {i: a for i, a, b, _ in _d["SHOTS"]}; B = {i: b for i, a, b, _ in _d["SHOTS"]}
 _K = [("".join(c for c in x["w"].lower() if c.isalnum()), x["s"]) for x in json.load(open(os.path.join(HERE, "..", "voice", "words.json")))]
@@ -120,8 +126,8 @@ nama(K["tahu"], 1.0); boom(K["jawab"], 0.9, 1.6); kilau(K["jawab"], (76, 81, 84,
 
 # ---------------- lapisan intens: drum perang di atas lagu, mengikuti emosi cerita ----------------
 ALUR = [(0.0, .8, .7, .7), (A[4], .7, .6, .6), (A[5], .4, .5, .4), (A[6], .6, .5, .6), (A[7], .6, .6, .6), (A[8], .35, .45, .4), (A[9], .3, .4, .4), (A[10], .7, .6, .7), (A[12], .85, .7, .8), (A[13], .6, .5, .6), (A[15], .9, .7, .8), (A[16], .8, .7, .7), (A[17], 1, .9, .9), (A[20], .3, .4, .4), (A[23], .2, .3, .3), (A[27], .35, .45, .4), (A[29], .6, .6, .5),
-        (A[31], .15, .3, .2), (A[35], .6, .6, .6), (A[36], .3, .4, .4), (A[37], .5, .55, .5), (A[41], .6, .6, .6), (A[43], .25, .35, .3), (A[45], .65, .6, .6), (A[46], .3, .4, .4), (A[48], .6, .6, .6), (A[49], .9, .8, .8), (A[50], .35, .45, .4), (A[51], .5, .55, .5), (A[56], .25, .35, .3), (A[60], .45, .5, .5), (A[63], .2, .3, .3), (A[64], .5, .5, .5), (A[65], .75, .65, .7), (A[66], .4, .5, .4),
-        (A[69], .3, .4, .3), (A[70], .6, .6, .6), (A[71], .8, .7, .7), (A[72], .5, .5, .5), (A[73], .15, .25, .25), (A[78], .2, .3, .3), (A[80], .9, .8, .8), (A[81], .4, .5, .4), (A[83], .5, .5, .5), (A[84], .9, .8, .8)]
+        (A[31] - 0.7, 0, 0, 0), (A[35], .6, .6, .6), (A[36], .3, .4, .4), (A[37], .5, .55, .5), (A[41], .6, .6, .6), (A[43], .25, .35, .3), (A[45], .65, .6, .6), (A[46], .3, .4, .4), (A[48], .6, .6, .6), (A[49], .9, .8, .8), (A[50], .35, .45, .4), (A[51], .5, .55, .5), (A[56], .25, .35, .3), (A[60], .45, .5, .5), (A[63], .2, .3, .3), (A[64], .5, .5, .5), (A[65], .75, .65, .7), (A[66], .4, .5, .4),
+        (A[69], .3, .4, .3), (A[70], .6, .6, .6), (A[71], .8, .7, .7), (A[72], .5, .5, .5), (A[73] - 0.4, 0, 0, 0), (A[80], .9, .8, .8), (A[81], .4, .5, .4), (A[83], .5, .5, .5), (A[84], .9, .8, .8)]
 PUNCAK = [(K[n], g) for n, g in (("n13", .7), ("kejut", .7), ("wo", .8), ("drakath", 1.0), ("kutuk", .8), ("hancur", .9), ("tumbang", 1.1), ("ke13", .9), ("nggakmati", .7), ("f60", 1.1), ("dk", .7), ("ke", .7), ("bareng", .8), ("tahu", 1.0))]
 NAIK = [(K[n] - 1.6, K[n]) for n in ("drakath", "hancur", "ke13", "f60", "tahu")]
 JEDA = [(K[n] - 0.3, K[n]) for n in ("drakath", "ke13", "f60")]

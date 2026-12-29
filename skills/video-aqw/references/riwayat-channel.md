@@ -8,7 +8,7 @@ Semua proyek ada di repo `nagalari-id/animation`, branch `claude/bold-feynman-6o
 | Farming Gold Tercepat | `farming-gold-aqw` | "1 quest dapat 52 juta?!" | selesai. Thumbnail pilihan user: hero kaget + siluet dan tanda tanya |
 | Cara Mengalahkan Ultra Darkon | `ultra-darkon-aqw` | "Jangan panik kalau darahnya nambah lagi!" | selesai |
 | 6 Class Wajib di AQW (4:58) | `class-wajib-aqw` | "Jangan asal farming class!" | selesai (versi 5), 3 pilihan thumbnail |
-| Game apa ini, jir? / balik main AQW (4:52) | `balik-main-aqw` | membalas komentar "Game apa ini, jir?" + siluet Chaos Lord ke-13 | video jadi (direvisi: Gravelyn, Dragonblade of Nulgath, 12 tempat baru, tiap lord di sarangnya), 3 pilihan thumbnail |
+| Game apa ini, jir? / balik main AQW (4:52) | `balik-main-aqw` | membalas komentar "Game apa ini, jir?" + siluet Chaos Lord ke-13 | video jadi (direvisi: Gravelyn, Dragonblade of Nulgath, 12 tempat baru, tiap lord di sarangnya, lagu sedih di dua momen), 3 pilihan thumbnail |
 | 5 Alasan Harus Main AQW | `lima-alasan-aqw` | membalas komentar "game apa ini, wok?" | naskah siap, MENUNGGU VO dari user. Gambar item Indonesia dan tampilan launcher HP sudah dicari alamatnya di RISET.md |
 | Cara Mengalahkan Ultra Nulgath | `ultra-nulgath-aqw` | belum disukai ("hooknya kurang") | DITUNDA user. Riset sudah ada |
 

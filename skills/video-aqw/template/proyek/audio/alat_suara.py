@@ -9,10 +9,11 @@ import sfx_gen as X
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 FPS, TOTAL = 30, int(re.search(r"export const TOTAL = (\d+)", open(os.path.join(ROOT, "src", "film", "story.ts"), encoding="utf-8").read())[1])   # panjang film diambil dari story.ts
-DUR = TOTAL / FPS; N = ns(DUR); F = I.m2f
+DUR = TOTAL / FPS; N = ns(DUR); F = lambda m, t=None: I.m2f(m); TANGGA_LAIN = []
 KATA = json.load(open(os.path.join(ROOT, "voice", "words.json"), encoding="utf-8")); LAGU = os.path.join(HERE, "in", "lagu.wav"); ADA_LAGU = os.path.exists(LAGU)
 if ADA_LAGU and os.path.exists(os.path.join(HERE, "in", "lagu.json")):   # bunyi bernada (koin, kilau, lonceng) digeser ke nada terdekat di tangga nada lagu user supaya tidak sumbang
-    TANGGA = set(json.load(open(os.path.join(HERE, "in", "lagu.json")))["tangga"]); F = lambda m: I.m2f(next((m + d for d in (0, 1, -1, 2, -2) if (m + d) % 12 in TANGGA), m))
+    TANGGA = set(json.load(open(os.path.join(HERE, "in", "lagu.json")))["tangga"]); TANGGA_LAIN = []   # [(detik a, detik b, tangga nada)] = bagian yang memakai lagu lain (SISIPAN di acara.py)
+    F = lambda m, t=None: I.m2f(next((m + d for d in (0, 1, -1, 2, -2) if (m + d) % 12 in next((q for a, b, q in TANGGA_LAIN if t is not None and a <= t < b), TANGGA)), m))
 R0 = rng(1951)
 R = lambda: rng(int(R0.integers(1 << 30)))
 T = {}; S = {}; MEMO = {}
@@ -94,7 +95,7 @@ def naik(d, f0=200, f1=1800):  # riser
     t = tt(d); u = t / d; return fades((0.5 * np.sin(2 * np.pi * np.cumsum(f0 * (f1 / f0) ** u) / SR) + 0.6 * bp(R().standard_normal(len(t)), 600, 6000, 1)) * u ** 2, 0.02, 0.02)
 def pantul(d=0.4): t = tt(d); return fades(np.sin(2 * np.pi * np.cumsum(1900 * np.exp(-t / 0.12) + 180) / SR) * np.exp(-t / 0.14) + 0.3 * hp(R().standard_normal(len(t)), 3000) * np.exp(-t / 0.05), 0.001, 0.05)
 def kilau(t, notes=(84, 88, 91, 96), dt=0.055, g=0.6, p=0.2):
-    for i, m in enumerate(notes): sfx("kilau", I.glock(F(m), 0.6, R(), dur=1.0), t + i * dt, p, g)
+    for i, m in enumerate(notes): sfx("kilau", I.glock(F(m, t), 0.6, R(), dur=1.0), t + i * dt, p, g)
 def swing(t, g=0.8, p=0.0): sfx("ayun", X.whoosh(0.26, R(), peak=0.55, f_lo=700, f_hi=4200, tail=0.1), t - 0.15, p, g)
 def boom(t, g=1.0, d=1.3): sfx("ledak", ledak(d), t, 0.0, g)
 def ui(t, g=0.5, hi=1.0): sfx("ui", pop_(420 * hi, 980 * hi), t, 0.0, g)
