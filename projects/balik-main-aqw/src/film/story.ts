@@ -3,7 +3,7 @@ import { D_, rakit, Dof, Key, V3 } from "./gerak";
 import type { Place3 } from "./tempat";
 export * from "./gerak"; export * from "./tempat";
 
-export const TOTAL = 330;
+export const TOTAL = 8775;
 const D: [number, Place3][] = [
   [0, "warnet"],        // 1 pemain di warnet
   [30, "nostalgia"],    // 2 Battleon klasik: Mage, pemula, Twilly
