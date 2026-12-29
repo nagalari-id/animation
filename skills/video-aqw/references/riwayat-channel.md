@@ -31,4 +31,4 @@ Yang bisa diambil dari tiap proyek:
 - Semua item Indonesia di AQW (tayang awal Agustus, waktu event Indonesian Day)
 - Pertanyaan yang paling sering muncul di grup Facebook (rangkumannya dari skill `rangkum-grup-aqw`)
 - Ultra Nulgath dengan hook baru
-- `aqw-funky/sampul-profil`: sampul/latar profil TikTok penuh NPC (tegak 1080x1920 dan panjang 3000x1000). 14 NPC baru sudah dipotong bersih di `npc/` (Warlic, Beleen, Robina, Galanoth, Zorbak, Yulgar, Valencia, Rolith, Reens, Safiria, Twig, Vayle, Nythera, Aria); `potong_npc.py` = cara memotong gambar NPC wiki, `susun.py` = susunan baris tokoh (ganti daftar nama lalu jalankan).
+- `aqw-funky/sampul-profil`: sampul/latar profil TikTok penuh NPC (tegak 1080x1920 dan panjang 3000x1000); langit biru Battleon, user menolak versi yang terlalu ungu. 14 NPC baru sudah dipotong bersih di `npc/` (Warlic, Beleen, Robina, Galanoth, Zorbak, Yulgar, Valencia, Rolith, Reens, Safiria, Twig, Vayle, Nythera, Aria); `potong_npc.py` = cara memotong gambar NPC wiki, `susun.py` = susunan baris tokoh (ganti daftar nama lalu jalankan).
