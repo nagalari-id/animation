@@ -51,3 +51,17 @@ Versi 1 (daftar 4 alasan) dan versi 2 (ditambah lore) ditolak user: "kurang bagu
 | Kenal dari warnet / diajak teman / iklan; berhenti karena grinding dan akun hilang; satu pemain balik sesudah 11 tahun, "tempat untuk pulang" | rangkuman grup Facebook dari user | pengalaman pemain, bukan statistik |
 
 **Dikoreksi user:** "Terus kamu lulus. Warnetnya tutup. Flash-nya dimatiin. Kamu kira, game-nya ikut hilang." Itu karangan, bukan hasil riset. Jangan mengarang perjalanan hidup penonton; pakai pengalaman yang ada datanya.
+
+## Laporan riset kedua dari user (enam video YouTube, dicek 29 Desember 2026)
+| Klaim di laporan | Hasil cek | Dipakai |
+|---|---|---|
+| Kickstarter Infinity $1,3 juta+ | sudah naik: $2.149.404 dari 28.917 pendukung (halaman Kickstarter, cuplikan pencarian) | ya, angka baru |
+| Class direset di Infinity | update resmi Kickstarter: XP dan rank class ikut terbawa, juga guild dan teman. Item dan gold: belum ketemu pernyataan resmi terbaru | tidak disebut |
+| Akun 15 tahun dapat IoDA gratis | ada, tapi bersyarat: badge 15 Years Played, Platinum Twilly's Gift Pet (0 AC), level 50, tamat Chaos Realm Saga dan punya Lore's Champion Seal; hadiahnya Golden Item of Digital Awesomeness (AQW Wiki `platinum-twilly-s-gift-pet-s-quest`) | ya |
+| (tambahan) akun 15 tahun | toko 15 Years Played: armor Malignant Doomknight, helm, senjata, aura, semua 0 AC (AQW Wiki `15-years-played`) | ya |
+| Class endgame 100% gratis | ArchPaladin, Lord of Order, Void Highlord, Dragon of Time, King's Echo ada di daftar Non-Rare Free Player. Legion Revenant tidak ada di daftar itu | ya, tanpa Legion Revenant |
+| Rilis 2 Juni 2008 | ulang tahun resmi dirayakan Oktober (ke-18 pada Oktober 2026) | tidak disebut |
+| Pemain harian naik 3.000 ke hampir 7.000 | sumber lain bertentangan, tidak ada angka resmi | tidak |
+| Android boros kuota 300 MB per 5 sampai 10 menit | uji satu pembuat video, tidak ada angka resmi | hanya "makan kuota" |
+| Senjata +20% EXP dari /join river | benar, tapi senjatanya level 30 (`arcane-blade-of-glory`, `shadow-blade-of-despair`) | cadangan untuk video pemula |
+| 60.000+ item, 10.000+ quest, 5.000+ monster | belum ketemu di sumber yang bisa dibuka | tidak |
