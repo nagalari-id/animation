@@ -21,6 +21,6 @@ Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com
 | Master Trainer's Sword +30% semua monster, Base Level 80; hadiah acak dari Training Golem (level 255, 600.000 HP) di `/join chchallenge`. Armor Master Trainer +25% gold/XP/rep/CP, Base Level 40 | Wiki, Solaris | yakin |
 | Burning Blade +15%, drop 1% di `/lostruinswar`; Burning Blade of Abezeth +30%, level 80, 20 Champion Sash + 3 Gold Voucher 500k | Wiki | yakin; tidak disebut di naskah |
 | Exalted Apotheosis +51%, Base Level 95. Total 24 Ezrajal, 24 Warden, 16 Engineer Insignia; quest harian memberi 1 per boss, jadi minimal 24 hari | Wiki `exaltia-merge`, `sir-cole-s-quests` | yakin. Map Ultra Ezrajal terkunci level 61, harus tamat Exaltia Tower (`/join timeinn`) |
-| Jadi legioner: Undead Warrior 1.200 AC, dijual lagi 1.080 AC dalam 24 jam (sesudahnya 300 AC); quest awal Dage minta 200 Combat Trophy | Wiki `undead-warrior-armor`, `dage-the-evil-s-quests`; AQWG | yakin |
+| Jadi legioner: Undead Warrior 1.200 AC, dijual lagi 1.080 AC dalam 24 jam (sesudahnya 300 AC); quest awal Dage minta 200 Combat Trophy (sejak 30 Desember dipindah ke naskah `ac-bijak-aqw`) | Wiki `undead-warrior-armor`, `dage-the-evil-s-quests`; AQWG | yakin |
 | AC gratis 1.500 per tahun (Januari, Oktober, Desember), email harus terkonfirmasi | AQWG | belum dicek ke situs resmi; tidak dipakai |
 | "Banyak yang baru sadar sesudah level 100" | rangkuman user | dari user |

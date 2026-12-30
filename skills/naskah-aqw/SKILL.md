@@ -24,11 +24,12 @@ Tugasnya satu: **riset fakta, lalu menulis naskah siap rekam.** Sesudah naskah t
 | `riset/class-wajib.md` | skill, combo, syarat: Shaman, StoneCrusher, Lord of Order, ArchPaladin, Legion Revenant, King's Echo, Void Highlord |
 | `riset/lima-alasan.md` | AQW di HP Android, Indonesian Day, jumlah class, konser, AQW Infinity |
 | `riset/panduan-pemula.md` | jalur level 1 sampai siap Ultra: class gratis, pedang XP, tempat leveling, cicilan harian, senjata boost, jadi legioner |
+| `riset/ac-bijak.md` | aturan jual lagi 24 jam, class 2.000 AC yang ada versi gratisnya, urutan belanja AC, slot dan bank, AC gratis, bonus top up |
 
 Semuanya dibaca akhir Desember 2026. Game berubah tiap minggu, jadi cek ulang angka yang jadi inti video. Riset topik baru ditulis dengan bentuk yang sama: klaim, sumber, yakin atau belum, tanpa nama pemain.
 
 ## Sudah dibuat, jangan diulang
-Ultra Daily · Panduan Pemula (naskah siap, menunggu VO) · Farming Gold Tercepat · Cara Mengalahkan Ultra Darkon · Cara Mengalahkan Ultra Nulgath · 6 Class Wajib · 5 Alasan Harus Main AQW (naskah siap, menunggu VO).
+Ultra Daily · Cara Ngabisin AC dengan Bijak (naskah siap, menunggu VO) · Panduan Pemula (naskah siap, menunggu VO) · Farming Gold Tercepat · Cara Mengalahkan Ultra Darkon · Cara Mengalahkan Ultra Nulgath · 6 Class Wajib · 5 Alasan Harus Main AQW (naskah siap, menunggu VO).
 
 Ide yang belum dipakai: kenapa pemain lama balik main lagi (nostalgia warnet), cara main AQW di HP Android, semua item Indonesia di AQW (tayang awal Agustus).
 
