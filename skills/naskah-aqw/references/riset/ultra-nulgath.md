@@ -44,6 +44,14 @@ Dibaca 26 Desember 2026. "Wiki" = aqwwiki.wikidot.com. "User" = strategi yang di
 - Efek Stagnation: AQWG menulis dodge/crit/damage turun lagi, wiki menulis defense -100%, haste -50%, heal -80%. Naskah memakai wiki.
 - Cooldown scroll 20 detik di wiki, sedangkan Behold berulang tiap 14 detik. Belum pasti apakah Haste memendekkannya; tanyakan ke user kalau perlu disebut.
 
+## Tambahan dari user, 30 Desember 2026 (rangkuman grup + gabungan tiga panduan)
+- Angka dicek ulang ke wiki hari itu: HP, kontrak, Behold, pedang, hadiah, tukar insignia semuanya cocok.
+- Penyebab gagal paling sering: salah timing taunt. Dua kubu masih berdebat: taunt nunggu tulisan Behold atau gantian terus. Naskah memakai yang nunggu Behold (juga cara "efficient" di AQWG) dan menjadikan perdebatannya pertanyaan penutup.
+- Pedang: yang di-taunt Nulgath, bukan pedangnya. Damage gede: abaikan pedang. Damage pas-pasan: satu orang cicil sampai sisa 300 ribu (panduan lain menyebut 500 ribu, AQWG menyebut 10-20 detik), sisanya habis kena damage area.
+- Tim lain untuk teks layar: tanpa Forge = LR + ArchPaladin taunt, LoO heal, DoT ke pedang. Speedrun = VDK + LoO taunt, LR, ArchFiend.
+- LR taunt lagi: ikon tengkorak LoO hilang + 1 detik (tim cepat user) atau + 2 detik (rangkuman grup), AQWG sekitar 10 detik sesudah Behold. Naskah memakai 1 detik.
+- Tidak masuk naskah karena belum pasti: cooldown scroll 20 detik lawan Behold 14 detik, tips HP (matikan animasi, hitung 3 detik), saran level 90, server dan hari ramai.
+
 ## Sumber
 - https://aqwwiki.wikidot.com : ultra-nulgath, nulgath-the-archfiend, overfiend-blade, scroll-of-enrage, nulgath-s-quests, nulgath-s-merge-shop, sin-of-the-abyss, roentgenium-of-nulgath, void-highlord-class
 - https://sites.google.com/view/aqwg-net/ultra-bosses

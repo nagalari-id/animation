@@ -1,38 +1,51 @@
-45 detik! Itu sisa umur tim kamu, kalau salah lawan Ultra Nulgath!
-Padahal, kuncinya cuma satu tulisan. Kelewat, satu tim bisa mati! Tulisan yang mana? Sini, aku bongkar!
+Jangan asal hancurin pedang Nulgath! Tiap pedang itu hancur, damage dia malah makin gede.
+Tapi kalau dibiarin? 45 detik, satu tim langsung mati.
+Terus harus gimana dong? Tenang, Ultra Nulgath itu ada polanya. Begitu kamu hafal, dia jadi jauh lebih gampang.
 
-Kenapa harus dilawan? Tiap minggu, dia ngasih 500 ribu gold, sama 5 Nulgath Insignia!
-Kumpulin insignianya buat bikin Sin of the Abyss. Damage kamu naik 51 persen ke semua monster!
+Nulgath ini boss mingguan, buat 4 orang. Minimal level 80. Masuknya, join Ultra Nulgath.
+Hadiahnya, 500 ribu gold, sama 5 Nulgath Insignia.
+Insignia-nya bisa ditukar jadi 2 Roentgenium, bahan buat class Void Highlord. Jadi, sayang banget kalau tiap minggu dilewatin.
 
-Syaratnya, minimal level 80, maksimal 4 orang. Masuknya, join Ultra Nulgath!
+Musuhnya ada dua. Nulgath, darahnya 10 juta. Sama pedangnya, Overfiend Blade, darahnya 1 juta.
 
-Kenali dulu musuhnya. Nulgath, darahnya 10 juta! Di sebelahnya ada Overfiend Blade, pedangnya, darahnya 1 juta!
+Yang paling sering bikin tim berantakan itu, kontraknya Nulgath.
+Tiap 7 detik, dia ngasih kontrak ke semua orang. Efeknya nempel 10 detik, dan bisa numpuk.
+Kena satu, defense kamu turun setengah.
+Kena dua, damage kamu ikut turun setengah.
+Kena tiga? Defense kamu habis, heal hampir nggak masuk. Biasanya, itu udah tamat.
 
-Kekuatan pertama, kontrak! Tiap 7 detik, dia nyerang satu tim sekaligus.
-Kena sekali, defense kamu turun setengah. Kena lagi, damage kamu ikut turun setengah!
-Kena tiga kali? Defense habis, heal hampir nggak masuk. Tinggal nunggu mati!
+Nah, di sinilah gunanya taunt. Taunt itu maksa boss nyerang kamu, bukan teman kamu.
+Caranya, pakai Scroll of Enrage. Belum punya? Bikin di join Spellcraft.
+Kalau ada yang taunt, kontraknya cuma kena orang itu. Tiga temannya aman.
+Terus, kenapa yang taunt harus dua orang?
+Soalnya, kontrak datang tiap 7 detik, padahal efeknya 10 detik. Kalau yang taunt orangnya itu terus, kontraknya numpuk di dia. Makanya, gantian.
 
-Kekuatan kedua, pedangnya! Kalau dibiarin 45 detik, dia meledak! 100 juta damage, satu tim mati!
-Tapi kalau kamu hancurin, damage Nulgath malah naik 50 persen! Serba salah, kan?
-
-Nah, ini caranya! Dua orang gantian taunt, pakai Scroll of Enrage.
-Jadi, kontraknya cuma kena yang taunt, dan nggak sempat numpuk!
-
+Sekarang, siapin timnya.
 Taunt pertama, Legion Revenant. Taunt kedua, Lord of Order.
-Sisanya, dua orang damage. Yang gratis, pakai dua Dragon of Time!
-Mau lebih kencang? Verus DoomKnight, sama Chrono ShadowSlayer!
-Enhancement sama potion-nya ada di layar. Screenshot sekarang!
+Sisanya, dua orang buat damage. Yang gratis, pakai 2 Dragon of Time.
+Mau lebih kencang? Pakai Verus DoomKnight, sama Chrono ShadowSlayer.
+Enhancement, potion, sama class penggantinya ada di layar. Screenshot dulu.
 
-Oke, mulai! Semuanya serang Nulgath, jangan pedangnya!
-Hitung empat detik, Legion Revenant taunt duluan!
-Nah, ini dia tulisan yang harus kamu tunggu! Behold the power of the Abyss! Begitu muncul, Lord of Order langsung taunt!
-Tulisannya hilang, hitung enam detik, Legion Revenant taunt lagi!
-Habis itu, ulang terus! Behold muncul, Lord of Order. Hilang, enam detik, Legion Revenant!
+Oke, mulai! Semuanya serang Nulgath, bukan pedangnya.
+Hitung 4 detik, Legion Revenant taunt duluan.
+Habis itu, tunggu tulisan ini. Behold the power of the Abyss! Begitu muncul, Lord of Order langsung taunt.
+Nanti ada ikon tengkorak. Artinya, taunt-nya masih jalan. Begitu tengkoraknya hilang, hitung 1 detik, Legion Revenant taunt lagi.
+Udah, tinggal diulang. Behold muncul, Lord of Order. Tengkorak hilang, Legion Revenant.
+Yang penting, jangan taunt barengan, dan jangan asal pencet. Nanti kontraknya malah numpuk di satu orang.
 
-Sekarang, pedangnya! Hitung berapa kali tulisan Behold keluar.
-Kalau udah dua kali, tapi darah Nulgath masih banyak, semuanya pindah ke pedang! Hancurin sebelum meledak!
-Kalau damage tim kamu gede, Nulgath mati duluan. Pedangnya nggak perlu disentuh!
+Sekarang, balik ke pedangnya.
+Pedang ini nggak bisa di-taunt, jadi taunt-nya selalu ke Nulgath. Di detik 40, muncul tulisan, I will shatter you to the core!
+5 detik kemudian, 100 juta damage ke satu tim. Nggak ada ampun.
+Tapi tiap kali dihancurin, damage Nulgath naik 50 persen, dan numpuk terus. 15 detik kemudian, pedangnya muncul lagi.
+Jadi, kuncinya bukan sering-sering dihancurin, tapi dihancurin di waktu yang pas.
 
-Satu lagi, jangan asal spam taunt! Kontraknya bisa numpuk di satu orang. Ikutin aja tulisannya!
+Gampangnya, hitung tulisan Behold.
+Kalau udah keluar dua kali, dan darah Nulgath masih banyak, semuanya pindah ke pedang. Hancurin sebelum meledak, terus balik lagi ke Nulgath.
+Kalau damage tim kamu gede, Nulgath bisa mati duluan. Pedangnya nggak usah diurusin.
+Kalau damage-nya pas-pasan?
+Dari awal, suruh satu orang cicil pedangnya, sampai sisa 300 ribu. Habis itu, dia balik ke Nulgath. Sisanya bakal habis sendiri, kena skill area dari tim.
 
-Follow AQW Funky buat tutorial Ultra berikutnya! Kamu udah pernah ngalahin Nulgath belum? Tulis di komentar!
+Jadi, hafalin ini aja. Behold muncul, Lord of Order taunt. Tengkorak hilang, Legion Revenant taunt. Dan pedangnya, jangan sampai lewat 45 detik.
+
+Follow AQW Funky buat tutorial Ultra berikutnya.
+Kalau tim kamu, taunt-nya nunggu tulisan Behold, atau gantian terus dari awal? Tulis di komentar!

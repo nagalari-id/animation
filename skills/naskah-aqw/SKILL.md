@@ -19,7 +19,7 @@ Tugasnya satu: **riset fakta, lalu menulis naskah siap rekam.** Sesudah naskah t
 |---|---|
 | `riset/ultra-daily.md` | Ezrajal, Warden, Engineer, Tyndarius, Scroll of Enrage |
 | `riset/ultra-darkon.md` | tiga fase, loop taunt, dua tim, enhancement dan potion |
-| `riset/ultra-nulgath.md` | kontrak, pedang, giliran taunt (video ditunda user) |
+| `riset/ultra-nulgath.md` | kontrak, pedang, giliran taunt (naskah siap, menunggu VO) |
 | `riset/farming-gold.md` | gold per tempat, semua Ultra, Awescended, boost, batas gold |
 | `riset/class-wajib.md` | skill, combo, syarat: Shaman, StoneCrusher, Lord of Order, ArchPaladin, Legion Revenant, King's Echo, Void Highlord |
 | `riset/lima-alasan.md` | AQW di HP Android, Indonesian Day, jumlah class, konser, AQW Infinity |
@@ -27,7 +27,7 @@ Tugasnya satu: **riset fakta, lalu menulis naskah siap rekam.** Sesudah naskah t
 Semuanya dibaca akhir Desember 2026. Game berubah tiap minggu, jadi cek ulang angka yang jadi inti video. Riset topik baru ditulis dengan bentuk yang sama: klaim, sumber, yakin atau belum, tanpa nama pemain.
 
 ## Sudah dibuat, jangan diulang
-Ultra Daily · Farming Gold Tercepat · Cara Mengalahkan Ultra Darkon · 6 Class Wajib · 5 Alasan Harus Main AQW (naskah siap, menunggu VO). Ditunda: Ultra Nulgath, hook-nya belum disukai.
+Ultra Daily · Farming Gold Tercepat · Cara Mengalahkan Ultra Darkon · 6 Class Wajib · 5 Alasan Harus Main AQW (naskah siap, menunggu VO). Ultra Nulgath: naskah baru siap 30 Desember 2026, menunggu VO.
 
 Ide yang belum dipakai: kenapa pemain lama balik main lagi (nostalgia warnet), cara main AQW di HP Android, semua item Indonesia di AQW (tayang awal Agustus).
 

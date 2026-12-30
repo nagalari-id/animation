@@ -10,7 +10,7 @@ Semua proyek ada di repo `nagalari-id/animation`, branch `claude/bold-feynman-6o
 | 6 Class Wajib di AQW (4:58) | `class-wajib-aqw` | "Jangan asal farming class!" | selesai (versi 5), 3 pilihan thumbnail |
 | Game apa ini, jir? / balik main AQW (4:52) | `balik-main-aqw` | membalas komentar "Game apa ini, jir?" + siluet Chaos Lord ke-13 | video jadi (direvisi: Gravelyn, Dragonblade of Nulgath, 12 tempat baru, tiap lord di sarangnya, lagu sedih di dua momen), 3 pilihan thumbnail |
 | 5 Alasan Harus Main AQW | `lima-alasan-aqw` | membalas komentar "game apa ini, wok?" | naskah siap, MENUNGGU VO dari user. Gambar item Indonesia dan tampilan launcher HP sudah dicari alamatnya di RISET.md |
-| Cara Mengalahkan Ultra Nulgath | `ultra-nulgath-aqw` | belum disukai ("hooknya kurang") | DITUNDA user. Riset sudah ada |
+| Cara Mengalahkan Ultra Nulgath | `ultra-nulgath-aqw` | "Jangan asal hancurin pedang Nulgath!" (hook lama "45 detik..." ditolak) | naskah baru siap 30 Desember 2026, menunggu VO. Tim di layar: Legion Revenant, Lord of Order, 2 Dragon of Time |
 
 **Mulai video baru:** kalau repo tersedia, tiru `class-wajib-aqw` (mesin dan gambar paling lengkap: Shaman, StoneCrusher, Infinity Titan, King's Echo, LightCaster, Dragon of Time, Sepulchure, Ultra Dage, Ultra Darkon, Red Dragon, 20 map, tombol skill dan combo). Tanpa repo, pakai `scripts/buat_proyek.py`.
 
@@ -30,5 +30,4 @@ Yang bisa diambil dari tiap proyek:
 - Cara main AQW di HP Android
 - Semua item Indonesia di AQW (tayang awal Agustus, waktu event Indonesian Day)
 - Pertanyaan yang paling sering muncul di grup Facebook (rangkumannya dari skill `rangkum-grup-aqw`)
-- Ultra Nulgath dengan hook baru
 - `aqw-funky/sampul-profil`: sampul/latar profil TikTok penuh NPC (tegak 1080x1920 dan panjang 3000x1000); langit biru Battleon, user menolak versi yang terlalu ungu. 14 NPC baru sudah dipotong bersih di `npc/` (Warlic, Beleen, Robina, Galanoth, Zorbak, Yulgar, Valencia, Rolith, Reens, Safiria, Twig, Vayle, Nythera, Aria); `potong_npc.py` = cara memotong gambar NPC wiki, `susun.py` = susunan baris tokoh (ganti daftar nama lalu jalankan).
