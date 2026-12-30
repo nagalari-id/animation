@@ -1,0 +1,41 @@
+// Gambar sampul (thumbnail TikTok). Profil TikTok memotongnya jadi 3:4 (y 240-1680): judul dan wajah harus ada di dalamnya.
+// Jumlah tayangan menutupi pojok kiri bawah potongan itu, jadi jangan taruh teks di sana.
+import React from "react";
+import { AbsoluteFill, Img, getInputProps, staticFile } from "remotion";
+import { Stage, CamInfo, panggung, boss, cahaya } from "./cast";
+import { kl, sinar } from "./adegan";
+import { F1, EMAS, garis } from "./papan";
+import type { Cam, Dof, Place3 } from "./story";
+import "./tim";
+
+export type Sampul = { place: Place3; t: number; cam: Cam; dof: Dof; isi: (id: number, t: number, cam: CamInfo) => Stage; Teks: React.FC };
+export const VARIAN = () => (getInputProps() as { varian?: string }).varian ?? Object.keys(SAMPUL)[0];
+// Huruf thumbnail channel: Lilita tebal, putih dan emas, garis hitam, pil merah polos. User minta gaya ini dipertahankan (bukan huruf logo AQW yang dipakai di dalam film).
+const Besar: React.FC<{ s: string; px: number; c?: string; g?: [string, string]; st?: number }> = ({ s, px, c = "#fff", g, st = 0.15 }) => (
+  <div style={{ position: "relative", fontFamily: F1, fontSize: px, lineHeight: 1.0, whiteSpace: "nowrap", textAlign: "center" }}>
+    <span style={{ color: "#1a1016", ...garis(px * st), filter: "drop-shadow(0 8px 0 rgba(20,8,14,.55))" }}>{s}</span>
+    <span style={{ position: "absolute", inset: 0, ...(g ? { backgroundImage: `linear-gradient(180deg, ${g[0]}, ${g[1]})`, WebkitBackgroundClip: "text", color: "transparent" } : { color: c }) }}>{s}</span>
+  </div>
+);
+const Pil: React.FC<{ children: React.ReactNode; bg?: string; px?: number; st?: React.CSSProperties }> = ({ children, bg = "#d8322c", px = 84, st }) => (
+  <div style={{ fontFamily: F1, fontSize: px, color: "#fff", background: bg, border: "6px solid #1a1016", borderRadius: 999, padding: "8px 34px 10px", whiteSpace: "nowrap", boxShadow: "0 8px 0 rgba(20,8,14,.45)", ...st }}>{children}</div>
+);
+const Judul: React.FC<{ pil: string; children: React.ReactNode; atas?: number; px?: number; y?: number; bg?: string }> = ({ pil, children, atas = 258, px = 84, y = 1530, bg = "#d8322c" }) => (
+  <AbsoluteFill>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(24,8,40,.88) 0%, rgba(24,8,40,.55) 24%, rgba(24,8,40,0) 40%, rgba(24,8,40,0) 74%, rgba(24,8,40,.75) 100%)" }} />
+    <Img src={staticFile("merek/tulisan.webp")} style={{ position: "absolute", left: 300, top: 116, width: 480 }} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: atas, display: "flex", flexDirection: "column", alignItems: "center" }}>{children}</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center" }}><Pil px={px} bg={bg} st={garis(12)}>{pil}</Pil></div>
+  </AbsoluteFill>
+);
+const CAM: Cam = { pos: [0, 1.8, 9], look: [0, 1.9, 0], fov: 42, roll: 0 };
+export const SAMPUL: Record<string, Sampul> = {
+  pemula: { // sementara: tokoh channel kaget di tengah, monster di belakangnya. Judul dipilih sesudah VO jadi
+    place: "trainers", t: 1.4, cam: CAM, dof: { f: 0, cInf: 0 },
+    isi: panggung({ 0: (t, cam, out) => {
+      cahaya(out, 0.5, 2.0, -1.2, 8, "#ffb04a", 0.7); sinar(out, 0.4, 2.0, -1.6, 12, "#ffe08a", 0.35);
+      boss(out, "golem", [0.85, 0.42, -0.2], t, { bay: 0 }, 2.7); kl(out, cam, t, "hero", [-0.86, 0.44, 2.2], { expr: "shock", sj: null, arms: "cheer", balik: false, look: 0.5, noBlob: true, sc: 1.0 });
+    } }),
+    Teks: () => <Judul pil="DARI LEVEL 1" px={84}><Besar s="PANDUAN" px={150} st={0.14} /><div style={{ marginTop: -2 }}><Besar s="PEMULA AQW" px={150} g={EMAS} st={0.13} /></div></Judul>,
+  },
+};
