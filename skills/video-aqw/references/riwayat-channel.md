@@ -11,6 +11,7 @@ Semua proyek ada di repo `nagalari-id/animation`, branch `claude/bold-feynman-6o
 | Game apa ini, jir? / balik main AQW (4:52) | `balik-main-aqw` | membalas komentar "Game apa ini, jir?" + siluet Chaos Lord ke-13 | video jadi (direvisi: Gravelyn, Dragonblade of Nulgath, 12 tempat baru, tiap lord di sarangnya, lagu sedih di dua momen), 3 pilihan thumbnail |
 | 5 Alasan Harus Main AQW | `lima-alasan-aqw` | membalas komentar "game apa ini, wok?" | naskah siap, MENUNGGU VO dari user. Gambar item Indonesia dan tampilan launcher HP sudah dicari alamatnya di RISET.md |
 | Cara Mengalahkan Ultra Nulgath (5:05) | `ultra-nulgath-aqw` | "Jangan asal hancurin pedang Nulgath!" (hook lama "45 detik..." ditolak) | video jadi 30 Desember 2026, 3 pilihan thumbnail (lihat ASET.md di proyeknya; lagu diulang mulus dengan `susun_lagu.py`). Tim di layar: Legion Revenant, Lord of Order, 2 Dragon of Time |
+| Panduan Pemula: level 1 sampai siap Ultra | `panduan-pemula-aqw` | "Baru main AQW? Jangan langsung kejar level." | naskah siap 30 Desember 2026 (sekitar 5 menit), MENUNGGU VO dari user. Fakta di `skills/naskah-aqw/references/riset/panduan-pemula.md` |
 
 **Mulai video baru:** kalau repo tersedia, tiru `class-wajib-aqw` (mesin dan gambar paling lengkap: Shaman, StoneCrusher, Infinity Titan, King's Echo, LightCaster, Dragon of Time, Sepulchure, Ultra Dage, Ultra Darkon, Red Dragon, 20 map, tombol skill dan combo). Tanpa repo, pakai `scripts/buat_proyek.py`.
 

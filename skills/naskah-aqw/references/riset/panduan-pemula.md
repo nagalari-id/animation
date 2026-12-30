@@ -1,0 +1,26 @@
+# Riset: panduan pemain pemula (level 1 sampai siap Ultra)
+
+Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com/view/aqwg-net/new-player, "Solaris" = solarisaqw.lol/guides/lets-start-fresh. Bahan awal: rangkuman user (grup, ringkasan 4 video YouTube, wiki). Naskah: `projects/panduan-pemula-aqw/voice/`.
+
+| Klaim | Sumber | Status |
+|---|---|---|
+| Mage 0 AC dari Arcana di `/join trainers`; satu skill kena 4 target; class farming pertama | Wiki `mage`, AQWG | yakin |
+| Oracle 0 AC di Class Shop (Game Menu); skill heal 7 orang, armor musuh -80%; buat lawan boss awal | Wiki `oracle`, AQWG | yakin |
+| Deskripsi tiap class memuat "Recommended enhancement"; AQWG menyarankan Lucky atau Wizard | Wiki, AQWG | yakin |
+| Pedang +20% XP: Silver Victory Blade (0 AC, NPC Loot Chest di `/join river`), 3 quest, bahan dari monster `/join graveyard`, jadi Arcane Blade of Glory atau Shadow Blade of Despair | Wiki `loot-chest-s-quests`, `arcane-blade-of-glory` | yakin; dipakai level 30 (wiki Base Level 30, AQWG "Level 30 to equip"; Solaris menulis level 1) |
+| 13 Lords of Chaos lewat Map > Story, mulai Prologue | AQWG, Solaris | yakin |
+| ArchPaladin butuh cerita 13 Lords of Chaos | AQWG, Solaris | yakin (sebagian quest bisa dilewati dengan `/goto` teman) |
+| Dragonslayer 0 AC: 4 quest Galanoth di `/join lair` (8 medali x3, lalu 1 medali naga api) | Wiki `galanoth-s-quests`, `dragonslayer-shop` | yakin; tidak dipakai di naskah |
+| Shaman: Arcangrove rank 10, 0 AC, skill 2 dan 3 kena 3 target, skill 3 heal. Arcangrove dipakai lagi untuk StoneCrusher | Wiki `shaman`, `class-wajib.md` | yakin |
+| Pilihan lain (teks layar): Eternal Inversionist, Eternal rank 10, 6 target; Imperial Chunin, Yokai rank 10, 2 target; Master Ranger, Sandsea rank 10, 2 target | Wiki | yakin |
+| Leveling: `/firewar` (sendirian enaknya level 20+), `/icestormarena` 50+ (Icy Wind; Frostspawn Horror 55+), `/shadowbattleon` monster level 63, quest Gravelyn 4.000 dan 8.000 XP, `/icestormunder` 75+ tanpa quest | AQWG, Wiki | yakin. Alternatif Solaris: `/underlair` Void Draconian untuk level 1-50 |
+| `/icewing`: terkunci level 75, Warlord Icewing 75.000 XP (member 100.000) | Wiki | yakin |
+| XP level 1-100 total 322.860.425 | Wiki `exp-class-points-rep` | yakin; tidak dipakai |
+| Lord of Order: 10 quest Mirror Drakath di `/join battleoff`, satu per hari, level 50; quest pertama butuh Dreadrock Donation Receipt 1.000.000 gold; rank 7 Fishing untuk quest ke-9 | Wiki `mirror-drakath-s-quests`, `dreadrock-donation-receipt` | yakin; AQWG menulis level 85, wiki 50 yang dipakai |
+| Blade of Awe: 5 quest Valencia di `/join museum` (pas rank 6 dari 5 quest itu), +10% ke Chaos, Dragon, Elemental, Human, Undead; Awe Enhancement butuh rank 6 + quest "Find the Runes!" | Wiki `valencia-s-quests`, `blade-of-awe` | yakin |
+| Master Trainer's Sword +30% semua monster, Base Level 80; hadiah acak dari Training Golem (level 255, 600.000 HP) di `/join chchallenge`. Armor Master Trainer +25% gold/XP/rep/CP, Base Level 40 | Wiki, Solaris | yakin |
+| Burning Blade +15%, drop 1% di `/lostruinswar`; Burning Blade of Abezeth +30%, level 80, 20 Champion Sash + 3 Gold Voucher 500k | Wiki | yakin; tidak disebut di naskah |
+| Exalted Apotheosis +51%, Base Level 95. Total 24 Ezrajal, 24 Warden, 16 Engineer Insignia; quest harian memberi 1 per boss, jadi minimal 24 hari | Wiki `exaltia-merge`, `sir-cole-s-quests` | yakin. Map Ultra Ezrajal terkunci level 61, harus tamat Exaltia Tower (`/join timeinn`) |
+| Jadi legioner: Undead Warrior 1.200 AC, dijual lagi 1.080 AC dalam 24 jam (sesudahnya 300 AC); quest awal Dage minta 200 Combat Trophy | Wiki `undead-warrior-armor`, `dage-the-evil-s-quests`; AQWG | yakin |
+| AC gratis 1.500 per tahun (Januari, Oktober, Desember), email harus terkonfirmasi | AQWG | belum dicek ke situs resmi; tidak dipakai |
+| "Banyak yang baru sadar sesudah level 100" | rangkuman user | dari user |
