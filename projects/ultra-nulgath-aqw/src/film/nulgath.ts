@@ -1,8 +1,9 @@
 // Perlengkapan khusus Ultra Nulgath: pedang melayang (Overfiend Blade) dengan semua keadaannya, pecahan, kontrak, dan aura. Semuanya fungsi murni dari t.
-import { Stage, BO, boss, cahaya, ledak, cvRune, cvCincin, cvBara, debu, hh, medali } from "./cast";
+import { Stage, BO, boss, cahaya, ledak, cvRune, cvCincin, cvBara, debu, hh } from "./cast";
+import type { Spr } from "./sprites";
 import type { V3 } from "./gerak";
 import { clamp01, easeOut, pop, smooth } from "./gerak";
-import { tempel } from "./barang";
+import { tempel, gelang } from "./barang";
 import DATA from "../../public/aqw/pedang/pedang.json";
 
 /** tinggi pedang di dunia (meter) */
@@ -34,4 +35,28 @@ export const kontrak = (out: Stage, t: number, k: number, n: 1 | 2 | 3, x: numbe
 };
 /** lambang apa saja dari public/aqw/tanda, melayang */
 export const tanda = (out: Stage, t: number, k: number, n: string, x: number, y: number, z: number, h = 1, c = "#ffd24a", a = 0.55) => { const s = h * pop(t, k, 0.3); if (s < 0.02) return; cahaya(out, x, y, z - 0.25, 2.1 * s, c, a); tempel(out, { img: "tanda/" + n, id: "tanda/" + n }, x, y + 0.05 * Math.sin(t * 2.1 + x * 3), z, s, 0, 1, false, 4.6); };
-void medali;
+
+/** kontrak nomor n dilempar dari a dan menempel di b tepat di detik k */
+export const lemparKontrak = (out: Stage, t: number, k: number, n: 1 | 2 | 3, a: V3, b: V3, h = 0.72, d = 0.55) => {
+  const u = (t - k + d) / d, c = ["#ffb04a", "#ff6a2a", "#ff1e1e"][n - 1]; if (u <= 0) return;
+  if (u < 1) { for (let i = 0; i < 5; i++) { const v = Math.max(0, u - i * 0.055), e = v * v * (3 - 2 * v), x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e + 1.0 * 4 * v * (1 - v) * 0.5, z = a[2] + (b[2] - a[2]) * e; if (i) cahaya(out, x, y, z, 1.1 - 0.15 * i, c, 0.7 - 0.13 * i, 7); else tempel(out, { img: `tanda/kontrak${n}`, id: `tanda/kontrak${n}` }, x, y, z, h * (0.55 + 0.45 * u), 5 * (1 - u), 1, true, 19); } return; }
+  ledak(out, t, k, b[0], b[1], b[2] + 0.1, 1.1, "#ffe6c0", c); gelang(out, t, k, b[0], b[2], c, 3);
+};
+/** tumpukan kontrak di atas kepala: K = detik tiap kontrak menempel; berjajar dan bergeser saat bertambah */
+export const tumpukan = (out: Stage, t: number, K: number[], x: number, y: number, z: number, h = 0.7, sampai = 1e9) => {
+  const a = 1 - smooth((t - sampai) / 0.2), n = K.reduce((s, k) => s + smooth((t - k) / 0.18), 0); if (a < 0.02 || n <= 0) return;
+  K.forEach((k, i) => { const s = h * pop(t, k - 0.02, 0.26) * a; if (s < 0.02) return; const c = ["#ffb04a", "#ff6a2a", "#ff1e1e"][i], X = x + (i - (n - 1) / 2) * h * 0.98; cahaya(out, X, y, z - 0.2, 2.2 * s, c, 0.6); tempel(out, { img: `tanda/kontrak${i + 1}`, id: `tanda/kontrak${i + 1}` }, X, y + 0.03 * Math.sin(t * 2.6 + i), z, s, 0.03 * Math.sin(t * 2 + i), 1, true, 19.5); });
+};
+/** cincin waktu di sekeliling lambang: sisa 1..0 */
+const cvWaktu = (n: number, c: string): NonNullable<Spr["cv"]> => [256, 256, (_p, g) => { for (const [w, k, a] of [[34, "#1a0805", 1], [20, "#4a2a22", 1], [20, c, n / 60]] as const) { g.strokeStyle = k; g.lineWidth = w; g.beginPath(); g.arc(128, 128, 104, -Math.PI / 2, -Math.PI / 2 + a * 2 * Math.PI); g.stroke(); } }];
+export const cincinWaktu = (out: Stage, sisa: number, x: number, y: number, z: number, h: number, c = "#ffd24a") => { const n = Math.round(60 * clamp01(sisa)); if (h > 0.02) out.spr.push({ id: `cw${c}${n}`, cv: cvWaktu(n, c), x, y, z, w: h, h, front: true, order: 19.4 }); };
+/** ancang-ancang Behold: tenaga merah tersedot ke Nulgath lalu meledak mulai k selama d */
+export const behold = (out: Stage, t: number, k: number, p: V3, d = 2.2) => {
+  const a = smooth((t - k + 0.25) / 0.25) * (1 - smooth((t - k - d) / 0.4)); gelang(out, t, k, p[0], p[2], "#ff4a2a", 8); gelang(out, t, k + 0.25, p[0], p[2], "#ffb03a", 6); ledak(out, t, k, p[0], p[1] + 2.4, p[2] - 0.5, 2.3, "#fff0c0", "#ff3a1a"); if (a < 0.02) return;
+  cahaya(out, p[0], p[1] + 2.5, p[2] - 0.4, 9.5, "#ff2a12", 0.65 * a); for (let i = 0; i < 26; i++) { const u = (t * 1.5 + hh(i, 1)) % 1, w = i * 0.76, r = 4.2 * (1 - u); out.spr.push({ id: "bara", cv: cvBara, x: p[0] + r * Math.cos(w), y: p[1] + 2.5 + r * Math.sin(w), z: p[2] + 0.7, w: 0.34, h: 0.34, add: true, glow: 1.5, alpha: a * u, order: 7 }); }
+};
+/** ledakan 100 juta dari pedang di detik k */
+export const ledakPedang = (out: Stage, t: number, k: number, p: V3) => {
+  const u = (t - k) / 1.0; if (u < 0 || u > 1.3) return; const y = p[1] + TP * 0.5; if (u < 1) { const r = 10 * easeOut(u); out.bola.push({ x: p[0], y: y - 0.6, z: p[2], rx: r, ry: r * 0.8, col: [1.8, 0.5, 0.2], a: 0.6 * (1 - u) }); }
+  for (let i = 0; i < 6; i++) ledak(out, t, k + i * 0.08, p[0] + (i ? 4.4 * (hh(i, 7) - 0.75) : 0), y + (i ? 2.4 * (hh(i, 8) - 0.6) : 0), p[2] + 0.5, i ? 3.6 : 8, "#fff4c8", i % 2 ? "#ff3a1a" : "#ff8a1e"); gelang(out, t, k, p[0], p[2], "#ff5a3a", 11); gelang(out, t, k + 0.2, p[0], p[2], "#ffb03a", 8);
+};

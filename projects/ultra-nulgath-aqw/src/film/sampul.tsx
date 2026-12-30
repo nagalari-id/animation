@@ -2,7 +2,8 @@
 // Jumlah tayangan menutupi pojok kiri bawah potongan itu, jadi jangan taruh teks di sana.
 import React from "react";
 import { AbsoluteFill, Img, getInputProps, staticFile } from "remotion";
-import { Stage, CamInfo, panggung, boss, cahaya, cvSinar } from "./cast";
+import { Stage, CamInfo, SIAP, panggung, boss, cahaya, cvSinar } from "./cast";
+import { pedang, tanda } from "./nulgath";
 import { kl, rune, bara } from "./adegan";
 import { F1, EMAS, garis } from "./papan";
 import type { Cam, Dof, Place3 } from "./story";
@@ -30,13 +31,27 @@ const Judul: React.FC<{ pil: string; children: React.ReactNode; atas?: number; p
 );
 const sinar = (out: Stage, x: number, y: number, z: number, s: number, c: string, a = 0.5) => out.spr.push({ id: "sinar" + c, cv: cvSinar(c), x, y, z, w: s, h: s, rot: 0.2, add: true, alpha: a, order: 1.6 });
 const CAM: Cam = { pos: [0, 1.8, 9], look: [0, 1.9, 0], fov: 42, roll: 0 };
+const api = (out: Stage, t: number, x: number, c = "#ff3a1a") => { cahaya(out, x, 2.0, -1.2, 8, c, 0.9); sinar(out, x + 0.1, 2.0, -1.6, 12, "#ff9a5a", 0.35); rune(out, t, [x - 0.3, 0, 0.6], 1, "#ff4a2a", 5.4); bara(out, t, 26); };
 export const SAMPUL: Record<string, Sampul> = {
-  pedang: { // sementara: Nulgath utuh di kanan, pedang menyala, tokoh channel kaget. Judul dipilih sesudah VO jadi
+  pedang: { // varian: Nulgath utuh di kanan, tokoh channel kaget di kiri
+    place: "unulgath", t: 1.4, cam: CAM, dof: { f: 0, cInf: 0 },
+    isi: panggung({ 0: (t, cam, out) => { api(out, t, 0.5); pedang(out, t, [-0.26, 0.95, -0.6], [[0, "marah"]], { sc: 0.98 }); cahaya(out, -0.26, 2.3, -0.9, 4, "#ff3a1a", 0.8); boss(out, "nulgath", [0.92, 0.42, -0.2], t, { bay: 0 }, 2.95); kl(out, cam, t, "hero", [-0.88, 0.44, 2.2], { expr: "shock", sj: null, arms: "cheer", balik: false, look: 0.5, noBlob: true, sc: 1.0 }); } }),
+    Teks: () => <Judul pil="ULTRA NULGATH" px={92}><Besar s="JANGAN HANCURIN" px={104} st={0.16} /><div style={{ marginTop: -2 }}><Besar s="PEDANGNYA!" px={160} g={EMAS} st={0.13} /></div></Judul>,
+  },
+  tim: { // varian: Nulgath besar di tengah, pedang menyala, empat pemain di depannya
     place: "unulgath", t: 1.4, cam: CAM, dof: { f: 0, cInf: 0 },
     isi: panggung({ 0: (t, cam, out) => {
-      cahaya(out, 0.5, 2.0, -1.2, 8, "#ff3a1a", 0.9); sinar(out, 0.6, 2.0, -1.6, 12, "#ff9a5a", 0.35); rune(out, t, [0.1, 0, 0.6], 1, "#ff4a2a", 5.4); bara(out, t, 26);
-      boss(out, "nulgath", [0.72, 0.42, -0.2], t, { bay: 0 }, 2.95); kl(out, cam, t, "hero", [-0.86, 0.44, 2.2], { expr: "shock", sj: null, arms: "cheer", balik: false, look: 0.5, noBlob: true, sc: 1.0 });
+      api(out, t, 0.0); boss(out, "nulgath", [-0.42, 0.72, -0.4], t, { bay: 0 }, 2.75); pedang(out, t, [1.25, 1.15, -0.2], [[0, "marah"]], { sc: 0.8 }); cahaya(out, 1.25, 2.3, -0.5, 4, "#ff3a1a", 0.8);
+      (["loo", "lr", "dot", "dot2"] as const).forEach((n, i) => kl(out, cam, t + i * 0.3, n, [-1.04 + 0.67 * i, 0.42, 2.2 + (i % 2) * 0.12], { expr: "stern", balik: i > 1, sc: 0.7, noBlob: true, k: SIAP }));
     } }),
-    Teks: () => <Judul pil="CARA KALAHKAN" px={84}><Besar s="JANGAN HANCURIN" px={104} st={0.16} /><div style={{ marginTop: -2 }}><Besar s="PEDANGNYA!" px={160} g={EMAS} st={0.13} /></div></Judul>,
+    Teks: () => <Judul pil="TIM + POLA TAUNT" px={88}><Besar s="CARA KALAHKAN" px={118} st={0.16} /><div style={{ marginTop: -2 }}><Besar s="ULTRA NULGATH" px={136} g={EMAS} st={0.14} /></div></Judul>,
+  },
+  jam: { // varian: pedang menyala besar, jam 45, tokoh channel panik
+    place: "unulgath", t: 1.4, cam: CAM, dof: { f: 0, cInf: 0 },
+    isi: panggung({ 0: (t, cam, out) => {
+      api(out, t, 0.6); pedang(out, t, [0.88, 0.5, 0.2], [[0, "marah"]], { sc: 1.1 }); cahaya(out, 0.88, 2.1, -0.2, 5, "#ff3a1a", 0.9);
+      tanda(out, 1.0, 0, "jam45", -0.02, 2.5, 1.4, 1.0, "#ffb03a", 0.5); kl(out, cam, t, "hero", [-0.82, 0.44, 2.2], { expr: "shock", sj: null, arms: "cheer", balik: false, look: 0.5, noBlob: true, sc: 0.95 });
+    } }),
+    Teks: () => <Judul pil="ULTRA NULGATH" px={92}><Besar s="45 DETIK" px={176} g={EMAS} st={0.13} /><div style={{ marginTop: -6 }}><Besar s="LANGSUNG MATI!" px={116} st={0.16} /></div></Judul>,
   },
 };

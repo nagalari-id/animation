@@ -1,53 +1,35 @@
-Jangan asal hancurin pedang Nulgath! Tiap pedang itu hancur, damage dia malah makin gede.
-Tapi kalau dibiarin? 45 detik, satu tim langsung mati.
-Terus harus gimana dong? Tenang, Ultra Nulgath itu ada polanya. Begitu kamu hafal, dia jadi jauh lebih gampang.
-
-Nulgath ini boss mingguan, buat 4 orang. Minimal level 80. Masuknya, join Ultra Nulgath.
-Hadiahnya, 500 ribu gold, sama 5 Nulgath Insignia.
-Insignia-nya bisa ditukar jadi 2 Roentgenium, bahan buat class Void Highlord. Jadi, sayang banget kalau tiap minggu dilewatin.
-
-Musuhnya ada dua. Nulgath, darahnya 10 juta. Sama pedangnya, Overfiend Blade, darahnya 1 juta.
-
-Tapi yang paling sering bikin tim mati itu, kontraknya Nulgath.
-Tiap 7 detik, dia ngasih kontrak ke semua orang. Efeknya nempel 10 detik, dan bisa numpuk.
-Kena satu, defense kamu turun setengah.
-Kena dua, damage kamu ikut turun setengah.
-Kena tiga? Defense kamu habis, heal hampir nggak masuk. Biasanya, itu udah tamat.
-
-Nah, di sinilah gunanya taunt. Taunt itu maksa boss nyerang kamu, bukan teman kamu.
-Caranya, pakai Scroll of Enrage. Belum punya? Bikin di join Spellcraft.
-Kalau ada yang taunt, kontraknya cuma kena orang itu. Tiga temannya aman.
-Terus, kenapa yang taunt harus dua orang?
-Soalnya, kontrak datang tiap 7 detik, padahal efeknya 10 detik. Kalau yang taunt orangnya itu terus, kontraknya numpuk di dia. Makanya, gantian.
-
-Sekarang, siapin timnya.
-Taunt pertama, Legion Revenant. Taunt kedua, Lord of Order.
-Sisanya, dua orang buat damage. Yang gratis, pakai 2 Dragon of Time.
-Mau lebih kencang? Pakai Verus DoomKnight, sama Chrono ShadowSlayer.
-Enhancement, potion, sama class penggantinya ada di layar. Screenshot dulu.
-
-Oke, mulai! Semuanya serang Nulgath, bukan pedangnya.
-Hitung 4 detik, Legion Revenant taunt duluan.
-Habis itu, tunggu tulisan ini. Behold the power of the Abyss! Begitu muncul, Lord of Order langsung taunt.
-Nanti di bawah darah Nulgath ada ikon tengkorak. Artinya, taunt-nya masih jalan.
-Begitu tengkoraknya hilang, hitung 1 sampai 2 detik, Legion Revenant taunt lagi.
-Ikonnya nggak muncul? Nyalain dulu Auras UI, di Advanced Options.
-Udah, tinggal diulang. Behold muncul, Lord of Order. Tengkorak hilang, Legion Revenant.
-Yang penting, jangan taunt barengan, dan jangan asal pencet. Nanti kontraknya malah numpuk di satu orang.
-
-Sekarang, balik ke pedangnya.
-Pedang ini nggak bisa di-taunt, jadi taunt-nya selalu ke Nulgath. Di detik 40, muncul tulisan, I will shatter you to the core!
-5 detik kemudian, 100 juta damage ke satu tim. Nggak ada ampun.
-Tapi tiap kali dihancurin, damage Nulgath naik 50 persen, dan numpuk terus. 15 detik kemudian, pedangnya muncul lagi.
-Jadi, hancurinnya jangan kecepetan, tapi jangan sampai telat juga.
-
-Gampangnya, hitung tulisan Behold.
-Kalau udah keluar dua kali, dan darah Nulgath masih banyak, semuanya pindah ke pedang. Hancurin sebelum meledak, terus balik lagi ke Nulgath.
-Kalau damage tim kamu gede, Nulgath bisa mati duluan. Pedangnya nggak usah diurusin.
-Kalau damage-nya pas-pasan?
-Dari awal, suruh satu orang cicil pedangnya, sampai darahnya di bawah setengah. Habis itu, dia balik ke Nulgath. Sisanya bakal habis sendiri, kena skill area dari tim.
-
-Jadi, hafalin ini aja. Behold muncul, Lord of Order taunt. Tengkorak hilang, Legion Revenant taunt. Dan pedangnya, jangan sampai lewat 45 detik.
-
-Follow AQW Funky buat tutorial Ultra berikutnya.
-Kalau tim kamu, taunt-nya nunggu tulisan Behold, atau gantian terus dari awal? Tulis di komentar!
+Jangan asal hancurin pedang Nulgath! Setiap pedangnya hancur, damage Nulgath justru makin gede.
+Tapi kalau dibiarin terlalu lama, dalam 45 detik, satu tim bisa langsung mati.
+Terus harus gimana dong?
+Tenang, Ultra Nulgath punya pola serangan yang bisa dipelajari. Kalau udah hafal, boss ini bakal jauh lebih gampang ditaklukin.
+Nulgath adalah boss mingguan yang harus dilawan oleh 4 orang, minimal level 80.
+Buat masuk, tinggal ketik join Ultra Nulgath.
+Hadiahnya lumayan banget. 500 ribu gold dan 5 Nulgath Insignia.
+Insignia ini bisa ditukar jadi 2 Roentgenium, salah satu bahan buat bikin class Void Highlord. Jadi sayang banget kalau boss ini dilewatin setiap minggu.
+Di sini ada 2 musuh. Pertama, Nulgath dengan 10 juta HP. Kedua, pedangnya, Overfiend Blade, dengan 1 juta HP.
+Tapi, ancaman terbesar buat tim justru datang dari kontrak Nulgath.
+Setiap 7 detik, dia bakal memberikan kontrak ke semua pemain. Efeknya bertahan 10 detik dan bisa menumpuk.
+Kena satu kali, defense kamu berkurang setengah. Kena 2 kali, damage kamu juga berkurang setengah. Kena 3 kali, defense kamu habis dan heal hampir nggak masuk.
+Biasanya, ini sudah jadi akhir permainan.
+Nah, di sinilah taunt berperan. Taunt adalah kemampuan untuk memaksa boss mengincar kamu, bukan teman satu tim.
+Caranya, gunakan Scroll of Enrage. Belum punya? Kamu bisa membuatnya lewat join Spellcraft.
+Kalau ada pemain yang melakukan taunt, kontrak Nulgath hanya akan mengenai pemain tersebut. Tiga anggota tim lainnya, aman.
+Tapi kenapa harus ada 2 orang yang bergantian taunt? Karena kontrak datang setiap 7 detik, sedangkan efeknya bertahan 10 detik. Artinya, kalau cuma 1 orang yang terus melakukan taunt, efek kontraknya bisa menumpuk di orang tersebut. Makanya, taunt harus dilakukan secara bergantian.
+Sekarang, kita siapkan komposisi timnya. Untuk taunt pertama, gunakan Legion Revenant. Taunt kedua, gunakan Lord of Order. 2 slot sisanya untuk damage dealer.
+Kalau mau yang gratis, gunakan 2 Dragon of Time. Tapi kalau mau damage lebih kencang, gunakan Verus DoomKnight dan Chrono ShadowSlayer.
+Untuk enhancement, potion, dan class penggantinya, semuanya sudah saya tampilkan di layar. Screenshot dulu, biar nggak lupa.
+Oke, sekarang kita mulai. Pertama, semua pemain langsung serang Nulgath. Jangan serang pedangnya dulu.
+Setelah 4 detik, Legion Revenant melakukan taunt pertama. Selanjutnya, tunggu sampai muncul tulisan. Behold the power of the Abyss! Begitu tulisan ini muncul, Lord of Order langsung melakukan taunt.
+Sekarang, perhatikan bagian bawah HP Nulgath. Di sana, ada ikon tengkorak yang menandakan taunt masih aktif. Begitu ikon tengkoraknya hilang, tunggu sekitar 1-2 detik. Lalu, Legion Revenant melakukan taunt lagi.
+Ikonnya nggak muncul? Coba aktifkan Auras UI lewat Advanced Options.
+Setelah itu, tinggal ulangi pola yang sama. Tulisan Behold muncul, Lord of Order taunt. Ikon tengkorak hilang, Legion Revenant taunt.
+Ingat, jangan melakukan taunt secara bersamaan dan jangan asal pencet. Kalau salah timing, kontraknya bisa menumpuk di satu pemain.
+Sekarang, kita bahas mekanik pedangnya. Overfiend Blade nggak bisa di-taunt. Jadi, selama pertarungan, taunt tetap akan mengarah ke Nulgath.
+Saat memasuki detik ke 40, akan muncul tulisan. I will shatter you to the core! 5 detik setelah tulisan itu muncul, seluruh tim bakal menerima serangan sebesar 100 juta damage. Jadi, kalau pedangnya belum dihancurkan, hampir nggak ada yang bisa selamat.
+Tapi ada konsekuensinya. Setiap kali pedang dihancurkan, damage serangan Nulgath meningkat 50%. Efek ini terus menumpuk. 15 detik kemudian, pedangnya akan muncul kembali. Makanya, pedang ini nggak boleh dihancurkan sembarangan. Harus tahu kapan waktunya.
+Cara paling gampang menentukan waktunya adalah dengan menghitung kemunculan tulisan Behold. Kalau tulisan Behold sudah muncul 2 kali, dan HP Nulgath masih banyak, seluruh tim harus pindah menyerang pedang. Hancurkan sebelum serangan besarnya keluar. Setelah itu, langsung kembali menyerang Nulgath.
+Tapi, kalau damage tim kamu cukup besar dan Nulgath bisa mati lebih dulu, pedangnya nggak perlu diurusin.
+Terus, gimana kalau damage tim pas-pasan? Dari awal pertarungan, tugaskan satu pemain untuk mencicil HP pedang sampai tersisa kurang dari setengah. Setelah itu, pemain tersebut kembali menyerang Nulgath. Dengan begitu, saat waktunya tiba, pedang bisa lebih cepat dihancurkan menggunakan skill area dari seluruh tim.
+Jadi, cukup hafalin 3 hal ini. Behold muncul, Lord of Order taunt. Ikon tengkorak hilang, Legion Revenant taunt. Dan yang paling penting, jangan sampai pedangnya melewati batas 45 detik.
+Kalau ketiga hal ini sudah dikuasai, Ultra Nulgath bakal jauh lebih mudah dikalahkan.
+Follow AQW Funky buat tutorial Ultra berikutnya. Nah, kalau tim kalian, taunt-nya nunggu tulisan Behold atau gantian terus dari awal? Tulis jawaban kalian di kolom komentar!

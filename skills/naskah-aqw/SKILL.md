@@ -27,7 +27,7 @@ Tugasnya satu: **riset fakta, lalu menulis naskah siap rekam.** Sesudah naskah t
 Semuanya dibaca akhir Desember 2026. Game berubah tiap minggu, jadi cek ulang angka yang jadi inti video. Riset topik baru ditulis dengan bentuk yang sama: klaim, sumber, yakin atau belum, tanpa nama pemain.
 
 ## Sudah dibuat, jangan diulang
-Ultra Daily · Farming Gold Tercepat · Cara Mengalahkan Ultra Darkon · 6 Class Wajib · 5 Alasan Harus Main AQW (naskah siap, menunggu VO). Ultra Nulgath: naskah baru siap 30 Desember 2026, menunggu VO.
+Ultra Daily · Farming Gold Tercepat · Cara Mengalahkan Ultra Darkon · Cara Mengalahkan Ultra Nulgath · 6 Class Wajib · 5 Alasan Harus Main AQW (naskah siap, menunggu VO).
 
 Ide yang belum dipakai: kenapa pemain lama balik main lagi (nostalgia warnet), cara main AQW di HP Android, semua item Indonesia di AQW (tayang awal Agustus).
 

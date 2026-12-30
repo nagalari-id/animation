@@ -1,16 +1,10 @@
-# Isi suara film "balik main AQW". Detik kejadian diambil dari kj.json (ditulis scripts/cek_cerita.mjs dari story.ts), sama persis dengan gambar dan teks.
+# Isi suara film "Cara Mengalahkan Ultra Nulgath". Detik kejadian diambil dari kj.json (ditulis scripts/cek_cerita.mjs dari story.ts), sama persis dengan gambar dan teks.
 # 1) alat tambahan  2) musik cadangan (hanya kalau tidak ada lagu)  3) efek suara per kejadian  4) peta intensitas untuk lapisan drum
 from alat_suara import *
 import intens
 LAGU_DB = 5.0    # selera user: backsound sedikit lebih besar dari standar (0), VO tetap paling jelas
 RATAKAN = True   # keras tiap kalimat VO disamakan (tempo tidak disentuh)
-# Lagu kedua di momen sedih (permintaan user): audio/in/sedih.wav (disiapkan dengan ffmpeg, 48 kHz). a..b = detik film, lagu = detik di lagunya saat a,
-# masuk/keluar = lama fade, db = keras relatif lagu utama, tangga = nada lagunya (E minor), redam = efek suara diturunkan selama bagian itu.
-# Birama lagunya 4 detik; melodi seruling masuk di detik 31,4 lagu = tepat di "Tapi lama-lama..." dan di "Katanya, AQW itu seperti tempat untuk pulang".
-SISIPAN = [dict(berkas="sedih.wav", a=83.3, b=95.85, lagu=30.95, masuk=0.4, keluar=0.7, db=2.5, tangga=(0, 2, 4, 6, 7, 9, 11), redam=-5.0),
-           dict(berkas="sedih.wav", a=241.8, b=272.15, lagu=23.85, masuk=0.5, keluar=0.8, db=4.0, tangga=(0, 2, 4, 6, 7, 9, 11), redam=-5.0)]
-TANGGA_LAIN.extend((s["a"], s["b"], set(s["tangga"])) for s in SISIPAN if os.path.exists(os.path.join(HERE, "in", s["berkas"])))
-MUNDUR = 9.5     # lagu petikan yang cerah: kata pendek ("2", "3") boleh diberi ruang sampai sekian dB
+MUNDUR = 9.5     # kata pendek ("2", "3") boleh diberi ruang sampai sekian dB
 _d = json.load(open(os.path.join(HERE, "kj.json"))); K = _d["KJ"]; A = {i: a for i, a, b, _ in _d["SHOTS"]}; B = {i: b for i, a, b, _ in _d["SHOTS"]}
 _K = [("".join(c for c in x["w"].lower() if c.isalnum()), x["s"]) for x in json.load(open(os.path.join(HERE, "..", "voice", "words.json")))]
 def w(k, t): return min((abs(s - t), s) for n, s in _K if n == k)[1]   # detik kata k yang paling dekat dengan detik t
@@ -47,9 +41,8 @@ def naganya(t, g=1.0): isi(t, 0.9, 0.7 * g); boom(t, 1.5 * g, 2.0); gema(t, 0.1,
 
 # ---------------- musik cadangan ----------------
 if not ADA_LAGU:
-    bagian(0.0, A[7], ["Am", "F", "E"], drum=0.9, arp=0.4, chord="brass"); bagian(A[7], A[13], ["C", "F", "Am", "G"], drum=0.7, arp=0.5, chord="pad"); bagian(A[13], A[23], ["Am", "F", "G", "E"], drum=1.0, arp=0.4, chord="stab")
-    bagian(A[23], A[60], ["C", "G", "Am", "F"], drum=0.6, arp=0.5, chord="pad"); bagian(A[60], DUR, ["F", "G", "C", "Am"], drum=0.7, arp=0.5, chord="pad")
-SEC = [(0.0, 0), (A[7], -0.5), (A[13], 0.3), (A[23], -0.3), (A[60], 0)]
+    bagian(0.0, A[7], ["Am", "F", "E"], drum=0.9, arp=0.4, chord="brass"); bagian(A[7], A[31], ["Am", "F", "G", "E"], drum=0.7, arp=0.5, chord="pad"); bagian(A[31], A[38], ["C", "F", "Am", "G"], drum=0.5, arp=0.5, chord="pad"); bagian(A[38], DUR, ["Am", "F", "G", "E"], drum=1.0, arp=0.4, chord="stab")
+SEC = [(0.0, 0), (A[7], -0.5), (A[31], -0.8), (A[38], 0.3), (A[76], 0)]
 
 # ---------------- efek suara per kejadian ----------------
 def puf(t, g=0.8, p=0.0): sfx("whoosh", X.whoosh(0.35, R(), peak=0.25, f_lo=300, f_hi=2600), t - 0.05, p, 0.9 * g); sfx("kaki", kayu(0.15), t, p, 0.3 * g)
@@ -60,74 +53,68 @@ def neon(t, g=0.5):                                                             
 def ketik(t, n, d, g=0.3):
     for i in range(n): sfx("kertas", kayu(0.05), t + d * i / n + 0.015 * R().random(), -0.1 + 0.2 * R().random(), g * (0.7 + 0.6 * R().random()))
 def rune(t, g=0.8): isi(t, 0.6, 0.5 * g); gema(t, 0.0, 0.7 * g); kilau(t, (69, 76, 81, 88), 0.06, 0.6 * g)
-# hook
-ui(0.12, 0.8, 1.2); larik(K["h1"], 0.75); sfx("raung", raung(1.0, 52), 0.35, 0.3, 0.7)
-isi(K["n13"], 0.8, 0.7); boom(K["n13"], 1.2, 1.7); gema(K["n13"], 0.0, 0.8); kilau(K["selamat"], (72, 79, 84, 88), 0.055, 0.8); boom(K["selamat"], 0.5)
-larik(K["s4"], 0.75); jeb(K["rahasia"], 0.7, 0.0); isi(K["bongkar"], 0.5, 0.6); boom(K["bongkar"], 0.9); kilau(K["bongkar"], (72, 76, 81, 86), 0.05, 0.6)
-isi(K["kejut"], 0.7, 0.7); boom(K["kejut"], 1.1, 1.6); sfx("raung", raung(1.3, 46), K["kejut"] + 0.05, 0.2, 0.7); ui(K["duga"], 0.6, 0.8)
-nama(K["aq"], 0.9); jeb(K["wo"], 1.0, 0.0); kaya(K["wo"], 0.5, 0); ui(K["aqw"], 0.8, 1.3); kilau(K["aqw"], (79, 84, 88, 91), 0.055, 0.7)
-# dunia Lore
-neon(A[8] + 0.05, 0.6); ui(K["gratis"], 0.6, 1.2); [ui(K["ramai"] + 0.09 * i, 0.4, 0.9 + 0.1 * i) for i in range(5)]
-rune(K["masuk"], 0.7); gema(K["masuk"], 0.0, 0.8); kilau(K["lore"], (72, 76, 79, 84, 88), 0.07, 0.8); boom(K["lore"], 0.6)
-jeb(K["good"], 0.9, -0.4); kilau(K["good"], (76, 81, 88), 0.05, 0.5, -0.4); jeb(K["evil"], 1.0, 0.4); sfx("raung", raung(0.8, 58), K["evil"] + 0.03, 0.4, 0.8); sabet(K["evil"] + 0.35, 0.0, 0.6)
-ui(K["pilih"], 0.7, 1.0); ui(K["mana"], 0.7, 1.2)
-nama(K["drakath"], 1.0); naganya(K["drakath"] + 0.05, 0.9); boom(K["champ"], 0.9)
-jeb(K["alteon"], 0.8, 0.0); [mus("brass", I.brass(F(m), 0.9, 0.7, R()), K["alteon"] + 0.02 * i) for i, m in enumerate((57, 64, 69))]; isi(K["kutuk"], 0.9, 0.9); boom(K["kutuk"], 1.2, 1.7); sfx("raung", raung(1.1, 50), K["kutuk"] + 0.05, 0.0, 0.8)
-sfx("raung", raung(1.0, 54), A[14] + 0.08, 0.2, 0.8); sabet(K["singkir"], 0.0, 1.2); sfx("whoosh", X.whoosh(0.7, R(), peak=0.3, f_lo=300, f_hi=3200), K["singkir"], 0.5, 0.9)
-isi(K["l13"], 0.7, 0.7); boom(K["l13"], 1.1, 1.6); [puf(A[15] + 0.1 * i, 0.4, -0.5 + 0.09 * i) for i in range(12)]; sfx("raung", raung(1.2, 48), K["hancur"], 0.1, 0.9); boom(K["hancur"], 1.0, 1.5)
-jeb(K["kalahkan"], 0.8, 0.0); larik(K["s16"], 0.75)
-for k in ("s17", "s18", "s85", "s86"): larik(K[k], 0.9)
-for k in ("k1", "k2", "k3", "k4"): sabet(K[k], 0.1, 1.1); boom(K[k], 1.1, 1.5); puf(K[k] + 0.1, 0.7, 0.2); ui(K[k], 0.6, 1.1)
-for i, t in enumerate(K["jatuh"]): boom(t, 0.45 + 0.05 * i, 0.8); sfx("pukul", dentang(0.4), t, -0.5 + 0.09 * i, 0.45); ui(t, 0.35, 0.9 + 0.08 * i)
-boom(K["tumbang"], 1.3, 1.8); kilau(K["tumbang"], (76, 81, 84, 88, 93), 0.05, 0.7)
-isi(K["ke13"], 1.1, 0.8); boom(K["ke13"], 1.2, 1.8); gema(K["ke13"], 0.0, 1.0); muncul(K["sendiri"], 0.8); silang(K["spoiler"], 0.9)
-# kenangan
-kilau(K["kenang"], (72, 76, 79, 83, 88), 0.08, 0.8); neon(A[24] + 0.03, 0.6); ui(K["wnet"], 0.6, 1.0); ketik(A[24] + 0.2, 14, 1.8, 0.28); ui(K["teman"], 0.6, 1.1); ui(K["saudara"], 0.6, 1.25)
-muncul(K["iklan"], 0.9); sfx("ui", pop_(900, 500, 0.06), K["klik"], 0.2, 1.0); kilau(K["klik"], (79, 84, 88), 0.05, 0.6)
-[ui(A[27] + 0.25 + 0.16 * i, 0.4, 0.9 + 0.09 * i) for i in range(6)]; ui(K["nongkrong"], 0.7, 1.1); ui(K["ketemu"], 0.6, 1.2); jeb(K["pamer"], 0.7, 0.0); kilau(K["pamer"], (76, 81, 88, 93), 0.05, 0.8)
-larik(K["s29"], 0.65); [koin(t + 0.05, 4, 0.2, 0.3) for t in K["s29"]]; detak(K["jam"], 5, 0.18, 0.4); muncul(K["update"], 0.8)
-for i, t in enumerate(K["pergi"]): puf(t, 0.8, -0.4 + 0.27 * i)
-larik(K["s32"], 0.45); ui(K["bosan"], 0.6, 0.7); jeb(K["sekolah"], 0.6, 0.3); jeb(K["kerja"], 0.6, 0.3); muncul(K["pengen"], 0.7); silang(K["pass"] + 0.55, 0.9); kertas(K["email"], 0.9); silang(K["emati"], 0.9); boom(K["emati"], 0.5)
-jeb(K["nggakmati"], 0.9, 0.0); boom(K["nggakmati"], 0.8, 1.3); kilau(K["mati2"], (72, 76, 79, 84, 88), 0.055, 0.8)
-# game-nya masih hidup
-muncul(A[36] + 0.1, 0.5); silang(K["flash"], 0.9); sfx("zap", pantul(0.5), K["flash"] + 0.1, 0.0, 0.6); ui(K["th2020"], 0.6, 0.8); jeb(K["launch"], 0.9, 0.0); kilau(K["bisa1"], (76, 81, 84, 88), 0.055, 0.8)
-[kertas(K["masih"] + 0.18 * i, 0.8, -0.3 + 0.3 * i) for i in range(3)]; [muncul(K[k], 0.7, 74 + 2 * i) for i, k in enumerate(("cerita", "monster", "quest", "item"))]; sfx("raung", raung(0.5, 95), K["monster"] + 0.03, 0.4, 0.6)
-[sfx("koin", I.glock(F(m), 0.8, R(), dur=0.6), K["t18"] + 0.14 * i, -0.3 + 0.12 * i, 0.55) for i, m in enumerate((79, 79, 81, 79, 84, 83))]; kilau(K["t18"] + 0.05, (84, 88, 91), 0.05, 0.5)
-[ui(K["org29"] + 0.07 * i, 0.4, 0.85 + 0.07 * i) for i in range(8)]; jeb(K["infinity"], 0.9, 0.0); kilau(K["infinity"], (76, 81, 88, 93), 0.055, 0.7); koin(A[42] + 0.2, 26, 0.28, 2.4); kaya(K["juta"], 0.9, 30)
-jeb(K["katanya"] - 0.1, 0.6, 0.2); boom(K["mati3"], 0.6); mus("brass", I.brass(F(40), 0.7, 0.6, R(), kind="tuba", fall=-2.0), K["mati3"] + 0.05); ui(K["tinggal"], 0.6, 0.7); ui(K["nggak"], 0.6, 1.2)
-larik(K["s45"], 0.75); kilau(K["enak"], (76, 81, 84), 0.055, 0.6)
-# 60 FPS
-for i in range(9): sfx("zap", pantul(0.09), K["patah"] - 0.5 + 0.22 * i, -0.3 + 0.07 * i, 0.5)
-for i in range(4): sfx("jam", kayu(0.12), K["slide"] - 0.1 + 0.42 * i, 0.0, 0.8)
-jeb(K["lbaru"], 0.9, 0.0); isi(K["f60"], 1.0, 0.9); boom(K["f60"], 1.3, 1.8); gema(K["f60"], 0.0, 0.9); kilau(K["f60"] + 0.03, (76, 81, 84, 88, 93, 96), 0.05, 0.9); ui(K["ruang"], 0.5, 1.1); ui(K["alat"], 0.6, 0.9)
-# main di HP
-jeb(K["hp"], 0.8, 0.0); kilau(K["android"], (79, 84, 88), 0.05, 0.6); neon(A[52] + 0.02, 0.4); ui(K["nggakharus"], 0.6, 1.1); puf(K["rebah"], 0.6); kilau(K["rebah"], (76, 81, 84), 0.06, 0.5)
-ketik(K["cari"], 18, 1.9, 0.42); ui(K["resmi"], 0.6, 1.2); sfx("zap", naik(1.4, 220, 900), K["unduh"], 0.0, 0.35); ui(K["ram"], 0.6, 1.0); ui(K["g4"], 0.7, 1.3); ui(K["net"], 0.7, 1.4); ui(K["iphone"], 0.6, 0.8); detak(K["sabar"], 4, 0.25, 0.4)
-# akun lama
-muncul(K["akun"], 0.6); kilau(K["masihbisa"], (76, 81, 84, 88, 93), 0.05, 0.9); boom(K["masihbisa"], 0.7); ui(K["kelamaan"], 0.6, 0.7); ui(K["rendah"], 0.6, 0.8); api(K["hapus"] - 0.1, 1.2, 0.35); puf(K["hapus"] + 0.4, 0.7); detak(K["enam"], 4, 0.25, 0.4)
-muncul(K["login"], 0.8); kertas(K["cekemail"], 0.9); kilau(K["buka"], (76, 81, 84), 0.055, 0.6)
-# hadiah
-isi(K["hadiah"], 0.6, 0.5); boom(K["hadiah"], 0.8, 1.3); kilau(K["hadiah"], (72, 76, 79, 84, 88, 91), 0.05, 0.9); ui(K["t8"], 0.6, 1.1); kertas(K["buku"], 1.0); muncul(K["lilin"], 0.8, 79); ui(K["gratis2"], 0.6, 1.3)
-ketik(K["join"], 12, 1.0, 0.42); rune(K["nq"] + 0.5, 0.9); gema(A[63], 0.0, 0.8); kilau(K["klasik"], (72, 76, 79, 83, 88), 0.08, 0.7)
-isi(K["t15"], 0.7, 0.6); boom(K["t15"], 0.9, 1.4); kilau(K["menarik"], (76, 81, 88), 0.05, 0.6); nama(K["dk"], 0.8); sfx("raung", raung(1.0, 54), K["dk"] + 0.05, -0.2, 0.8); muncul(K["pet"], 0.9, 79); ui(K["qk"], 0.6, 1.1)
-kaya(K["gioda"], 0.8, 16); koin(K["tukar"], 8, 0.3, 0.6); [ui(K["pilihan"] + 0.16 * i, 0.7, 1.0 + 0.15 * i) for i in range(3)]; kertas(K["syarat"], 0.9); ui(K["lv50"], 0.8, 1.2); sfx("raung", raung(0.8, 60), K["tamat"] - 0.1, 0.3, 0.6); ui(K["tamat"], 0.8, 1.35)
-# gratis
-silang(K["takut"], 0.6); koin(K["mahal"], 14, 0.3, 0.9); kilau(K["nggakh"], (76, 81, 84, 88), 0.05, 0.8); jeb(K["kuat"], 0.8, 0.0); kilau(K["gratis3"], (79, 84, 88, 91), 0.05, 0.7)
-for i, k in enumerate(("ap", "loo", "ke")): jeb(K[k], 0.75 + 0.1 * i, -0.4 + 0.4 * i); kilau(K[k] + 0.03, (72 + 3 * i, 79 + 3 * i, 84 + 3 * i, 88 + 3 * i), 0.05, 0.7, -0.4 + 0.4 * i)
-larik(K["s72"], 0.5); detak(K["waktu"], 5, 0.18, 0.4); ui(K["sabar2"], 0.6, 0.9); puf(K["waras"], 0.7); ui(K["waras"], 0.7, 0.7)
-# penutup hangat
-kilau(K["spesial"], (72, 76, 79, 84, 88), 0.07, 0.8); ui(K["cuma"], 0.4, 1.0); muncul(K["t11"], 0.6); kilau(K["pulang"], (69, 76, 81, 84, 88), 0.08, 0.9); boom(K["pulang"], 0.5, 1.4)
-for k in ("hilang", "lupa", "nama", "lupa2"): puf(K[k], 0.55)
-gema(K["masuk2"], 0.0, 0.8); kilau(K["familiar"], (72, 76, 79, 84), 0.08, 0.8); neon(A[78] + 0.02, 0.4); ui(K["dulu"], 0.5, 0.9); sfx("whoosh", X.whoosh(0.6, R(), peak=0.5, f_lo=500, f_hi=4600), K["kirim"] - 0.1, 0.4, 1.0); ui(K["kirim"], 0.7, 1.3); muncul(K["ajak"], 0.6)
-larik(K["s80"], 0.65); naganya(K["bareng"] - 0.5, 0.8); boom(K["bareng"], 1.0, 1.5)
-rune(A[81] + 0.3, 0.5); ui(K["akunbaru"], 0.7, 1.1); isi(K["mage"], 0.8, 0.7); boom(K["mage"], 0.9, 1.4); kilau(K["mage"], (76, 81, 86, 90, 93), 0.05, 0.9); ui(K["pemula"], 0.5, 1.2)
-ui(K["follow"], 0.9, 1.2); boom(K["follow"], 0.7); kilau(K["follow"] + 0.05, (79, 84, 88, 91), 0.055, 0.8); ui(K["nanya"], 0.6, 1.0); ui(K["g2"], 0.8, 1.2); sfx("raung", raung(0.8, 54), K["jir"], 0.3, 0.6)
-nama(K["tahu"], 1.0); boom(K["jawab"], 0.9, 1.6); kilau(K["jawab"], (76, 81, 84, 88, 93, 96), 0.05, 0.9)
+def behold(t, g=1.0): isi(t, 0.9, 0.8 * g); boom(t, 1.25 * g, 1.9); gema(t, 0.0, 1.0 * g); sfx("raung", raung(1.3, 46), t + 0.04, -0.2, 1.0 * g)          # tulisan Behold: tenaga tersedot lalu meledak
+def kontrak(t, p=0.1, g=0.9): sfx("whoosh", X.whoosh(0.45, R(), peak=0.8, tail=0.08), t - 0.4, -0.3, 0.7 * g); kertas(t, 0.9 * g, p); boom(t, 0.65 * g, 0.9)   # kontrak dilempar dan menempel
+def pecah(t, g=1.0):                                                                                                                                    # pedang hancur berkeping
+    boom(t, 1.35 * g, 1.8); sfx("pukul", dentang(0.9), t, 0.3, 0.9 * g); r = R()
+    for i in range(14): sfx("koin", X.clink(R(), f0=1500 + 1900 * r.random(), dur=0.1), t + 0.02 + 0.55 * (i / 14) ** 1.3, float(r.uniform(-0.2, 0.7)), 0.38 * g * (0.6 + 0.6 * r.random()))
+def senang(t, g=0.7): kilau(t, (72, 76, 79, 84, 88), 0.05, g)
+def besi(T_, g=0.7, p=0.3):                                                                                                                             # memukul pedang: bunyi besi
+    for i, t in enumerate(T_): hit(t, p, 0.85 * g); sfx("pukul", dentang(0.35), t, p, 0.5 * g)
+def tambah50(t, g=1.0): isi(t, 0.6, 0.8 * g); boom(t, 1.1 * g, 1.6); sfx("raung", raung(1.0, 50), t + 0.03, -0.2, 1.0 * g)
+def ledak100(t): isi(t, 1.6, 1.0); boom(t, 1.7, 2.4); boom(t + 0.1, 1.2, 1.8); gema(t, 0.1, 1.2); api(t, 1.4, 0.5); sfx("raung", raung(1.2, 44), t + 0.05, 0.1, 0.8)
+# ---- hook ----
+ui(0.12, 0.7, 1.2); besi(K["s1"], 0.85); besi(K["s2"][:1], 0.8); pecah(K["pecah1"], 0.95); behold(K["makin"], 0.95)
+detak(K["e45"], 6, 0.36, 0.5); isi(K["mati1"], 1.6, 0.9); ledak100(K["mati1"]); tim_mati(K["mati1"] + 0.12, 0.9)
+ui(K["gimana"], 0.7, 0.7); senang(w("tenang", 14.42), 0.6); [muncul(K["pola"] + 0.1 + 0.22 * i, 0.8, 74 + 3 * i) for i in range(3)]; ui(K["belajar"], 0.5, 1.2)
+larik(K["s6"], 0.6, -0.2); boom(K["takluk"], 1.1, 1.6); senang(K["takluk"] + 0.05, 0.8); puf(K["takluk"] + 0.1, 0.8, -0.3)
+# ---- info ----
+nama(K["nama"], 0.85); sfx("raung", raung(1.2, 48), K["nama"] + 0.25, -0.2, 0.8); jeb(K["minggu"], 0.6, 0.0); [jeb(K["org4"] + 0.3 + 0.13 * i, 0.55, -0.4 + 0.27 * i) for i in range(4)]; ui(K["lv"], 0.7, 1.2)
+ketik(K["ketik"] - 0.1, 17, K["join"] + 1.0 - K["ketik"], 0.4); rune(K["join"] + 0.1, 0.7); kaya(K["gold"], 0.9, 26); [ui(K["i5"] + 0.1 * i, 0.55, 0.95 + 0.09 * i) for i in range(5)]; senang(K["ins"], 0.6)
+sfx("zap", naik(K["roen"] - K["tukar"], 220, 1300), K["tukar"], 0.0, 0.5); boom(K["roen"], 0.7, 1.1); kilau(K["roen"], (79, 84, 88, 91, 96), 0.05, 0.8); nama(K["vhl"], 0.7); ui(K["sayang"], 0.6, 0.7); [silang(K["lewat"] - 0.1 + 0.32 * i, 0.6) for i in range(3)]
+# ---- dua musuh ----
+jeb(K["dua1"], 0.8, -0.3); jeb(K["dua1"] + 0.15, 0.7, 0.4); sfx("raung", raung(1.1, 48), 47.9, -0.2, 0.9); boom(K["hp10"], 0.8, 1.3); isi(K["blade"], 0.6, 0.6); jeb(K["blade"], 0.8, 0.3); sfx("pukul", dentang(0.9), K["blade"], 0.3, 0.6); boom(K["hp1"], 0.7, 1.1)
+isi(K["kontrak"], 0.8, 0.7); boom(K["kontrak"], 1.0, 1.5); [kertas(K["kontrak"] + 0.12 * i, 0.9, -0.3 + 0.3 * i) for i in range(3)]; sfx("raung", raung(0.9, 50), K["kontrak"] + 0.3, -0.2, 0.8)
+detak(K["tujuh"], 7, 0.3, 0.45); [kontrak(K["semua"] + 0.3 + 0.07 * i, -0.45 + 0.3 * i, 0.65) for i in range(4)]; detak(K["sepuluh"], 3, 0.36, 0.45); kontrak(K["numpuk"], 0.0, 0.8); kontrak(K["numpuk"] + 0.32, 0.2, 0.8)
+for n in (1, 2, 3): kontrak(K[f"k{n}"] + 0.12, 0.0, 0.75 + 0.12 * n); ui(K[f"d{n}"], 0.7, 1.0 - 0.12 * n)
+sfx("zap", pantul(0.4), K["kaget"], 0.0, 0.7); mati(K["d3"], 0.0, 0.8); puf(K["heal"], 0.6); sfx("raung", raung(1.1, 46), K["akhir"], -0.2, 0.9); mus("brass", I.brass(F(40), 1.0, 0.9, R(), kind="tuba", fall=-2.0), K["akhir"]); boom(K["akhir"], 0.7, 1.4)
+# ---- taunt ----
+isi(K["taunt0"], 0.6, 0.6); boom(K["taunt0"], 0.9, 1.4); kilau(K["taunt0"], (69, 76, 81, 88), 0.05, 0.8); kontrak(83.75, 0.4, 0.7); taunt(K["incar"], -0.3, 0.7); kontrak(86.05, -0.3, 0.7); ui(K["kamu"], 0.6, 1.1); ui(K["teman"], 0.6, 1.3)
+taunt(K["scroll"] + 0.55, -0.1, 0.95); ui(K["belum"], 0.6, 0.8); ketik(K["join2"] - 0.5, 16, 1.0, 0.4); sfx("zap", naik(1.0, 300, 1500), K["join2"] - 1.0, 0.3, 0.4); muncul(K["join2"], 1.0, 79); boom(K["join2"], 0.6)
+taunt(K["t25"], -0.2, 0.85); kontrak(K["kena25"] + 0.3, -0.2, 0.9); senang(K["aman"], 0.8); [ui(98.97 + 0.16 * i, 0.5, 1.0 + 0.12 * i) for i in range(3)]; ui(K["kenapa"], 0.6, 0.75); [jeb(K["dua2"] + 0.12 * i, 0.6, -0.3 + 0.6 * i) for i in range(2)]
+kontrak(A[28] + 0.4, -0.3, 0.6); kontrak(K["tujuh2"], 0.1, 0.75); silang(K["sepuluh2"], 0.8); [kontrak(t, -0.2, g) for t, g in ((111.3, 0.75), (112.9, 0.85), (K["num29"], 1.05))]; mati(K["num29"] + 0.45, -0.2, 0.8)
+taunt(K["ganti"] - 1.2, -0.3, 0.7); taunt(K["ganti"] + 0.05, 0.3, 0.8)
+# ---- komposisi tim ----
+muncul(K["siap"], 0.5); [ui(A[31] + 0.35 + 0.16 * i, 0.5, 0.85 + 0.09 * i) for i in range(4)]; jeb(K["komp"], 0.6, 0.0); jeb(K["lr"], 0.9, -0.2); kilau(K["lr"] + 0.03, (69, 76, 81, 84), 0.05, 0.7, -0.2); jeb(K["loo"], 0.9, 0.2); kilau(K["loo"] + 0.03, (72, 79, 84, 88), 0.05, 0.7, 0.2)
+[ui(K["slot"] + 0.15 * i, 0.6, 1.0 + 0.1 * i) for i in range(2)]; ui(K["dmg"], 0.6, 0.9); senang(K["gratis"], 0.6); [jeb(K["dot"] + 0.18 * i, 0.8, -0.3 + 0.6 * i) for i in range(2)]; ui(K["kencang"], 0.6, 1.2); jeb(K["vdk"], 0.9, -0.2); apinya(K["vdk"], 0.5); jeb(K["css"], 0.9, 0.2); detak(K["css"] + 0.1, 4, 0.12, 0.35)
+kertas(A[37] + 0.05, 0.9); [ui(A[37] + 0.1 + 0.08 * i, 0.4, 0.9 + 0.08 * i) for i in range(6)]; sfx("ui", pop_(900, 500, 0.06), K["foto"], 0.0, 1.0); sfx("kertas", kayu(0.08), K["foto"] + 0.05, 0.0, 0.8); senang(K["foto"] + 0.05, 0.5)
+# ---- mulai: pola taunt ----
+isi(K["mulai"], 0.8, 0.8); boom(K["mulai"], 1.0, 1.6); sfx("raung", raung(1.0, 50), K["mulai"] + 0.1, -0.2, 0.7); larik(K["s39"], 0.65, -0.2); silang(K["bukan"], 0.9); detak(A[40] + 0.1, 3, 0.3, 0.45); larik(K["s40"], 0.5, -0.2)
+taunt(K["lrT"], -0.1, 0.9); larik([155.1, 155.6, 156.1], 0.5, -0.2); behold(K["behold"], 1.0); boom(K["abyss"], 0.7, 1.3); larik([160.5, 161.2, 162.0], 0.45, -0.2); taunt(K["looT"], -0.4, 0.9)
+larik([164.4, 165.2, 166.4, 168.6, 169.6], 0.4, -0.2); ui(K["hp"], 0.6, 1.0); muncul(K["ikon"], 0.8, 72); ui(K["aktif"], 0.6, 1.2); larik(K["s44"], 0.4, -0.2); sfx("ui", pop_(900, 260, 0.18), K["hilang"], -0.3, 0.8); detak(172.5, 4, 0.5, 0.45); taunt(K["lrT2"], -0.1, 0.9)
+ui(K["nggak"], 0.6, 0.7); muncul(K["auras"] - 0.3, 0.6); sfx("ui", pop_(900, 500, 0.06), K["adv"] + 0.35, 0.0, 1.0); senang(K["adv"] + 0.38, 0.6); sfx("whoosh", X.whoosh(0.5, R(), peak=0.5), K["ulang"] - 0.1, 0.0, 0.7); ui(K["ulang"], 0.6, 1.1)
+behold(K["b47"], 0.8); taunt(K["t47"], -0.4, 0.75); sfx("ui", pop_(900, 260, 0.18), K["h48"], -0.3, 0.8); taunt(K["t48"], -0.1, 0.75)
+taunt(K["bareng"], 0.0, 0.7); [silang(K["bareng"] + 0.28 + 0.05 * i, 0.6) for i in range(2)]; [tekan(192.7 + 0.13 * i, i % 5, 0.5) for i in range(9)]; silang(K["asal"] + 0.35, 0.8)
+[kontrak(t, -0.4, g) for t, g in ((K["salah"], 0.75), (K["salah"] + 0.8, 0.85), (K["num50"], 1.0))]; mati(K["num50"] + 0.35, -0.4, 0.8)
+# ---- pedang ----
+sfx("whoosh", X.whoosh(0.6, R(), peak=0.85, tail=0.08), A[51] + 0.25, 0.3, 1.0); boom(A[51] + 0.75, 1.1, 1.7); sfx("pukul", dentang(1.0), A[51] + 0.75, 0.3, 0.9); muncul(A[52] + 0.12, 0.6); silang(K["tolak"], 0.9); taunt(202.1, -0.1, 0.75); larik(K["s52"], 0.45, -0.2)
+larik([206.0, 206.4], 0.5, -0.2); isi(K["e40"], 0.6, 0.8); boom(K["e40"], 1.0, 1.6); api(K["e40"], 1.0, 0.4); [boom(K["e40"] + 0.6 + 0.6 * i, 0.4, 0.8) for i in range(3)]; isi(K["core"], 0.7, 0.8); boom(K["core"], 1.1, 1.8); gema(K["core"], 0.2, 1.1); sfx("raung", raung(1.4, 42), K["core"] + 0.05, 0.2, 1.0); boom(K["core2"], 0.8, 1.4)
+detak(K["e5"], 5, (K["seratus"] - K["e5"]) / 5, 0.6); ledak100(K["seratus"]); tim_mati(K["seratus"] + 0.12, 0.9); ui(K["belum56"], 0.5, 0.7); sfx("raung", raung(1.0, 48), K["nggak56"] + 0.3, -0.2, 0.7); jeb(K["konsek"], 0.7, 0.0); sfx("raung", raung(0.9, 50), K["konsek"] + 0.05, -0.2, 0.7)
+besi(K["s58"], 0.8); pecah(K["pecah58"] + 0.28, 0.95); tambah50(K["naik50"], 1.0); tambah50(K["terus59"], 0.65); tambah50(K["num59"], 0.85); detak(K["e15"], 6, 0.27, 0.45); sfx("whoosh", X.whoosh(0.6, R(), peak=0.85, tail=0.08), K["balik60"] - 0.35, 0.3, 0.9); boom(K["balik60"] + 0.2, 0.9, 1.4); sfx("pukul", dentang(0.9), K["balik60"] + 0.2, 0.3, 0.7)
+ui(233.6, 0.6, 0.8); silang(K["sembarang"], 0.8); muncul(K["kapan"] - 0.3, 0.8, 74); detak(K["kapan"], 4, 0.25, 0.45); senang(w("gampang", 238.4), 0.4); [muncul(K["b62"] + 0.4 * i, 0.8, 72 + 4 * i) for i in range(2)]
+behold(K["b63"], 0.7); behold(K["dua63"], 0.8); ui(K["hp63"], 0.6, 0.9); [sfx("whoosh", X.whoosh(0.4, R(), peak=0.5), K["pindah"] + 0.04 * i, 0.1 * i, 0.6) for i in range(4)]; besi(K["s63"], 0.6); besi(K["s64"], 0.7); pecah(K["hancur64"], 1.0)
+larik(K["s65"], 0.6, -0.2); larik(K["s66"], 0.55, -0.2); boom(K["mati66"], 1.1, 1.7); senang(K["mati66"] + 0.05, 0.8); puf(K["mati66"] + 0.1, 0.8, -0.3); ui(K["urus"], 0.6, 1.2)
+ui(260.4, 0.5, 0.8); ui(K["pas67"], 0.6, 0.65); larik([262.4, 263.0, 263.6], 0.4, -0.2); jeb(K["satu68"], 0.6, 0.2); besi(K["s68"], 0.5); ui(K["stgh"], 0.7, 1.2); larik([268.4, 268.9] + K["s69"], 0.5, -0.2)
+[(sfx("whoosh", X.whoosh(0.35, R(), peak=0.4, f_lo=300, f_hi=3000), t - 0.1, 0.0, 0.5), boom(t, 0.5, 0.8), hit(t, 0.1, 0.5)) for t in K["s70"]]; pecah(K["pecah70"], 1.0)
+# ---- tiga hal, menang, penutup ----
+jeb(K["tiga"], 0.8, 0.0); kilau(K["tiga"], (76, 81, 88), 0.05, 0.6); behold(K["b72"], 0.75); taunt(K["t72"], -0.4, 0.7); sfx("ui", pop_(900, 260, 0.18), K["h73"], -0.3, 0.8); taunt(K["t73"], -0.1, 0.7); besi(K["s74"], 0.55); pecah(K["e74"], 0.95)
+larik(K["s75"], 0.6, -0.2); sembuh(290.4, 0.5); isi(K["kalah"], 0.9, 0.8); boom(K["kalah"], 1.5, 2.2); gema(K["kalah"], 0.0, 1.0); kilau(K["kalah"] + 0.05, (76, 81, 84, 88, 93, 96), 0.05, 0.9); koin(K["kalah"] + 0.1, 18, 0.32, 1.2)
+ui(K["follow"], 0.9, 1.2); boom(K["follow"], 0.7); kilau(K["follow"] + 0.05, (79, 84, 88, 91), 0.055, 0.8); ui(K["tut"], 0.5, 1.1); jeb(K["nunggu"], 0.6, -0.3); jeb(K["ganti77"], 0.6, 0.3); boom(K["tulis"], 0.6, 1.2); kilau(K["komen"], (76, 81, 84, 88, 93), 0.05, 0.8)
 
-# ---------------- lapisan intens: drum perang di atas lagu, mengikuti emosi cerita ----------------
-ALUR = [(0.0, .8, .7, .7), (A[4], .7, .6, .6), (A[5], .4, .5, .4), (A[6], .6, .5, .6), (A[7], .6, .6, .6), (A[8], .35, .45, .4), (A[9], .3, .4, .4), (A[10], .7, .6, .7), (A[12], .85, .7, .8), (A[13], .6, .5, .6), (A[15], .9, .7, .8), (A[16], .8, .7, .7), (A[17], 1, .9, .9), (A[20], .3, .4, .4), (A[23], .2, .3, .3), (A[27], .35, .45, .4), (A[29], .6, .6, .5),
-        (A[31] - 0.7, 0, 0, 0), (A[35], .6, .6, .6), (A[36], .3, .4, .4), (A[37], .5, .55, .5), (A[41], .6, .6, .6), (A[43], .25, .35, .3), (A[45], .65, .6, .6), (A[46], .3, .4, .4), (A[48], .6, .6, .6), (A[49], .9, .8, .8), (A[50], .35, .45, .4), (A[51], .5, .55, .5), (A[56], .25, .35, .3), (A[60], .45, .5, .5), (A[63], .2, .3, .3), (A[64], .5, .5, .5), (A[65], .75, .65, .7), (A[66], .4, .5, .4),
-        (A[69], .3, .4, .3), (A[70], .6, .6, .6), (A[71], .8, .7, .7), (A[72], .5, .5, .5), (A[73] - 0.4, 0, 0, 0), (A[80], .9, .8, .8), (A[81], .4, .5, .4), (A[83], .5, .5, .5), (A[84], .9, .8, .8)]
-PUNCAK = [(K[n], g) for n, g in (("n13", .7), ("kejut", .7), ("wo", .8), ("drakath", 1.0), ("kutuk", .8), ("hancur", .9), ("tumbang", 1.1), ("ke13", .9), ("nggakmati", .7), ("f60", 1.1), ("dk", .7), ("ke", .7), ("bareng", .8), ("tahu", 1.0))]
-NAIK = [(K[n] - 1.6, K[n]) for n in ("drakath", "hancur", "ke13", "f60", "tahu")]
-JEDA = [(K[n] - 0.3, K[n]) for n in ("drakath", "ke13", "f60")]
+# ---------------- lapisan intens: drum perang di atas lagu, mengikuti tegangnya cerita ----------------
+ALUR = [(0.0, .9, .8, .8), (A[3], 1, .9, .9), (A[4] - 0.2, 0, 0, 0), (A[5], .4, .5, .4), (A[6], .9, .8, .8), (A[7], .8, .7, .7), (A[8], .4, .5, .4), (A[10], .5, .5, .5), (A[12], .8, .7, .7), (A[14], .7, .6, .7), (A[16], .5, .5, .5), (A[17], .7, .6, .6), (A[19], .9, .7, .8), (A[20], .3, .4, .3), (A[21], .6, .6, .6), (A[24], .35, .45, .4),
+        (A[25], .7, .6, .6), (A[27], .35, .45, .4), (A[29], .8, .7, .7), (A[31], .4, .5, .4), (A[34], .5, .5, .5), (A[37], .25, .4, .3), (A[38], 1, .9, .9), (A[43], .6, .6, .6), (A[45], .3, .4, .4), (A[47], .9, .8, .8), (A[49], .5, .5, .5), (A[50], .8, .7, .7), (A[51], .8, .7, .7), (A[53], 1, .8, .9), (A[56], .3, .4, .3), (A[57], .7, .6, .7), (A[58], .9, .8, .8), (A[61], .35, .45, .4),
+        (A[63], 1, .9, .9), (A[67], .3, .4, .4), (A[68], .8, .7, .7), (A[70], 1, .9, .9), (A[71], .4, .5, .4), (A[72], .9, .8, .8), (A[75], 1, 1, 1), (A[76], .4, .5, .4), (A[77], .35, .45, .4), (A[78] - 0.3, 0, 0, 0)]
+PUNCAK = [(K[n], g) for n, g in (("makin", .8), ("mati1", 1.2), ("takluk", .9), ("nama", .8), ("kontrak", .8), ("taunt0", .7), ("mulai", .9), ("behold", 1.0), ("e40", .8), ("seratus", 1.2), ("naik50", .9), ("hancur64", 1.0), ("pecah70", 1.0), ("kalah", 1.2))]
+NAIK = [(K[n] - 1.6, K[n]) for n in ("mati1", "behold", "seratus", "hancur64", "kalah")]
+JEDA = [(K[n] - 0.3, K[n]) for n in ("mati1", "seratus", "kalah")]

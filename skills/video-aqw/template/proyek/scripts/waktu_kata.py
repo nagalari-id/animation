@@ -1,6 +1,7 @@
 """Waktu tiap kata VO -> voice/words.json (dan TOTAL di src/film/story.ts mengikuti panjang VO).
   python scripts/waktu_kata.py                          dari voice/voice.wav + voice/naskah.txt (transkrip, dicocokkan ke naskah, ditempel ke jeda)
   python scripts/waktu_kata.py --rencana                belum ada VO: waktu perkiraan dari naskah.txt, untuk pratinjau gambar
+  python scripts/waktu_kata.py --lagi                   naskah.txt sudah disamakan dengan VO: cocokkan lagi tanpa mendengar ulang
   python scripts/waktu_kata.py --rapat                  tempelkan lagi awal kata ke bunyinya (setelah --ubah atau words.json lama)
   python scripts/waktu_kata.py --ubah "ultra#2=8.70" "daily=9.05"    betulkan awal kata ke-n (dalam detik), sisanya menyesuaikan
 Nama sulit (Tyndarius, Apotheosis, ...) otomatis diberikan ke pengenal suara dari naskah. Model: env WHISPER (bawaan small; medium lebih teliti tetapi unduhannya 1,5 GB)."""
@@ -51,8 +52,11 @@ if "--rapat" in sys.argv: w = json.load(open(OUT, encoding="utf-8")); print("DIT
 from faster_whisper import WhisperModel
 nama = sorted({re.sub(r"[^\w'-]", "", k) for i, k in enumerate(kata) if k[:1].isupper() and i and kata[i - 1][-1] not in ".!?"}); P = "AdventureQuest Worlds. " + ", ".join(nama)[:600]; tr = []
 def dengar(alat, tipe): seg, _ = WhisperModel(os.environ.get("WHISPER", "small"), device=alat, compute_type=tipe).transcribe(x, language="id", word_timestamps=True, beam_size=5, vad_filter=False, initial_prompt=P); return [dict(w=q.word.strip(), s=q.start, e=q.end) for s in seg for q in s.words]
-try: tr = dengar("cuda", "float16")
-except Exception: tr = dengar("cpu", "int8")
+TR = os.path.join(V, "transkrip.json")
+if "--lagi" in sys.argv and os.path.exists(TR): tr = json.load(open(TR, encoding="utf-8"))  # naskah.txt dibetulkan mengikuti VO: transkrip lama dipakai lagi, tidak perlu mendengar ulang
+else:
+    try: tr = dengar("cuda", "float16")
+    except Exception: tr = dengar("cpu", "int8")
 json.dump(bulat(tr), open(os.path.join(V, "transkrip.json"), "w", encoding="utf-8"), ensure_ascii=False)
 A, B, out, beda = [n_(k) for k in kata], [n_(w["w"]) for w in tr], [None] * len(kata), []
 for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, A, B, False).get_opcodes():
