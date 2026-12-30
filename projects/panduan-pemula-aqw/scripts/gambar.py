@@ -183,7 +183,8 @@ def armor(n):
         if b != "badan": # sambungan ke sendi
             J = c["bahu"] if b == "lengan" else c["pinggul"]; r0 = int(np.where((al > .5).any(1))[0][0]); cs = np.where((al[r0 + 5 * S:r0 + 13 * S] > .5).any(0))[0]; c0, c1 = cs[0], cs[-1]; cx, L = (c0 + c1) / 2, (c1 - c0) * (0.92 if b == "lengan" else 0.8); rr = min((c1 - c0) / 2, 16 * S); Y, X = np.mgrid[0:int(rr) + 1, 0:sh[1]]
             for ex, t in ((c0 + rr, -1), (c1 - rr, 1)): k = ((X - ex) * t > 0) & ((X - ex) ** 2 + (Y - rr) ** 2 > rr * rr); al[r0:r0 + int(rr) + 1][k] = 0
-            a = al[r0 + 4 * S:r0 + 18 * S] > .8; col = np.clip(np.median(q[r0 + 4 * S:r0 + 18 * S][a], 0) * .95 + 6, 0, 255) if a.any() else INK + 20; p1, p2 = (int(J[0] * S), int(J[1] * S)), (int(cx), int(r0 + 14 * S)); ln = lambda t, dx=0: cv2.line(np.zeros(sh[:2], np.uint8), (p1[0] - dx, p1[1]), (p2[0] - dx, p2[1]), 255, max(2, int(t)), cv2.LINE_AA) / 255.
+            if b == "lengan" and "polos" in c: al[:int(c["polos"] * S), c0:c1 + 1] = 0  # pangkal lengan sampai baris ini diganti kain polos (warna = kain)
+            a = al[r0 + 4 * S:r0 + 18 * S] > .8; col = np.clip(np.median(q[r0 + 4 * S:r0 + 18 * S][a], 0) * .95 + 6, 0, 255) if a.any() else INK + 20; col = np.array(c["kain"], np.float32) if b == "lengan" and "kain" in c else col; p1, p2 = (int(J[0] * S), int(J[1] * S)), (int(cx), int(r0 + 14 * S)); ln = lambda t, dx=0: cv2.line(np.zeros(sh[:2], np.uint8), (p1[0] - dx, p1[1]), (p2[0] - dx, p2[1]), 255, max(2, int(t)), cv2.LINE_AA) / 255.
             lu, da = ln(L + 5 * S), ln(L); sisi = np.minimum(ln(L * .34, int(L * .22)), da); k = INK * (1 - da[..., None]) + col * da[..., None]; k = k * (1 - sisi[..., None]) + np.clip(col * 1.22 + 6, 0, 255) * sisi[..., None]; q = q * al[..., None] + k * (1 - al[..., None]); al = np.maximum(al, lu)
         M[b], _ = simpan(f"kelas/{n}_{b}", q, al, 0.75)
     catat("kelas.json", n, M); lembar(n, [f"kelas/{n}_{b}" for b in ("badan", "lengan", "kaki")])

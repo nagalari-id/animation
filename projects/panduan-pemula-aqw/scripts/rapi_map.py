@@ -30,6 +30,9 @@ elif n == "halltantang":
     INK = (40, 30, 34); blok([[490, 333], [646, 333], [682, 349], [698, 511], [490, 511]], INK, INK); blok([[490, 338], [642, 338], [674, 352], [490, 352]], (150, 140, 142), (150, 140, 142)); blok([[490, 355], [676, 355], [691, 505], [490, 505]], (116, 106, 111), (84, 74, 80))
     b = a[Y(336):Y(722), C:X(832)][:, ::-1].copy(); w = b.shape[1]; tempel(C - w, Y(336), b, 3); a[Y(336):Y(722), C - 12:C + 12] = cv2.GaussianBlur(a[Y(336):Y(722), C - 30:C + 30], (0, 0), 3)[:, 18:42]
     z = a[Y(286):Y(338), X(740) - 90:X(740)].copy(); tempel(2 * C - X(740), Y(286), z[:, ::-1], 6)
+    a[Y(508):Y(722), C - 45:C + 45] = np.median(a[Y(508):Y(722), C + 60:C + 150], 1)[:, None]  # sambungan cermin di tengah tangga
+    for r0, r1 in ((826, 846), (922, 938)): a[r0:r1, C - 18:C + 16] = np.median(a[r0:r1, C + 18:C + 40], 1)[:, None]  # noda kecil di tengah alas patung
+    a[827:846, C - 118:C] = a[827:846, C:C + 118][:, ::-1]  # garis tepi atas alas: sisi kiri disamakan dengan kanan
     a[R(520)[0]:, R(938)[0]:] = a[R(520)[0]:, R(932)[0]:R(938)[0]].mean(1, keepdims=True)
 elif n == "icearena":
     for k in ((264, 436, 336, 476), (430, 388, 488, 422), (508, 400, 580, 440), (708, 462, 756, 500)): baris(*k)

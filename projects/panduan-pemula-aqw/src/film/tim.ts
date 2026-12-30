@@ -1,6 +1,7 @@
 // Class, senjata, rambut, NPC, dan monster film comeback (sebagian dibawa dari film class wajib). Armor dan senjata = gambar asli AQW Wiki (dipotong scripts/gambar.py).
-import { daftarKelas, daftarSenjata, daftarBoss, potongan, Gaya, IMGEL, u_ } from "./cast";
-import type { Outfit } from "./toon";
+import { daftarKelas, daftarSenjata, daftarBoss, potongan, Gaya, IMGEL, u_, CL } from "./cast";
+import type { Gear, Outfit, Pen } from "./toon";
+import { wajahHelm } from "./toon";
 
 // ---------------- rambut: tiap class beda ----------------
 /** StoneCrusher: mohawk */
@@ -135,3 +136,37 @@ daftarKelas("ic", { armor: "chunin", senjata: "jaya", kulit: "#f0c9a2", kain: tr
 daftarKelas("mr", { armor: "ranger", senjata: "menang", kulit: "#e7b98e", kain: true, nomor: 64, rambut: potongan("#7a4a24", "#46270f", GONDRONG), sikap: { ang: -0.35, naik: [18, 12] }, pundak: PDK([[52, 128], [84, 92], [118, 86], [128, 110], [124, 168], [68, 174], [54, 156]]) });
 // NPC, monster, peti
 for (const [n, h, px] of [["golem", 2.9, 0.4], ["wicewing", 3.6, 0.42], ["horror", 3.0, 0.5], ["naga_api", 2.9, 0.5], ["dtroll", 2.9, 0.62], ["tengkorak1", 2.2, 0.66], ["valencia", 2.1, 0.5], ["arcana_npc", 2.4, 0.45], ["peti", 1.05, 0.5]] as const) daftarBoss(n, h, 0, px, 0.02, true);
+
+// ---------------- set pemula: Set of Awe (/museum) dan Master Trainer (/chchallenge) ----------------
+/** pendek dan rapi, belah samping */
+const BELAH: Gaya = {
+  depan: [[-52, 12, 1], [-60, -12], [-56, -42], [-36, -64], [-4, -74], [30, -70], [54, -50], [61, -18], [53, 12, 1], [48, -10], [42, -26], [22, -34], [-8, -48, 1], [-22, -32], [-38, -20], [-46, -6]],
+  helai: [[-10, -52, -30, -44, -48, -18], [-4, -60, -30, -54, -50, -34], [2, -56, 30, -50, 48, -26]],
+};
+/** ikal tebal */
+const IKAL: Gaya = {
+  depan: [[-54, 14], [-68, 4], [-64, -14], [-78, -30], [-62, -42], [-62, -66], [-42, -66], [-30, -88], [-10, -78], [8, -94], [24, -78], [46, -84], [52, -64], [72, -56], [64, -36], [78, -18], [64, -8], [66, 8], [52, 14], [46, -4], [36, -14], [26, -8], [16, -20], [2, -12], [-10, -22], [-22, -12], [-34, -18], [-46, -4]],
+  helai: [[-44, -30, -34, -40, -26, -28], [-14, -44, -2, -56, 8, -42], [22, -36, 34, -48, 44, -34], [-34, -58, -22, -68, -12, -56], [16, -64, 28, -72, 38, -60]],
+};
+type Pk = Pick<Outfit, "kepala">;
+/** gambar helm menempel ke kepala: x0 y0 lebar (satuan kepala), sy = tinggi terhadap lebar aslinya */
+const helm = (nama: string, x0: number, y0: number, L0: number, T0: number, dulu?: (p: Pen, k: Gear) => void): Pk => ({ kepala: (p, k) => {
+  dulu?.(p, k); const im = IMGEL(nama), g = p.g, [x, y] = u_(k, x0, y0); g.save();
+  if (p.rot) { const [A, cx, cy, dx = 0, dy = 0] = p.rot; g.translate(cx + dx, cy + dy); g.rotate(A); g.translate(-cx, -cy); } g.drawImage(im, x, y, L0 * k.u, T0 * k.u); g.restore();
+} });
+// Helm of Awe: titik di gambar wiki (piksel) -> satuan kepala. Wajah stickman digambar di bukaan helmnya
+const HX = (x: number) => (x - 226) * 0.78, HY = (y: number) => (y - 417) * 0.6, KULIT_AWE = "#f2c199";
+const BUKA = [[198, 376], [195, 392], [195, 412], [201, 429], [212, 438], [234, 455], [233, 480], [232, 504], [250, 497], [267, 485], [271, 457], [287, 437], [295, 419], [300, 398], [299, 390], [262, 400], [214, 386]];
+const HELM_AWE = helm("awe_helm", HX(43.8), HY(20.2), 319 * 0.78, 517 * 0.6, (p, k) => {
+  const L = BUKA.map(([x, y]) => u_(k, HX(x), HY(y))); p.shadedFill(L, KULIT_AWE, "#c98f6a", -0.7, 60 * k.u, 0.4); p.stroke([[232, 504], [250, 497], [267, 485]].map(([x, y]) => u_(k, HX(x), HY(y))), 4.4 * k.u);
+  wajahHelm(p, k, KULIT_AWE, [HX(221), HY(415)], [HX(284), HY(420)], [HX(250), HY(474)]);
+});
+const HELM_MT = helm("mt_tudung", (97.2 - 172) * 0.77, (27.5 - 133) * 0.62, 156.2 * 0.77, 220.5 * 0.62);
+const PDK_AWE = [[72, 172], [79, 140], [74, 130], [76, 107], [116, 85], [145, 93], [160, 112], [164, 131], [180, 142], [180, 160], [166, 173], [150, 172], [136, 168], [126, 169], [102, 177]];
+const PDK_MT = [[16, 120], [44, 107], [46, 97], [30, 61], [72, 64], [98, 54], [85, 21], [111, 38], [140, 61], [150, 74], [152, 100], [158, 122], [150, 142], [138, 146], [128, 162], [104, 166], [72, 154], [40, 141]];
+for (const [n, r, no] of [["aw", HELM_AWE, 71], ["awr", potongan("#c9602c", "#7c3312", BELAH), 72]] as const) {
+  daftarKelas(n, { armor: "awe_set", senjata: "awe", kulit: KULIT_AWE, nomor: no, rambut: r, celana: ["#1c2130", 40], sikap: { ang: -0.4, naik: [20, 12] }, pundak: PDK_AWE });
+  Object.assign(CL[n][0], { mantel: { gambar: () => IMGEL("awe_cape"), x: -17, y: 100, w: 236 }, ruang: n === "aw" ? 0.8 : 0.94 });
+}
+for (const [n, r, no] of [["mt", HELM_MT, 73], ["mtr", potongan("#5a3a78", "#2f1b45", IKAL), 74]] as const)
+  daftarKelas(n, { armor: "mtrainer", senjata: "mts", kulit: "#e9b88f", nomor: no, rambut: r, kain: true, celana: ["#15171a", 40], sikap: { ang: -0.4, naik: [20, 12] }, pundak: PDK_MT });

@@ -15,6 +15,8 @@ const SH_FELT: C3 = [0.62, 0.62, 0.7];
 
 export type Build = "adult" | "stout" | "kid";
 export type Outfit = {
+  /** jubah asli di belakang badan: gambar, kiri-atas (piksel armor), skala */ mantel?: { gambar: () => HTMLImageElement; x: number; y: number; w: number };
+  /** < 1: badan digambar lebih kecil di kartu yang lebih besar, supaya helm bersayap tinggi tidak terpotong tepi kartu */ ruang?: number;
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string; hatCol?: string; feather?: string; beard?: string;
   build?: Build;
@@ -27,7 +29,7 @@ type B4 = number[];
 export type Armor = { gambar: (b: "badan" | "lengan" | "kaki") => HTMLImageElement; leher: number[]; sol: number; pusat: number; bahu: number[]; bahu2: number[]; pegang: number[]; pinggul: number[]; kaki2: number; badan: B4; lengan: B4; kaki: B4;
   /** batas pelindung bahu yang digambar ulang di atas lengan */ pundak: number[][]; kain?: boolean;
   /** [warna, lebar] celana yang menyambung pinggul ke sepatu, untuk armor berjubah panjang */ celana?: [string, number] };
-export type Gear = { cx: number; hc: number; crown: number; chin: number; W: number; HH: number; u: number; tcx: number; a: number; bot: number; facing: number };
+export type Gear = { cx: number; hc: number; crown: number; chin: number; W: number; HH: number; u: number; tcx: number; a: number; bot: number; facing: number; /** untuk helm yang menggambar wajahnya sendiri */ expr?: Expr; lid?: number; look?: number };
 type P2 = [number, number];
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -501,6 +503,8 @@ const bodyArmor = (p: Pen, o: Outfit, opts: FrontOpts) => {
     g.drawImage(ke ? gelapkan(im) : im, r[0] - sendi[0], r[1] - sendi[1], r[2], r[3]); g.restore();
   };
   g.save(); if (duduk) { g.beginPath(); g.rect(-60, -900, 720, 900 + sole + 14); g.clip(); }
+  if (bawah && o.mantel) { const { gambar, x, y, w } = o.mantel, im = gambar(), h = (w * im.height) / im.width, n = 40, a = opts.angin ?? 0; g.save(); if (A) { g.translate(pv[0], pv[1]); g.rotate(A); g.translate(-pv[0], -pv[1]); }
+    for (let i = 0; i < n; i++) { const v = i / n, dx = a * 60 * Math.pow(v, 1.5) + 7 * a * Math.sin(v * 6); g.drawImage(im, 0, v * im.height, im.width, im.height / n + 1, X(x) + dx, Y(y + v * h) + turun, w * k, (h / n) * k + 0.8); } g.restore(); }
   if (bawah) bagian("lengan", M.bahu, naik[1], M.bahu2, 0.96);
   const lebar = 2 + duduk * 40, ky = 1 - 0.28 * duduk; // duduk: kaki memendek ke arah kamera
   if (bawah) { bagian("kaki", M.pinggul, lebar - 2 - jalan, [2 * M.pusat - M.pinggul[0] - 6, M.pinggul[1]], M.kaki2, false, ky); bagian("kaki", M.pinggul, lebar - 2 + jalan, null, 1, false, ky); }
@@ -515,8 +519,14 @@ const bodyArmor = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.hands = [tangan(M.bahu, naik[0], 1), tangan(M.bahu2, naik[1], -1)]; if (!atas) return;
   // kepala stickman
   const hx = X(M.leher[0]), chin = Y(M.leher[1]) + turun + 8, hc = chin - H.b, [cx, cy] = putar([hx, chin]), Ah = A + rad(headTilt), skin = o.skin ?? SKIN; p.rot = [Ah, hx, chin, cx - hx, cy - chin];
-  const gear: Gear = { cx: hx, hc, crown: hc - H.b, chin, W, HH, u, tcx: hx, a: 60, bot: Y(M.pinggul[1]), facing };
+  const gear: Gear = { cx: hx, hc, crown: hc - H.b, chin, W, HH, u, tcx: hx, a: 60, bot: Y(M.pinggul[1]), facing, expr, lid: lidOf(blink), look };
   o.belakang?.(p, gear); const hp = blobPts(hx, hc, H); p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a); p.inkRing(hp, 5 * u, thickAngle(light)); faceFront(p, hx, hc, W, expr, facing, look, lidOf(blink), false, skin, undefined, false); o.kepala?.(p, gear); p.rot = null;
+};
+/** wajah stickman di titik-titik yang ditentukan helm (satuan kepala): mata kiri, mata kanan, mulut */
+export const wajahHelm = (p: Pen, k: Gear, skin: string, m1: P2, m2: P2, mu: P2) => {
+  const F = FACE[k.expr ?? "neutral"], T = ([x, y]: P2): P2 => [k.cx + x * k.u, k.hc + y * k.u];
+  ([[m1, 0, -1, 1], [m2, 1, 1, 0.82]] as const).forEach(([q, i, side, s]) => { const [x, y] = T(q as P2); eye(p, eyeKind(F.eye[i], k.lid ?? 0), x, y, k.u * s, side, (k.look ?? 0) * 0.6, skin); });
+  const [x, y] = T(mu); mouth(p, F.mouth, x, y, k.u * 0.8);
 };
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (o.armor) return bodyArmor(p, o, opts);

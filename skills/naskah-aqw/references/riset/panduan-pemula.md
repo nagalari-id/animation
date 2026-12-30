@@ -24,3 +24,5 @@ Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com
 | Jadi legioner: Undead Warrior 1.200 AC, dijual lagi 1.080 AC dalam 24 jam (sesudahnya 300 AC); quest awal Dage minta 200 Combat Trophy (sejak 30 Desember dipindah ke naskah `ac-bijak-aqw`) | Wiki `undead-warrior-armor`, `dage-the-evil-s-quests`; AQWG | yakin |
 | AC gratis 1.500 per tahun (Januari, Oktober, Desember), email harus terkonfirmasi | AQWG | belum dicek ke situs resmi; tidak dipakai |
 | "Banyak yang baru sadar sesudah level 100" | rangkuman user | dari user |
+| Dua set yang disarankan untuk pemula: Master Trainer (armor +25% gold/XP/rep/CP, helm +10% damage ke semua monster, pedang +30%) dan Set of Awe (armor, helm, dan jubah masing-masing +25% rep/gold/XP/CP). Kedua panduan menyuruh ambil Blade of Awe dulu, lalu Cape of Awe | Wiki `master-trainer`, `master-trainer-s-helm`, `armor-of-awe-armor`, `helm-of-awe`, `cape-of-awe`; AQWG, Solaris | yakin; belum dicek apakah bonus dari beberapa potong bisa ditumpuk |
+| Cape of Awe: Cape Fragment dari Binky di `/join doomvault`, berat kalau sendirian | Solaris, Wiki `cape-relic` | yakin |

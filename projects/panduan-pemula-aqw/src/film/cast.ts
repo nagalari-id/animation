@@ -166,7 +166,8 @@ export const person = (cam: CamInfo, who: Who, x: number, y: number, z: number, 
   const mirror = view.side && view.mirror, light = light2D(cam, mirror), seed = (who.i * 5 + 3) % 7 + 1;
   const f2: FrontOpts = { ...fo, light, seed }, s2: SideOpts = { ...so, light, seed };
   const key = view.side ? `S|${who.okey}|${fkey(s2)}` : `F|${who.okey}|${fkey(f2)}`;
-  return { key, x, y, z, scale, mirror, roll, draw: (p) => { p.g.translate(100, 0); if (view.side) bodySide(p, who.o, s2); else bodyFront(p, who.o, f2); }, size: [w, h, k] };
+  const rg = who.o.ruang ?? 1; // helm tinggi: gambar diperkecil, kartunya diperbesar, ukuran di layar tetap
+  return { key, x, y, z, scale: scale / rg, mirror, roll, draw: (p) => { p.g.translate(100, 0); if (rg !== 1) { p.g.translate(300, 975); p.g.scale(rg, rg); p.g.translate(-300, -975); } if (view.side) bodySide(p, who.o, s2); else bodyFront(p, who.o, f2); }, size: [w, h, k] };
 };
 export const front = { side: false, mirror: false };
 

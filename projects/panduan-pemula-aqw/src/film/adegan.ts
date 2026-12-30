@@ -31,5 +31,11 @@ const S: Adegan = {
   13: (t, cam, out) => { ([[-1.2, 2.75, -1.6], [1.15, 2.95, -1.8], [0.05, 2.2, -1.0], [1.35, 1.75, -0.8]] as const).forEach(([x, y, z], i) => roh(out, t + 0.7 * i, x, y, z)); kl(out, cam, t, "ei", [-0.75, 0, 0.9], { expr: "nervous", balik: false }); kl(out, cam, t, "hero", [0.8, 0, 1.0], { expr: "shock" }); },
   14: (t, cam, out) => { musuh(out, t, "golem", [1.0, 0, -1.3]); pajang(out, t, A(14) + 0.1, "mts", -1.15, 2.75, 2.7, "#6af0ff", 0.25); kl(out, cam, t, "loo", [-0.7, 0, 0.9], { sj: "mts", expr: "grin" }); },
   15: (t, cam, out) => { ([["tanda/enhance", -1.35, "#ffb04a"], ["tanda/xp", 0, "#8dff6a"], ["tanda/forge", 1.35, "#7ab8ff"]] as const).forEach(([n, x, c], i) => barang(out, t, A(15) + 0.1 * i, { img: n, id: n }, x, 2.95, -0.4, 1.2, c)); hujan(out, t, A(15) - 1, A(15) + 9, 10, [-2.2, 2.2, 0, 4.4, -0.8], 0.3); (["sc", "ap", "loo"] as const).forEach((n, i) => kl(out, cam, t + 0.3 * i, n, [-1.35 + 1.35 * i, 0, i === 1 ? 1.0 : 0.5], { expr: "smile", balik: i === 2 })); angka(out, t, A(15) + 0.3, "+30%", 0, 3.9, -0.2, "#8dff6a", 0.4, 1.7); },
+  // set pemula: aw/awr = Set of Awe (pakai helm / tanpa helm), mt/mtr = Master Trainer (pakai tudung / tanpa tudung)
+  16: (t, cam, out) => { kl(out, cam, t, "aw", [-0.72, 0, 0.6], { expr: "smile", balik: false }); kl(out, cam, t + 0.5, "awr", [0.78, 0, 0.6], { expr: "grin" }); },
+  17: (t, cam, out) => { kl(out, cam, t, "mt", [-0.72, 0, 0.6], { balik: false }); kl(out, cam, t + 0.5, "mtr", [0.78, 0, 0.6], { expr: "smile" }); },
+  18: (t, cam, out) => { kl(out, cam, t, "aw", [-0.85, 0, 0.6], { expr: "shock", balik: false, sj: null, arms: "cheer" }); kl(out, cam, t + 0.5, "mt", [0.95, 0, 0.6], { sj: null, arms: "up" }); },
+  19: (t, cam, out) => { const H = [A(19) + 0.5, A(19) + 1.1]; musuh(out, t, "tengkorak1", [1.15, 0, -0.9], H); serang(out, cam, t, "aw", [-1.0, 0, 0.8], [1.0, 1.1, -0.9], H, { c: ["#ffd24a", "#fff3c8"] }); },
+  20: (t, cam, out) => { const H = [A(20) + 0.5, A(20) + 1.1]; musuh(out, t, "golem", [1.2, 0, -1.6], H); serang(out, cam, t, "mt", [-1.0, 0, 0.8], [1.0, 1.4, -1.4], H, { c: ["#4af0e6", "#e0fffb"] }); },
 };
 export const stage = panggung(S);

@@ -28,5 +28,8 @@ export const Overlay: React.FC = () => {
     <J t={t} i={13} s="NGGAK KELIHATAN!" px={104} l="perak" kecil="/join icestormunder" />
     {M(14, 170, <Bonus s="+30%" ket="Master Trainer's Sword" px={150} />)}
     {M(15, 170, <JalurLevel titik={[["1", "class"], ["30", "+20% XP"], ["50", "LoO"], ["75", "+XP"], ["80", "+30%"], ["100", "GG"]]} v={1 + 3 * u(15)} />)}
+    <J t={t} i={16} s="SET OF AWE" px={150} kecil="/join museum" />
+    <J t={t} i={17} s="MASTER TRAINER" px={118} kecil="/join chchallenge" />
+    {M(18, 170, <Bonus s="+25%" ket="XP dan gold" px={150} />)}
   </AbsoluteFill>);
 };
