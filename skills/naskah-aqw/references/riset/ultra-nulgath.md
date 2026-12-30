@@ -47,10 +47,11 @@ Dibaca 26 Desember 2026. "Wiki" = aqwwiki.wikidot.com. "User" = strategi yang di
 ## Tambahan dari user, 30 Desember 2026 (rangkuman grup + gabungan tiga panduan)
 - Angka dicek ulang ke wiki hari itu: HP, kontrak, Behold, pedang, hadiah, tukar insignia semuanya cocok.
 - Penyebab gagal paling sering: salah timing taunt. Dua kubu masih berdebat: taunt nunggu tulisan Behold atau gantian terus. Naskah memakai yang nunggu Behold (juga cara "efficient" di AQWG) dan menjadikan perdebatannya pertanyaan penutup.
-- Pedang: yang di-taunt Nulgath, bukan pedangnya. Damage gede: abaikan pedang. Damage pas-pasan: satu orang cicil sampai sisa 300 ribu (panduan lain menyebut 500 ribu, AQWG menyebut 10-20 detik), sisanya habis kena damage area.
+- Pedang: yang di-taunt Nulgath, bukan pedangnya. Damage gede: abaikan pedang. Damage pas-pasan: satu orang cicil sampai sisa 300 ribu (panduan lain menyebut 500 ribu, AQWG menyebut 10-20 detik), sisanya habis kena damage area. Naskah memakai "di bawah setengah", cocok untuk semua.
+- Ikon tengkorak/aura ditampilkan lewat Auras UI di Advanced Options (AQWG), cocok dengan tips grup "nyalakan tampilan aura".
 - Tim lain untuk teks layar: tanpa Forge = LR + ArchPaladin taunt, LoO heal, DoT ke pedang. Speedrun = VDK + LoO taunt, LR, ArchFiend.
-- LR taunt lagi: ikon tengkorak LoO hilang + 1 detik (tim cepat user) atau + 2 detik (rangkuman grup), AQWG sekitar 10 detik sesudah Behold. Naskah memakai 1 detik.
-- Tidak masuk naskah karena belum pasti: cooldown scroll 20 detik lawan Behold 14 detik, tips HP (matikan animasi, hitung 3 detik), saran level 90, server dan hari ramai.
+- LR taunt lagi: ikon tengkorak LoO hilang + 1 detik (tim cepat user) atau + 2 detik (rangkuman grup), AQWG sekitar 10 detik sesudah Behold. Naskah memakai "1 sampai 2 detik".
+- Tidak masuk naskah karena belum pasti: cooldown scroll 20 detik lawan Behold 14 detik, tips HP (animasi dimatikan, hitung 3 detik), saran level 90, server dan hari ramai.
 
 ## Sumber
 - https://aqwwiki.wikidot.com : ultra-nulgath, nulgath-the-archfiend, overfiend-blade, scroll-of-enrage, nulgath-s-quests, nulgath-s-merge-shop, sin-of-the-abyss, roentgenium-of-nulgath, void-highlord-class

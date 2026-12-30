@@ -8,7 +8,7 @@ Insignia-nya bisa ditukar jadi dua Roentgenium, bahan buat class Void Highlord. 
 
 Musuhnya ada dua. Nulgath, darahnya sepuluh juta. Sama pedangnya, Overfiend Blade, darahnya satu juta.
 
-Yang paling sering bikin tim berantakan itu, kontraknya Nulgath.
+Tapi yang paling sering bikin tim mati itu, kontraknya Nulgath.
 Tiap tujuh detik, dia ngasih kontrak ke semua orang. Efeknya nempel sepuluh detik, dan bisa numpuk.
 Kena satu, defense kamu turun setengah.
 Kena dua, damage kamu ikut turun setengah.
@@ -29,7 +29,9 @@ Enhancement, potion, sama class penggantinya ada di layar. Screenshot dulu.
 [excited] Oke, mulai! Semuanya serang Nulgath, bukan pedangnya.
 Hitung empat detik, Legion Revenant taunt duluan.
 Habis itu, tunggu tulisan ini. Behold the power of the Abyss! Begitu muncul, Lord of Order langsung taunt.
-Nanti ada ikon tengkorak. Artinya, taunt-nya masih jalan. Begitu tengkoraknya hilang, hitung satu detik, Legion Revenant taunt lagi.
+Nanti di bawah darah Nulgath ada ikon tengkorak. Artinya, taunt-nya masih jalan.
+Begitu tengkoraknya hilang, hitung satu sampai dua detik, Legion Revenant taunt lagi.
+Ikonnya nggak muncul? Nyalain dulu Auras U-I, di Advanced Options.
 Udah, tinggal diulang. Behold muncul, Lord of Order. Tengkorak hilang, Legion Revenant.
 Yang penting, jangan taunt barengan, dan jangan asal pencet. Nanti kontraknya malah numpuk di satu orang.
 
@@ -37,13 +39,13 @@ Sekarang, balik ke pedangnya.
 Pedang ini nggak bisa di-taunt, jadi taunt-nya selalu ke Nulgath. Di detik empat puluh, muncul tulisan, I will shatter you to the core!
 Lima detik kemudian, seratus juta damage ke satu tim. [sighs] Nggak ada ampun.
 Tapi tiap kali dihancurin, damage Nulgath naik lima puluh persen, dan numpuk terus. Lima belas detik kemudian, pedangnya muncul lagi.
-Jadi, kuncinya bukan sering-sering dihancurin, tapi dihancurin di waktu yang pas.
+Jadi, hancurinnya jangan kecepetan, tapi jangan sampai telat juga.
 
 Gampangnya, hitung tulisan Behold.
 Kalau udah keluar dua kali, dan darah Nulgath masih banyak, semuanya pindah ke pedang. Hancurin sebelum meledak, terus balik lagi ke Nulgath.
 Kalau damage tim kamu gede, Nulgath bisa mati duluan. Pedangnya nggak usah diurusin.
 [curious] Kalau damage-nya pas-pasan?
-Dari awal, suruh satu orang cicil pedangnya, sampai sisa tiga ratus ribu. Habis itu, dia balik ke Nulgath. Sisanya bakal habis sendiri, kena skill area dari tim.
+Dari awal, suruh satu orang cicil pedangnya, sampai darahnya di bawah setengah. Habis itu, dia balik ke Nulgath. Sisanya bakal habis sendiri, kena skill area dari tim.
 
 Jadi, hafalin ini aja. Behold muncul, Lord of Order taunt. Tengkorak hilang, Legion Revenant taunt. Dan pedangnya, jangan sampai lewat empat puluh lima detik.
 
