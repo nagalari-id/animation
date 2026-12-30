@@ -5,7 +5,7 @@ import { useF } from "./frame";
 import { pop } from "./gerak";
 import { SHOTS, A } from "./story";
 import { Muncul, Besar, Pil } from "./papan";
-import { DeskripsiClass, Kalender, JalurLevel, Bonus, JalanStory, PilihanClass, Misi } from "./pemula";
+import { DeskripsiClass, Kalender, JalurLevel, Bonus, JalanStory, PilihanClass, Misi, TokoYulgar } from "./pemula";
 
 const B = (i: number) => SHOTS[i - 1].b / 30;
 const J: React.FC<{ t: number; i: number; s: string; px?: number; y?: number; l?: "emas" | "merah" | "perak"; kecil?: string }> = ({ t, i, s, px = 130, y = 180, l = "emas", kecil }) => <Muncul t={t} a={A(i) + 0.05} b={B(i)} y={y}><Besar s={s} px={px} l={l} />{kecil && <Pil px={54} st={{ marginTop: 14 }}>{kecil}</Pil>}</Muncul>;
@@ -31,5 +31,9 @@ export const Overlay: React.FC = () => {
     <J t={t} i={16} s="SET OF AWE" px={150} kecil="/join museum" />
     <J t={t} i={17} s="MASTER TRAINER" px={118} kecil="/join chchallenge" />
     {M(18, 170, <Bonus s="+25%" ket="XP dan gold" px={150} />)}
+    {M(21, 150, <TokoYulgar isi={[["Fighter", "5.000"], ["Simple Green Healer's Robe", "100"], ["Blacksmith Apprentice", "2.500"]]} />)}
+    {M(22, 150, <TokoYulgar isi={[["Blood Ninja", "10.000"], ["Scorpion Assassin", "30.000"], ["Voodoo Brawler", "12.000"]]} />)}
+    {M(23, 150, <TokoYulgar isi={[["Imperial Plate Armor", "200.000"], ["Ichneumon Dragonslayer", "50.000"]]} />)}
+    <J t={t} i={24} s="YULGAR'S INN" px={132} kecil="/join yulgar" />
   </AbsoluteFill>);
 };

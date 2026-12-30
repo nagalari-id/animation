@@ -37,5 +37,11 @@ const S: Adegan = {
   18: (t, cam, out) => { kl(out, cam, t, "aw", [-0.85, 0, 0.6], { expr: "shock", balik: false, sj: null, arms: "cheer" }); kl(out, cam, t + 0.5, "mt", [0.95, 0, 0.6], { sj: null, arms: "up" }); },
   19: (t, cam, out) => { const H = [A(19) + 0.5, A(19) + 1.1]; musuh(out, t, "tengkorak1", [1.15, 0, -0.9], H); serang(out, cam, t, "aw", [-1.0, 0, 0.8], [1.0, 1.1, -0.9], H, { c: ["#ffd24a", "#fff3c8"] }); },
   20: (t, cam, out) => { const H = [A(20) + 0.5, A(20) + 1.1]; musuh(out, t, "golem", [1.2, 0, -1.6], H); serang(out, cam, t, "mt", [-1.0, 0, 0.8], [1.0, 1.4, -1.4], H, { c: ["#4af0e6", "#e0fffb"] }); },
+  // armor + senjata dari toko Yulgar: yf Fighter, yh Healer, yp Blacksmith, yn Blood Ninja, ys Scorpion, yv Voodoo, yi Imperial, yd Ichneumon, yr Peasant (bawa pel)
+  21: (t, cam, out) => { ([["yf", -1.42, 0.3, "smile"], ["yh", 0.12, 0.9, "grin"], ["yp", 1.42, 0.3, "laugh"]] as const).forEach(([n, x, z, e], i) => kl(out, cam, t + 0.3 * i, n, [x, 0, z], { balik: i === 0, expr: e })); },
+  22: (t, cam, out) => { ([["yn", -1.42, 0.3, "stern"], ["ys", 0.2, 0.9, "stern"], ["yv", 1.42, 0.3, "grin"]] as const).forEach(([n, x, z, e], i) => kl(out, cam, t + 0.3 * i, n, [x, 0, z], { balik: i === 0, expr: e })); },
+  23: (t, cam, out) => { cahaya(out, 0, 2.2, -1.2, 6, "#ffe0a0", 0.45); kl(out, cam, t, "yi", [-0.9, 0, 0.6], { balik: true, expr: "stern" }); kl(out, cam, t + 0.5, "yd", [0.95, 0, 0.6], { balik: false, expr: "smile" }); },
+  24: (t, cam, out) => { ([["yi", -0.86, -1.5, "smile", true], ["yd", 0.92, -1.5, "smile", false], ["yh", -1.3, 0.5, "grin", false], ["yr", 1.15, 0.5, "smile", true]] as const).forEach(([n, x, z, e, b], i) => kl(out, cam, t + 0.37 * i, n, [x, 0, z], { expr: e, balik: b })); kl(out, cam, t, "yf", [0, 0, 1.0], { expr: "laugh", sj: null, arms: "cheer" }); },
+  25: (t, cam, out) => { const H = [A(25) + 0.5, A(25) + 1.1]; musuh(out, t, "tengkorak1", [0.3, 0, -1.4], H); serang(out, cam, t, "yf", [-1.25, 0, 0.7], [0.1, 1.2, -1.2], H, { c: ["#7ab8ff", "#eaf4ff"] }); kl(out, cam, t, "yn", [1.3, 0, 0.9], { balik: false, expr: "stern" }); },
 };
 export const stage = panggung(S);

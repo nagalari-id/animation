@@ -53,3 +53,9 @@ export const Misi: React.FC<{ ikon: string; s: string; v: number; n: number; W?:
   <Panel W={W} naga={false}><div style={{ display: "flex", alignItems: "center", gap: 24 }}><Img src={gbr(ikon)} style={{ width: 118 }} /><div style={{ flex: 1 }}><div style={{ ...TULIS, fontSize: 52, whiteSpace: "nowrap" }}>{s}</div>
     <div style={{ height: 34, marginTop: 10, borderRadius: 12, border: "4px solid #1a0805", outline: "3px solid #d9a441", background: "#2a0c10", overflow: "hidden" }}><div style={{ width: `${100 * clamp01(v / n)}%`, height: "100%", background: "linear-gradient(180deg,#d6ff9a,#3f9a34)" }} /></div></div>
     <span style={{ fontFamily: F1, fontSize: 66, color: v >= n ? "#8dff6a" : "#ffe9a8", WebkitTextStroke: "10px #1a0805", paintOrder: "stroke fill" }}>{Math.floor(v)}/{n}</span></div></Panel>);
+/** daftar harga armor di toko Yulgar: satu kolom per tokoh di bawahnya */
+export const TokoYulgar: React.FC<{ isi: [string, string][]; W?: number }> = ({ isi, W = 1000 }) => (
+  <div style={{ display: "flex", gap: 16, width: W, justifyContent: "center", alignItems: "stretch" }}>{isi.map(([n, h]) => (
+    <div key={n} style={{ flex: 1, maxWidth: 460, display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#2a1c14f0", border: "6px solid #c9963f", borderRadius: 26, padding: "18px 12px 16px", textAlign: "center", boxShadow: "0 8px 0 #0006" }}>
+      <div style={{ ...TULIS, fontSize: 42, lineHeight: 1.02 }}>{n}</div><div style={{ ...TULIS, fontSize: 54, lineHeight: 1, color: "#ffc52e", marginTop: 12 }}>{h}<span style={{ fontSize: 32 }}> gold</span></div>
+    </div>))}</div>);
