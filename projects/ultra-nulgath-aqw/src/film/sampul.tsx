@@ -44,7 +44,7 @@ export const SAMPUL: Record<string, Sampul> = {
       api(out, t, 0.0); boss(out, "nulgath", [-0.42, 0.72, -0.4], t, { bay: 0 }, 2.75); pedang(out, t, [1.25, 1.15, -0.2], [[0, "marah"]], { sc: 0.8 }); cahaya(out, 1.25, 2.3, -0.5, 4, "#ff3a1a", 0.8);
       (["loo", "lr", "dot", "dot2"] as const).forEach((n, i) => kl(out, cam, t + i * 0.3, n, [-1.04 + 0.67 * i, 0.42, 2.2 + (i % 2) * 0.12], { expr: "stern", balik: i > 1, sc: 0.7, noBlob: true, k: SIAP }));
     } }),
-    Teks: () => <Judul pil="TIM + POLA TAUNT" px={88}><Besar s="CARA KALAHKAN" px={118} st={0.16} /><div style={{ marginTop: -2 }}><Besar s="ULTRA NULGATH" px={136} g={EMAS} st={0.14} /></div></Judul>,
+    Teks: () => <Judul pil="TIM + POLA TAUNT" px={88}><Besar s="CARA NGALAHIN" px={118} st={0.16} /><div style={{ marginTop: -2 }}><Besar s="ULTRA NULGATH" px={136} g={EMAS} st={0.14} /></div></Judul>,
   },
   jam: { // varian: pedang menyala besar, jam 45, tokoh channel panik
     place: "unulgath", t: 1.4, cam: CAM, dof: { f: 0, cInf: 0 },

@@ -20,7 +20,7 @@ Skill ini mulai dari VO dan naskah. Belum ada naskah: pakai skill `naskah-aqw`, 
 - **VO paling penting.** Musik dan efek tidak boleh menimpa suara. Satu lagu utama; kalau mau lebih tegang, tambah lapisan drum dan dentuman, bukan lagu kedua. Lagu kedua hanya kalau user memintanya untuk momen tertentu (misalnya lagu sedih): pakai `SISIPAN`, lihat `references/audio.md`.
 - **Isi harus berguna:** cara mengalahkannya, komposisi tim, item wajib, mekanik boss. Riset dulu, sebut hanya yang ada sumbernya.
 - **Cepat.** User tidak suka menunggu lama tanpa kabar. Kirim hasil begitu jadi, beri kabar singkat sebelum proses panjang.
-- Kata di layar ikut gaya naskahnya: "member" (bukan Legend), "mati" (bukan wipe), tanpa kata "komunitas" dan "curang". "Ultra Daily" berarti empat boss: Ezrajal, Warden, Engineer, Tyndarius.
+- Kata di layar ikut gaya naskahnya: "member" (bukan Legend), "mati" (bukan wipe), "cara ngalahin" di judul thumbnail (bukan "cara kalahkan"), tanpa kata "komunitas" dan "curang". "Ultra Daily" berarti empat boss: Ezrajal, Warden, Engineer, Tyndarius.
 - **Benda harus persis seperti di game:** AC = koin emas bergambar naga, member = lambang bulat hitam emas bergambar naga, taunt = ikon tengkorak, Infinity Titan = sarung tangan besi (bukan pedang), Wheel of Chance = roda kayu. King's Echo laki-laki, berjenggot, bermahkota.
 - **Sisi hitam pekat pada model AQW itu badannya**, jangan terpotong. Periksa kepala, sayap, dan ujung kaki boss.
 - Boss harus besar di layar dan berada di arenanya sendiri. Singgasana dan latar tidak boleh ikut goyang. Jangan terlalu gelap.
