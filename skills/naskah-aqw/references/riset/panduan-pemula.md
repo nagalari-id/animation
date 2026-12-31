@@ -1,6 +1,6 @@
 # Riset: panduan pemain pemula (level 1 sampai siap Ultra)
 
-Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com/view/aqwg-net/new-player, "Solaris" = solarisaqw.lol/guides/lets-start-fresh. Bahan awal: rangkuman user (grup, ringkasan 4 video YouTube, wiki). Naskah: `projects/panduan-pemula-aqw/voice/`.
+Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com/view/aqwg-net/new-player, "Solaris" = solarisaqw.lol/guides/lets-start-fresh. Bahan awal: rangkuman user (grup, ringkasan 4 video YouTube, wiki). Naskah: `projects/panduan-pemula-aqw/voice/` (31 Desember 2026: versi 2, hook "Kalau akun AQW aku hilang hari ini"; versi 1 di `naskah_v1.txt`).
 
 | Klaim | Sumber | Status |
 |---|---|---|
@@ -27,3 +27,8 @@ Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com
 | Dua set yang disarankan untuk pemula: Master Trainer (armor +25% gold/XP/rep/CP, helm +10% damage ke semua monster, pedang +30%) dan Set of Awe (armor, helm, dan jubah masing-masing +25% rep/gold/XP/CP). Kedua panduan menyuruh ambil Blade of Awe dulu, lalu Cape of Awe | Wiki `master-trainer`, `master-trainer-s-helm`, `armor-of-awe-armor`, `helm-of-awe`, `cape-of-awe`; AQWG, Solaris | yakin; belum dicek apakah bonus dari beberapa potong bisa ditumpuk |
 | Cape of Awe: Cape Fragment dari Binky di `/join doomvault`, berat kalau sendirian | Solaris, Wiki `cape-relic` | yakin |
 | Toko NPC Yulgar di `/join yulgar`: armor dibayar gold dan tidak khusus member, misalnya Simple Green Healer's Robe 100, Blacksmith Apprentice 2.500, Fighter 5.000, Blood Ninja 10.000, Voodoo Brawler 12.000, Scorpion Assassin 30.000, Ichneumon Dragonslayer 50.000, Imperial Plate Armor 200.000. Senjata mulai 100 gold | Wiki `armor-shop`, `free-player-shop`, `suggestion-shop` | yakin |
+| Rank class beda dari level: naik dari Class Point waktu melawan monster, skill tombol kebuka di rank 1, 2, 3, 5 dan pasif di rank 4 (Oracle juga rank 10). Total sampai rank 10 = 302.500 CP | Wiki `mage`, `oracle`, `exp-class-points-rep` | yakin |
+| Enhancement dibuka dari ikon peti kanan bawah > Shops > Enhancements; ada untuk class, senjata, helm, jubah; toko biasa sampai level 52, sesudah itu toko 50+ | Wiki `game-menu`, `wizard-enhancement-shop`; AQWG | yakin |
+| Quest yang sudah diambil dan item sementara hilang kalau keluar atau terputus | AQWG | yakin |
+| Monster quest pedang XP cuma level 3 sampai 5 (Skeletal Viking, Skeletal Warrior, Big Jack Sprat) | Wiki `loot-chest-s-quests` | yakin |
+| Hanya dua item bonus damage terakhir yang dipasang yang dihitung | Solaris | dari satu panduan; tidak dipakai di naskah |
