@@ -5,6 +5,9 @@ import "./tim";
 import { V3, A } from "./story";
 
 export const kl = (out: Stage, cam: CamInfo, t: number, n: string, p: V3, h: HO = {}) => { if ((h.sc ?? 1) > 0.03) main(out, cam, t, n, p, { balik: p[0] > 0.25, ...h }); };
+/** set pemain dengan sayap/naga di belakangnya: [gambar, tinggi dari lantai] */
+const PUNGGUNG: Record<string, [string, number]> = { pg: ["s_ungu", 0.22], pj: ["s_dusk", 0.12], pn: ["s_minion", 0.16], pc: ["s_soul", 0.05] };
+export const pakai = (out: Stage, cam: CamInfo, t: number, n: string, p: V3, h: HO = {}) => { const b = PUNGGUNG[n]; if (b) mon(out, b[0], [p[0], b[1], p[2] - 0.14], t, { bay: 0 }); kl(out, cam, t, n, p, h); };
 export const rune = (out: Stage, t: number, p: V3, a: number, c: string, s = 3.4) => { if (a > 0.02) out.spr.push({ id: "rune" + c, cv: cvRune(c), x: p[0], y: p[1] + 0.06, z: p[2], w: s * a, h: s * a, flat: true, rot: t * 1.1, add: true, alpha: a, glow: 1.4, order: 2 }); };
 export const bara = (out: Stage, t: number, n = 14) => debu(out, t, n, cvBara, "bara", [-3, 3, 0, 5, -1.5], 0.6, 0.14);
 export const sinar = (out: Stage, x: number, y: number, z: number, s: number, c: string, a = 0.5) => out.spr.push({ id: "sinar" + c, cv: cvSinar(c), x, y, z, w: s, h: s, rot: 0.2, add: true, alpha: a, order: 1.6 });
@@ -43,5 +46,12 @@ const S: Adegan = {
   23: (t, cam, out) => { cahaya(out, 0, 2.2, -1.2, 6, "#ffe0a0", 0.45); kl(out, cam, t, "yi", [-0.9, 0, 0.6], { balik: true, expr: "stern" }); kl(out, cam, t + 0.5, "yd", [0.95, 0, 0.6], { balik: false, expr: "smile" }); },
   24: (t, cam, out) => { ([["yi", -0.86, -1.5, "smile", true], ["yd", 0.92, -1.5, "smile", false], ["yh", -1.3, 0.5, "grin", false], ["yr", 1.15, 0.5, "smile", true]] as const).forEach(([n, x, z, e, b], i) => kl(out, cam, t + 0.37 * i, n, [x, 0, z], { expr: e, balik: b })); kl(out, cam, t, "yf", [0, 0, 1.0], { expr: "laugh", sj: null, arms: "cheer" }); },
   25: (t, cam, out) => { const H = [A(25) + 0.5, A(25) + 1.1]; musuh(out, t, "tengkorak1", [0.3, 0, -1.4], H); serang(out, cam, t, "yf", [-1.25, 0, 0.7], [0.1, 1.2, -1.2], H, { c: ["#7ab8ff", "#eaf4ff"] }); kl(out, cam, t, "yn", [1.3, 0, 0.9], { balik: false, expr: "stern" }); },
+  // enam set pemain: pg Guardian, pj jas + topi Voltaire, pn Blood Ninja + Crimson Rogue Hood, pr Peasant Rags, pm Malani Warrior, pc Crystallis
+  26: (t, cam, out) => { cahaya(out, 0, 2.2, -1.2, 6, "#ffe0a0", 0.4); pakai(out, cam, t, "pg", [0, 0, 0.7], { balik: false, expr: "stern" }); },
+  27: (t, cam, out) => { pakai(out, cam, t, "pj", [-0.1, 0, 0.7], { balik: false, expr: "smile" }); },
+  28: (t, cam, out) => { pakai(out, cam, t, "pn", [0, 0, 0.7], { balik: false, expr: "stern" }); },
+  29: (t, cam, out) => { pakai(out, cam, t, "pr", [0.55, 0, 0.6], { balik: false, expr: "smile" }); mon(out, "s_chuckles", [-0.78, 0, 0.9], t, { bay: 0.001 }); },
+  30: (t, cam, out) => { pakai(out, cam, t, "pm", [0.35, 0, 0.6], { balik: false, expr: "stern" }); mon(out, "s_deady", [-0.95, 0, 0.9], t, { bay: 0.001 }); },
+  31: (t, cam, out) => { pakai(out, cam, t, "pc", [0, 0, 0.7], { balik: false, expr: "stern" }); },
 };
 export const stage = panggung(S);

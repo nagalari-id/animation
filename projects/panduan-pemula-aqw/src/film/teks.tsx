@@ -35,5 +35,11 @@ export const Overlay: React.FC = () => {
     {M(22, 150, <TokoYulgar isi={[["Blood Ninja", "10.000"], ["Scorpion Assassin", "30.000"], ["Voodoo Brawler", "12.000"]]} />)}
     {M(23, 150, <TokoYulgar isi={[["Imperial Plate Armor", "200.000"], ["Ichneumon Dragonslayer", "50.000"]]} />)}
     <J t={t} i={24} s="YULGAR'S INN" px={132} kecil="/join yulgar" />
+    <J t={t} i={26} s="GUARDIAN" px={132} kecil="Armor, Helmet, Blade: Guardian Shop" />
+    <J t={t} i={27} s="VOLTAIRE" px={132} kecil="Fishman Trident + Wings of Dusk" />
+    <J t={t} i={28} s="BLOOD NINJA" px={124} kecil="Crimson Rogue Hood + Minion's Wings" />
+    <J t={t} i={29} s="PEASANT RAGS" px={120} kecil="Barbed Horror + Chuckles' Skull" />
+    <J t={t} i={30} s="MALANI WARRIOR" px={108} kecil="Spirithunter Katana + Deady" />
+    <J t={t} i={31} s="CRYSTALLIS" px={124} kecil="Shinobi's Dragon Soul" />
   </AbsoluteFill>);
 };
