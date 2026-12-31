@@ -1,6 +1,6 @@
 # Riset: panduan pemain pemula (level 1 sampai siap Ultra)
 
-Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com/view/aqwg-net/new-player, "Solaris" = solarisaqw.lol/guides/lets-start-fresh. Bahan awal: rangkuman user (grup, ringkasan 4 video YouTube, wiki). Naskah: `projects/panduan-pemula-aqw/voice/` (31 Desember 2026: versi 2, hook "Kalau akun AQW aku hilang hari ini"; versi 1 di `naskah_v1.txt`).
+Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com/view/aqwg-net/new-player, "Solaris" = solarisaqw.lol/guides/lets-start-fresh. Bahan awal: rangkuman user (grup, ringkasan 4 video YouTube, wiki). Naskah: `projects/panduan-pemula-aqw/voice/` (31 Desember 2026: versi 2, hook "Kalau akun AQW aku hilang hari ini"; versi 1 di `naskah_v1.txt`, versi 2 di `naskah_v2_master.txt`. **Yang dipakai versi 3, untuk orang yang baru bikin akun dan awam:** user minta tiap istilah dijelaskan, mulai dari layar dan cara nyerang, bukan daftar target sampai Ultra).
 
 | Klaim | Sumber | Status |
 |---|---|---|
@@ -32,3 +32,7 @@ Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com
 | Quest yang sudah diambil dan item sementara hilang kalau keluar atau terputus | AQWG | yakin |
 | Monster quest pedang XP cuma level 3 sampai 5 (Skeletal Viking, Skeletal Warrior, Big Jack Sprat) | Wiki `loot-chest-s-quests` | yakin |
 | Hanya dua item bonus damage terakhir yang dipasang yang dihitung | Solaris | dari satu panduan; tidak dipakai di naskah |
+| Class awal waktu bikin karakter: Warrior, Mage, Rogue, Healer; semuanya 0 AC di `/join trainers` (Thok, Arcana, Metrea, Juvania) | Wiki `warrior-class`, `mage`, `rogue`, `healer` | yakin |
+| Klik dua kali monster = serang otomatis; garis merah HP, garis biru mana; ikon hati kanan bawah (atau tombol X) = istirahat | Wiki `mage` (Auto Attack), AQWG | yakin untuk PC; letak tombol di HP belum dicek |
+| Enhancement Wizard mulai 10 gold; Mage disarankan Wizard | Wiki `wizard-enhancement-shop`, `mage` | yakin |
+| Nama barang berwarna kuning = khusus member | AQWG | yakin |
