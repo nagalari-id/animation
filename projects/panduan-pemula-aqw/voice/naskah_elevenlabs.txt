@@ -1,54 +1,44 @@
-[curious] Baru bikin akun A-Q-W, terus bingung mau ngapain? Jangan beli apa-apa dulu!
+[curious] Kamu kira level lima puluh itu udah setengah jalan? Di A-Q-W, itu belum sampai tiga persen.
 
-Cerita utamanya bisa kamu tamatin, tanpa keluar uang sama sekali.
-Aku jelasin dari nol ya, sama istilah-istilahnya. Jadi, kalau kamu belum pernah main game kayak gini, santai aja.
+Soalnya kalau dihitung dari total X-P-nya, delapan puluh lima persen itu ada di level tujuh puluh lima sampai seratus. Jadi, sebelum sampai sana, class sama perlengkapan kamu harus udah siap.
+Ini urutannya, dari level satu sampai seratus. Bisa buat yang baru bikin akun, bisa juga buat yang udah lama nggak main. Simpan videonya, dan mulai dari level kamu sekarang.
 
-Kenalan dulu sama layarnya.
-Garis merah di kiri atas, itu darah kamu. Kalau habis, kamu mati. Garis biru di bawahnya, itu mana. Mana dipakai buat ngeluarin skill, alias jurus.
-Mau nyerang? Klik dua kali monsternya, nanti karakter kamu mukul sendiri. Sambil dia mukul, kamu pencet skill-nya, yang berjejer di bawah.
-Darahnya tinggal dikit? Klik ikon hati di kanan bawah, buat istirahat.
+Buat yang baru, ini dasarnya.
+Klik dua kali monsternya, nanti karakter kamu mukul sendiri. Skill-nya ada di bawah layar. Kalau masih kekunci, pakai terus class-nya. Class punya rank sendiri, dan di rank lima, semua tombol skill-nya udah kebuka.
+Quest itu tugas dari N-P-C. Terima, kerjain, setor. Hadiahnya X-P buat naik level, sama gold buat belanja. Setor dulu sebelum keluar game, soalnya quest yang belum disetor hilang dari daftar.
 
-Sekarang, class. Class itu kayak pekerjaan karakter kamu. Beda class, beda skill-nya.
-Pas bikin karakter, kamu disuruh pilih satu. Ada Warrior, Mage, Rogue, sama Healer. [chuckles] Ngerasa salah pilih? Tenang, bisa ganti kapan aja.
-Ketik di kolom chat, join trainers. Di situ, ada guru buat tiap class. Join itu perintah buat pindah tempat, dan bakal sering kamu pakai.
-Saranku, pilih Mage. Salah satu skill-nya kena empat musuh sekaligus, jadi ngalahin monsternya lebih cepat.
+Terus ada enhancement, upgrade buat perlengkapan kamu.
+Klik ikon peti di kanan bawah, pilih Shops, lalu Enhancements. Pasang di class, senjata, helm, sama jubah. Bingung jenisnya? Baca deskripsi class kamu, cari tulisan recommended enhancement.
 
-Kalau skill-nya masih kekunci, itu normal.
-Di sini ada dua angka yang harus kamu naikin. Level, itu punya karakter kamu. Rank, itu punya class kamu. Dua-duanya naik, kalau kamu ngalahin monster.
-Makin tinggi rank-nya, makin banyak skill yang kebuka. Di rank lima, tombolnya udah nyala semua.
+Buat yang balik main, jangan langsung cari monster. Cek enhancement kamu dulu, siapa tahu masih yang lama. Kalau level kamu udah lima puluh ke atas, pilih yang tulisannya lima puluh plus.
+Habis itu, buka Map, klik Story, dan lanjutin cerita yang belum tamat.
 
-Terus, quest. Quest itu tugas. Yang ngasih namanya N-P-C, tokoh di dalam game yang bukan pemain.
-Klik orangnya, terima tugasnya, kerjain, terus setor. Kamu dapat X-P sama gold. X-P itu yang bikin level naik. Gold itu uang di dalam game.
-Tapi inget, setor dulu, baru keluar dari game. Kalau nggak, quest-nya hilang dari daftar, dan kamu harus ambil lagi.
+Sekarang, level satu sampai tiga puluh.
+Ketik di chat, join trainers, ambil Mage. Salah satu skill-nya kena empat musuh sekaligus. Kalau lawan boss, ganti ke Oracle, dari Class Shop. Pukulannya kecil, tapi dia bisa nambah darah sendiri. Dua-duanya gratis.
+Habis itu, join river, cari peti harta. [chuckles] Iya, yang ngasih quest-nya, peti. Kerjain tiga quest-nya di join graveyard. Hadiahnya pedang yang bikin X-P nambah dua puluh persen, dipakainya di level tiga puluh.
+Sambil jalan, ikutin cerita tiga belas Lords of Chaos dari Prologue. Class kuat kayak ArchPaladin, minta cerita ini tamat.
 
-Yang ini jangan sampai kelewat. Namanya enhancement.
-Enhancement itu upgrade buat perlengkapan kamu. Kalau nggak pernah diperbarui, level kamu naik, tapi pukulan kamu tetap kecil.
-Klik ikon peti di kanan bawah, pilih Shops, terus Enhancements. Kalau kamu pakai Mage, pilih Wizard. Harganya mulai dari sepuluh gold.
-Pasang di class, senjata, helm, sama jubah. Tiap naik beberapa level, pasang lagi yang baru.
+Level tiga puluh sampai lima puluh.
+Lanjutin ceritanya. Kalau levelnya seret, farming di join fire war. Farming itu ngalahin monster yang sama, berulang-ulang.
+Class-nya juga ganti, jadi Shaman. Dua skill-nya kena tiga musuh, dan salah satunya nambah darah kamu. Syaratnya, reputasi Arcangrove rank sepuluh, jadi kerjain quest di join arcangrove.
+Di level empat puluh, ajak teman yang udah kuat ke join C-H challenge. Lawannya Training Golem, hadiahnya acak. Incar armor Master Trainer, X-P nambah dua puluh lima persen. Sama pedangnya, damage naik tiga puluh persen, buat dipakai di level delapan puluh.
 
-Udah bisa berantem? Sekarang, incar pedang ini. X-P kamu nambah dua puluh persen, jadi naik levelnya lebih cepat.
-Ketik, join river, dan cari peti harta. [chuckles] Iya, yang ngasih quest-nya, peti.
-Ambil Silver Victory Blade, lalu kerjain tiga quest-nya. Monsternya ada di join graveyard, cuma level tiga sampai lima. Jadi, aman buat pemula.
-Di quest terakhir, kamu pilih mau pedang terang, atau pedang gelap. Bonusnya sama. Pedangnya baru bisa dipakai di level tiga puluh, jadi simpan dulu.
+Bosan sama bajunya? Mampir ke join yulgar. Ada Blood Ninja, sepuluh ribu gold. Lama-lama, kamu bisa punya set sendiri, kayak gini.
 
-Habis itu, ikutin cerita utamanya. Judulnya, tiga belas Lords of Chaos.
-Klik ikon Map, pilih Story, mulai dari Prologue. Kerjain aja pelan-pelan, nanti level kamu ikut naik.
-Ceritanya jangan di-skip, ya. Class kuat kayak ArchPaladin, minta cerita ini tamat dulu.
+Level lima puluh sampai tujuh puluh lima.
+Begitu level lima puluh, langsung mulai Lord of Order. Join battle off, ngomong sama Mirror Drakath. Quest-nya sepuluh, sehari cuma bisa satu. Jadi, paling cepat sepuluh hari. Siapin satu juta gold, sama reputasi Fishing rank tujuh buat quest kesembilan.
+Sambil nyicil, naikin level di join icestorm arena. Mampir juga ke join museum, kerjain lima quest Valencia. Kamu dapat Blade of Awe, damage-nya naik sepuluh persen ke lima jenis monster.
 
-Di tengah cerita, kamu bakal ketemu boss, monster yang jauh lebih kuat.
-Kalau kalah terus, ganti class. Klik ikon peti, pilih Shops, buka Class Shop, dan pakai Oracle. Pukulannya kecil, tapi dia bisa nambah darah sendiri.
-Masih susah? Coba minta tolong pemain lain di join yulgar.
+Nah, level tujuh puluh lima sampai seratus. Ini bagian yang delapan puluh lima persen tadi.
+Join ice wing, kalahin Warlord Icewing. Sekali setor quest, tujuh puluh lima ribu X-P. Kedengerannya gede, ya? [sighs] Padahal, kalau cuma dari quest ini, kamu butuh sekitar tiga ribu enam ratus kali setor.
+Jadi, ajak teman, dan main pas ada event double X-P. Setorannya jadi tinggal setengah. Lagi sendirian? Join icestorm under, di sana nggak perlu setor quest.
 
-Sekalian di sana, kamu bisa ganti baju. Peasant Rags, cuma dua gold. Blood Ninja, sepuluh ribu gold.
-Ini cuma buat gaya, nggak bikin kamu tambah kuat. Tapi lama-lama, kamu bisa punya set sendiri, kayak gini.
+Sambil naik level, lengkapin class support. Selain Lord of Order, ada ArchPaladin sama StoneCrusher. Caranya udah aku bahas di video enam class wajib.
+Dengan tiga class itu, kamu lebih gampang dapat tim buat lawan Ultra, boss yang dilawan berempat. Tamatin dulu cerita di join time inn, terus lawan Ezrajal, Warden, sama Engineer tiap hari. Bahannya buat Exalted Apotheosis, senjata dengan bonus damage lima puluh satu persen. Paling cepat dua puluh empat hari, dan dipakainya di level sembilan puluh lima.
 
-Nah, kenapa tadi aku bilang jangan beli apa-apa dulu?
-Di toko, kamu bakal lihat harga pakai A-C. A-C itu koin yang dibeli pakai uang asli. Kalau tulisannya nol A-C, berarti gratis.
-Ada juga barang yang namanya warna kuning. Itu khusus member, alias yang langganan.
-Buat akun baru, kamu belum butuh dua-duanya. Pakai yang ada dulu, sampai kamu ngerti mau ngejar apa.
+[excited] Terus sampai deh, level seratus!
+Dari sini, lanjut ke forge enhancement, sama class berat kayak Legion Revenant.
 
-Jadi, urutannya gini. Pakai Mage. Kerjain quest. Pasang enhancement. Ambil pedang X-P. Habis itu, ikutin ceritanya.
-Itu dulu aja, nggak usah pusing sama yang lain. Nanti kalau udah level lima puluh, baru mulai kejar class yang lebih kuat. Daftarnya, ada di video enam class wajib.
-Kalau udah punya A-C, tahan dulu. Cara pakainya biar nggak rugi, aku bahas di video selanjutnya.
+Satu lagi, soal A-C, koin yang dibeli pakai uang asli. Jangan dihabisin dulu. Urutan belanjanya, aku bahas di video selanjutnya.
 
-[curious] Kamu lagi bingung di bagian mana? Tulis di komentar, nanti aku bantu jawab. Follow A-Q-W Funky, dan kirim video ini ke teman kamu yang baru bikin akun.
+[curious] Kamu sekarang level berapa? Baru mulai, atau lagi balik main? Tulis di komentar, nanti aku bantu dari situ. Follow A-Q-W Funky, dan kirim video ini ke teman yang dulu main bareng kamu.

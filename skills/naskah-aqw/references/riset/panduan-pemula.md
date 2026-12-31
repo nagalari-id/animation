@@ -1,6 +1,6 @@
 # Riset: panduan pemain pemula (level 1 sampai siap Ultra)
 
-Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com/view/aqwg-net/new-player, "Solaris" = solarisaqw.lol/guides/lets-start-fresh. Bahan awal: rangkuman user (grup, ringkasan 4 video YouTube, wiki). Naskah: `projects/panduan-pemula-aqw/voice/` (31 Desember 2026: versi 2, hook "Kalau akun AQW aku hilang hari ini"; versi 1 di `naskah_v1.txt`, versi 2 di `naskah_v2_master.txt`. **Yang dipakai versi 3, untuk orang yang baru bikin akun dan awam:** user minta tiap istilah dijelaskan, mulai dari layar dan cara nyerang, bukan daftar target sampai Ultra).
+Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com/view/aqwg-net/new-player, "Solaris" = solarisaqw.lol/guides/lets-start-fresh. Bahan awal: rangkuman user (grup, ringkasan 4 video YouTube, wiki). Naskah: `projects/panduan-pemula-aqw/voice/` (31 Desember 2026: versi 2, hook "Kalau akun AQW aku hilang hari ini"; versi 1 di `naskah_v1.txt`, versi 2 di `naskah_v2_master.txt`. **Yang dipakai versi 4 (level 1 sampai 100, untuk pemula dan pemain comeback; hook "level 50 itu belum sampai 3%").** Versi 3 di `naskah_v3_master.txt`, untuk orang yang baru bikin akun dan awam: user minta tiap istilah dijelaskan, mulai dari layar dan cara nyerang, bukan daftar target sampai Ultra).
 
 | Klaim | Sumber | Status |
 |---|---|---|
@@ -36,3 +36,6 @@ Dibaca 30 Desember 2026. "Wiki" = aqwwiki.wikidot.com, "AQWG" = sites.google.com
 | Klik dua kali monster = serang otomatis; garis merah HP, garis biru mana; ikon hati kanan bawah (atau tombol X) = istirahat | Wiki `mage` (Auto Attack), AQWG | yakin untuk PC; letak tombol di HP belum dicek |
 | Enhancement Wizard mulai 10 gold; Mage disarankan Wizard | Wiki `wizard-enhancement-shop`, `mage` | yakin |
 | Nama barang berwarna kuning = khusus member | AQWG | yakin |
+| Pembagian XP: level 1-50 = 8.682.865 (2,69%), 50-75 = 39.227.560 (12,15%), 75-100 = 274.950.000 (85,16%) dari 322.860.425 | dihitung dari tabel Wiki `exp-class-points-rep` | yakin |
+| Level 75-100 hanya dari quest Warlord Icewing (75.000 XP) = 3.666 setoran, setengahnya waktu double XP; XP dari membunuh boss belum dihitung | hitungan dari tabel yang sama | perkiraan, di naskah "sekitar 3.600" |
+| Toko enhancement biasa hanya untuk level 52 ke bawah; level 50 ke atas pakai toko "50+" | Wiki `lucky-enhancement-shop`, `lvl-50-lucky-enh`, `game-menu` | yakin |
