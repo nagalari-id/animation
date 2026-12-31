@@ -21,6 +21,7 @@ Kalimat pendek, bahasa lisan ("nggak", "kamu", "bareng"), satu gagasan per kalim
 - **Hook harus kuat dan langsung kena.** Yang disukai: "Jangan panik kalau darahnya nambah lagi!", "Jangan asal farming class!", "Login AQW, terus bengong, bingung mau ngapain? Jangan asal bunuh monster!", membalas komentar penonton ("Game apa ini, wok?"). Yang ditolak: perkenalan biasa, "game luar negeri ini" (pakai "game MMORPG ini"), judul "cara mengalahkan ..." saja, dan hook yang dibuka dengan angka atau statistik ("level 50 itu belum sampai 3%", ditolak 31 Desember 2026: "kurang"). Mulai dari situasi yang dialami penonton, angkanya jadi alasan di kalimat berikutnya.
 - Jelaskan untuk orang awam dengan istilah game yang normal. Istilah sulit dijelaskan satu kalimat ("taunt itu maksa boss nyerang kamu"). Jangan pakai kiasan "mancing", "pemancing", "dokter", "babak".
 - Kata yang dihindari: "curang", "komunitas", "wipe" (pakai "mati"), "Legend" (pakai "member"), "masuk Undead Legion" (pakai "jadi legioner"), Powerword Die/PWD.
+- Sebut "cape", bukan "jubah" (permintaan user, 31 Desember 2026).
 - **Jangan mengulang kata jualan.** "Gratis" cukup sekali dalam satu naskah (permintaan user, 31 Desember 2026: "kebanyakan ngomong gratis"). Hitung juga kata yang gampang keulang seperti "terus", "ambil", "jadi".
 - Untuk pemula, anggap penonton baru bikin akun: jelaskan tiap istilah waktu pertama muncul, mulai dari layar dan cara nyerang.
 - Class dijelaskan dengan: kenapa bagus (skill mana, efeknya apa), combo, cara dapat. Urut dari yang gampang.
